@@ -311,6 +311,29 @@ fieldset.field + .grid { margin-top: 16px; }
 .tasks a:hover .task-go { transform: translateX(4px); background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .task-aside { color: var(--text-2); font-size: 0.95rem; }
 
+/* engraved page motifs: one per page, tinted with the page's ink, sitting in the hero's empty right side */
+.hero-band[data-motif] { position: relative; overflow: hidden; isolation: isolate; }
+.hero-band[data-motif]::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  top: 50%; right: -6vw; translate: 0 -50%;
+  width: clamp(420px, 46vw, 760px); aspect-ratio: 1;
+  background: var(--motif-ink, var(--accent));
+  -webkit-mask: var(--motif) center / contain no-repeat;
+  mask: var(--motif) center / contain no-repeat;
+  opacity: 0.16;
+}
+.hero-band[data-motif='rosette'] { --motif: url('/motifs/rosette.svg'); }
+.hero-band[data-motif='seal'] { --motif: url('/motifs/seal.svg'); }
+.hero-band[data-motif='gold'] { --motif: url('/motifs/gold.svg'); --motif-ink: var(--gold); }
+.hero-band[data-motif='curve'] { --motif: url('/motifs/curve.svg'); }
+.hero-band[data-motif='wave'] { --motif: url('/motifs/wave.svg'); }
+.hero-band[data-motif='curve']::before, .hero-band[data-motif='wave']::before { width: clamp(560px, 62vw, 1100px); aspect-ratio: 2; right: -8vw; }
+.hero-band[data-motif='gold']::before { opacity: 0.2; }
+@media (max-width: 760px) {
+  .hero-band[data-motif]::before { width: 340px; right: -130px; top: 0; translate: 0 -18%; opacity: 0.11; }
+  .hero-band[data-motif='curve']::before, .hero-band[data-motif='wave']::before { width: 520px; right: -200px; }
+}
+
 /* skip link */
 .skip { position: absolute; left: -999px; top: 8px; z-index: 20; background: var(--surface); color: var(--accent); padding: 8px 14px; border-radius: var(--radius-sm); font-weight: 600; }
 .skip:focus { left: 16px; }
