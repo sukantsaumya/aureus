@@ -1,110 +1,105 @@
 ---
 import Base from '../layouts/Base.astro';
 import { india, byBucket } from '../lib/data';
-import { pct, rupees, fracPct, date, month } from '../lib/format';
+import { pct, rupees, fracPct, date } from '../lib/format';
 import newsRaw from '../../public/data/news.json';
 
 const newsCount = (newsRaw as { items: unknown[] }).items.length;
-
-const tbill = byBucket('91D')!;
+const bill = byBucket('364D')!;
 const ten = byBucket('9Y')!;
 const gold = india.gold;
-const fromHigh = gold.latest.per_gram / gold.high_52w - 1;
-const r = india.rates;
+const yearChange = gold.cagr['1'] ?? 0;
 ---
 
-<Base title="Home" description="Today's Indian government bond rates and gold prices, explained in plain language, with a Sovereign Gold Bond calculator.">
-  <section class="hero wrap">
-    <h1>Bonds and gold in India,<br />explained with today's numbers.</h1>
-    <p class="lede">
-      What the government pays to borrow, what gold is doing, and what your gold bonds are worth after tax.
-      Updated every day from official sources, in plain language.
-    </p>
+<Base title="Home" description="Bonds and gold in India, explained for beginners with today's real numbers: a starter guide, today's rates, a bond price checker and a gold bond calculator.">
+  <div class="hero-band">
+    <section class="hero wrap">
+      <span class="eyebrow">🇮🇳 Free · No sign-up · Updated daily</span>
+      <h1>Safe ways to grow your money,<br class="wide-only" /> explained simply.</h1>
+      <p class="lede">
+        Government bonds, T-bills and gold bonds can earn more than a savings account, with very little risk. We explain them in
+        plain words, with today's real numbers, and help you check you're getting a fair deal.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/start">New to bonds? Start here →</a>
+        <a class="btn btn-ghost" href="/india">See today's rates</a>
+      </div>
+    </section>
+  </div>
+
+  <section class="wrap" aria-labelledby="today-h">
+    <div class="section-head">
+      <h2 id="today-h">Today in 10 seconds</h2>
+      <p class="muted small">Market close, {date(india.curve.date)}</p>
+    </div>
+    <div class="today">
+      <div class="card">
+        <span class="muted">Lend to the government for <strong>1 year</strong></span>
+        <span class="big teal num">{pct(bill.ytm)} <span class="muted small">a year</span></span>
+        <span class="muted small">₹10,000 grows to about {rupees(10000 * (1 + bill.ytm / 100))}</span>
+      </div>
+      <div class="card">
+        <span class="muted">Lend to the government for <strong>10 years</strong></span>
+        <span class="big teal num">{pct(ten.ytm)} <span class="muted small">a year</span></span>
+        <span class="muted small">Paid as interest every six months</span>
+      </div>
+      <div class="card">
+        <span class="muted">Price of <strong>1 gram of gold</strong></span>
+        <span class="big gold num">{rupees(gold.latest.per_gram)}</span>
+        <span class="muted small">{yearChange >= 0 ? 'Up' : 'Down'} {fracPct(Math.abs(yearChange))} over the past year</span>
+      </div>
+    </div>
   </section>
 
-  <section class="wrap grid grid-2" aria-label="Questions">
-    <a class="card question" href="/india#bonds">
-      <span class="q">What do government bonds pay right now?</span>
-      <span class="stat-value">{pct(tbill.ytm)} – {pct(ten.ytm)}</span>
-      <span class="a">
-        From a 3-month Treasury bill to a 10-year bond, as of {date(india.curve.date)}. You can buy both directly through RBI Retail
-        Direct.
-      </span>
-      <span class="go">See the full picture →</span>
-    </a>
-
-    <a class="card question" href="/india/gold-bond">
-      <span class="q">What's my Sovereign Gold Bond worth?</span>
-      <span class="stat-value">After tax, to the rupee</span>
-      <span class="a">
-        Enter your bond's issue date and price. See interest, redemption value and tax under the Budget 2026 rules, which changed
-        what's tax-free.
-      </span>
-      <span class="go">Open the calculator →</span>
-    </a>
-
-    <a class="card question" href="/india#gold">
-      <span class="q">Is gold up or down?</span>
-      <span class="stat-value">{rupees(gold.latest.per_gram)} <span class="muted small">per gram</span></span>
-      <span class="a">
-        {fracPct(gold.cagr['1'] ?? 0, 1, true)} over the past year, and {fracPct(Math.abs(fromHigh), 0)} below its 52-week high.
-        Over 10 years it has averaged {fracPct(gold.cagr['10'] ?? 0)} a year.
-      </span>
-      <span class="go">Gold's history →</span>
-    </a>
-
-    <a class="card question" href="/india#india-us">
-      <span class="q">How do Indian rates compare with the US?</span>
-      <span class="stat-value">+{r.spread_bp_latest / 100}% <span class="muted small">more in India</span></span>
-      <span class="a">
-        India's 10-year yield is {(r.spread_bp_latest / 100).toFixed(2)} points above America's ({month(r.spread_bp_month)}),
-        much less than its average of {(r.spread_bp_average / 100).toFixed(1)} since {r.spread_since}. The rupee has lost{' '}
-        {fracPct(Math.abs(r.rupee_change_5y))} a year against the dollar over 5 years.
-      </span>
-      <span class="go">India vs US →</span>
-    </a>
-    <a class="card question" href="/india/check-quote">
-      <span class="q">Is the price a bond app quotes me fair?</span>
-      <span class="stat-value">See the hidden markup</span>
-      <span class="a">
-        "Zero brokerage" apps build their fee into the price. Enter a quote and compare it with today's official government yields,
-        in rupees.
-      </span>
-      <span class="go">Check a quote →</span>
-    </a>
-
-    <a class="card question" href="/india/news">
-      <span class="q">Confused by a bond headline?</span>
-      <span class="a">
-        {newsCount} recent stories about Indian bonds and the RBI, explained in plain language, checked against closing market data,
-        with what each move means for a bond like yours.
-      </span>
-      <span class="go">Bond news, explained →</span>
-    </a>
+  <section class="wrap section" aria-labelledby="do-h">
+    <h2 id="do-h">What would you like to do?</h2>
+    <div class="grid grid-pair">
+      <a class="card question" href="/start">
+        <span class="icon">🌱</span>
+        <span class="q">Understand bonds from scratch</span>
+        <span class="a">What a bond is, how it compares with an FD, and how to buy your first T-bill. 5 minutes, no jargon.</span>
+        <span class="go">Read the beginner's guide →</span>
+      </a>
+      <a class="card question" href="/india/check-quote">
+        <span class="icon blue">🔍</span>
+        <span class="q">Check if a bond price is fair</span>
+        <span class="a">Bond apps often hide their fee in the price. Type in what the app shows and see if you're overpaying.</span>
+        <span class="go">Check a price →</span>
+      </a>
+      <a class="card question" href="/india/gold-bond">
+        <span class="icon gold">🪙</span>
+        <span class="q">Find out what my gold bond is worth</span>
+        <span class="a">For Sovereign Gold Bonds: how much you'd get back after tax, and the best date to cash out.</span>
+        <span class="go">Open the calculator →</span>
+      </a>
+      <a class="card question" href="/india/news">
+        <span class="icon orange">📰</span>
+        <span class="q">Make sense of the news</span>
+        <span class="a">{newsCount} recent headlines about bonds and the RBI, each explained in one or two plain sentences.</span>
+        <span class="go">Read the news, explained →</span>
+      </a>
+    </div>
   </section>
 
   <section class="wrap section">
     <div class="card">
-      <h2>How this works</h2>
+      <h2>Why trust these numbers?</h2>
       <div class="grid grid-3">
         <div>
-          <h3>Official numbers</h3>
+          <h3>✅ Official sources</h3>
           <p class="muted">
-            Bond yields come from CCIL, the clearing house for India's government bond market. Gold prices come from IBJA, the
-            rate the RBI uses to price gold bonds.
+            Bond rates come from CCIL, which settles India's government bond trades. Gold prices come from IBJA, the rate the RBI
+            itself uses.
           </p>
         </div>
         <div>
-          <h3>Updated daily</h3>
-          <p class="muted">
-            A script fetches every source each day, fits the yield curve and rebuilds this site. Every number shows the date it's
-            from.
-          </p>
+          <h3>🔄 Updated every day</h3>
+          <p class="muted">Fresh numbers are fetched every evening, and every figure shows the date it's from.</p>
         </div>
         <div>
-          <h3>Honest about the rules</h3>
+          <h3>🤝 Nothing to sell</h3>
           <p class="muted">
-            Tax rules follow Budget 2026. Where experts disagree, the calculator says so instead of picking a side.
+            No ads, no sign-up, no products. Where the rules are unclear, we say so instead of guessing.
           </p>
         </div>
       </div>

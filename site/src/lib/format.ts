@@ -25,8 +25,8 @@ export const pct = (x: number, digits = 2) => `${x.toFixed(digits)}%`;
 export const fracPct = (x: number, digits = 1, signed = false) =>
   `${signed && x > 0 ? '+' : ''}${x < 0 ? '−' : ''}${Math.abs(x * 100).toFixed(digits)}%`;
 
-/** +12 bp, −3 bp */
-export const bp = (x: number) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(Math.round(x))} bp`;
+/** A change in basis points, written for beginners as a percent: +0.12%, −0.03%. */
+export const bp = (x: number) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(x / 100).toFixed(2)}%`;
 
 const dateFmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const monthFmt = new Intl.DateTimeFormat('en-IN', { month: 'short', year: 'numeric', timeZone: 'UTC' });

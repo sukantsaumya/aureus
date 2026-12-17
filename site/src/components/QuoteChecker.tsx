@@ -15,6 +15,8 @@ const dfmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', 
 const d = (iso: string) => dfmt.format(new Date(`${iso}T00:00:00Z`));
 const addDays = (iso: string, n: number) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
 const coupon = (name: string) => parseFloat(name.match(/(\d+(?:\.\d+)?)\s*%/)?.[1] ?? 'NaN');
+/** A gap in basis points, shown as a percent for beginners. */
+const gap = (bp: number) => `${Math.abs(bp / 100).toFixed(2)}%`;
 const year = (name: string) => name.match(/(\d{4})\D*$/)?.[1];
 
 export default function QuoteChecker({ points, curveDate }: Props) {
@@ -70,14 +72,14 @@ export default function QuoteChecker({ points, curveDate }: Props) {
     if (issuer !== 'corporate') {
       const spreadOver = (ytm - hi) * 100; // positive = yields more than even the top of the fair band
       if (overBp > 3 * tol)
-        verdict = { label: 'Expensive', cls: 'bad', text: `It yields ${overBp.toFixed(0)} bp less than the market, so you'd pay about ${rs((extraPer100 / 100) * face)} more than fair on ${rs(face)} face value.` };
+        verdict = { label: 'Too expensive', cls: 'bad', text: `You'd overpay by about ${rs((extraPer100 / 100) * face)}. This bond earns ${gap(overBp)} a year less than the same kind of bond in the market. Look for a better price, or buy at an RBI auction.` };
       else if (overBp > tol)
-        verdict = { label: 'A bit expensive', cls: 'meh', text: `It yields ${overBp.toFixed(0)} bp less than the market: about ${rs((extraPer100 / 100) * face)} extra on ${rs(face)} face value. Some markup is normal on apps; compare with RBI Retail Direct.` };
+        verdict = { label: 'A little pricey', cls: 'meh', text: `About ${rs((extraPer100 / 100) * face)} more than the market price: you'd earn ${gap(overBp)} a year less. Apps usually add a small markup like this; compare a couple of apps before buying.` };
       else if (spreadOver > 3 * tol)
-        verdict = { label: 'Unusually cheap', cls: 'bad', text: `It yields ${spreadOver.toFixed(0)} bp more than comparable government bonds. Double-check the coupon, maturity and price, and whether it is really a government bond.` };
+        verdict = { label: 'Looks too good, double-check', cls: 'bad', text: `It would earn ${gap(spreadOver)} a year more than similar government bonds, which is rare. Check you typed the interest rate, end date and price correctly.` };
       else if (spreadOver > tol)
-        verdict = { label: 'Cheaper than the market', cls: 'ok', text: `It yields ${spreadOver.toFixed(0)} bp more than comparable government bonds closed at. Good for you if the quote is current; prices may have moved since yesterday's close.` };
-      else verdict = { label: 'In line with the market', cls: 'ok', text: `Within ${tol} bp of today's government yields, which is about as close as end-of-day data allows.` };
+        verdict = { label: 'A good price', cls: 'ok', text: `It earns ${gap(spreadOver)} a year more than similar bonds did at yesterday's close. Prices move during the day, so this may already have changed.` };
+      else verdict = { label: 'A fair price', cls: 'ok', text: `This is close to what the market paid for similar bonds yesterday. No sign of a big hidden markup.` };
     }
 
     out = (
@@ -88,17 +90,23 @@ export default function QuoteChecker({ points, curveDate }: Props) {
             <p>{verdict.text}</p>
           </div>
         )}
-        <table className="breakdown" style={{ marginTop: 12 }}>
+        <p className="result-sentence" style={{ marginTop: 14 }}>
+          Buying {rs(face)} of this bond costs about <strong>{rs(pay)}</strong> today, and earns{' '}
+          <strong>{ytm.toFixed(2)}% a year</strong> if you hold it until {d(mat)}.
+        </p>
+        <details className="more">
+          <summary>See the numbers</summary>
+        <table className="breakdown">
           <tbody>
-            <tr><th scope="row">Yield to maturity of this quote</th><td>{ytm.toFixed(2)}%</td></tr>
+            <tr><th scope="row">This bond earns (yield to maturity)</th><td>{ytm.toFixed(2)}%</td></tr>
             <tr>
               <th scope="row">
-                {issuer === 'state' ? 'State bonds of this length today' : 'Government bonds of this length today'}
+                {issuer === 'state' ? 'Similar state bonds earn' : 'Similar government bonds earn'}
               </th>
               <td>{issuer === 'state' ? `${lo.toFixed(2)}–${hi.toFixed(2)}%` : `${gov.toFixed(2)}%`}</td>
             </tr>
-            <tr><th scope="row">{issuer === 'corporate' ? 'Extra yield over government (credit spread + markup)' : 'Difference'}</th><td>{((ytm - (issuer === 'corporate' ? gov : fairMid)) * 100).toFixed(0)} bp</td></tr>
-            <tr><th scope="row">Clean price / accrued interest</th><td>₹{p.clean.toFixed(2)} + ₹{p.accrued.toFixed(2)}</td></tr>
+            <tr><th scope="row">{issuer === 'corporate' ? 'Extra over government bonds' : 'Difference'}</th><td>{ytm - (issuer === 'corporate' ? gov : fairMid) >= 0 ? '+' : '−'}{gap((ytm - (issuer === 'corporate' ? gov : fairMid)) * 100)}</td></tr>
+            <tr><th scope="row">Price + interest built up since last payment</th><td>₹{p.clean.toFixed(2)} + ₹{p.accrued.toFixed(2)}</td></tr>
             <tr className="total"><th scope="row">You'd pay for {rs(face)} face value</th><td>{rs(pay)}</td></tr>
           </tbody>
         </table>
@@ -109,15 +117,16 @@ export default function QuoteChecker({ points, curveDate }: Props) {
                 ? <>, between <strong>{fy.below.security}</strong> ({fy.below.ytm.toFixed(2)}%) and <strong>{fy.above.security}</strong> ({fy.above.ytm.toFixed(2)}%)</>
                 : <>, nearest: <strong>{(fy.above ?? fy.below)!.security}</strong></>}.
               </>}{' '}
-          {issuer === 'state' && `State bonds trade ${Math.min(...sdlSpreads).toFixed(0)}–${Math.max(...sdlSpreads).toFixed(0)} bp above central ones today, depending on the state. `}
+          {issuer === 'state' && `State bonds pay ${gap(Math.min(...sdlSpreads))}–${gap(Math.max(...sdlSpreads))} more than central ones today, depending on the state. `}
           Each 0.01% of yield is worth about {rs(perBp)} on this amount.
         </p>
+        </details>
         {issuer === 'corporate' && (
           <div className="callout info small">
             <p>
-              For company bonds we can't say what's fair: the extra yield pays you for the chance the company can't repay, plus the
-              platform's markup, and we can't separate the two. A higher yield means more risk, not a better deal. Check the credit
-              rating, and compare the same bond (same ISIN) across platforms on the same day.
+              <strong>We can't judge company bonds.</strong> They pay more than government bonds because the company might not repay you.
+              A higher rate means more risk, not a better deal. Stick to AAA-rated bonds if you're new, and compare the same bond
+              (same ISIN code) on two apps.
             </p>
           </div>
         )}
@@ -131,12 +140,12 @@ export default function QuoteChecker({ points, curveDate }: Props) {
     <div className="grid calc-grid">
       <form className="card" onSubmit={(e) => e.preventDefault()} aria-label="The quote">
         <fieldset className="field">
-          <legend>Who issued the bond?</legend>
+          <legend>1. Who are you lending to?</legend>
           <div className="choice">
             {([
-              ['central', 'Government of India', 'G-sec, e.g. "7.10% GS 2034"'],
-              ['state', 'A state government', 'SDL, e.g. "7.45% Maharashtra SDL 2036"'],
-              ['corporate', 'A company or PSU', 'NCD or corporate bond'],
+              ['central', 'Government of India', 'Name has "GS" or "GOI", e.g. 7.10% GS 2034'],
+              ['state', 'A state', 'Name has "SDL", e.g. 7.45% MH SDL 2036'],
+              ['corporate', 'A company', 'NCD or corporate bond'],
             ] as const).map(([v, t, s]) => (
               <label key={v}>
                 <input type="radio" name="issuer" checked={issuer === v} onChange={() => setIssuer(v)} />
@@ -148,16 +157,41 @@ export default function QuoteChecker({ points, curveDate }: Props) {
 
         <div className="grid grid-2" style={{ gap: 12, marginTop: 14 }}>
           <div className="field">
-            <label htmlFor="q-c">Coupon (% a year)</label>
+            <label htmlFor="q-c">Interest rate (coupon) %</label>
             <input id="q-c" type="number" step="0.01" min={0} value={cpn} onChange={(e) => setCpn(Number(e.target.value))} />
             <span className="hint">The % in the bond's name</span>
           </div>
           <div className="field">
-            <label htmlFor="q-m">Maturity date</label>
+            <label htmlFor="q-m">Ends on (maturity date)</label>
             <input id="q-m" type="date" value={mat} onChange={(e) => setMat(e.target.value)} />
-            <span className="hint">Exact date, from the app</span>
+            <span className="hint">Shown in the app's bond details</span>
           </div>
-          {issuer === 'corporate' && (
+          <div className="field">
+            <label htmlFor="q-face">How much do you want to buy? (₹)</label>
+            <input id="q-face" type="number" min={1000} step={10000} value={face} onChange={(e) => setFace(Number(e.target.value))} />
+          </div>
+        </div>
+
+        <fieldset className="field" style={{ marginTop: 14 }}>
+          <legend>2. What price does the app show?</legend>
+          <div className="segmented" role="group" aria-label="Quote type">
+            <button type="button" aria-pressed={kind === 'price'} onClick={() => { setKind('price'); setQuote(99.2); }}>A price</button>
+            <button type="button" aria-pressed={kind === 'yield'} onClick={() => { setKind('yield'); setQuote(7.0); }}>A yield</button>
+          </div>
+        </fieldset>
+        <div className="field" style={{ marginTop: 10 }}>
+          <label htmlFor="q-v">{kind === 'price' ? 'Price per ₹100 of face value' : 'Yield shown (% a year)'}</label>
+          <input id="q-v" type="number" step="0.01" min={0} value={quote} onChange={(e) => setQuote(Number(e.target.value))} />
+          <span className="hint">
+            {kind === 'price'
+              ? 'Usually around 100, e.g. 99.20 or 101.50.'
+              : 'Called "yield", "YTM" or "returns" in apps. Not the coupon.'}
+          </span>
+        </div>
+        <details className="more">
+          <summary>More options</summary>
+          <div className="grid" style={{ gap: 12 }}>
+            {issuer === 'corporate' && (
             <div className="field">
               <label htmlFor="q-f">Interest paid</label>
               <select id="q-f" value={freq} onChange={(e) => setFreq(Number(e.target.value) as 1 | 2 | 4 | 12)}>
@@ -168,43 +202,23 @@ export default function QuoteChecker({ points, curveDate }: Props) {
               </select>
             </div>
           )}
-          <div className="field">
-            <label htmlFor="q-face">Face value you want (₹)</label>
-            <input id="q-face" type="number" min={1000} step={10000} value={face} onChange={(e) => setFace(Number(e.target.value))} />
-          </div>
-        </div>
-
-        <fieldset className="field" style={{ marginTop: 14 }}>
-          <legend>What does the app show?</legend>
-          <div className="segmented" role="group" aria-label="Quote type">
-            <button type="button" aria-pressed={kind === 'price'} onClick={() => { setKind('price'); setQuote(99.2); }}>A price</button>
-            <button type="button" aria-pressed={kind === 'yield'} onClick={() => { setKind('yield'); setQuote(7.0); }}>A yield</button>
-          </div>
-        </fieldset>
-        <div className="field" style={{ marginTop: 10 }}>
-          <label htmlFor="q-v">{kind === 'price' ? 'Price per ₹100 of face value' : 'Yield shown (% a year)'}</label>
-          <input id="q-v" type="number" step="0.01" min={0} value={quote} onChange={(e) => setQuote(Number(e.target.value))} />
           {kind === 'price' && (
             <label className="hint" style={{ display: 'flex', gap: 8, alignItems: 'center', fontWeight: 400 }}>
               <input type="checkbox" checked={allIn} onChange={(e) => setAllIn(e.target.checked)} />
-              This price already includes accrued interest
+              The price already includes interest built up since the last payment
             </label>
           )}
-          <span className="hint">
-            {kind === 'price'
-              ? 'Bond prices are usually quoted "clean": the interest built up since the last payment is added when you pay.'
-              : 'Use the yield to maturity (YTM), not the coupon or "current yield".'}
-          </span>
-        </div>
-        <div className="field" style={{ marginTop: 10 }}>
+        <div className="field">
           <label htmlFor="q-s">Settlement date</label>
           <input id="q-s" type="date" value={settle} onChange={(e) => setSettle(e.target.value)} />
           <span className="hint">Usually the next working day</span>
         </div>
+          </div>
+        </details>
       </form>
 
       <section className="card calc-result" aria-live="polite" aria-label="Result">
-        <h2 style={{ fontSize: '1.1rem' }}>Is this a fair price?</h2>
+        <h2 style={{ fontSize: '1.1rem' }}>Our verdict</h2>
         {out}
       </section>
     </div>

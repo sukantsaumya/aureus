@@ -6,13 +6,16 @@ import { date } from '../../lib/format';
 ---
 
 <Base title="Check a bond quote" description="Is the price a bond app quotes you fair? Compare it with today's official government bond yields and see any markup in rupees.">
+  <div class="hero-band">
   <section class="hero wrap">
-    <h1>Is this bond price fair?</h1>
-    <p class="lede">
-      Bond apps often say "zero brokerage" and build their fee into the price instead. Enter the quote you see, and we compare it with
-      what the government bond market paid at the close on {date(india.curve.date)} (CCIL), and show any markup in rupees.
-    </p>
-  </section>
+        <span class="eyebrow">🔍 Price checker</span>
+      <h1>Is this bond price fair?</h1>
+      <p class="lede">
+        Bond apps often say "zero fees" but add their cut to the price. Type in what the app shows, and we'll compare it with what
+        similar bonds really traded at on {date(india.curve.date)}, and tell you if you're overpaying.
+      </p>
+    </section>
+  </div>
 
   <div class="wrap">
     <QuoteChecker client:load points={india.curve.points} curveDate={india.curve.date} />
@@ -35,7 +38,7 @@ import { date } from '../../lib/format';
       <div class="card">
         <h2 style="font-size:1.15rem">What this can and can't tell you</h2>
         <ul class="muted" style="margin:0;padding-left:1.1rem">
-          <li>Our benchmark is the previous day's close. Prices move during the day, so small gaps (a few bp) mean nothing.</li>
+          <li>Our benchmark is the previous day's close. Prices move during the day, so tiny differences (a few hundredths of a percent) mean nothing.</li>
           <li>CCIL lists only a handful of government bonds, so between them we draw a straight line; we say which bonds we used.</li>
           <li>State bonds differ by state; we use the range of today's state yields.</li>
           <li>For company bonds we show the extra yield over government bonds but can't judge it: it's mostly pay for credit risk.</li>

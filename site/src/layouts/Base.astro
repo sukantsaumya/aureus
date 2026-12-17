@@ -10,11 +10,11 @@ interface Props {
 const { title, description } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const nav = [
-  { href: '/', label: 'Home' },
-  { href: '/india', label: 'Markets' },
-  { href: '/india/news', label: 'News' },
-  { href: '/india/check-quote', label: 'Check a quote' },
+  { href: '/start', label: '🌱 Start here', cls: 'nav-start' },
+  { href: '/india', label: "Today's rates" },
+  { href: '/india/check-quote', label: 'Check a price' },
   { href: '/india/gold-bond', label: 'Gold bonds' },
+  { href: '/india/news', label: 'News' },
 ];
 const updated = india.generated_at.slice(0, 10);
 ---
@@ -26,7 +26,7 @@ const updated = india.generated_at.slice(0, 10);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title === 'Home' ? 'Bonds & gold, explained' : `${title} · Bonds & gold, explained`}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#257de0" />
+    <meta name="theme-color" content="#0f6b5c" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
@@ -35,7 +35,7 @@ const updated = india.generated_at.slice(0, 10);
       <div class="wrap">
         <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">₹</span>Bonds &amp; gold, explained</a>
         <nav class="nav" aria-label="Main">
-          {nav.map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
+          {nav.map((n) => <a href={n.href} class={n.cls} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
         </nav>
       </div>
     </header>
