@@ -82,7 +82,7 @@ const isHome = enPath(path) === '/';
     <a class="skip" href="#main">{t.skip}</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href={href(lang, '/')} aria-label={hi ? `${site}, होम` : `${site}, home`}><Logo id="logo-head" /></a>
+        <a class="brand" href={href(lang, '/')} aria-label={hi ? `${site}, होम` : `${site}, home`}><Logo id="logo-head" size={38} /></a>
         <nav class="nav" aria-label={t.navLabel}>
           {nav.map((n) => <a href={n.href} class={n.cls} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
         </nav>
@@ -100,7 +100,7 @@ const isHome = enPath(path) === '/';
     </main>
     <footer class="site-footer">
       <div class="wrap">
-        <p class="footer-brand"><Logo id="logo-foot" size={22} /><span>{tagline}</span></p>
+        <p class="footer-brand"><Logo id="logo-foot" size={26} /><span>{tagline}</span></p>
         {hi ? (
           <>
             <p>

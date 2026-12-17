@@ -134,27 +134,27 @@ const terms: Term[] = [
   .home-hero { background: var(--brand-deep); color: #eef6f3; padding: clamp(32px, 7vw, 96px) 0 clamp(36px, 7vw, 96px); }
   .home-hero h1 { color: #ffffff; font-size: clamp(2.2rem, 5.2vw, 3.5rem); line-height: 1.06; letter-spacing: -0.025em; max-width: 15ch; margin-bottom: 0.45em; }
   .home-hero .lede { color: #c5dbd4; font-size: clamp(1.05rem, 1.7vw, 1.2rem); line-height: 1.6; max-width: 46ch; margin-bottom: 0; }
-  /* engraved banknote-style rosette, sitting behind the calculator and fading into the green */
+  /* an engraved Roman temple front (scripts/roman.py) standing behind the calculator, fading into the green */
   .home-hero { position: relative; overflow: hidden; isolation: isolate; }
   .home-hero::before {
     content: ''; position: absolute; z-index: -1; pointer-events: none;
-    width: clamp(520px, 62vw, 1040px); aspect-ratio: 1; right: -14vw; top: 50%; translate: 0 -50%;
-    background: url('/hero-guilloche.svg') center / contain no-repeat;
-    opacity: 0.14;
-    -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
-    mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+    width: clamp(560px, 68vw, 1000px); aspect-ratio: 14 / 9; right: -6vw; bottom: -2%;
+    background: #bfe6d8; opacity: 0.16;
+    -webkit-mask: url('/motifs/temple.svg') center / contain no-repeat, linear-gradient(90deg, transparent, #000 30%);
+    -webkit-mask-composite: source-in;
+    mask: url('/motifs/temple.svg') center / contain no-repeat intersect, linear-gradient(90deg, transparent, #000 30%);
   }
-  /* a woven band rising across the whole hero like a yield curve, so the engraving fills the full background */
+  /* a gold aureus coin, half off the banner's top-left edge */
   .home-hero::after {
-    content: ''; position: absolute; inset: 0; z-index: -2; pointer-events: none;
-    background: #bfe6d8;
-    -webkit-mask: url('/hero-curve.svg') center / cover no-repeat;
-    mask: url('/hero-curve.svg') center / cover no-repeat;
-    opacity: 0.13;
+    content: ''; position: absolute; z-index: -2; pointer-events: none;
+    width: clamp(320px, 34vw, 520px); aspect-ratio: 1; left: -10vw; top: -22%;
+    background: #bfe6d8; opacity: 0.1;
+    -webkit-mask: url('/motifs/aureus.svg') center / contain no-repeat;
+    mask: url('/motifs/aureus.svg') center / contain no-repeat;
   }
   @media (max-width: 899px) {
-    .home-hero::after { -webkit-mask-size: 220% auto; mask-size: 220% auto; -webkit-mask-position: 70% 30%; mask-position: 70% 30%; opacity: 0.08; }
-    .home-hero::before { width: 560px; right: -240px; top: 0; translate: 0 -30%; opacity: 0.09; }
+    .home-hero::after { width: 300px; left: -120px; top: -80px; opacity: 0.08; }
+    .home-hero::before { width: 620px; right: -260px; bottom: auto; top: 0; opacity: 0.1; }
   }
   .home-hero-grid { display: grid; gap: clamp(32px, 5vw, 64px); grid-template-columns: minmax(0, 1fr); align-items: center; }
   @media (min-width: 900px) { .home-hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }

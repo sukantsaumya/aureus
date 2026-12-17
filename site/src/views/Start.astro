@@ -413,7 +413,8 @@ const asOf = date(india.curve.date, lang);
   .tag.warn { background: var(--warn-bg); color: var(--gold); }
   .compare th, .compare td { text-align: left; vertical-align: top; }
   .compare thead th { font-size: 0.85rem; color: var(--text); }
-  .rule { display: flex; gap: 28px; align-items: center; background: var(--gold-soft); border: 0; }
+  /* the key idea on the page: the shared box style, tinted gold instead of the page colour */
+  .rule { display: flex; gap: 28px; align-items: center; --tint: var(--gold); }
   @media (max-width: 640px) { .rule { flex-direction: column; } }
   .next { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--accent-soft); border: 0; }
 </style>
