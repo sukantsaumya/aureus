@@ -18,8 +18,27 @@ describe('match', () => {
     ['What is a bond?', 'what-is-bond'],
     ['what types of bonds are there', 'bond-types'],
     ['compare different bonds', 'bond-types'],
-    ['what are 54EC bonds', 'bond-types'],
-    ['rbi floating rate bonds', 'bond-types'],
+    ['what are 54EC bonds', 'cg-bond'],
+    ['rbi floating rate bonds', 'frsb'],
+    ['I sold my house, how do I save capital gains tax', 'cg-bond'],
+    ['are tax free bonds good for 30% slab', 'taxfree-bond'],
+    ['is yes bank at1 bond safe', 'at1'],
+    ['bharat bond etf', 'bond-fund'],
+    ['do i need a demat account', 'demat'],
+    ['is tds cut on t-bill interest', 'tds'],
+    ['what if the government defaults', 'default'],
+    ['do bonds beat inflation', 'inflation'],
+    // typos
+    ['are tresury bils safe', 'safe'],
+    ['how to buy a treasry bill', 'how-to-buy'],
+    ['what is yeild', 'yield'],
+    // Hinglish
+    ['t-bill kaise kharide', 'how-to-buy'],
+    ['sone ka bond tax', 'sgb-tax'],
+    ['fd aur bond me kya fark hai', 'fd'],
+    ['kya sarkari bond surakshit hai', 'safe'],
+    ['gold bond kaise bechein', 'sell-early'],
+    ['byaj kitna milta hai t-bill pe', 'rates-today'],
     ['how do bonds work', 'what-is-bond'],
     ['what are t-bills', 'tbill'],
     ['what is a treasury bill', 'tbill'],
@@ -80,6 +99,9 @@ describe('Hindi questions', () => {
   const cases: [string, string][] = [
     ['बॉन्ड क्या होता है?', 'what-is-bond'],
     ['बॉन्ड कितने प्रकार के होते हैं', 'bond-types'],
+    ['डीमैट खाता चाहिए क्या', 'demat'],
+    ['क्या बॉन्ड महँगाई से आगे हैं', 'inflation'],
+    ['मकान बेचा, टैक्स कैसे बचाएँ', 'cg-bond'],
     ['अलग अलग बॉन्ड की तुलना', 'bond-types'],
     ['टी-बिल क्या है', 'tbill'],
     ['ट्रेज़री बिल क्या होते हैं?', 'tbill'],
@@ -109,3 +131,18 @@ describe('Hindi questions', () => {
     }
   });
 });
+
+describe('words the FAQ does not cover', () => {
+  it('flags the word that matters', async () => {
+    const { unknownWords } = await import('./faq');
+    expect(unknownWords('what is a bond ladder')).toEqual(['ladder']);
+    expect(unknownWords('बॉन्ड लैडर क्या है')).toEqual(['लैडर']);
+  });
+  it('ignores small words and known topics', async () => {
+    const { unknownWords } = await import('./faq');
+    expect(unknownWords('please tell me what is a T-bill')).toEqual([]);
+    expect(unknownWords('टी-बिल क्या होता है')).toEqual([]);
+    expect(unknownWords('t-bill kaise kharide')).toEqual([]);
+  });
+});
+

@@ -128,7 +128,7 @@ const isHome = enPath(path) === '/';
         )}
       </div>
     </footer>
-    <Assistant client:idle facts={facts} lang={lang} />
+    <Assistant client:idle facts={facts} lang={lang} path={enPath(path)} aiEndpoint="/api/ask" />
     <script>
       // Light/dark switch: flips whichever theme is showing now (saved choice, else the system's) and remembers it.
       const root = document.documentElement;

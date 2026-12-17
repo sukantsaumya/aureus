@@ -62,6 +62,10 @@ export const GOALS: { id: Goal; label: L }[] = [
   { id: 'gold', label: { en: 'Gold', hi: 'सोना' } },
 ];
 
+// Rates that change on announcements: update here and both the Bond types page and the question helper follow.
+export const FRSB_RATE = 8.05;
+export const FRSB_PERIOD = { en: 'July–December 2026', hi: 'जुलाई–दिसंबर 2026' };
+export const CG_RATE = 5.25;
 export const FD_RATE = 6.6; // big-bank 1–2 year FDs, about 6.5–6.75% (December 2026)
 
 export const TYPES: BondType[] = [
@@ -172,7 +176,7 @@ export const TYPES: BondType[] = [
     issuer: { en: 'Government of India', hi: 'भारत सरकार' },
     safety: 5,
     swings: 0,
-    yield: { kind: 'fixed', v: 8.05, asOf: { en: 'July–December 2026, set by the RBI', hi: 'जुलाई–दिसंबर 2026, आरबीआई द्वारा तय' } },
+    yield: { kind: 'fixed', v: FRSB_RATE, asOf: { en: `${FRSB_PERIOD.en}, set by the RBI`, hi: `${FRSB_PERIOD.hi}, आरबीआई द्वारा तय` } },
     min: { en: '₹1,000', hi: '₹1,000' },
     tenure: { en: '7 years', hi: '7 साल' },
     tax: { en: 'Interest taxed at your slab rate; TDS applies.', hi: 'ब्याज पर आपकी स्लैब दर से टैक्स; TDS कटता है।' },
@@ -218,7 +222,7 @@ export const TYPES: BondType[] = [
     issuer: { en: 'Government-owned companies: REC, PFC, IRFC, HUDCO', hi: 'सरकारी कंपनियाँ: REC, PFC, IRFC, HUDCO' },
     safety: 4,
     swings: 0,
-    yield: { kind: 'fixed', v: 5.25, asOf: { en: 'paid yearly (Nov 2026)', hi: 'सालाना भुगतान (नवंबर 2026)' } },
+    yield: { kind: 'fixed', v: CG_RATE, asOf: { en: 'paid yearly (Nov 2026)', hi: 'सालाना भुगतान (नवंबर 2026)' } },
     min: { en: '₹20,000; up to ₹50 lakh a year', hi: '₹20,000; साल में ₹50 लाख तक' },
     tenure: { en: '5 years, locked', hi: '5 साल, लॉक' },
     tax: { en: 'Saves the capital gains tax on the sale. The interest itself is taxed at your slab rate.', hi: 'बिक्री पर कैपिटल गेन टैक्स बचता है। ब्याज पर आपकी स्लैब दर से टैक्स लगता है।' },

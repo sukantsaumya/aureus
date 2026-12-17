@@ -4,6 +4,7 @@
 // fallback can plug in later (see Assistant.tsx, `aiEndpoint`). Hindi text lives in faq-hi.ts.
 import type { Lang } from './i18n';
 import { HI, hiLink } from './faq-hi';
+import { CG_RATE, FRSB_PERIOD, FRSB_RATE } from './bondTypes';
 
 export interface Facts {
   asOf: string; // date of the CCIL closing yields, already formatted
@@ -87,11 +88,92 @@ export const FAQS: Faq[] = [
   {
     id: 'bond-types',
     q: 'What types of bonds are there in India?',
-    keys: ['type bond', 'kind bond', 'bond type', 'bond kind', 'compare bond', 'bond compare', 'different bond', 'option bond', 'floating rate', 'floating rate bond', 'frsb', '54ec', '54ec bond', 'what 54ec bond', 'capital gain bond', 'tax free bond', 'what tax free bond', 'perpetual', 'perpetual bond', 'at1', 'at1 bond', 'bond fund', 'bharat bond', 'psu bond', 'what psu bond'],
+    keys: ['type bond', 'kind bond', 'bond type', 'bond kind', 'compare bond', 'bond compare', 'different bond', 'option bond', 'all bond'],
     weak: ['type', 'kind', 'compare', 'option'],
     answer: (f) =>
       `The main ones: T-bills and central government bonds (the safest), state government bonds (a little more), RBI Floating Rate Savings Bonds (7 years, rate reset every six months), Sovereign Gold Bonds (only on the exchange now), 54EC bonds (to save tax after selling property), tax-free PSU bonds, PSU and company bonds, and bond funds.\n\nToday a 1-year T-bill pays ${f.bill1y} and the 10-year government bond ${f.bond10y}. The Types of bonds page lists them all with safety, yield, tax and minimums, and lets you compare any four side by side.`,
     links: [TYPES, START],
+  },
+  {
+    id: 'frsb',
+    q: 'What are RBI Floating Rate Savings Bonds?',
+    keys: ['floating rate', 'floating rate bond', 'frsb', 'what frsb', 'rbi savings bond', 'savings bond', 'floating bond'],
+    weak: ['floating'],
+    answer: () =>
+      `A 7-year Government of India savings bond whose rate resets every six months to the NSC rate plus 0.35%. It pays ${FRSB_RATE}% a year for ${FRSB_PERIOD.en}, paid out every six months.\n\nYou can start with ₹1,000 at most big banks. The catch: it can't be sold, and only senior citizens can exit early (after 4 to 6 years, depending on age). Interest is taxed at your slab rate.`,
+    links: [TYPES, START],
+  },
+  {
+    id: 'cg-bond',
+    q: 'What are 54EC capital gains bonds?',
+    keys: ['54ec', '54ec bond', 'what 54ec bond', 'capital gain bond', 'section 85', 'sold property tax', 'sold house tax', 'property sale tax', 'sold land tax', 'save capital gain'],
+    answer: () =>
+      `Bonds from REC, PFC, IRFC and HUDCO that you can buy with the profit from selling land or a building, so you don't pay long-term capital gains tax on that profit. You have 6 months from the sale.\n\nThey pay ${CG_RATE}% a year, are locked for 5 years, and take ₹20,000 to ₹50 lakh a year. The interest is taxed; the tax you save on the gain is the real benefit.`,
+    links: [TYPES],
+  },
+  {
+    id: 'taxfree-bond',
+    q: 'What are tax-free bonds?',
+    keys: ['tax free bond', 'what tax free bond', 'taxfree bond', 'tax exempt bond', 'nhai bond', 'irfc bond'],
+    answer: () =>
+      'Bonds from government-owned companies like NHAI, IRFC and REC whose interest is completely tax-free. None have been issued since 2016, so you can only buy them second-hand on NSE or BSE.\n\nThey often trade above face value, so look at the yield (about 4.5–6.5%, tax-free), not the coupon. For someone in the 30% slab that can beat a taxable bond. Trading is thin, so selling can take time.',
+    links: [TYPES],
+  },
+  {
+    id: 'at1',
+    q: 'Are bank perpetual (AT1) bonds safe?',
+    keys: ['at1', 'at1 bond', 'perpetual', 'perpetual bond', 'additional tier', 'yes bank bond'],
+    answer: () =>
+      'No, they are among the riskiest bonds. AT1 bonds have no maturity date, and if the bank gets into trouble they can be written down to zero. That happened to Yes Bank\'s AT1 bonds in 2020, hurting many small savers who had been sold them as FD-like.\n\nSince 2021 new issues need at least ₹1 crore, so they are not meant for small investors.',
+    links: [TYPES],
+  },
+  {
+    id: 'bond-fund',
+    q: 'What about bond funds and ETFs?',
+    keys: ['bond fund', 'debt fund', 'gilt fund', 'bharat bond', 'bond etf', 'target maturity', 'mutual fund bond'],
+    answer: () =>
+      'Funds hold many bonds for you: gilt funds hold government bonds, and Bharat Bond ETFs hold AAA PSU bonds until a set year. They are the easiest way in, from a few hundred rupees, and you can sell any working day.\n\nThe trade-off: there is no fixed amount at the end, the value moves with interest rates, and gains on funds bought since April 2023 are taxed at your slab rate however long you hold.',
+    links: [TYPES],
+  },
+  {
+    id: 'psu-bond',
+    q: 'What are PSU and AAA company bonds?',
+    keys: ['psu bond', 'what psu bond', 'psu', 'aaa bond', 'aaa rated', 'aaa', 'online bond platform', 'bond platform', 'obpp'],
+    answer: () =>
+      'Bonds from government-owned companies (like NABARD, REC, PFC) and the highest-rated private companies. They usually pay a little more than government bonds of the same length, about 0.6–0.8% more for 5 years, for a little more risk.\n\nYou buy them on SEBI-registered online bond platforms or through your broker, often from ₹10,000. Check the rating (AAA is the top) and the yield after the platform\'s price.',
+    links: [TYPES, CHECK],
+  },
+  {
+    id: 'demat',
+    q: 'Do I need a demat account to buy bonds?',
+    keys: ['demat', 'need demat', 'demat account', 'without demat', 'trading account'],
+    answer: () =>
+      'Not for government bonds and T-bills: an RBI Retail Direct account is free and holds them for you. You need a demat account for bonds bought on the stock exchange or online bond platforms (company bonds, tax-free bonds, gold bonds on NSE/BSE).\n\nRBI Floating Rate Savings Bonds are bought at a bank and don\'t need demat either.',
+    links: [RDG, START],
+  },
+  {
+    id: 'tds',
+    q: 'Is TDS deducted on bond interest?',
+    keys: ['tds', 'tds deducted', 'tax deducted', 'tds bond', 'declare interest', 'itr'],
+    answer: () =>
+      'Not on government bonds, T-bills or gold bonds: no TDS is cut, so you must add the interest to your income in your tax return yourself. RBI Floating Rate Savings Bonds and bank FDs do have TDS.\n\nEither way the interest is taxed at your slab rate; TDS is just tax collected in advance.',
+    links: [START],
+  },
+  {
+    id: 'default',
+    q: 'What if the government can\'t repay?',
+    keys: ['government default', 'gsec default', 'default', 'cant repay', 'not repay', 'government fail', 'never repay', 'money safe government'],
+    answer: () =>
+      'The Government of India has never missed a payment on its rupee bonds. It borrows in rupees, which it can always raise, so these are treated as the safest loans in India.\n\nState bonds are close behind: the RBI handles their payments, and no state has ever missed one. Company bonds are different: some, like IL&FS in 2018, have failed.',
+    links: [TYPES, START],
+  },
+  {
+    id: 'inflation',
+    q: 'Do bonds beat inflation?',
+    keys: ['inflation', 'bond inflation', 'beat inflation', 'real return', 'price rise', 'mehngai'],
+    answer: (f) =>
+      `It depends on the year. Your real return is the yield minus inflation and minus tax. Today the 10-year government bond yields ${f.bond10y}; after tax at a 20% slab that is about ${(parseFloat(f.bond10y) * 0.792).toFixed(1)}%.\n\nIf inflation runs below that, you come out ahead in what your money can buy. The RBI aims to keep inflation around 4%.`,
+    links: [RATES],
   },
   {
     id: 'fd',
@@ -305,7 +387,29 @@ export const FAQS: Faq[] = [
 /** Suggestion chips shown when the assistant opens. */
 export const STARTERS = ['what-is-bond', 'how-to-buy', 'fd', 'safe', 'sgb-tax'];
 
+/** Starter questions that fit the page the reader is on (English path, without /hi). */
+const PAGE_STARTERS: Record<string, string[]> = {
+  '/india': ['yield', 'rates-prices', 'repo', 'fd', 'sdl'],
+  '/india/bond-types': ['bond-types', 'frsb', 'cg-bond', 'taxfree-bond', 'safe'],
+  '/india/check-quote': ['accrued', 'yield', 'fees', 'sell-early', 'psu-bond'],
+  '/india/gold-bond': ['sgb-worth', 'sgb-tax', 'sgb', 'tds', 'gold-price'],
+  '/india/news': ['rates-prices', 'repo', 'news', 'bp', 'inflation'],
+  '/start': ['what-is-bond', 'how-to-buy', 'demat', 'fd', 'default'],
+};
+export const startersFor = (path: string) => (PAGE_STARTERS[path.replace(/\/$/, '') || '/'] ?? STARTERS).filter((id) => byId(id));
+
 // Ordered phrase rewrites, applied to the lower-cased, punctuation-free question.
+// Romanised Hindi ("Hinglish"), as people often type it: "t-bill kaise kharide", "sone ka bond".
+const HINGLISH: [RegExp, string][] = [
+  [/\bsarkari bonds?\b/g, 'gsec'], [/\bsarkari\b/g, 'government'],
+  [/\bbech(i|a|di|diya|dia)\b/g, 'sold'], [/\bbech\w*/g, 'sell'], [/\bkh(a|ee|i)r(i|ee)d\w*/g, 'buy'],
+  [/\bkya\b/g, 'what'], [/\bk(ai|e)s(e|a|i)\b/g, 'how'], [/\bkitn(a|e|i)\b/g, 'how much'], [/\bk(au|o)n ?s(a|i|e)\b/g, 'which'],
+  [/\bkab\b/g, 'when'], [/\bkaha+n?\b/g, 'where'], [/\bson(a|e)\b/g, 'gold'], [/\bb(i)?ya+[jz]\b/g, 'interest'],
+  [/\bsuraksh(it|a)\b/g, 'safe'], [/\bpais(a|e)\b/g, 'money'], [/\bach+h?(a|i)\b/g, 'best'], [/\bnuksa+n\b/g, 'loss'],
+  [/\bfa(i|y)da\b/g, 'return'], [/\bmatlab\b/g, 'mean'], [/\bsamjha\w*/g, 'explain'], [/\bmeh?nga(i|ai)\b/g, 'inflation'],
+  [/\bghar\b|\bmaka+n\b/g, 'house'], [/\b(z|j)a+meen\b/g, 'land'], [/\bniv(e|a)sh\b/g, 'invest'], [/\bfark\b|\bfarq\b/g, 'difference'],
+];
+
 const SYNONYMS: [RegExp, string][] = [
   [/\bt ?bills?\b|\btreasury bills?\b/g, 'tbill'],
   [/\bsovereign gold bonds?\b|\bgold bonds?\b|\bsgbs?\b/g, 'sgb'],
@@ -328,6 +432,11 @@ const SYNONYMS: [RegExp, string][] = [
 // Several spellings are listed because Hindi loanwords are written more than one way (बॉन्ड, बांड, बोंड).
 // An entry matches whole words only; one ending in * matches any word starting with it (खरीद* → खरीदें, खरीदना).
 const HINDI_WORDS: [string, string][] = [
+  ['डीमैट', 'demat'], ['डिमैट', 'demat'], ['टीडीएस', 'tds'], ['महँगाई', 'inflation'], ['महंगाई', 'inflation'], ['मुद्रास्फीति', 'inflation'],
+  ['परपेचुअल', 'perpetual'], ['पीएसयू', 'psu'], ['डिफ़ॉल्ट', 'default'], ['डिफॉल्ट', 'default'], ['डेट फ़ंड*', 'debt fund'], ['डेट फंड*', 'debt fund'],
+  ['गिल्ट फ़ंड*', 'gilt fund'], ['गिल्ट फंड*', 'gilt fund'], ['बॉन्ड फ़ंड*', 'bond fund'], ['बॉन्ड फंड*', 'bond fund'], ['ईटीएफ़', 'etf'], ['ईटीएफ', 'etf'],
+  ['प्रॉपर्टी', 'property'], ['संपत्ति', 'property'], ['मकान', 'house'], ['ज़मीन', 'land'], ['जमीन', 'land'], ['बेची', 'sold'], ['बेचा', 'sold'],
+  ['टैक्स-फ़्री', 'tax free'], ['टैक्स फ़्री', 'tax free'], ['फ्लोटिंग', 'floating'], ['फ़्लोटिंग', 'floating'],
   ['सॉवरेन गोल्ड बॉन्ड*', 'sgb'], ['सावरेन गोल्ड बॉन्ड*', 'sgb'], ['गोल्ड बॉन्ड*', 'sgb'], ['गोल्ड बांड*', 'sgb'], ['स्वर्ण बॉन्ड*', 'sgb'], ['एसजीबी', 'sgb'],
   ['ट्रेज़री बिल*', 'tbill'], ['ट्रेजरी बिल*', 'tbill'], ['टी बिल*', 'tbill'], ['टीबिल*', 'tbill'],
   ['फिक्स्ड डिपॉज़िट', 'fd'], ['फिक्स्ड डिपॉजिट', 'fd'], ['सावधि जमा', 'fd'], ['एफडी', 'fd'], ['एफ डी', 'fd'],
@@ -360,10 +469,12 @@ const HINDI_RES: [RegExp, string][] = HINDI_WORDS.map(([hi, to]) => {
   return [new RegExp(` ${word}${stem ? '[^ ]*' : ''}(?= )`, 'gu'), ` ${to}`];
 });
 
-/** Lower-case, strip punctuation, rewrite synonyms (English and Hindi), drop English plural "s". */
-export function tokens(text: string): string[] {
+/** Lower-case, strip punctuation, (optionally) fix typos, rewrite synonyms (English, Hinglish, Hindi), drop English plural "s". */
+export function tokens(text: string, correct = false): string[] {
   let s = ` ${text.toLowerCase().replace(/[’']/g, '').replace(/[^\p{L}\p{M}\p{N}₹%]+/gu, ' ')} `;
+  if (correct) s = ` ${s.trim().split(' ').map(fix).join(' ')} `;
   for (const [re, to] of SYNONYMS) s = s.replace(re, to);
+  for (const [re, to] of HINGLISH) s = s.replace(re, to);
   // Hindi: longest phrases first (the list is ordered that way); match whole words or word stems.
   for (const [re, to] of HINDI_RES) s = s.replace(re, to);
   return s
@@ -376,11 +487,82 @@ export function tokens(text: string): string[] {
 export interface Match {
   best: Faq | null;
   related: Faq[];
+  /** How strongly the best answer matched: under 1 means only a one-word hint did. */
+  score: number;
+  /** Meaningful words in the question that no answer covers ("ladder" in "what is a bond ladder"). */
+  unknown: string[];
+}
+
+/** Every word used in a key, so a misspelt word in a question can be corrected to the nearest one. */
+let VOCAB: Set<string> | null = null;
+const SYNONYM_WORDS =
+  'treasury bill sovereign gold bond fixed deposit state development loan government securities security company corporate ' +
+  'yield maturity retail direct basis point points credit rating face value interest rate taxes taxation risky documents';
+const vocab = () =>
+  (VOCAB ??= new Set(
+    [...FAQS.flatMap((f) => [...f.keys, ...(f.weak ?? [])]), SYNONYM_WORDS].flatMap((k) => k.toLowerCase().split(/[^a-z0-9]+/)).filter(Boolean),
+  ));
+
+function distance(a: string, b: string): number {
+  if (Math.abs(a.length - b.length) > 2) return 3;
+  const d: number[][] = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 0; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  return d[a.length][b.length];
+}
+
+// Everyday words that are one letter away from a keyword ("tell"/"sell", "real"/"rate") and must never be "corrected".
+const COMMON = new Set(
+  ('tell told about with have this that they them then than does from much many also when will more most some what which ' +
+    'there their where were your youre into just like know want need make should could would very good well here only ' +
+    'time year years long give take mean real read help next much over same sure than then lose lost loss ' +
+    'cost rich hold held keep kept invested invest money better worse right left part fall rise high lower').split(' '),
+);
+
+/** Correct a misspelt English word ("tresury", "maturty") to a known keyword: 1 edit for short words, 2 for long. */
+export function fix(word: string): string {
+  const v = vocab();
+  if (v.has(word) || COMMON.has(word) || word.length < 4 || !/^[a-z]+$/.test(word)) return word;
+  if (HINGLISH.some(([re]) => new RegExp(re.source).test(word))) return word; // romanised Hindi is handled separately
+  const allowed = word.length >= 7 ? 2 : 1;
+  let best = word;
+  let bestD = allowed + 1;
+  for (const w of v) {
+    if (w.length < 4) continue;
+    const d = distance(word, w);
+    if (d < bestD) [best, bestD] = [w, d];
+  }
+  return best;
+}
+
+// Small words that carry no topic, in English and Hindi, so they never count as "not covered".
+const STOP = new Set(
+  ('please thanks thank hello explain tell does doing done kind sort thing things about something anything give ' +
+    'है हैं क्या के की का को में से और या तो भी यह वह ये वो कैसे कौन कब कहाँ कहां कितना कितने कितनी करें करना करते होता होते ' +
+    'होती हूँ हूं मैं मुझे मेरा मेरे मेरी आप आपका आपकी इस उस एक कोई कुछ लिए साथ पर बारे जब तक नहीं हो रहा रही रहे गया गई गए ' +
+    'था थे थी चाहिए सकता सकती सकते मिलता मिलती मिलेगा अगर बताओ बताइए बताएँ समझाइए जानकारी अच्छा ठीक').split(' '),
+);
+let KEY_TOKENS: Set<string> | null = null;
+const keyTokens = () => (KEY_TOKENS ??= new Set(FAQS.flatMap((f) => [...f.keys, ...(f.weak ?? [])].flatMap((k) => tokens(k)))));
+
+/** Words in the question that matter but that no FAQ key uses: a sign the FAQ would miss the point. */
+export function unknownWords(question: string): string[] {
+  const known = keyTokens();
+  const latin = tokens(question, true).filter((w) => /^[a-z0-9]+$/.test(w) && w.length >= 4 && !known.has(w) && !COMMON.has(w) && !STOP.has(w));
+  // Hindi words left untranslated by HINDI_WORDS (dropped by tokens()) that aren't small words
+  let s = ` ${question.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ')} `;
+  for (const [re, to] of HINDI_RES) s = s.replace(re, ` ${to.replace(/ /g, '_')}`);
+  const hindi = s.split(' ').filter((w) => /[\u0900-\u097F]/.test(w) && w.length >= 3 && !STOP.has(w));
+  return [...latin, ...hindi];
 }
 
 /** Score every FAQ against the question; a multi-word key outweighs a one-word one. */
 export function match(question: string, faqs: Faq[] = FAQS): Match {
-  const words = new Set(tokens(question));
+  const words = new Set(tokens(question, true));
   const has = (key: string) => tokens(key).every((w) => words.has(w));
   const scored = faqs
     .map((f, order) => {
@@ -391,8 +573,9 @@ export function match(question: string, faqs: Faq[] = FAQS): Match {
     })
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || a.order - b.order);
-  if (!scored.length) return { best: null, related: [] };
-  return { best: scored[0].f, related: scored.slice(1, 3).map((x) => x.f) };
+  const unknown = unknownWords(question);
+  if (!scored.length) return { best: null, related: [], score: 0, unknown };
+  return { best: scored[0].f, related: scored.slice(1, 3).map((x) => x.f), score: scored[0].score, unknown };
 }
 
 export const byId = (id: string, faqs: Faq[] = FAQS) => faqs.find((f) => f.id === id);

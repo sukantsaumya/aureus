@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { FAQS, STARTERS, byId, localize, match, type Facts, type Link } from '../lib/faq';
+import { FAQS, byId, localize, match, startersFor, type Facts, type Link } from '../lib/faq';
 import { href, type Lang } from '../lib/i18n';
 
 interface Msg {
@@ -7,44 +7,50 @@ interface Msg {
   text: string;
   links?: Link[];
   related?: string[]; // FAQ ids offered as follow-up chips
+  ai?: boolean; // written by the AI fallback, not from the site's own answers
 }
 
-const starters = STARTERS.map((id) => byId(id)!).filter(Boolean);
 const T = {
   en: {
-    noMatch: "I don't have an answer for that yet. I can only answer from this site's guides. Try one of these, or start with the beginner's guide.",
+    noMatch: "I don't have an answer for that yet. Try one of these, or start with the beginner's guide.",
     startGuide: 'Start here guide',
     open: 'Ask a question',
     close: 'Close',
     title: 'Questions? Ask here',
-    note: "Answers come from this site's guides, with today's rates. Not investment or tax advice.",
+    note: "Answers come from this site's guides, with today's rates; anything they don't cover is answered by AI. Not investment or tax advice.",
     intro: 'Ask anything about bonds, T-bills, FDs or gold bonds, or pick a common question:',
     label: 'Your question',
     placeholder: 'e.g. Are T-bills safe?',
     ask: 'Ask',
     thinking: 'Thinking',
+    aiLabel: 'AI answer, may contain mistakes. Check the guides linked below.',
+    busyAi: 'Looking into it…',
   },
   hi: {
-    noMatch: 'इसका जवाब अभी मेरे पास नहीं है। मैं सिर्फ़ इस साइट की गाइड से जवाब दे सकता हूँ। इनमें से कोई सवाल चुनें, या शुरुआती गाइड से शुरू करें।',
+    noMatch: 'इसका जवाब अभी मेरे पास नहीं है। इनमें से कोई सवाल चुनें, या शुरुआती गाइड से शुरू करें।',
     startGuide: 'शुरुआती गाइड',
     open: 'सवाल पूछें',
     close: 'बंद करें',
     title: 'कोई सवाल? यहाँ पूछें',
-    note: 'जवाब इस साइट की गाइड से आते हैं, आज की दरों के साथ। यह निवेश या टैक्स सलाह नहीं है।',
+    note: 'जवाब इस साइट की गाइड से आते हैं, आज की दरों के साथ; जो गाइड में नहीं है उसका जवाब AI देता है। यह निवेश या टैक्स सलाह नहीं है।',
     intro: 'बॉन्ड, टी-बिल, एफडी या गोल्ड बॉन्ड के बारे में कुछ भी पूछें, या कोई आम सवाल चुनें:',
     label: 'आपका सवाल',
     placeholder: 'जैसे: क्या टी-बिल सुरक्षित हैं?',
     ask: 'पूछें',
     thinking: 'सोच रहा है',
+    aiLabel: 'AI का जवाब, इसमें ग़लती हो सकती है। नीचे दी गई गाइड से मिलान करें।',
+    busyAi: 'देख रहा है…',
   },
 };
 
 /**
- * Site-wide question helper. Answers come from the FAQ bank in lib/faq.ts.
- * `aiEndpoint` (unset for now) is where an AI fallback plugs in: unanswered questions are POSTed
- * there as { question } and a { text, links? } reply is shown in place of the no-match message.
+ * Site-wide question helper. Answers come from the FAQ bank in lib/faq.ts first.
+ * Questions it can't answer well (no match, or only a one-word hint) are POSTed to `aiEndpoint`
+ * as { question, lang, page, history } and the { text, links? } reply is shown, labelled as AI.
+ * If the AI is unavailable, a weak FAQ match is shown, else the no-match message.
  */
-export default function Assistant({ facts, lang = 'en', aiEndpoint }: { facts: Facts; lang?: Lang; aiEndpoint?: string }) {
+export default function Assistant({ facts, lang = 'en', path = '/', aiEndpoint }: { facts: Facts; lang?: Lang; path?: string; aiEndpoint?: string }) {
+  const starters = startersFor(path).map((id) => byId(id)!);
   const t = T[lang];
   const L = (id: string) => localize(byId(id)!, lang, facts);
   const local = (l: Link): Link => ({ ...l, href: href(lang, l.href) });
@@ -74,33 +80,47 @@ export default function Assistant({ facts, lang = 'en', aiEndpoint }: { facts: F
     if (!q || busy) return;
     setDraft('');
     const you: Msg = { from: 'you', text: q };
-    const found = id ? { best: byId(id) ?? null, related: [] } : match(q);
-    if (found.best) {
-      const f = found.best;
+    const found = id ? { best: byId(id) ?? null, related: [], score: 99, unknown: [] } : match(q);
+    const faqReply = (f: NonNullable<typeof found.best>): Msg => {
       const related = (found.related.length ? found.related : FAQS.filter((x) => x.links?.[0]?.href === f.links?.[0]?.href && x.id !== f.id))
         .slice(0, 2)
         .map((x) => x.id);
       const v = localize(f, lang, facts);
-      setMsgs((m) => [...m, you, { from: 'bot', text: v.answer, links: v.links.map(local), related }]);
+      return { from: 'bot', text: v.answer, links: v.links.map(local), related };
+    };
+    // The site's own answer when it clearly fits; otherwise ask the AI (if there is one) before settling for it.
+    if (found.best && found.score >= 1 && (!found.unknown.length || !aiEndpoint)) {
+      setMsgs((m) => [...m, you, faqReply(found.best!)]);
       return;
     }
+    // the last two exchanges, so follow-ups like "and for 5 years?" make sense to the AI
+    const history = msgs.slice(-4).map((m) => ({ role: m.from === 'you' ? 'user' : 'model', text: m.text.slice(0, 600) }));
     setMsgs((m) => [...m, you]);
     if (aiEndpoint) {
       setBusy(true);
       try {
-        const r = await fetch(aiEndpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question: q, lang }) });
+        const r = await fetch(aiEndpoint, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ question: q.slice(0, 500), lang, page: path, history }),
+        });
         const reply = r.ok ? ((await r.json()) as { text?: string; links?: Link[] }) : null;
         if (reply?.text) {
-          setMsgs((m) => [...m, { from: 'bot', text: reply.text!, links: reply.links }]);
+          const links = (reply.links ?? []).filter((l) => l.href.startsWith('/')).map(local);
+          setMsgs((m) => [...m, { from: 'bot', text: reply.text!, links, ai: true }]);
           return;
         }
       } catch {
-        // fall through to the no-match message
+        // fall through to the site's own answers
       } finally {
         setBusy(false);
       }
     }
-    setMsgs((m) => [...m, { from: 'bot', text: t.noMatch, links: [{ href: href(lang, '/start'), label: t.startGuide }], related: STARTERS.slice(0, 3) }]);
+    if (found.best) {
+      setMsgs((m) => [...m, faqReply(found.best!)]);
+      return;
+    }
+    setMsgs((m) => [...m, { from: 'bot', text: t.noMatch, links: [{ href: href(lang, '/start'), label: t.startGuide }], related: startersFor(path).slice(0, 3) }]);
   }
 
   const submit = (e: FormEvent) => {
@@ -152,7 +172,8 @@ export default function Assistant({ facts, lang = 'en', aiEndpoint }: { facts: F
               </div>
             </div>
             {msgs.map((m, k) => (
-              <div key={k} className={`ask-msg ${m.from}`}>
+              <div key={k} className={`ask-msg ${m.from}${m.ai ? ' ai' : ''}`}>
+                {m.ai && <span className="ask-ai-label">{t.aiLabel}</span>}
                 {m.text.split('\n\n').map((p, j) => <p key={j}>{p}</p>)}
                 {m.links && m.links.length > 0 && (
                   <div className="ask-links">
@@ -171,7 +192,7 @@ export default function Assistant({ facts, lang = 'en', aiEndpoint }: { facts: F
                 )}
               </div>
             ))}
-            {busy && <div className="ask-msg bot ask-typing" aria-label={t.thinking}>…</div>}
+            {busy && <div className="ask-msg bot ask-typing" role="status">{t.busyAi}</div>}
           </div>
 
           <form className="ask-form" onSubmit={submit}>
