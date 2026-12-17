@@ -82,14 +82,20 @@ const live: Live = {
   .bt-dim { margin-top: 14px; }
   .bt-dim .bt-card { opacity: 0.8; }
   .bt-others { margin-top: 14px; }
-  .bt-card { --tone: var(--accent); position: relative; display: flex; flex-direction: column; gap: 12px; padding-top: 22px; overflow: hidden; scroll-margin-top: 90px; }
-  .bt-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--tone); }
-  .tone-gov { --tone: var(--accent); }
-  .tone-gold { --tone: var(--gold); }
-  .tone-psu { --tone: var(--series-2); }
-  .tone-risk { --tone: var(--bad); }
-  .tone-fund { --tone: #7a5cc8; }
-  .tone-base { --tone: color-mix(in srgb, var(--text) 45%, transparent); }
+  /* One ink per family of bond, all at the same lightness (OKLCH L 0.46 light, 0.80 dark) so no family shouts:
+     stone for the FD yardstick, the brand green for the government, gold, steel blue for companies, brick for the risky ones, violet for funds. */
+  .tone-base { --tone: light-dark(#5c5751, #c2bdb7); }
+  .tone-gov { --tone: light-dark(#16674f, #8fcdb5); }
+  .tone-gold { --tone: light-dark(#764f00, #dcb77f); }
+  .tone-psu { --tone: light-dark(#325a86, #9cc1ec); }
+  .tone-risk { --tone: light-dark(#8f3830, #f9a499); }
+  .tone-fund { --tone: light-dark(#5f4c80, #c4b4e6); }
+  body:has(.hero-band[data-motif]) main .bt-card {
+    position: relative; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 90px;
+    background: color-mix(in srgb, var(--tone) 5%, var(--surface));
+    border-color: color-mix(in srgb, var(--tone) 24%, var(--line));
+  }
+  .bt-card h3 { color: color-mix(in srgb, var(--tone) 55%, var(--text)); }
   .bt-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
   .bt-head h3 { margin: 0; font-size: 1.12rem; }
   .bt-pick { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); cursor: pointer; color: var(--text-2); }
@@ -104,11 +110,11 @@ const live: Live = {
   .bt-yield { font-family: var(--font-display); font-size: 1.35rem; letter-spacing: -0.02em; color: var(--tone); }
   .dots { display: inline-flex; gap: 4px; padding: 4px 0; }
   .dots span { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--text) 14%, transparent); }
-  .dots span.on { background: var(--brand); }
-  .dots[data-level='3'] span.on { background: var(--gold); }
-  .dots[data-level='2'] span.on, .dots[data-level='1'] span.on { background: var(--bad); }
+  .dots span.on { background: light-dark(#16674f, #8fcdb5); }
+  .dots[data-level='3'] span.on { background: light-dark(#a87a1c, #dcb77f); }
+  .dots[data-level='2'] span.on, .dots[data-level='1'] span.on { background: light-dark(#8f3830, #f9a499); }
   .bt-examples ul { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .bt-examples li { font-size: 0.8rem; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--tone) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--tone) 22%, transparent); font-variant-numeric: tabular-nums; }
+  .bt-examples li { font-size: 0.8rem; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--tone) 26%, var(--line)); font-variant-numeric: tabular-nums; }
   .bt-card details.more { margin-top: auto; }
   .bt-more { margin: 8px 0 0; display: grid; gap: 4px; font-size: 0.92rem; line-height: 1.5; }
   .bt-more dt { font-weight: 650; margin-top: 6px; }
@@ -122,7 +128,7 @@ const live: Live = {
   .bt-table td { display: table-cell; }
   .bt-table td > * { display: block; }
   .bt-table td .dots { display: inline-flex; }
-  .bt-table thead th { position: relative; padding-top: 14px; padding-right: 28px; font-family: var(--font-display); font-size: 0.98rem; border-top: 4px solid var(--tone); }
+  .bt-table thead th { position: relative; padding-top: 14px; padding-right: 28px; font-family: var(--font-display); font-size: 0.98rem; color: color-mix(in srgb, var(--tone) 70%, var(--text)); background: color-mix(in srgb, var(--tone) 8%, var(--surface)); border-bottom: 2px solid color-mix(in srgb, var(--tone) 55%, transparent); }
   .bt-table th[scope='row'] { width: 150px; position: sticky; left: 0; z-index: 1; background: color-mix(in srgb, var(--hue, var(--accent)) 5%, var(--surface)); }
   .bt-compare .table-wrap { padding-left: 0; }
   .bt-table th[scope='row'], .bt-table thead td { padding-left: 18px; }

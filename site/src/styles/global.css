@@ -347,7 +347,7 @@ body:has(.hero-band[data-motif='curve']) { --hue: var(--series-1); }
 body:has(.hero-band[data-motif='seal']) { --hue: var(--series-2); }
 body:has(.hero-band[data-motif='gold']) { --hue: var(--gold); }
 body:has(.hero-band[data-motif='wave']) { --hue: #5a68c8; }
-body:has(.hero-band[data-motif='lattice']) { --hue: #148a86; }
+body:has(.hero-band[data-motif='lattice']) { --hue: #8e3558; }
 body:has(.hero-band[data-motif]) {
   background:
     radial-gradient(70% 60% at 0% 100%, color-mix(in srgb, var(--hue) 7%, transparent), transparent 70%) fixed,
@@ -359,19 +359,26 @@ body:has(.hero-band[data-motif='curve']) { --accent: #1f5fae; }
 body:has(.hero-band[data-motif='seal']) { --accent: #a8461a; }
 body:has(.hero-band[data-motif='gold']) { --accent: #7d5200; }
 body:has(.hero-band[data-motif='wave']) { --accent: #4250a8; }
-body:has(.hero-band[data-motif='lattice']) { --accent: #0b6f6b; }
+body:has(.hero-band[data-motif='lattice']) { --accent: #8d325c; }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme='light'])) body:has(.hero-band[data-motif='curve']) { --accent: #6aa8f0; }
   :root:where(:not([data-theme='light'])) body:has(.hero-band[data-motif='seal']) { --accent: #f0905e; }
   :root:where(:not([data-theme='light'])) body:has(.hero-band[data-motif='gold']) { --accent: #e6b450; }
   :root:where(:not([data-theme='light'])) body:has(.hero-band[data-motif='wave']) { --accent: #9aa6f2; }
-  :root:where(:not([data-theme='light'])) body:has(.hero-band[data-motif='lattice']) { --accent: #5fd0c8; }
+  :root:where(:not([data-theme='light'])) body:has(.hero-band[data-motif='lattice']) { --accent: #e8abc2; --accent-ink: #341723; }
 }
 :root[data-theme='dark'] body:has(.hero-band[data-motif='curve']) { --accent: #6aa8f0; }
 :root[data-theme='dark'] body:has(.hero-band[data-motif='seal']) { --accent: #f0905e; }
 :root[data-theme='dark'] body:has(.hero-band[data-motif='gold']) { --accent: #e6b450; }
 :root[data-theme='dark'] body:has(.hero-band[data-motif='wave']) { --accent: #9aa6f2; }
-:root[data-theme='dark'] body:has(.hero-band[data-motif='lattice']) { --accent: #5fd0c8; }
+:root[data-theme='dark'] body:has(.hero-band[data-motif='lattice']) { --accent: #e8abc2; --accent-ink: #341723; }
+/* Bond types sits on claret: its neutrals lean warm too, so the page doesn't read as the site's green with a pink wash */
+body:has(.hero-band[data-motif='lattice']) {
+  --page: light-dark(#f6f2f3, #120e10);
+  --surface: light-dark(#ffffff, #1b1519);
+  --line: light-dark(#e6dadf, #32282d);
+  --text-2: light-dark(#5c4f56, #b5a8af);
+}
 body:has(.hero-band[data-motif]:not([data-motif='rosette'])) { --accent-soft: color-mix(in srgb, var(--accent) 16%, var(--page)); }
 /* a "fair price" verdict keeps the brand green: on the terracotta page it must not read as a warning */
 .verdict-box.ok { --accent: var(--brand); --accent-soft: var(--brand-soft); }
@@ -447,7 +454,9 @@ body:has(.hero-band[data-motif]) main .callout.info { background: color-mix(in s
 }
 .ask-chips button:hover { border-color: var(--accent); }
 @media (pointer: coarse) { .ask-chips button { min-height: 40px; } }
-.ask-typing { color: var(--text-2); letter-spacing: 0.2em; }
+.ask-typing { color: var(--text-2); font-style: italic; }
+.ask-msg.ai { border-style: dashed; }
+.ask-ai-label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-2); margin-bottom: 6px; }
 .ask-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); background: var(--surface); }
 .ask-form input { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: var(--text); background: var(--page); border: 1px solid var(--axis); border-radius: 10px; padding: 0 12px; min-height: 44px; }
 .ask-form input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
