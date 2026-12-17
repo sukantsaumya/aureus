@@ -1,0 +1,393 @@
+// The site assistant's question bank. Every answer restates what the site's own pages say
+// (Start here, Today's rates, Check a price, Gold bonds, News), filled with today's numbers.
+// No answer recommends what to buy. Unmatched questions return null, which is where an AI
+// fallback can plug in later (see Assistant.tsx, `aiEndpoint`). Hindi text lives in faq-hi.ts.
+import type { Lang } from './i18n';
+import { HI, hiLink } from './faq-hi';
+
+export interface Facts {
+  asOf: string; // date of the CCIL closing yields, already formatted
+  bill3m: string; // "6.13%"
+  bill1y: string;
+  bond10y: string;
+  goldPerGram: string; // "₹12,490"
+  goldDate: string;
+  repo: string; // "6.00%"
+  repoSince: string;
+}
+
+export interface Link {
+  href: string;
+  label: string;
+}
+
+export interface Faq {
+  id: string;
+  q: string; // the question as shown on a suggestion chip
+  keys: string[]; // phrases; a key matches when all its words appear in the question
+  weak?: string[]; // one-word hints that only count when nothing more specific matches
+  answer: (f: Facts) => string; // paragraphs separated by a blank line
+  links?: Link[];
+}
+
+const START = { href: '/start', label: 'Start here guide' };
+const RATES = { href: '/india', label: "Today's rates" };
+const CHECK = { href: '/india/check-quote', label: 'Check a bond price' };
+const GOLD = { href: '/india/gold-bond', label: 'Gold bond calculator' };
+const NEWS = { href: '/india/news', label: 'Bond news, explained' };
+const RDG = { href: 'https://www.rbiretaildirect.org.in/', label: 'RBI Retail Direct ↗' };
+
+export const FAQS: Faq[] = [
+  {
+    id: 'what-is-bond',
+    q: 'What is a bond?',
+    keys: ['bond mean', 'bond work', 'explain bond', 'bond explain', 'what bond', 'define bond'],
+    weak: ['bond'],
+    answer: () =>
+      'A bond is a loan that you give. You lend money, you get interest, and you get your money back on a fixed date.\n\nWhen the government needs money, it borrows from people like you. The simplest version is a Treasury bill.',
+    links: [START],
+  },
+  {
+    id: 'tbill',
+    q: 'What is a Treasury bill?',
+    keys: ['what tbill', 'tbill mean', 'tbill work', 'tbill explain'],
+    weak: ['tbill'],
+    answer: (f) =>
+      `A Treasury bill (T-bill) is a short loan to the central government for 91, 182 or 364 days. There are no interest payments: you pay less than the face value and get the full amount back at the end.\n\nToday (CCIL, ${f.asOf}) a 3-month T-bill yields ${f.bill3m} a year and a 1-year one ${f.bill1y}. The minimum is ₹10,000.`,
+    links: [START, RATES],
+  },
+  {
+    id: 'gsec',
+    q: 'What are government bonds (G-secs)?',
+    keys: ['what gsec', 'gsec mean', 'gsec work', 'central government', 'long term bond'],
+    weak: ['gsec'],
+    answer: (f) =>
+      `Government bonds (G-secs) are loans to the Government of India for 2 to 40 years. They pay interest every six months. A 10-year one pays about ${f.bond10y} a year today (CCIL, ${f.asOf}).\n\nA name like "7.10% GS 2034" means it pays 7.10% a year until 2034.`,
+    links: [RATES, START],
+  },
+  {
+    id: 'sdl',
+    q: 'What are state bonds (SDLs)?',
+    keys: ['what sdl', 'sdl mean'],
+    weak: ['sdl', 'state'],
+    answer: () =>
+      'State Development Loans (SDLs) are bonds issued by a state government, with the RBI managing payments. They pay a little more than central government bonds and are still considered very safe, though they can be less easy to sell.',
+    links: [RATES],
+  },
+  {
+    id: 'ncd',
+    q: 'What are company bonds (NCDs)?',
+    keys: ['what ncd', 'ncd mean', 'ncd risk', 'ncd safe'],
+    weak: ['ncd', 'company', 'corporate'],
+    answer: () =>
+      'Company bonds (NCDs) are loans to companies. They pay more because a company can fail to repay. The credit rating tells you how risky one is: AAA is the safest, and below A gets risky.',
+    links: [START, CHECK],
+  },
+  {
+    id: 'fd',
+    q: 'How is a bond different from an FD?',
+    keys: ['fd', 'fd tbill', 'fd gsec', 'fd bond', 'fd difference', 'fd compare', 'fd better', 'bank deposit'],
+    answer: (f) =>
+      `A bank FD is a loan to your bank, insured up to ₹5 lakh per bank. A government bond or T-bill is a loan to the Government of India, the safest borrower in India.\n\nIf you need money early, you break an FD and pay a small penalty; a bond you sell, and the price may be a bit higher or lower. Interest on all of them is added to your income and taxed at your rate.\n\nToday a 1-year T-bill pays ${f.bill1y}, against big-bank FDs of about 6.5–6.75% for 1–2 years.`,
+    links: [START, RATES],
+  },
+  {
+    id: 'safe',
+    q: 'Are government bonds safe?',
+    keys: ['safe', 'gsec safe', 'tbill safe', 'bond safe', 'risk', 'default', 'lose money', 'guarantee', 'secure'],
+    answer: () =>
+      "The Government of India has never failed to repay its rupee loans, which is why its bonds and T-bills are seen as the safest way to lend in India.\n\nThe one thing that moves is the price: if interest rates rise, a bond you already own is worth less if you sell it early. Hold it to the end and you get every interest payment and the full amount back. T-bills barely move.",
+    links: [START],
+  },
+  {
+    id: 'rates-prices',
+    q: 'Why do bond prices fall when rates rise?',
+    keys: ['price fall', 'price drop', 'price go down', 'rate rise', 'rate go up', 'yield rise', 'yield go up', 'bond fall', 'price yield', 'inverse'],
+    answer: () =>
+      'When interest rates go up, the price of bonds you already own goes down, and the other way round. If new bonds start paying more, nobody will pay full price for your older, lower-paying one.\n\nThis only matters if you sell early. Headlines use both words, so "bonds fall" and "yields rise" mean the same thing.',
+    links: [START, NEWS],
+  },
+  {
+    id: 'how-to-buy',
+    q: 'How do I buy my first T-bill?',
+    keys: ['buy', 'invest', 'get started', 'purchase', 'how start', 'where start'],
+    answer: () =>
+      'Directly from the RBI, with no fees:\n\n1. Open a free RBI Retail Direct account online, with your PAN, Aadhaar-linked mobile and a savings bank account.\n2. Pick a T-bill in the weekly auction: 91, 182 or 364 days, from ₹10,000.\n3. Bid "non-competitive": you get the auction\'s average rate.\n4. On the end date the full amount lands in your bank account.\n\nBond apps and brokers sell them too, but often build a fee into the price. Check their price with our checker first.',
+    links: [START, RDG, CHECK],
+  },
+  {
+    id: 'retail-direct',
+    q: 'What is RBI Retail Direct?',
+    keys: ['rdg', 'rbi account', 'open account', 'document', 'pan', 'aadhaar', 'kyc'],
+    answer: () =>
+      'RBI Retail Direct is the RBI\'s own free platform for buying T-bills and government bonds at auction, from ₹10,000, with no fees. You open an account online with your PAN, an Aadhaar-linked mobile and a savings bank account.\n\nSelling before maturity there can be slow (the RBI itself says liquidity needs improving), so plan to hold to maturity.',
+    links: [RDG, START],
+  },
+  {
+    id: 'minimum',
+    q: 'How much money do I need to start?',
+    keys: ['minimum', 'how much need', 'how much money', 'smallest amount', 'small amount', 'start with'],
+    answer: () =>
+      'T-bills and government bonds on RBI Retail Direct start at ₹10,000. Bond apps often sell from ₹10,000 too.',
+    links: [START],
+  },
+  {
+    id: 'fees',
+    q: 'Do bond apps charge hidden fees?',
+    keys: ['fee', 'charge', 'markup', 'commission', 'hidden', 'app price', 'fair price', 'overpay', 'broker', 'platform'],
+    answer: () =>
+      'Often, yes, inside the price. A platform can buy a bond from the market and sell it to you a little higher. You see no fee, but you pay more and so earn a lower yield.\n\nType in what the app shows on our price checker and it compares it with what similar bonds really traded at yesterday. Buying at RBI auctions through Retail Direct has no fees.',
+    links: [CHECK, RDG],
+  },
+  {
+    id: 'sell-early',
+    q: 'Can I sell before maturity?',
+    keys: ['sell', 'early', 'before maturity', 'need money', 'liquidity', 'exit', 'withdraw', 'break'],
+    answer: () =>
+      'Yes: you sell it on the market, and the price may be a bit higher or lower than you paid, depending on where rates have moved. T-bills barely move.\n\nOn RBI Retail Direct, selling before maturity can be slow, so plan to hold to the end. Gold bonds have their own exit rules: see the gold bond page.',
+    links: [START, GOLD],
+  },
+  {
+    id: 'tax',
+    q: 'How is bond interest taxed?',
+    keys: ['tax', 'taxable', 'tds', 'slab'],
+    answer: () =>
+      'Interest from bonds, T-bills and FDs is treated the same way: it\'s added to your income and taxed at your slab rate.\n\nGold bonds have special rules for the gain at the end; ask "How are gold bonds taxed?" This is how the rules work, not tax advice.',
+    links: [START, GOLD],
+  },
+  {
+    id: 'sgb',
+    q: 'What is a Sovereign Gold Bond?',
+    keys: ['what sgb', 'sgb mean', 'sgb work', 'sgb interest'],
+    weak: ['sgb'],
+    answer: (f) =>
+      `A Sovereign Gold Bond (SGB) tracks the price of gold and pays 2.5% interest a year on top. No new ones have been issued since February 2024, but you can buy old ones on the stock exchange.\n\nGold today is ${f.goldPerGram} a gram (IBJA, ${f.goldDate}).`,
+    links: [GOLD, START],
+  },
+  {
+    id: 'sgb-tax',
+    q: 'How are gold bonds taxed?',
+    keys: ['sgb tax', 'gold tax', 'capital gain', 'sgb maturity', 'tax free'],
+    answer: () =>
+      'Under Budget 2026 (from 1 April 2026):\n\n• Bought from the RBI at issue and held to maturity (8 years): tax-free.\n• Bought from the RBI, early exit with the RBI (year 5 to 8): 12.5% + cess. This is disputed; some read it as still exempt.\n• Bought on the exchange, or sold on the exchange: 12.5% + cess if held over 12 months, else your slab rate.\n• Exited before 1 April 2026: tax-free (old rule).\n\nThe 2.5% interest is always taxed at your slab rate. A learning tool, not tax advice.',
+    links: [GOLD],
+  },
+  {
+    id: 'sgb-worth',
+    q: 'What is my gold bond worth?',
+    keys: ['sgb worth', 'sgb value', 'sgb redeem', 'sgb redemption', 'sgb cash', 'sgb calculator', 'gold calculator', 'my sgb', 'my gold'],
+    answer: () =>
+      'Our gold bond calculator works it out from your statement: issue date, issue price and grams. It shows what you\'d get back after tax and the best date to cash out.',
+    links: [GOLD],
+  },
+  {
+    id: 'yield',
+    q: 'What does yield (YTM) mean?',
+    keys: ['yield', 'ytm', 'return'],
+    answer: () =>
+      'Yield to maturity (YTM) is what you actually earn a year if you buy at today\'s price and hold to the end, counting interest and any gain or loss to face value. It\'s the number to compare between bonds.',
+    links: [START, RATES],
+  },
+  {
+    id: 'coupon',
+    q: 'What is a coupon?',
+    keys: ['coupon'],
+    answer: () =>
+      'The coupon is the fixed interest a bond pays each year, as a % of face value. It\'s the % in a bond\'s name: "7.10% GS 2034" pays 7.10% a year. Government bonds pay it every six months.',
+    links: [START],
+  },
+  {
+    id: 'face-value',
+    q: 'What is face value?',
+    keys: ['facevalue', 'par'],
+    answer: () =>
+      'Face value is the amount you get back at the end, usually ₹100 per unit. Bond prices are quoted per ₹100 of face value.',
+    links: [START],
+  },
+  {
+    id: 'maturity',
+    q: 'What is maturity?',
+    keys: ['maturity', 'mature', 'end date'],
+    answer: () => 'Maturity is the date the loan ends and you get your money back.',
+    links: [START],
+  },
+  {
+    id: 'accrued',
+    q: 'What is accrued interest?',
+    keys: ['accrued'],
+    answer: () =>
+      'Accrued interest is interest built up since the last payment. You pay it to the seller when you buy, and get it back at the next payment.',
+    links: [START, CHECK],
+  },
+  {
+    id: 'repo',
+    q: 'What is the repo rate?',
+    keys: ['repo', 'rbi rate', 'policy rate'],
+    answer: (f) =>
+      `The repo rate is the rate the RBI charges banks. When it changes, most other interest rates follow. It is ${f.repo}, since ${f.repoSince}.`,
+    links: [NEWS],
+  },
+  {
+    id: 'bp',
+    q: 'What is a basis point?',
+    keys: ['bp', 'basis'],
+    answer: () => 'A basis point (bp) is one hundredth of a percent: 25 bp = 0.25%, and 100 bp = 1%. News headlines use it a lot.',
+    links: [NEWS],
+  },
+  {
+    id: 'rating',
+    q: 'What is a credit rating?',
+    keys: ['rating', 'aaa'],
+    answer: () =>
+      'A credit rating is a grade for how likely a company is to repay its bonds. AAA is the safest; below A gets risky.',
+    links: [START],
+  },
+  {
+    id: 'rates-today',
+    q: "What are today's rates?",
+    keys: ['today rate', 'current rate', 'rate today', 'interest rate', 'how much interest', 'how much earn', 'what pay', 'latest rate', 'rate'],
+    answer: (f) =>
+      `CCIL closing yields for ${f.asOf}: a 3-month T-bill pays ${f.bill3m} a year, a 1-year T-bill ${f.bill1y}, and a 10-year government bond ${f.bond10y}. The RBI's repo rate is ${f.repo}.`,
+    links: [RATES],
+  },
+  {
+    id: 'gold-price',
+    q: "What's the gold price today?",
+    keys: ['gold price', 'gold rate', 'price gold', 'gold today', 'gold'],
+    answer: (f) =>
+      `Gold is ${f.goldPerGram} a gram (IBJA 999, ${f.goldDate}), the rate the RBI itself uses for gold bonds.`,
+    links: [{ href: '/india#gold', label: 'Gold in rupees' }, GOLD],
+  },
+  {
+    id: 'advice',
+    q: 'Which bond should I buy?',
+    keys: ['should', 'should buy', 'should invest', 'which bond', 'best', 'recommend', 'advice', 'suggest', 'good investment', 'which one'],
+    answer: () =>
+      "I can't tell you what to buy: this site explains how things work and isn't investment advice. What it can do is help you compare. Yield to maturity is the fair number to compare offers on, and the Start here guide lays out T-bills, government bonds, FDs and company bonds side by side.",
+    links: [START, RATES, CHECK],
+  },
+  {
+    id: 'sources',
+    q: 'Where do your numbers come from?',
+    keys: ['source', 'data', 'ccil', 'ibja', 'update', 'how often', 'accurate'],
+    answer: () =>
+      "Bond rates are the closing yields published by CCIL, which settles India's government bond trades. Gold prices are IBJA's, the rate the RBI uses for gold bonds. Both are fetched every evening, and each figure shows the date it's from.",
+    links: [RATES],
+  },
+  {
+    id: 'about',
+    q: 'Is this site free? What do you sell?',
+    keys: ['free', 'sign up', 'signup', 'ads', 'who run', 'who made', 'sell anything', 'cost'],
+    answer: () =>
+      "Yes, it's free. We have nothing to sell: no ads, no sign-up, no products. It's a learning tool, not investment or tax advice.",
+    links: [START],
+  },
+  {
+    id: 'news',
+    q: 'What is in the news about bonds?',
+    keys: ['news', 'headline', 'latest'],
+    answer: () =>
+      'The news page lists recent headlines about Indian bonds and the RBI, each explained in plain language and checked against the day\'s closing yields.',
+    links: [NEWS],
+  },
+];
+
+/** Suggestion chips shown when the assistant opens. */
+export const STARTERS = ['what-is-bond', 'how-to-buy', 'fd', 'safe', 'sgb-tax'];
+
+// Ordered phrase rewrites, applied to the lower-cased, punctuation-free question.
+const SYNONYMS: [RegExp, string][] = [
+  [/\bt ?bills?\b|\btreasury bills?\b/g, 'tbill'],
+  [/\bsovereign gold bonds?\b|\bgold bonds?\b|\bsgbs?\b/g, 'sgb'],
+  [/\bfixed deposits?\b|\bfds\b/g, 'fd'],
+  [/\bstate (development loans?|government bonds?|bonds?)\b|\bsdls\b/g, 'sdl'],
+  [/\bg ?secs?\b|\bgovernment bonds?\b|\bgovt bonds?\b|\bgovt securit(y|ies)\b/g, 'gsec'],
+  [/\b(company|corporate) bonds?\b|\bncds\b/g, 'ncd'],
+  [/\byield to maturity\b/g, 'ytm'],
+  [/\b(rbi )?retail direct\b/g, 'rdg'],
+  [/\bbasis points?\b|\bbps\b/g, 'bp'],
+  [/\bcredit ratings?\b/g, 'rating'],
+  [/\bface value\b/g, 'facevalue'],
+  [/\btaxes\b|\btaxation\b|\btaxed\b/g, 'tax'],
+  [/\brisky\b/g, 'risk'],
+  [/\bdocuments\b/g, 'document'],
+  [/\binterest rates?\b/g, 'interest rate'],
+];
+
+// Hindi words and phrases folded onto the English keywords above, so one set of keys answers both languages.
+// Several spellings are listed because Hindi loanwords are written more than one way (बॉन्ड, बांड, बोंड).
+// An entry matches whole words only; one ending in * matches any word starting with it (खरीद* → खरीदें, खरीदना).
+const HINDI_WORDS: [string, string][] = [
+  ['सॉवरेन गोल्ड बॉन्ड*', 'sgb'], ['सावरेन गोल्ड बॉन्ड*', 'sgb'], ['गोल्ड बॉन्ड*', 'sgb'], ['गोल्ड बांड*', 'sgb'], ['स्वर्ण बॉन्ड*', 'sgb'], ['एसजीबी', 'sgb'],
+  ['ट्रेज़री बिल*', 'tbill'], ['ट्रेजरी बिल*', 'tbill'], ['टी बिल*', 'tbill'], ['टीबिल*', 'tbill'],
+  ['फिक्स्ड डिपॉज़िट', 'fd'], ['फिक्स्ड डिपॉजिट', 'fd'], ['सावधि जमा', 'fd'], ['एफडी', 'fd'], ['एफ डी', 'fd'],
+  ['राज्य सरकार के बॉन्ड*', 'sdl'], ['राज्य बॉन्ड*', 'sdl'], ['राज्य बांड*', 'sdl'], ['एसडीएल', 'sdl'],
+  ['सरकारी बॉन्ड*', 'gsec'], ['सरकारी बांड*', 'gsec'], ['जी सेक', 'gsec'], ['जीसेक', 'gsec'],
+  ['कंपनी बॉन्ड*', 'ncd'], ['कंपनी बांड*', 'ncd'], ['कॉरपोरेट बॉन्ड*', 'ncd'], ['एनसीडी', 'ncd'],
+  ['रिटेल डायरेक्ट', 'rdg'], ['यील्ड टू मैच्योरिटी', 'ytm'], ['बेसिस पॉइंट', 'bp'], ['क्रेडिट रेटिंग', 'rating'], ['फेस वैल्यू', 'facevalue'],
+  ['ब्याज दरें बढ़*', 'interest rate rise'], ['ब्याज दर बढ़*', 'interest rate rise'], ['ब्याज दरें घट*', 'interest rate fall'], ['उपार्जित ब्याज', 'accrued'], ['ब्याज दर', 'interest rate'], ['ब्याज दरें', 'interest rate'], ['रेपो रेट', 'repo'], ['रेपो दर', 'repo'],
+  ['कैपिटल गेन', 'capital gain'], ['पूंजीगत लाभ', 'capital gain'], ['टैक्स फ्री', 'tax free'], ['कर मुक्त', 'tax free'],
+  ['कितना पैसा', 'how much money'], ['कितने पैसे', 'how much money'], ['कौन सा', 'which'], ['कौनसा', 'which'], ['सबसे अच्छा', 'best'],
+  ['शुरू करें', 'get started'], ['शुरुआत', 'get started'], ['पैसा डूब*', 'lose money'], ['पैसे डूब*', 'lose money'],
+  ['मैच्योरिटी से पहले', 'before maturity'], ['जल्दी निकल*', 'exit early'], ['कीमत गिर*', 'price fall'], ['दाम गिर*', 'price fall'],
+  ['दरें बढ़*', 'rate rise'], ['दर बढ़*', 'rate rise'], ['यील्ड बढ़*', 'yield rise'], ['आज की दर', 'today rate'], ['सोने का भाव', 'gold price'], ['सोने की कीमत', 'gold price'],
+  ['बॉन्ड*', 'bond'], ['बांड*', 'bond'], ['बोंड*', 'bond'], ['सोना', 'gold'], ['सोने', 'gold'],
+  ['क्या', 'what'], ['कैसे', 'how'], ['कितना', 'how much'], ['कितने', 'how much'], ['कितनी', 'how much'], ['चाहिए', 'need should'],
+  ['मतलब', 'mean'], ['समझाओ', 'explain'], ['समझाएँ', 'explain'], ['सुरक्षित', 'safe'], ['जोखिम', 'risk'], ['रिस्क', 'risk'], ['गारंटी', 'guarantee'],
+  ['ख़रीदें', 'buy'], ['खरीदें', 'buy'], ['ख़रीदना', 'buy'], ['खरीदना', 'buy'], ['ख़रीद*', 'buy'], ['खरीद*', 'buy'], ['निवेश', 'invest'],
+  ['बेचना', 'sell'], ['बेचें', 'sell'], ['बेच*', 'sell'], ['फ़ीस', 'fee'], ['फीस', 'fee'], ['शुल्क', 'fee'], ['कमीशन', 'commission'], ['छिपी', 'hidden'], ['ब्रोकर', 'broker'],
+  ['टैक्स', 'tax'], ['कर', 'tax'], ['स्लैब', 'slab'], ['यील्ड', 'yield'], ['रिटर्न', 'return'], ['कूपन', 'coupon'], ['मैच्योरिटी', 'maturity'],
+  ['रेपो', 'repo'], ['रेटिंग', 'rating'], ['न्यूनतम', 'minimum'], ['सलाह', 'advice'], ['सुझाव', 'suggest'], ['चाहिये', 'need should'],
+  ['स्रोत', 'source'], ['आँकड़े', 'data'], ['आंकड़े', 'data'], ['डेटा', 'data'], ['मुफ़्त', 'free'], ['मुफ्त', 'free'], ['विज्ञापन', 'ads'],
+  ['ख़बर*', 'news'], ['खबर*', 'news'], ['ख़बरें', 'news'], ['खबरें', 'news'], ['राज्य', 'state'], ['कंपनी', 'company'], ['कीमत', 'price'], ['दाम', 'price'],
+  ['भाव', 'price'], ['ब्याज', 'interest'], ['आज', 'today'], ['मेरे', 'my'], ['मेरा', 'my'], ['मेरी', 'my'], ['गिर*', 'fall'], ['घट*', 'fall'], ['बढ़*', 'rise'], ['पैन', 'pan'], ['आधार', 'aadhaar'], ['केवाईसी', 'kyc'],
+];
+
+const HINDI_RES: [RegExp, string][] = HINDI_WORDS.map(([hi, to]) => {
+  const stem = hi.endsWith('*');
+  const word = (stem ? hi.slice(0, -1) : hi).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return [new RegExp(` ${word}${stem ? '[^ ]*' : ''}(?= )`, 'gu'), ` ${to}`];
+});
+
+/** Lower-case, strip punctuation, rewrite synonyms (English and Hindi), drop English plural "s". */
+export function tokens(text: string): string[] {
+  let s = ` ${text.toLowerCase().replace(/[’']/g, '').replace(/[^\p{L}\p{M}\p{N}₹%]+/gu, ' ')} `;
+  for (const [re, to] of SYNONYMS) s = s.replace(re, to);
+  // Hindi: longest phrases first (the list is ordered that way); match whole words or word stems.
+  for (const [re, to] of HINDI_RES) s = s.replace(re, to);
+  return s
+    .split(' ')
+    .filter(Boolean)
+    .filter((w) => !/[\u0900-\u097F]/.test(w)) // drop Hindi words with no English counterpart (है, के, में…)
+    .map((w) => (w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w));
+}
+
+export interface Match {
+  best: Faq | null;
+  related: Faq[];
+}
+
+/** Score every FAQ against the question; a multi-word key outweighs a one-word one. */
+export function match(question: string, faqs: Faq[] = FAQS): Match {
+  const words = new Set(tokens(question));
+  const has = (key: string) => tokens(key).every((w) => words.has(w));
+  const scored = faqs
+    .map((f, order) => {
+      let score = 0;
+      for (const k of f.keys) if (has(k)) score += tokens(k).length;
+      for (const k of f.weak ?? []) if (has(k)) score += 0.5;
+      return { f, score, order };
+    })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score || a.order - b.order);
+  if (!scored.length) return { best: null, related: [] };
+  return { best: scored[0].f, related: scored.slice(1, 3).map((x) => x.f) };
+}
+
+export const byId = (id: string, faqs: Faq[] = FAQS) => faqs.find((f) => f.id === id);
+
+/** A FAQ's question, answer and links in the given language. */
+export function localize(f: Faq, lang: Lang, facts: Facts) {
+  if (lang === 'hi' && HI[f.id]) return { q: HI[f.id].q, answer: HI[f.id].answer(facts), links: (f.links ?? []).map(hiLink) };
+  return { q: f.q, answer: f.answer(facts), links: f.links ?? [] };
+}

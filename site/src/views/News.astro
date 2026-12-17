@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import NewsFeed, { type NewsItem } from '../components/NewsFeed';
+import { india } from '../lib/data';
+import { date } from '../lib/format';
+import type { Lang } from '../lib/i18n';
+import raw from '../../public/data/news.json';
+
+// Bond news, in English (/india/news) or Hindi (/hi/india/news). Headlines and AI explanations stay in English.
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+
+const news = raw as unknown as {
+  generated_at: string;
+  model: string | null;
+  ai_enabled: boolean;
+  policy: { repo_rate: number; repo_rate_since: string; source: string };
+  items: NewsItem[];
+};
+---
+
+<Base
+  title={hi ? 'बॉन्ड की ख़बरें, आसान भाषा में' : 'Bond news, explained'}
+  description={hi
+    ? 'भारतीय बॉन्ड और आरबीआई की इस हफ़्ते की ख़बरें सरल भाषा में, बाज़ार के क्लोज़िंग डेटा से जाँची गईं, और हर चाल का आपके बॉन्ड पर असर।'
+    : "This week's Indian bond and RBI news in plain language, checked against closing market data, with what each move means for a bond like yours."}
+>
+{hi ? (<>
+  <div class="hero-band" data-motif="wave">
+  <section class="hero wrap">
+      <h1>बॉन्ड की ख़बरें, आसान भाषा में</h1>
+      <p class="lede">
+        भारतीय बॉन्ड और आरबीआई से जुड़ी इस हफ़्ते की सुर्ख़ियाँ, सरल भाषा में। हम हर सुर्ख़ी के दावे को उस दिन की क्लोज़िंग यील्ड से
+        मिलाकर जाँचते हैं, और दिखाते हैं कि उस चाल का आपके जैसे बॉन्ड पर क्या असर हुआ।
+      </p>
+      <div class="callout info small" style="max-width:38rem">
+        <p>
+          <strong>पहले यह पढ़ें:</strong> जब <em>यील्ड</em> बढ़ती है, तो आपके पास पहले से मौजूद बॉन्ड की <em>कीमत</em> घटती है, और उल्टा भी।
+          सुर्ख़ियों में दोनों शब्द आते हैं, इसलिए "bonds fall" और "yields rise" का मतलब एक ही है। आरबीआई की रेपो दर{' '}
+          <strong>{news.policy.repo_rate.toFixed(2)}%</strong> है ({date(news.policy.repo_rate_since, lang)} से)।
+        </p>
+      </div>
+      <p class="muted small" style="max-width:38rem">सुर्ख़ियाँ और उनकी व्याख्याएँ रोज़ अपने-आप आती हैं और फ़िलहाल अंग्रेज़ी में ही हैं।</p>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <NewsFeed client:load items={news.items} bonds={india.curve.points} aiModel={news.model} lang={lang} />
+    <p class="muted small" style="margin-top:24px">
+      अपडेट: {date(news.generated_at, lang)}। सुर्ख़ियाँ और लिंक आरबीआई की प्रेस विज्ञप्तियों, Business Recorder (Reuters) और Google News (सिर्फ़
+      स्थापित प्रकाशक) से आते हैं; हम लेख कॉपी नहीं करते। क्लोज़िंग यील्ड CCIL से आती है। व्याख्याएँ AI लिखता है और कोड उन्हें जाँचता है: जिस
+      व्याख्या में कोई ऐसी संख्या हो जो सुर्ख़ी या हमारे डेटा में नहीं है, या जो सलाह जैसी लगे, उसे हटा दिया जाता है। यह पेज ख़बरें समझाता है;
+      यह कुछ भी ख़रीदने या बेचने की सलाह नहीं है।
+    </p>
+  </div>
+</>) : (<>
+  <div class="hero-band" data-motif="wave">
+  <section class="hero wrap">
+      <h1>Bond news, explained</h1>
+      <p class="lede">
+        This week's headlines about Indian bonds and the RBI, in plain language. We check what each headline claims against the day's
+        closing yields, and show what the move meant for a bond like yours.
+      </p>
+      <div class="callout info small" style="max-width:38rem">
+        <p>
+          <strong>Read this first:</strong> when <em>yields</em> go up, the <em>price</em> of bonds you already own goes down, and the other
+          way round. Headlines use both words, so "bonds fall" and "yields rise" mean the same thing. The RBI's repo rate is{' '}
+          <strong>{news.policy.repo_rate.toFixed(2)}%</strong> (since {date(news.policy.repo_rate_since)}).
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <NewsFeed client:load items={news.items} bonds={india.curve.points} aiModel={news.model} lang={lang} />
+    <p class="muted small" style="margin-top:24px">
+      Updated {date(news.generated_at)}. Headlines and links come from RBI press releases, Business Recorder (Reuters) and Google News
+      (established publishers only); we never copy articles. Closing yields come from CCIL. Explanations are written by AI and checked
+      by code: any explanation with a number not found in the headline or our data, or anything resembling advice, is thrown out. This
+      page explains news; it isn't advice to buy or sell anything.
+    </p>
+  </div>
+</>)}
+</Base>
+
+<style is:global>
+  .news-layout { display: grid; gap: 18px; grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 900px) { .news-layout { grid-template-columns: 300px 1fr; } .your-bond { position: sticky; top: 76px; } }
+  .stories { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .story { display: grid; gap: 10px; }
+  .story-meta { display: flex; gap: 8px; align-items: center; color: var(--text-2); flex-wrap: wrap; }
+  .badge { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; background: var(--surface-2); color: var(--text-2); }
+  .badge-official { background: var(--info-bg); color: var(--text); border: 1px solid var(--info-line); }
+  .story-title { margin: 0; font-size: 1.05rem; line-height: 1.35; }
+  .story-title a { color: var(--text); text-decoration: none; }
+  .story-title a:hover { text-decoration: underline; }
+  .explain p { margin: 0 0 6px; }
+  .claim { background: var(--surface-2); border-radius: var(--radius-sm); padding: 8px 10px; }
+  .claim-label { font-weight: 600; color: var(--text-2); margin-right: 4px; }
+  .check { margin-top: 6px; display: block; }
+  .verdict { display: inline-block; font-weight: 700; font-size: 0.75rem; padding: 1px 7px; border-radius: 6px; margin-right: 6px; border: 1px solid; }
+  .verdict.ok { border-color: var(--good); color: var(--good); }
+  .verdict.meh { border-color: var(--axis); color: var(--text-2); }
+  .verdict.warn { border-color: var(--warn-line); background: var(--warn-bg); color: var(--text); }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; }
+  .chips li { font-size: 0.78rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--text-2); }
+  .ai-note { margin: 0; font-size: 0.75rem; color: var(--text-2); }
+  .what-if th { font-weight: 500; }
+  .pos { color: var(--good); }
+  .neg { color: var(--bad); }
+</style>

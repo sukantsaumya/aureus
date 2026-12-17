@@ -1,5 +1,6 @@
 @import '@fontsource-variable/bricolage-grotesque';
 @import '@fontsource-variable/source-sans-3';
+@import '@fontsource-variable/noto-sans-devanagari';
 
 /* ---------- tokens (chart roles from the validated reference palette) ---------- */
 :root {
@@ -24,12 +25,15 @@
   --accent: #0b6553;
   --accent-ink: #ffffff;
   --accent-soft: #d9ece6;
+  --brand: #0b6553;
+  --brand-soft: #d9ece6;
+  --logo: #9a6608;
   --brand-deep: #0a3d33;
   --gold: #7d5200;
   --gold-soft: #f8ebcb;
 
-  --font: 'Source Sans 3 Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Bricolage Grotesque Variable', var(--font);
+  --font: 'Source Sans 3 Variable', 'Noto Sans Devanagari Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Noto Sans Devanagari Variable', var(--font);
   --radius: 12px;
   --radius-sm: 8px;
   --max: 1080px;
@@ -59,6 +63,9 @@
     --accent: #55c9aa;
     --accent-ink: #05211a;
     --accent-soft: #173029;
+    --brand: #55c9aa;
+    --brand-soft: #173029;
+    --logo: #e2b04a;
     --brand-deep: #0f2e27;
     --gold: #e6b450;
     --gold-soft: #2c2412;
@@ -86,6 +93,9 @@
   --accent: #55c9aa;
   --accent-ink: #05211a;
   --accent-soft: #173029;
+  --brand: #55c9aa;
+  --brand-soft: #173029;
+  --logo: #e2b04a;
   --brand-deep: #0f2e27;
   --gold: #e6b450;
   --gold-soft: #2c2412;
@@ -122,7 +132,8 @@ td p { max-width: none; }
 .num { font-variant-numeric: tabular-nums; }
 
 /* ---------- header / footer ---------- */
-.site-header { border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 10; }
+.site-header.scrolled { box-shadow: 0 6px 18px -12px rgb(0 0 0 / 0.35); }
+.site-header { border-bottom: 1px solid transparent; transition: box-shadow 0.2s, border-color 0.2s; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 10; }
 .site-header .wrap { display: flex; align-items: center; gap: 20px; min-height: 62px; }
 @media (max-width: 760px) {
   .site-header .wrap { flex-direction: column; align-items: stretch; gap: 4px; padding: 8px 0 6px; }
@@ -130,18 +141,26 @@ td p { max-width: none; }
   .nav a { white-space: nowrap; }
 }
 .brand { font-family: var(--font-display); font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: -0.02em; display: flex; gap: 8px; align-items: center; }
-.brand-mark { width: 28px; height: 28px; border-radius: 9px; background: var(--accent); display: grid; place-items: center; color: var(--accent-ink); font-size: 14px; }
+/* Aureus logo: the coin is always gold (--logo), whatever the page's accent colour. */
+.logo { display: inline-flex; align-items: center; gap: 9px; color: var(--logo); }
+.logo-mark { flex: none; display: block; }
+.logo-word { display: block; width: auto; color: var(--text); }
+.brand:hover .logo-mark { transform: rotate(-8deg); }
+.logo-mark { transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) { .logo-mark { transition: none; } }
+.footer-brand { display: flex; align-items: center; gap: 12px; margin: 0 0 4px; color: var(--text-2); }
+.footer-brand .logo-word { color: var(--text-2); }
 .nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
 .nav a { color: var(--text-2); text-decoration: none; padding: 6px 10px; border-radius: 8px; font-size: 0.95rem; }
 .nav a:hover { color: var(--text); background: var(--surface-2); }
 .nav a[aria-current='page'] { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
 .nav a.nav-start { color: var(--accent); font-weight: 600; }
-.site-footer { border-top: 1px solid var(--line); margin-top: 64px; padding: 28px 0 40px; color: var(--text-2); font-size: 0.875rem; }
+.site-footer { margin-top: 64px; padding: 28px 0 40px; color: var(--text-2); font-size: 0.875rem; }
 .site-footer .wrap { display: grid; gap: 10px; }
 
 /* ---------- layout pieces ---------- */
 .hero { padding: clamp(32px, 7vw, 72px) 0 24px; }
-.hero-band { border-bottom: 1px solid var(--line); margin-bottom: 32px; }
+.hero-band { margin-bottom: 32px; }
 .hero-band .hero { padding-bottom: clamp(28px, 5vw, 48px); }
 .hero p.lede { font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--text-2); max-width: 42rem; }
 .section { margin-top: clamp(36px, 6vw, 56px); }
@@ -322,13 +341,61 @@ fieldset.field + .grid { margin-top: 16px; }
   mask: var(--motif) center / contain no-repeat;
   opacity: 0.16;
 }
+/* each page has its own hue, set from its hero: it tints the whole page, the hero band, its cards and the engraving's ink */
+body:has(.hero-band[data-motif='rosette']) { --hue: var(--accent); }
+body:has(.hero-band[data-motif='curve']) { --hue: var(--series-1); }
+body:has(.hero-band[data-motif='seal']) { --hue: var(--series-2); }
+body:has(.hero-band[data-motif='gold']) { --hue: var(--gold); }
+body:has(.hero-band[data-motif='wave']) { --hue: #5a68c8; }
+body:has(.hero-band[data-motif]) {
+  background:
+    radial-gradient(70% 60% at 0% 100%, color-mix(in srgb, var(--hue) 7%, transparent), transparent 70%) fixed,
+    color-mix(in srgb, var(--hue) 5%, var(--page));
+}
+/* the page's own accent replaces the brand green for links, the current nav item, buttons and controls.
+   Each is a readable shade of the page hue: dark on light pages, light on dark pages. */
+body:has(.hero-band[data-motif='curve']) { --accent: #1f5fae; }
+body:has(.hero-band[data-motif='seal']) { --accent: #a8461a; }
+body:has(.hero-band[data-motif='gold']) { --accent: #7d5200; }
+body:has(.hero-band[data-motif='wave']) { --accent: #4250a8; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme='light'])) body:has(.hero-band[data-motif='curve']) { --accent: #6aa8f0; }
+  :root:where(:not([data-theme='light'])) body:has(.hero-band[data-motif='seal']) { --accent: #f0905e; }
+  :root:where(:not([data-theme='light'])) body:has(.hero-band[data-motif='gold']) { --accent: #e6b450; }
+  :root:where(:not([data-theme='light'])) body:has(.hero-band[data-motif='wave']) { --accent: #9aa6f2; }
+}
+:root[data-theme='dark'] body:has(.hero-band[data-motif='curve']) { --accent: #6aa8f0; }
+:root[data-theme='dark'] body:has(.hero-band[data-motif='seal']) { --accent: #f0905e; }
+:root[data-theme='dark'] body:has(.hero-band[data-motif='gold']) { --accent: #e6b450; }
+:root[data-theme='dark'] body:has(.hero-band[data-motif='wave']) { --accent: #9aa6f2; }
+body:has(.hero-band[data-motif]:not([data-motif='rosette'])) { --accent-soft: color-mix(in srgb, var(--accent) 16%, var(--page)); }
+/* a "fair price" verdict keeps the brand green: on the terracotta page it must not read as a warning */
+.verdict-box.ok { --accent: var(--brand); --accent-soft: var(--brand-soft); }
+body:has(.hero-band[data-motif]) .site-header {
+  background: color-mix(in srgb, color-mix(in srgb, var(--hue) 9%, var(--page)) 88%, transparent);
+}
+body:has(.hero-band[data-motif]) main .card {
+  background: color-mix(in srgb, var(--hue) 5%, var(--surface));
+  border-color: color-mix(in srgb, var(--hue) 20%, var(--line));
+}
+body:has(.hero-band[data-motif]) main h2 { color: color-mix(in srgb, var(--hue) 18%, var(--text)); }
+body:has(.hero-band[data-motif]) main :is(th, td) { border-bottom-color: color-mix(in srgb, var(--hue) 16%, var(--line)); }
 .hero-band[data-motif='rosette'] { --motif: url('/motifs/rosette.svg'); }
-.hero-band[data-motif='seal'] { --motif: url('/motifs/seal.svg'); }
-.hero-band[data-motif='gold'] { --motif: url('/motifs/gold.svg'); --motif-ink: var(--gold); }
 .hero-band[data-motif='curve'] { --motif: url('/motifs/curve.svg'); }
+.hero-band[data-motif='seal'] { --motif: url('/motifs/seal.svg'); }
+.hero-band[data-motif='gold'] { --motif: url('/motifs/gold.svg'); }
 .hero-band[data-motif='wave'] { --motif: url('/motifs/wave.svg'); }
+.hero-band[data-motif] {
+  --motif-ink: var(--hue);
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--hue) 16%, transparent), transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--hue) 9%, var(--page)), transparent);
+}
+.hero-band[data-motif] h1 { color: color-mix(in srgb, var(--hue) 28%, var(--text)); }
+body:has(.hero-band[data-motif]) main .callout.info { background: color-mix(in srgb, var(--hue) 12%, var(--surface)); }
+.hero-band[data-motif]::before { opacity: 0.22; }
 .hero-band[data-motif='curve']::before, .hero-band[data-motif='wave']::before { width: clamp(560px, 62vw, 1100px); aspect-ratio: 2; right: -8vw; }
-.hero-band[data-motif='gold']::before { opacity: 0.2; }
+.hero-band[data-motif='gold']::before { opacity: 0.26; }
 @media (max-width: 760px) {
   .hero-band[data-motif]::before { width: 340px; right: -130px; top: 0; translate: 0 -18%; opacity: 0.11; }
   .hero-band[data-motif='curve']::before, .hero-band[data-motif='wave']::before { width: 520px; right: -200px; }
@@ -337,3 +404,87 @@ fieldset.field + .grid { margin-top: 16px; }
 /* skip link */
 .skip { position: absolute; left: -999px; top: 8px; z-index: 20; background: var(--surface); color: var(--accent); padding: 8px 14px; border-radius: var(--radius-sm); font-weight: 600; }
 .skip:focus { left: 16px; }
+
+/* ---------- question helper (Assistant.tsx) ---------- */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ask-launcher {
+  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 30;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px 0 14px;
+  font: inherit; font-weight: 650; font-size: 0.95rem; color: var(--accent-ink); background: var(--accent);
+  border: 0; border-radius: 99px; cursor: pointer; box-shadow: 0 10px 28px -10px rgb(0 0 0 / 0.45);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s;
+}
+.ask-launcher:hover { transform: translateY(-2px); box-shadow: 0 14px 32px -12px rgb(0 0 0 / 0.5); }
+.ask-launcher:focus-visible { outline-offset: 3px; border-radius: 99px; }
+.ask-panel {
+  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(max(16px, env(safe-area-inset-bottom)) + 60px); z-index: 30;
+  width: min(390px, calc(100vw - 32px)); height: min(580px, calc(100dvh - 120px));
+  display: grid; grid-template-rows: auto 1fr auto;
+  background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.35), 0 2px 8px rgb(0 0 0 / 0.06);
+  transform-origin: bottom right; animation: ask-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes ask-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } }
+.ask-head { padding: 16px 18px 12px; background: var(--brand-deep); color: #eef6f3; }
+.ask-head h2 { color: #ffffff; font-size: 1.05rem; margin: 0 0 2px; }
+.ask-head p { color: #c5dbd4; font-size: 0.8rem; line-height: 1.4; margin: 0; }
+.ask-log { overflow-y: auto; overscroll-behavior: contain; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: var(--page); }
+.ask-msg { max-width: 92%; padding: 10px 12px; border-radius: 12px; font-size: 0.93rem; line-height: 1.5; }
+.ask-msg p { margin: 0 0 0.6em; max-width: none; white-space: pre-line; }
+.ask-msg p:last-of-type { margin-bottom: 0; }
+.ask-msg.bot { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.ask-msg.you { align-self: flex-end; background: var(--accent); color: var(--accent-ink); border-bottom-right-radius: 4px; }
+.ask-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 0.85rem; font-weight: 600; }
+.ask-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.ask-chips button {
+  font: inherit; font-size: 0.82rem; text-align: left; color: var(--accent); background: var(--accent-soft);
+  border: 1px solid transparent; border-radius: 99px; padding: 6px 11px; min-height: 32px; cursor: pointer;
+}
+.ask-chips button:hover { border-color: var(--accent); }
+@media (pointer: coarse) { .ask-chips button { min-height: 40px; } }
+.ask-typing { color: var(--text-2); letter-spacing: 0.2em; }
+.ask-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); background: var(--surface); }
+.ask-form input { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: var(--text); background: var(--page); border: 1px solid var(--axis); border-radius: 10px; padding: 0 12px; min-height: 44px; }
+.ask-form input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+.ask-form button { font: inherit; font-weight: 650; color: var(--accent-ink); background: var(--accent); border: 0; border-radius: 10px; padding: 0 16px; min-height: 44px; cursor: pointer; }
+.ask-form button:disabled { opacity: 0.45; cursor: default; }
+@media (max-width: 560px) {
+  .ask-launcher span { display: none; }
+  .ask-launcher { width: 52px; height: 52px; padding: 0; justify-content: center; }
+  .ask-panel { right: 8px; left: 8px; width: auto; bottom: calc(max(8px, env(safe-area-inset-bottom)) + 64px); height: min(72dvh, 560px); }
+}
+@media (prefers-reduced-motion: reduce) { .ask-panel { animation: none; } }
+
+/* ---------- header tools: light/dark switch ---------- */
+.header-tools { display: flex; align-items: center; gap: 6px; }
+.theme-toggle {
+  display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border-radius: 10px; cursor: pointer;
+  color: var(--text-2); background: transparent; border: 1px solid var(--line); transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+.theme-toggle:hover { color: var(--text); border-color: var(--accent); background: var(--accent-soft); }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme='dark'] .theme-toggle .icon-sun { display: block; }
+:root[data-theme='dark'] .theme-toggle .icon-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme='light'])) .theme-toggle .icon-sun { display: block; }
+  :root:where(:not([data-theme='light'])) .theme-toggle .icon-moon { display: none; }
+}
+@media (max-width: 760px) {
+  .site-header .wrap { position: relative; }
+  .header-tools { position: absolute; top: 6px; right: 0; }
+  .theme-toggle { width: 34px; height: 34px; }
+}
+
+/* ---------- Hindi: Devanagari needs more room between lines, and no tight display tracking ---------- */
+html:lang(hi) { line-height: 1.7; }
+:lang(hi) :is(h1, h2, h3) { line-height: 1.3; letter-spacing: 0; }
+:lang(hi) .home-hero h1 { line-height: 1.22; letter-spacing: 0; }
+:lang(hi) :is(.task-title, .lend-big, .result-hero, .stat-value) { letter-spacing: 0; }
+
+/* language switch */
+.lang-switch {
+  display: inline-grid; place-items: center; height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line);
+  color: var(--text-2); font-weight: 600; font-size: 0.92rem; text-decoration: none; transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+.lang-switch:hover { color: var(--text); border-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+@media (max-width: 760px) { .lang-switch { height: 34px; padding: 0 10px; font-size: 0.88rem; } }

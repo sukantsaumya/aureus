@@ -25,6 +25,7 @@ interface Props {
   height?: number;
   yZero?: boolean;
   tableXLabel?: string;
+  lang?: 'en' | 'hi';
   ticksX?: number[];
 }
 
@@ -72,9 +73,12 @@ export default function Chart({
   ariaLabel,
   height = 280,
   yZero = false,
-  tableXLabel = 'Date',
+  tableXLabel,
   ticksX,
+  lang = 'en',
 }: Props) {
+  const hi = lang === 'hi';
+  const xLabel = tableXLabel ?? (hi ? 'तारीख़' : 'Date');
   const wrap = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(640);
   const [hoverX, setHoverX] = useState<number | null>(null);
@@ -179,7 +183,7 @@ export default function Chart({
   return (
     <div className="chart" ref={wrap}>
       {legend && (
-        <ul className="legend" aria-label="Legend">
+        <ul className="legend" aria-label={hi ? 'संकेत' : 'Legend'}>
           {series.map((s) => (
             <li key={s.id}>
               {s.kind === 'dots' ? (
@@ -309,7 +313,7 @@ export default function Chart({
           <table>
             <thead>
               <tr>
-                <th scope="col">{tableXLabel}</th>
+                <th scope="col">{xLabel}</th>
                 {series.map((s) => (
                   <th scope="col" key={s.id}>
                     {s.name}
@@ -332,7 +336,7 @@ export default function Chart({
       )}
 
       <button className="link-button" type="button" aria-controls={id} onClick={() => setShowTable((t) => !t)}>
-        {showTable ? 'Show as chart' : 'Show as table'}
+        {showTable ? (hi ? 'चार्ट के रूप में देखें' : 'Show as chart') : (hi ? 'तालिका के रूप में देखें' : 'Show as table')}
       </button>
     </div>
   );

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { evaluate, exitDates, maturity, projectPrice, RULE_CHANGE, type Holding, type Result } from '../lib/sgb';
+import { evaluate, exitDates, maturity, projectPrice, RULE_CHANGE, type GainTax, type Holding, type Result } from '../lib/sgb';
+import type { Lang } from '../lib/i18n';
 
 type Point = [string, number];
 
@@ -8,24 +9,155 @@ interface Props {
   goldToday: number; // IBJA 999, ₹ per gram
   daily: Point[]; // IBJA daily closes (recent)
   weekly: Point[]; // long history (ETF-scaled before IBJA starts)
+  lang?: Lang;
 }
 
 const inr = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
 const rs = (x: number) => `${x < 0 ? '−' : ''}₹${inr.format(Math.abs(Math.round(x)))}`;
 const pctf = (x: number, d = 1) => `${x < 0 ? '−' : ''}${Math.abs(x * 100).toFixed(d)}%`;
-const dfmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-const d = (iso: string) => dfmt.format(new Date(`${iso}T00:00:00Z`));
+const dfmt = {
+  en: new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }),
+  hi: new Intl.DateTimeFormat('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
+};
 
 // New tax regime slabs (FY 2026-27): what each income range pays on its top rupee.
-const SLABS: [number, string][] = [
-  [0, 'Up to ₹4 lakh a year'],
-  [5, '₹4–8 lakh'],
-  [10, '₹8–12 lakh'],
-  [15, '₹12–16 lakh'],
-  [20, '₹16–20 lakh'],
-  [25, '₹20–24 lakh'],
-  [30, 'Over ₹24 lakh'],
-];
+const SLAB_RATES = [0, 5, 10, 15, 20, 25, 30];
+
+type S = string;
+// lib/sgb.ts raises these in English; the Hindi page shows them in Hindi.
+const HI_ERRORS: Record<string, string> = {
+  'Grams and issue price must be positive.': 'ग्राम और इश्यू कीमत शून्य से ज़्यादा होने चाहिए।',
+  'Add the date and price you bought at.': 'ख़रीदने की तारीख़ और कीमत डालें।',
+  'The purchase date must be between the issue date and maturity.': 'ख़रीदने की तारीख़ इश्यू और मैच्योरिटी के बीच होनी चाहिए।',
+  'Redemption has to be on an RBI exit date (from year 5) or at maturity.': 'रिडेम्पशन आरबीआई की निकासी तारीख़ (5वें साल से) या मैच्योरिटी पर ही हो सकता है।',
+  'Redemption has to come after the purchase.': 'रिडेम्पशन ख़रीद के बाद ही हो सकता है।',
+};
+const T = {
+  en: {
+    slabs: ['Up to ₹4 lakh a year', '₹4–8 lakh', '₹8–12 lakh', '₹12–16 lakh', '₹16–20 lakh', '₹20–24 lakh', 'Over ₹24 lakh'],
+    slabTax: (x: number) => `(${x}% tax)`,
+    errNoExit: 'Pick a valid issue date to see the exit dates.',
+    formLabel: 'Your gold bond',
+    how: 'How did you get it?',
+    fromRbi: 'From the RBI at issue',
+    fromRbiHint: 'Bank, post office or broker, when the series opened',
+    onExchange: 'On the stock exchange',
+    onExchangeHint: 'Bought later from another investor on NSE/BSE',
+    issueDate: 'Issue date',
+    issueDateHint: 'On your SGB statement or broker app',
+    issuePrice: 'Issue price (₹ per gram)',
+    issuePriceHint: 'Interest is 2.5% a year of this',
+    grams: 'How many grams?',
+    income: 'Your yearly income',
+    incomeHint: 'Decides the tax on the interest (new tax regime)',
+    buyDate: 'Date you bought',
+    buyPrice: 'Price you paid (₹ per gram)',
+    when: 'When do you want to cash out?',
+    maturityTag: ' (maturity)',
+    pastTag: ' (past)',
+    whenHint: 'The RBI buys bonds back only on these dates: every six months from year 5, or at the end of year 8.',
+    moreOptions: (future: boolean) => `More options: gold price ${future ? 'forecast' : 'used'}`,
+    growth: (g: number) => `Gold growth until then: ${g > 0 ? '+' : ''}${g}% a year`,
+    growthHint: (p: S, dt: S) => `From today's ${p}/g (IBJA, ${dt}). Nobody knows this: try a few values. Gold has averaged about 15% a year over 10 years, and fell this year.`,
+    redPrice: 'Redemption price (₹ per gram)',
+    src: {
+      ibja: 'Average of IBJA closing prices over the 3 business days before, which is how the RBI sets it. ',
+      approx: 'Estimated from our gold history; type the RBI’s published price for an exact answer. ',
+      projected: 'Projected from today’s price at the growth rate above. ',
+      yours: 'Using the price you typed. ',
+    } as Record<string, string>,
+    blank: 'Leave blank to use ours.',
+    result: 'Result',
+    getBack: "You'd get back, after all tax",
+    sentence: (inv: S, dt: S, gain: boolean, amt: React.ReactNode, x: S) => <>You put in {inv}. Cashing out on <strong>{dt}</strong>, you'd {gain ? 'gain' : 'lose'}{' '}{amt}, like earning{' '}<strong>{x} a year</strong>.</>,
+    headsUp: <><strong>Heads up:</strong> experts disagree whether cashing out early is taxed. We've assumed it is (12.5%), so the real answer can only be better. A tax adviser can confirm.</>,
+    taxOnGain: 'Tax on the gain: ',
+    rule: (r: GainTax) => r.rule,
+    howGot: 'How we got this number',
+    invested: 'You invested',
+    interest: 'Interest received (2.5% a year)',
+    interestTax: (slab: number) => `Tax on interest (${slab}% + cess)`,
+    redemption: (g: number, p: S) => `Redemption: ${g} g × ${p}`,
+    gainTax: (g: S) => `Tax on gain of ${g}`,
+    total: 'Total you get back',
+    tds: 'Interest is paid every six months and has no TDS, so you must declare it in your tax return yourself.',
+    oldRule: ' This exit was before 1 April 2026, so the old tax-free rule applies.',
+    copied: 'Link copied',
+    copy: 'Copy a link to this calculation',
+    bestTime: 'When is the best time to cash out?',
+    same: 'Same bond, same assumptions, after all tax.',
+    subscribers: 'For subscribers, only holding to maturity keeps the gain tax-free under the 2026 rules.',
+    cols: ['Cash out on', 'Gold / gram', 'Tax on gain', 'You get back', 'Like a yearly return of'],
+    maturityDot: ' · maturity',
+    taxFree: 'Tax-free',
+    footnote: (g: number) => `* projected at ${g}% a year from today. ~ estimated from our history.`,
+  },
+  hi: {
+    slabs: ['₹4 लाख सालाना तक', '₹4–8 लाख', '₹8–12 लाख', '₹12–16 लाख', '₹16–20 लाख', '₹20–24 लाख', '₹24 लाख से ज़्यादा'],
+    slabTax: (x: number) => `(${x}% टैक्स)`,
+    errNoExit: 'निकलने की तारीख़ें देखने के लिए सही इश्यू तारीख़ चुनें।',
+    formLabel: 'आपका गोल्ड बॉन्ड',
+    how: 'आपने इसे कैसे लिया?',
+    fromRbi: 'इश्यू के समय आरबीआई से',
+    fromRbiHint: 'सीरीज़ खुलने पर बैंक, डाकघर या ब्रोकर से',
+    onExchange: 'स्टॉक एक्सचेंज पर',
+    onExchangeHint: 'बाद में NSE/BSE पर किसी दूसरे निवेशक से ख़रीदा',
+    issueDate: 'इश्यू की तारीख़',
+    issueDateHint: 'आपके एसजीबी स्टेटमेंट या ब्रोकर ऐप में',
+    issuePrice: 'इश्यू कीमत (₹ प्रति ग्राम)',
+    issuePriceHint: 'इसी का 2.5% सालाना ब्याज मिलता है',
+    grams: 'कितने ग्राम?',
+    income: 'आपकी सालाना आय',
+    incomeHint: 'इसी से ब्याज पर टैक्स तय होता है (नई टैक्स व्यवस्था)',
+    buyDate: 'ख़रीदने की तारीख़',
+    buyPrice: 'आपने कितना दिया (₹ प्रति ग्राम)',
+    when: 'आप कब निकलना चाहते हैं?',
+    maturityTag: ' (मैच्योरिटी)',
+    pastTag: ' (बीत चुकी)',
+    whenHint: 'आरबीआई सिर्फ़ इन्हीं तारीख़ों पर बॉन्ड वापस लेता है: 5वें साल से हर छह महीने, या 8वें साल के अंत में।',
+    moreOptions: (future: boolean) => `और विकल्प: सोने का ${future ? 'अनुमानित' : 'इस्तेमाल किया गया'} भाव`,
+    growth: (g: number) => `तब तक सोने की बढ़त: ${g > 0 ? '+' : ''}${g}% सालाना`,
+    growthHint: (p: S, dt: S) => `आज के ${p}/ग्राम से (IBJA, ${dt})। यह कोई नहीं जानता: कुछ अलग-अलग मान आज़माएँ। पिछले 10 साल में सोना औसतन लगभग 15% सालाना बढ़ा है, और इस साल गिरा है।`,
+    redPrice: 'रिडेम्पशन कीमत (₹ प्रति ग्राम)',
+    src: {
+      ibja: 'पिछले 3 कामकाजी दिनों की IBJA क्लोज़िंग कीमतों का औसत, आरबीआई इसी तरह तय करता है। ',
+      approx: 'हमारे सोने के इतिहास से अनुमान; सटीक जवाब के लिए आरबीआई की घोषित कीमत डालें। ',
+      projected: 'ऊपर दी गई बढ़त की दर से आज की कीमत से अनुमान। ',
+      yours: 'आपकी डाली गई कीमत इस्तेमाल हो रही है। ',
+    } as Record<string, string>,
+    blank: 'हमारी कीमत इस्तेमाल करने के लिए ख़ाली छोड़ें।',
+    result: 'नतीजा',
+    getBack: 'सारे टैक्स के बाद आपको वापस मिलेगा',
+    sentence: (inv: S, dt: S, gain: boolean, amt: React.ReactNode, x: S) => <>आपने {inv} लगाए। <strong>{dt}</strong> को निकलने पर आपको{' '}{amt} का {gain ? 'फ़ायदा' : 'नुक़सान'} होगा, यानी{' '}<strong>सालाना {x}</strong> कमाई जैसा।</>,
+    headsUp: <><strong>ध्यान दें:</strong> जानकारों में मतभेद है कि जल्दी निकलने पर टैक्स लगता है या नहीं। हमने माना है कि लगता है (12.5%), इसलिए असली नतीजा इससे बेहतर ही होगा। कोई टैक्स सलाहकार पुष्टि कर सकता है।</>,
+    taxOnGain: 'मुनाफ़े पर टैक्स: ',
+    rule: (r: GainTax) => {
+      const term = r.longTerm ? 'लॉन्ग-टर्म, 12.5%' : 'शॉर्ट-टर्म, आपकी स्लैब दर से';
+      if (r.kind === 'old-rule') return 'टैक्स-फ़्री: 1 अप्रैल 2026 से पहले आरबीआई के साथ रिडीम किया, पुराने नियम के तहत।';
+      if (r.kind === 'held-to-maturity') return 'टैक्स-फ़्री: आपने इश्यू के समय लिया और मैच्योरिटी तक रखा।';
+      if (r.kind === 'early-redemption') return `टैक्स लगेगा (${term}): जल्दी रिडेम्पशन, बजट 2026 की NISM की व्याख्या के अनुसार।`;
+      return `टैक्स लगेगा (${term}): एक्सचेंज पर ख़रीदे गए बॉन्ड की छूट ख़त्म हो गई, मैच्योरिटी पर भी।`;
+    },
+    howGot: 'यह संख्या कैसे निकली',
+    invested: 'आपने लगाया',
+    interest: 'मिला ब्याज (2.5% सालाना)',
+    interestTax: (slab: number) => `ब्याज पर टैक्स (${slab}% + सेस)`,
+    redemption: (g: number, p: S) => `रिडेम्पशन: ${g} ग्राम × ${p}`,
+    gainTax: (g: S) => `${g} के मुनाफ़े पर टैक्स`,
+    total: 'कुल वापसी',
+    tds: 'ब्याज हर छह महीने मिलता है और इस पर TDS नहीं कटता, इसलिए इसे अपने टैक्स रिटर्न में ख़ुद दिखाना होगा।',
+    oldRule: ' यह निकासी 1 अप्रैल 2026 से पहले हुई, इसलिए पुराना टैक्स-फ़्री नियम लागू है।',
+    copied: 'लिंक कॉपी हो गया',
+    copy: 'इस हिसाब का लिंक कॉपी करें',
+    bestTime: 'निकलने का सबसे अच्छा समय कब है?',
+    same: 'वही बॉन्ड, वही अनुमान, सारे टैक्स के बाद।',
+    subscribers: 'इश्यू के समय लेने वालों के लिए, 2026 के नियमों में सिर्फ़ मैच्योरिटी तक रखने पर ही मुनाफ़ा टैक्स-फ़्री रहता है।',
+    cols: ['निकलने की तारीख़', 'सोना / ग्राम', 'मुनाफ़े पर टैक्स', 'आपको मिलेगा', 'सालाना रिटर्न जैसा'],
+    maturityDot: ' · मैच्योरिटी',
+    taxFree: 'टैक्स-फ़्री',
+    footnote: (g: number) => `* आज से ${g}% सालाना की दर पर अनुमान। ~ हमारे इतिहास से अनुमान।`,
+  },
+};
 
 /**
  * RBI's redemption price is the simple average of IBJA's 999 closing price over the
@@ -82,7 +214,9 @@ function fromUrl(): Partial<State> {
   return out as Partial<State>;
 }
 
-export default function SgbCalculator({ today, goldToday, daily, weekly }: Props) {
+export default function SgbCalculator({ today, goldToday, daily, weekly, lang = 'en' }: Props) {
+  const t = T[lang];
+  const d = (iso: string) => dfmt[lang].format(new Date(`${iso}T00:00:00Z`));
   const [s, setS] = useState<State>(DEFAULTS);
   const [copied, setCopied] = useState(false);
   const set = <K extends keyof State>(k: K, v: State[K]) => setS((old) => ({ ...old, [k]: v }));
@@ -124,10 +258,11 @@ export default function SgbCalculator({ today, goldToday, daily, weekly }: Props
   let result: Result | null = null;
   let error = '';
   try {
-    if (!exit) throw new Error('Pick a valid issue date to see the exit dates.');
+    if (!exit) throw new Error(t.errNoExit);
     result = evaluate(holding, exit, priceFor(exit).price, s.slab / 100);
   } catch (e) {
-    error = (e as Error).message;
+    const msg = (e as Error).message;
+    error = lang === 'hi' ? (HI_ERRORS[msg] ?? msg) : msg;
   }
 
   const table = useMemo(
@@ -153,51 +288,51 @@ export default function SgbCalculator({ today, goldToday, daily, weekly }: Props
   return (
     <>
     <div className="grid calc-grid">
-      <form className="card sgb-form" onSubmit={(e) => e.preventDefault()} aria-label="Your gold bond">
+      <form className="card sgb-form" onSubmit={(e) => e.preventDefault()} aria-label={t.formLabel}>
         <fieldset className="field">
-          <legend>How did you get it?</legend>
+          <legend>{t.how}</legend>
           <div className="choice">
             <label>
               <input type="radio" name="mode" checked={s.mode === 'issue'} onChange={() => set('mode', 'issue')} />
-              <span>From the RBI at issue<small>Bank, post office or broker, when the series opened</small></span>
+              <span>{t.fromRbi}<small>{t.fromRbiHint}</small></span>
             </label>
             <label>
               <input type="radio" name="mode" checked={s.mode === 'exchange'} onChange={() => set('mode', 'exchange')} />
-              <span>On the stock exchange<small>Bought later from another investor on NSE/BSE</small></span>
+              <span>{t.onExchange}<small>{t.onExchangeHint}</small></span>
             </label>
           </div>
         </fieldset>
 
         <div className="grid grid-2" style={{ gap: 12 }}>
           <div className="field">
-            <label htmlFor="sg-id">Issue date</label>
+            <label htmlFor="sg-id">{t.issueDate}</label>
             <input id="sg-id" type="date" value={s.issueDate} onChange={(e) => set('issueDate', e.target.value)} />
-            <span className="hint">On your SGB statement or broker app</span>
+            <span className="hint">{t.issueDateHint}</span>
           </div>
           <div className="field">
-            <label htmlFor="sg-ip">Issue price (₹ per gram)</label>
+            <label htmlFor="sg-ip">{t.issuePrice}</label>
             <input id="sg-ip" type="number" min={1} value={s.issuePrice} onChange={(e) => set('issuePrice', Number(e.target.value))} />
-            <span className="hint">Interest is 2.5% a year of this</span>
+            <span className="hint">{t.issuePriceHint}</span>
           </div>
           <div className="field">
-            <label htmlFor="sg-g">How many grams?</label>
+            <label htmlFor="sg-g">{t.grams}</label>
             <input id="sg-g" type="number" min={1} step={1} value={s.grams} onChange={(e) => set('grams', Number(e.target.value))} />
           </div>
           <div className="field">
-            <label htmlFor="sg-slab">Your yearly income</label>
+            <label htmlFor="sg-slab">{t.income}</label>
             <select id="sg-slab" value={s.slab} onChange={(e) => set('slab', Number(e.target.value))}>
-              {SLABS.map(([x, t]) => <option key={x} value={x}>{t} ({x}% tax)</option>)}
+              {SLAB_RATES.map((x, k) => <option key={x} value={x}>{t.slabs[k]} {t.slabTax(x)}</option>)}
             </select>
-            <span className="hint">Decides the tax on the interest (new tax regime)</span>
+            <span className="hint">{t.incomeHint}</span>
           </div>
           {s.mode === 'exchange' && (
             <>
               <div className="field">
-                <label htmlFor="sg-bd">Date you bought</label>
+                <label htmlFor="sg-bd">{t.buyDate}</label>
                 <input id="sg-bd" type="date" value={s.buyDate} onChange={(e) => set('buyDate', e.target.value)} />
               </div>
               <div className="field">
-                <label htmlFor="sg-bp">Price you paid (₹ per gram)</label>
+                <label htmlFor="sg-bp">{t.buyPrice}</label>
                 <input id="sg-bp" type="number" min={1} value={s.buyPrice} onChange={(e) => set('buyPrice', Number(e.target.value))} />
               </div>
             </>
@@ -205,30 +340,29 @@ export default function SgbCalculator({ today, goldToday, daily, weekly }: Props
         </div>
 
         <div className="field" style={{ marginTop: 14 }}>
-          <label htmlFor="sg-exit">When do you want to cash out?</label>
+          <label htmlFor="sg-exit">{t.when}</label>
           <select id="sg-exit" value={exit} onChange={(e) => { set('exit', e.target.value); set('priceOverride', ''); }} disabled={!exits.length}>
             {exits.map((x) => (
-              <option key={x} value={x}>{d(x)}{x === maturity(holding) ? ' (maturity)' : ''}{x < today ? ' (past)' : ''}</option>
+              <option key={x} value={x}>{d(x)}{x === maturity(holding) ? t.maturityTag : ''}{x < today ? t.pastTag : ''}</option>
             ))}
           </select>
-          <span className="hint">The RBI buys bonds back only on these dates: every six months from year 5, or at the end of year 8.</span>
+          <span className="hint">{t.whenHint}</span>
         </div>
 
         <details className="more">
-          <summary>More options: gold price {exit && exit > today ? 'forecast' : 'used'}</summary>
+          <summary>{t.moreOptions(Boolean(exit && exit > today))}</summary>
         {exit && exit > today ? (
           <div className="field" style={{ marginTop: 8 }}>
-            <label htmlFor="sg-gr">Gold growth until then: {s.growth > 0 ? '+' : ''}{s.growth}% a year</label>
+            <label htmlFor="sg-gr">{t.growth(s.growth)}</label>
             <input id="sg-gr" type="range" min={-10} max={15} step={1} value={s.growth} onChange={(e) => set('growth', Number(e.target.value))} />
             <span className="hint">
-              From today's {rs(goldToday)}/g (IBJA, {d(today)}). Nobody knows this: try a few values. Gold has averaged about 15% a year over 10 years, and fell
-              this year.
+              {t.growthHint(rs(goldToday), d(today))}
             </span>
           </div>
         ) : null}
 
         <div className="field" style={{ marginTop: 14 }}>
-          <label htmlFor="sg-price">Redemption price (₹ per gram)</label>
+          <label htmlFor="sg-price">{t.redPrice}</label>
           <input
             id="sg-price"
             type="number"
@@ -238,63 +372,61 @@ export default function SgbCalculator({ today, goldToday, daily, weekly }: Props
             onChange={(e) => set('priceOverride', e.target.value)}
           />
           <span className="hint">
-            {exitPrice?.source === 'ibja' && 'Average of IBJA closing prices over the 3 business days before, which is how the RBI sets it. '}
-            {exitPrice?.source === 'approx' && 'Estimated from our gold history; type the RBI’s published price for an exact answer. '}
-            {exitPrice?.source === 'projected' && 'Projected from today’s price at the growth rate above. '}
-            {exitPrice?.source === 'yours' && 'Using the price you typed. '}
-            Leave blank to use ours.
+            {exitPrice ? t.src[exitPrice.source] : ''}
+            {t.blank}
           </span>
         </div>
         </details>
       </form>
 
-      <section className="card calc-result" aria-live="polite" aria-label="Result">
+      <section className="card calc-result" aria-live="polite" aria-label={t.result}>
         {error || !result ? (
           <p className="error">{error}</p>
         ) : (
           <>
-            <p className="muted small" style={{ margin: 0 }}>You'd get back, after all tax</p>
+            <p className="muted small" style={{ margin: 0 }}>{t.getBack}</p>
             <div className="result-hero num">{rs(result.netReceived)}</div>
             <p className="result-sentence" style={{ marginTop: 8 }}>
-              You put in {rs(result.invested)}. Cashing out on <strong>{d(exit)}</strong>, you'd {result.netProfit >= 0 ? 'gain' : 'lose'}{' '}
-              <strong className={result.netProfit >= 0 ? 'pos' : 'neg'}>{rs(Math.abs(result.netProfit))}</strong>, like earning{' '}
-              <strong>{isFinite(result.xirr) ? pctf(result.xirr) : '–'} a year</strong>.
+              {t.sentence(
+                rs(result.invested),
+                d(exit),
+                result.netProfit >= 0,
+                <strong className={result.netProfit >= 0 ? 'pos' : 'neg'}>{rs(Math.abs(result.netProfit))}</strong>,
+                isFinite(result.xirr) ? pctf(result.xirr) : '–',
+              )}
             </p>
 
             <div className={`callout ${result.tax.contested ? 'warn' : result.tax.exempt ? 'info' : 'info'} small`} style={{ margin: '12px 0' }}>
               <p>
                 {result.tax.contested ? (
-                  <>
-                    <strong>Heads up:</strong> experts disagree whether cashing out early is taxed. We've assumed it is (12.5%), so
-                    the real answer can only be better. A tax adviser can confirm.
-                  </>
+                  t.headsUp
                 ) : (
                   <>
-                    <strong>Tax on the gain: </strong>
-                    {result.tax.rule}
+                    <strong>{t.taxOnGain}</strong>
+                    {t.rule(result.tax)}
                   </>
                 )}
               </p>
             </div>
 
             <details className="more">
-              <summary>How we got this number</summary>
+              <summary>{t.howGot}</summary>
             <table className="breakdown">
               <tbody>
-                <tr><th scope="row">You invested</th><td>{rs(result.invested)}</td></tr>
-                <tr><th scope="row">Interest received (2.5% a year)</th><td>{rs(result.interestGross)}</td></tr>
-                <tr className="minus"><th scope="row">Tax on interest ({s.slab}% + cess)</th><td>{rs(-result.interestTax)}</td></tr>
-                <tr><th scope="row">Redemption: {s.grams} g × {rs(result.redemptionPrice)}</th><td>{rs(result.redemptionValue)}</td></tr>
-                <tr className="minus"><th scope="row">Tax on gain of {rs(result.capitalGain)}</th><td>{rs(-result.gainTax)}</td></tr>
-                <tr className="total"><th scope="row">Total you get back</th><td>{rs(result.netReceived)}</td></tr>
+                <tr><th scope="row">{t.invested}</th><td>{rs(result.invested)}</td></tr>
+                <tr><th scope="row">{t.interest}</th><td>{rs(result.interestGross)}</td></tr>
+                <tr className="minus"><th scope="row">{t.interestTax(s.slab)}</th><td>{rs(-result.interestTax)}</td></tr>
+                <tr><th scope="row">{t.redemption(s.grams, rs(result.redemptionPrice))}</th><td>{rs(result.redemptionValue)}</td></tr>
+                <tr className="minus"><th scope="row">{t.gainTax(rs(result.capitalGain))}</th><td>{rs(-result.gainTax)}</td></tr>
+                <tr className="total"><th scope="row">{t.total}</th><td>{rs(result.netReceived)}</td></tr>
               </tbody>
             </table>
             <p className="muted small" style={{ marginTop: 10 }}>
-              Interest is paid every six months and has no TDS, so you must declare it in your tax return yourself.
-              {exit < RULE_CHANGE && ' This exit was before 1 April 2026, so the old tax-free rule applies.'}
+              {t.tds}
+              {exit < RULE_CHANGE && t.oldRule}
             </p>
             </details>
-            <button type="button" className="link-button" onClick={share}>{copied ? 'Link copied' : 'Copy a link to this calculation'}</button>
+            <button type="button" className="link-button" onClick={share}>{copied ? t.copied : t.copy}</button>
           </>
         )}
       </section>
@@ -302,14 +434,14 @@ export default function SgbCalculator({ today, goldToday, daily, weekly }: Props
 
       {table.length > 1 && (
         <section className="card section" aria-labelledby="sgb-all-h">
-          <h2 id="sgb-all-h" style={{ fontSize: "1.3rem" }}>When is the best time to cash out?</h2>
+          <h2 id="sgb-all-h" style={{ fontSize: "1.3rem" }}>{t.bestTime}</h2>
           <p className="muted small">
-            Same bond, same assumptions, after all tax. {s.mode === 'issue' && 'For subscribers, only holding to maturity keeps the gain tax-free under the 2026 rules.'}
+            {t.same} {s.mode === 'issue' && t.subscribers}
           </p>
           <div className="table-wrap">
             <table>
               <thead>
-                <tr><th>Cash out on</th><th>Gold / gram</th><th>Tax on gain</th><th>You get back</th><th>Like a yearly return of</th></tr>
+                <tr>{t.cols.map((c) => <th key={c}>{c}</th>)}</tr>
               </thead>
               <tbody>
                 {table.map(({ x, r, src }) => (
@@ -318,10 +450,10 @@ export default function SgbCalculator({ today, goldToday, daily, weekly }: Props
                       <button type="button" className="link-button" style={{ margin: 0 }} onClick={() => { set('exit', x); set('priceOverride', ''); }}>
                         {d(x)}
                       </button>
-                      {x === maturity(holding) && <span className="muted"> · maturity</span>}
+                      {x === maturity(holding) && <span className="muted">{t.maturityDot}</span>}
                     </th>
                     <td>{rs(r.redemptionPrice)}{src === 'projected' ? '*' : src === 'approx' ? '~' : ''}</td>
-                    <td>{r.gainTax ? rs(r.gainTax) : r.tax.exempt ? 'Tax-free' : '₹0'}</td>
+                    <td>{r.gainTax ? rs(r.gainTax) : r.tax.exempt ? t.taxFree : '₹0'}</td>
                     <td>{rs(r.netReceived)}</td>
                     <td>{isFinite(r.xirr) ? pctf(r.xirr) : '–'}</td>
                   </tr>
@@ -330,7 +462,7 @@ export default function SgbCalculator({ today, goldToday, daily, weekly }: Props
             </table>
           </div>
           <p className="muted small" style={{ marginTop: 8, marginBottom: 0 }}>
-            * projected at {s.growth}% a year from today. ~ estimated from our history.
+            {t.footnote(s.growth)}
           </p>
         </section>
       )}

@@ -1,0 +1,409 @@
+---
+import Base from '../layouts/Base.astro';
+import { CurveChart, GoldChart, RatesChart, FxChart } from '../components/MarketCharts';
+import { india, centre, states, byBucket } from '../lib/data';
+import { pct, bp, rupees, fracPct, date, month, tenor } from '../lib/format';
+import { href, type Lang } from '../lib/i18n';
+
+// Today's rates, in English (/india) or Hindi (/hi/india).
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+const to = (p: string) => href(lang, p);
+
+const c = india.curve;
+const tiles = [
+  { p: byBucket('91D')!, label: hi ? '3 महीने का टी-बिल' : '3-month T-bill' },
+  { p: byBucket('364D')!, label: hi ? '1 साल का टी-बिल' : '1-year T-bill' },
+  { p: byBucket('9Y')!, label: hi ? '10 साल का बॉन्ड' : '10-year bond' },
+  { p: byBucket('28Y')!, label: hi ? '30 साल का बॉन्ड' : '30-year bond' },
+];
+const slope = (byBucket('9Y')!.ytm - byBucket('91D')!.ytm) * 100;
+const g = india.gold;
+const r = india.rates;
+const fromHigh = g.latest.per_gram / g.high_52w - 1;
+const returns = ['1', '3', '5', '10', '15'].filter((y) => g.cagr[y] !== null);
+const tip = hi
+  ? {
+      yield: 'आज ख़रीदकर मैच्योरिटी तक रखने पर सालाना रिटर्न, ब्याज और फेस वैल्यू तक के फ़ायदे या नुक़सान को मिलाकर।',
+      tbill: 'सरकार को छोटा कर्ज़ (91, 182 या 364 दिन)। आप फेस वैल्यू से कम देते हैं और पूरी रक़म वापस पाते हैं।',
+      sdl: 'स्टेट डेवलपमेंट लोन: किसी राज्य सरकार का बॉन्ड। राज्य की गारंटी, भुगतान आरबीआई संभालता है।',
+      bp: 'बेसिस पॉइंट एक प्रतिशत का सौवाँ हिस्सा है: 100 bp = 1%।',
+    }
+  : {
+      yield: 'The yearly return if you buy today and hold to maturity, counting interest and any gain or loss to face value.',
+      tbill: 'A short loan to the government (91, 182 or 364 days). You pay less than face value and get the full amount back.',
+      sdl: 'A State Development Loan: a bond issued by a state government. Backed by the state, with the RBI managing payments.',
+      bp: 'A basis point is one-hundredth of a percent: 100 bp = 1%.',
+    };
+---
+
+<Base
+  title={hi ? 'आज की दरें' : "Today's rates"}
+  description={hi
+    ? 'भारतीय सरकारी बॉन्ड की यील्ड, रुपये में सोने का भाव, और भारत बनाम अमेरिका की ब्याज दरें, रोज़ अपडेट।'
+    : 'Indian government bond yields, gold prices in rupees, and India vs US interest rates, updated daily.'}
+>
+{hi ? (<>
+  <div class="hero-band" data-motif="curve">
+  <section class="hero wrap">
+      <h1>आज की दरें</h1>
+      <p class="lede">जब भारत सरकार आपसे उधार लेती है तो कितना ब्याज देती है, सोना किस ओर जा रहा है, और भारत की तुलना अमेरिका से कैसी है।</p>
+        <div class="callout info" style="max-width:38rem">
+          <p>
+            <strong>संक्षेप में:</strong> सरकार को 1 साल के लिए उधार देने पर आज {pct(byBucket('364D')!.ytm)} सालाना मिलता है; 10 साल के लिए{' '}
+            {pct(byBucket('9Y')!.ytm)}। सोना {rupees(g.latest.per_gram)} प्रति ग्राम है। इसमें नए हैं? <a href={to('/start')}>बुनियादी बातों से शुरू करें</a>।
+          </p>
+        </div>
+      {india.stale.length > 0 && (
+        <div class="callout warn small">पिछले अपडेट में कुछ स्रोतों से जवाब नहीं आया, इसलिए कुछ आँकड़े पहले के दिन के हैं। हर आँकड़े के साथ उसकी तारीख़ दी गई है।</div>
+      )}
+    </section>
+  </div>
+
+  <!-- ===================================================== bonds -->
+  <section class="wrap section" id="bonds" aria-labelledby="bonds-h">
+    <div class="section-head">
+      <h2 id="bonds-h">सरकारी बॉन्ड</h2>
+      <p class="muted small">CCIL, {date(c.date, lang)}</p>
+    </div>
+    <div class="grid grid-4">
+      {tiles.map(({ p, label }) => (
+        <div class="card stat">
+          <span class="stat-label">{label}</span>
+          <span class="stat-value">{pct(p.ytm)}</span>
+          {p.change_bp !== null ? (
+            <span class={`stat-note ${p.change_bp > 0 ? 'delta-up' : p.change_bp < 0 ? 'delta-down' : 'delta-flat'}`}>
+              {date(c.previous_date!, lang)} से {bp(p.change_bp)}
+            </span>
+          ) : (
+            <span class="stat-note">{p.security}</span>
+          )}
+        </div>
+      ))}
+    </div>
+
+    <div class="grid grid-2" style="margin-top:14px">
+      <div class="card">
+        <h3><span class="term" tabindex="0" data-tip={tip.yield}>यील्ड</span> कर्व</h3>
+        <p class="muted small">हर बिंदु एक सरकारी बॉन्ड है; लंबे कर्ज़ पर आमतौर पर ज़्यादा ब्याज मिलता है।</p>
+        <CurveChart client:visible points={c.points} fit={c.fit.curve} lang={lang} />
+      </div>
+      <div class="card">
+        <h3>इसका मतलब क्या है</h3>
+        <ul>
+          <li>
+            सरकार को 10 साल के लिए उधार देने पर 3 महीने की तुलना में सालाना <strong>{bp(slope).replace('+', '')}</strong> ज़्यादा मिलता है
+            ({pct(byBucket('9Y')!.ytm)} बनाम {pct(byBucket('91D')!.ytm)})। यह एक सामान्य, ऊपर की ओर जाता कर्व है।
+          </li>
+          {c.sdl_spread_bp !== null && (
+            <li>
+              <span class="term" tabindex="0" data-tip={tip.sdl}>राज्य सरकार के बॉन्ड</span> उतनी ही अवधि के केंद्र सरकार के बॉन्ड से लगभग{' '}
+              <strong>{(c.sdl_spread_bp / 100).toFixed(2)}%</strong> ज़्यादा देते हैं, थोड़े ज़्यादा जोखिम और बेचने में थोड़ी कम आसानी के बदले।
+            </li>
+          )}
+          <li>
+            {pct(byBucket('364D')!.ytm)} वाले 1 साल के टी-बिल की तुलना बड़े बैंकों की 1–2 साल की लगभग 6.5–6.75% वाली एफडी से होती है
+            (दिसंबर 2026)। दोनों पर आपकी स्लैब दर से टैक्स लगता है।
+          </li>
+        </ul>
+        <div class="callout info small">
+          <p>
+            <strong>ख़ुद ख़रीदना:</strong> आरबीआई रिटेल डायरेक्ट पर आप नीलामी में ₹10,000 से टी-बिल और सरकारी बॉन्ड बिना फ़ीस ख़रीद सकते
+            हैं। मैच्योरिटी से पहले बेचना धीमा हो सकता है: आरबीआई ख़ुद मानता है कि लिक्विडिटी सुधारनी है। मैच्योरिटी तक रखने की योजना बनाएँ।
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <details class="card" style="margin-top:14px">
+      <summary><strong>आज के डेटा के सभी बॉन्ड</strong> <span class="muted small">({centre().length + states().length})</span></summary>
+      <div class="table-wrap" style="margin-top:10px">
+        <table>
+          <thead><tr><th>बॉन्ड</th><th>जारीकर्ता</th><th>मैच्योरिटी में</th><th>यील्ड</th><th>केंद्र के कर्व से अंतर</th></tr></thead>
+          <tbody>
+            {c.points.map((p) => (
+              <tr>
+                <th scope="row">{p.security}</th>
+                <td>{p.issuer === 'Centre' ? 'केंद्र' : 'राज्य'}</td>
+                <td>{tenor(p.years, lang)}</td>
+                <td>{pct(p.ytm)}</td>
+                <td>{p.spread_bp === null ? '–' : bp(p.spread_bp)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small" style="margin:10px 0 0">
+        चिकना कर्व Nelson-Siegel फ़िट है (आम त्रुटि {c.fit.ns.rmse_bp} <span class="term" tabindex="0" data-tip={tip.bp}>bp</span>)।
+        बॉन्ड की मैच्योरिटी साल के बीच में रखी गई है क्योंकि CCIL सिर्फ़ साल बताता है। आधिकारिक बेंचमार्क (FBIL) अलग तरीका इस्तेमाल करता है,
+        इसलिए इसे एक स्वतंत्र अनुमान मानें। {c.days_of_history > 1 ? `अब तक ${c.days_of_history} दिनों का इतिहास जमा हुआ है।` : 'दूसरे दिन का डेटा आने पर रोज़ के बदलाव दिखेंगे।'}
+      </p>
+    </details>
+  </section>
+
+  <!-- ===================================================== gold -->
+  <section class="wrap section" id="gold" aria-labelledby="gold-h">
+    <div class="section-head">
+      <h2 id="gold-h">रुपये में सोना</h2>
+      <p class="muted small">IBJA 999, {date(g.latest.date, lang)}</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="card stat">
+        <span class="stat-label">प्रति ग्राम भाव</span>
+        <span class="stat-value">{rupees(g.latest.per_gram)}</span>
+        <span class="stat-note">{rupees(g.latest.per_gram * 10)} प्रति 10 ग्राम</span>
+      </div>
+      <div class="card stat">
+        <span class="stat-label">पिछला एक साल</span>
+        <span class="stat-value">{fracPct(g.cagr['1'] ?? 0, 1, true)}</span>
+        <span class="stat-note">{date(g.latest.date, lang)}</span>
+      </div>
+      <div class="card stat">
+        <span class="stat-label">52 हफ़्ते की रेंज</span>
+        <span class="stat-value">{rupees(g.low_52w)} – {rupees(g.high_52w)}</span>
+        <span class="stat-note">ऊँचाई से {fracPct(Math.abs(fromHigh), 0)} नीचे</span>
+      </div>
+      <div class="card stat">
+        <span class="stat-label">10 साल का औसत</span>
+        <span class="stat-value">{fracPct(g.cagr['10'] ?? 0)} सालाना</span>
+        <span class="stat-note">चक्रवृद्धि</span>
+      </div>
+    </div>
+    <div class="grid grid-2" style="margin-top:14px">
+      <div class="card">
+        <h3>भाव का इतिहास</h3>
+        <GoldChart client:visible daily={g.daily_last_year} weekly={g.weekly} lang={lang} />
+      </div>
+      <div class="card">
+        <h3>औसत सालाना रिटर्न</h3>
+        <table>
+          <thead><tr><th>कितने समय रखा</th><th>सोना, सालाना</th></tr></thead>
+          <tbody>
+            {returns.map((y) => (
+              <tr><th scope="row">{y} साल</th><td>{fracPct(g.cagr[y]!, 1, true)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="muted small" style="margin-top:12px">
+          सोने में ख़ूब उतार-चढ़ाव होता है: मज़बूत दशक, सपाट दशक, और इस साल जैसी तेज़ गिरावट। पिछले रिटर्न भविष्य के बारे में कुछ नहीं बताते।
+          {date(g.first_ibja_date, lang)} से पहले के भाव एक गोल्ड ईटीएफ (Gold BeES) से लिए गए हैं जिन्हें IBJA के हिसाब से ढाला गया है, जिससे
+          लंबी अवधि का रिटर्न थोड़ा कम दिखता है (उसकी लगभग 0.8% सालाना फ़ीस जितना)।
+        </p>
+        <a href={to('/india/gold-bond')}>सॉवरेन गोल्ड बॉन्ड हैं? जानें वे कितने के हैं →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== India vs US -->
+  <section class="wrap section" id="india-us" aria-labelledby="ius-h">
+    <div class="section-head">
+      <h2 id="ius-h">भारत बनाम अमेरिका</h2>
+      <p class="muted small">FRED, मासिक</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>10 साल के सरकारी बॉन्ड की यील्ड</h3>
+        <p class="muted small">
+          भारत {(r.spread_bp_latest / 100).toFixed(2)} प्रतिशत अंक ज़्यादा देता है ({month(r.spread_bp_month, lang)}), जबकि {r.spread_since} से
+          औसत {(r.spread_bp_average / 100).toFixed(1)} रहा है।
+        </p>
+        <RatesChart client:visible india={r.india_10y_monthly} us={r.us_10y_monthly} lang={lang} />
+      </div>
+      <div class="card">
+        <h3>प्रति डॉलर रुपये</h3>
+        <p class="muted small">
+          {date(r.usdinr_latest.date, lang)} को ₹{r.usdinr_latest.value.toFixed(2)}। पिछले 5 साल में रुपया डॉलर के मुक़ाबले हर साल{' '}
+          {fracPct(Math.abs(r.rupee_change_5y))} कमज़ोर हुआ है।
+        </p>
+        <FxChart client:visible fx={r.usdinr_monthly} lang={lang} />
+        <p class="muted small">
+          भारत की ऊँची दरें कुछ हद तक ज़्यादा महँगाई और कमज़ोर होते रुपये की भरपाई करती हैं: डॉलर में निवेश करने वाले के लिए यह ज़्यादा यील्ड
+          मुफ़्त का पैसा नहीं है।
+        </p>
+      </div>
+    </div>
+  </section>
+</>) : (<>
+  <div class="hero-band" data-motif="curve">
+  <section class="hero wrap">
+      <h1>Today's rates</h1>
+      <p class="lede">What the Indian government pays when it borrows from you, how gold is moving, and how India compares with the US.</p>
+        <div class="callout info" style="max-width:38rem">
+          <p>
+            <strong>In short:</strong> lending to the government for 1 year earns {pct(byBucket('364D')!.ytm)} a year today; for 10 years,
+            {' '}{pct(byBucket('9Y')!.ytm)}. Gold is {rupees(g.latest.per_gram)} a gram. New to this? <a href={to('/start')}>Start with the basics</a>.
+          </p>
+        </div>
+      {india.stale.length > 0 && (
+        <div class="callout warn small">Some sources didn't respond at the last update, so a few numbers are from an earlier day. Dates are shown on each.</div>
+      )}
+    </section>
+  </div>
+
+  <!-- ===================================================== bonds -->
+  <section class="wrap section" id="bonds" aria-labelledby="bonds-h">
+    <div class="section-head">
+      <h2 id="bonds-h">Government bonds</h2>
+      <p class="muted small">CCIL, {date(c.date)}</p>
+    </div>
+    <div class="grid grid-4">
+      {tiles.map(({ p, label }) => (
+        <div class="card stat">
+          <span class="stat-label">{label}</span>
+          <span class="stat-value">{pct(p.ytm)}</span>
+          {p.change_bp !== null ? (
+            <span class={`stat-note ${p.change_bp > 0 ? 'delta-up' : p.change_bp < 0 ? 'delta-down' : 'delta-flat'}`}>
+              {bp(p.change_bp)} since {date(c.previous_date!)}
+            </span>
+          ) : (
+            <span class="stat-note">{p.security}</span>
+          )}
+        </div>
+      ))}
+    </div>
+
+    <div class="grid grid-2" style="margin-top:14px">
+      <div class="card">
+        <h3>The <span class="term" tabindex="0" data-tip={tip.yield}>yield</span> curve</h3>
+        <p class="muted small">Each dot is a government bond; longer loans usually pay more.</p>
+        <CurveChart client:visible points={c.points} fit={c.fit.curve} lang={lang} />
+      </div>
+      <div class="card">
+        <h3>What this means</h3>
+        <ul>
+          <li>
+            Lending to the government for 10 years pays <strong>{bp(slope).replace('+', '')}</strong> more a year than for 3 months
+            ({pct(byBucket('9Y')!.ytm)} vs {pct(byBucket('91D')!.ytm)}). A normal, upward-sloping curve.
+          </li>
+          {c.sdl_spread_bp !== null && (
+            <li>
+              <span class="term" tabindex="0" data-tip={tip.sdl}>State government bonds</span> pay about{' '}
+              <strong>{(c.sdl_spread_bp / 100).toFixed(2)}%</strong> more than central government bonds of the same length, for
+              slightly more risk and less ease of selling.
+            </li>
+          )}
+          <li>
+            A 1-year T-bill at {pct(byBucket('364D')!.ytm)} compares with big-bank FDs of about 6.5–6.75% for 1–2 years
+            (December 2026). Both are taxed at your slab rate.
+          </li>
+        </ul>
+        <div class="callout info small">
+          <p>
+            <strong>Buying these yourself:</strong> RBI Retail Direct lets you buy T-bills and government bonds at auction from
+            ₹10,000, with no fees. Selling before maturity can be slow: the RBI itself says liquidity needs improving. Plan to hold to
+            maturity.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <details class="card" style="margin-top:14px">
+      <summary><strong>All bonds in today's data</strong> <span class="muted small">({centre().length + states().length})</span></summary>
+      <div class="table-wrap" style="margin-top:10px">
+        <table>
+          <thead><tr><th>Bond</th><th>Issuer</th><th>Matures in</th><th>Yield</th><th>vs central curve</th></tr></thead>
+          <tbody>
+            {c.points.map((p) => (
+              <tr>
+                <th scope="row">{p.security}</th>
+                <td>{p.issuer === 'Centre' ? 'Central' : 'State'}</td>
+                <td>{tenor(p.years)}</td>
+                <td>{pct(p.ytm)}</td>
+                <td>{p.spread_bp === null ? '–' : bp(p.spread_bp)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small" style="margin:10px 0 0">
+        The smooth curve is a Nelson-Siegel fit (typical error {c.fit.ns.rmse_bp} <span class="term" tabindex="0" data-tip={tip.bp}>bp</span>).
+        Bond maturities are placed mid-year because CCIL lists only the year. The official benchmark (FBIL) uses a different method,
+        so treat this as an independent estimate. {c.days_of_history > 1 ? `${c.days_of_history} days of history collected so far.` : 'Daily changes appear once a second day is collected.'}
+      </p>
+    </details>
+  </section>
+
+  <!-- ===================================================== gold -->
+  <section class="wrap section" id="gold" aria-labelledby="gold-h">
+    <div class="section-head">
+      <h2 id="gold-h">Gold in rupees</h2>
+      <p class="muted small">IBJA 999, {date(g.latest.date)}</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="card stat">
+        <span class="stat-label">Price per gram</span>
+        <span class="stat-value">{rupees(g.latest.per_gram)}</span>
+        <span class="stat-note">{rupees(g.latest.per_gram * 10)} per 10 g</span>
+      </div>
+      <div class="card stat">
+        <span class="stat-label">Past year</span>
+        <span class="stat-value">{fracPct(g.cagr['1'] ?? 0, 1, true)}</span>
+        <span class="stat-note">{date(g.latest.date)}</span>
+      </div>
+      <div class="card stat">
+        <span class="stat-label">52-week range</span>
+        <span class="stat-value">{rupees(g.low_52w)} – {rupees(g.high_52w)}</span>
+        <span class="stat-note">{fracPct(Math.abs(fromHigh), 0)} below the high</span>
+      </div>
+      <div class="card stat">
+        <span class="stat-label">10-year average</span>
+        <span class="stat-value">{fracPct(g.cagr['10'] ?? 0)} a year</span>
+        <span class="stat-note">compounded</span>
+      </div>
+    </div>
+    <div class="grid grid-2" style="margin-top:14px">
+      <div class="card">
+        <h3>Price history</h3>
+        <GoldChart client:visible daily={g.daily_last_year} weekly={g.weekly} lang={lang} />
+      </div>
+      <div class="card">
+        <h3>Average yearly return</h3>
+        <table>
+          <thead><tr><th>Held for</th><th>Gold, per year</th></tr></thead>
+          <tbody>
+            {returns.map((y) => (
+              <tr><th scope="row">{y} year{y === '1' ? '' : 's'}</th><td>{fracPct(g.cagr[y]!, 1, true)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="muted small" style="margin-top:12px">
+          Gold swings a lot: strong decades, flat ones, and sharp falls like this year's. Past returns don't predict future ones.
+          Before {date(g.first_ibja_date)}, prices come from a gold ETF (Gold BeES) scaled to IBJA, which understates long-run
+          returns slightly (by about its 0.8% yearly fee).
+        </p>
+        <a href={to('/india/gold-bond')}>Own Sovereign Gold Bonds? Work out what they're worth →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== India vs US -->
+  <section class="wrap section" id="india-us" aria-labelledby="ius-h">
+    <div class="section-head">
+      <h2 id="ius-h">India vs US</h2>
+      <p class="muted small">FRED, monthly</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>10-year government bond yields</h3>
+        <p class="muted small">
+          India pays {(r.spread_bp_latest / 100).toFixed(2)} percentage points more ({month(r.spread_bp_month)}), against an average of{' '}
+          {(r.spread_bp_average / 100).toFixed(1)} since {r.spread_since}.
+        </p>
+        <RatesChart client:visible india={r.india_10y_monthly} us={r.us_10y_monthly} lang={lang} />
+      </div>
+      <div class="card">
+        <h3>Rupees per dollar</h3>
+        <p class="muted small">
+          ₹{r.usdinr_latest.value.toFixed(2)} on {date(r.usdinr_latest.date)}. Over 5 years the rupee has lost{' '}
+          {fracPct(Math.abs(r.rupee_change_5y))} a year against the dollar.
+        </p>
+        <FxChart client:visible fx={r.usdinr_monthly} lang={lang} />
+        <p class="muted small">
+          India's higher rates partly make up for higher inflation and a weakening rupee: for a dollar investor, the extra yield is
+          not free money.
+        </p>
+      </div>
+    </div>
+  </section>
+</>)}
+</Base>

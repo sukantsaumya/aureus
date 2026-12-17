@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import SgbCalculator from '../components/SgbCalculator';
+import { india } from '../lib/data';
+import { rupees, date } from '../lib/format';
+import type { Lang } from '../lib/i18n';
+
+// The gold bond calculator, in English (/india/gold-bond) or Hindi (/hi/india/gold-bond).
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+const g = india.gold;
+---
+
+<Base
+  title={hi ? 'गोल्ड बॉन्ड कैलकुलेटर' : 'Gold bond calculator'}
+  description={hi
+    ? 'बजट 2026 के नियमों के तहत टैक्स के बाद आपके सॉवरेन गोल्ड बॉन्ड की कीमत: ब्याज, रिडेम्पशन वैल्यू, कैपिटल गेन टैक्स और सालाना रिटर्न, आरबीआई की हर निकासी तारीख़ के लिए।'
+    : 'What your Sovereign Gold Bond is worth after tax under the Budget 2026 rules: interest, redemption value, capital gains tax and yearly return, for every RBI exit date.'}
+>
+{hi ? (<>
+  <div class="hero-band" data-motif="gold">
+  <section class="hero wrap">
+      <h1>मेरा गोल्ड बॉन्ड कितने का है?</h1>
+      <p class="lede">
+        आपके पास सॉवरेन गोल्ड बॉन्ड है? अपने स्टेटमेंट से कुछ जानकारी भरें और देखें कि टैक्स के बाद कितना वापस मिलेगा, और निकलने का सबसे
+        अच्छा समय कब है। आज सोना: <strong>{rupees(g.latest.per_gram)}</strong> प्रति ग्राम (IBJA, {date(g.latest.date, lang)})।
+      </p>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <SgbCalculator client:load today={g.latest.date} goldToday={g.latest.per_gram} daily={g.ibja_daily} weekly={g.weekly} lang={lang} />
+  </div>
+
+  <section class="wrap section" aria-labelledby="rules-h">
+    <h2 id="rules-h">टैक्स के नियम, एक तालिका में</h2>
+    <p class="muted">1 अप्रैल 2026 से (बजट 2026)। ब्याज पर हमेशा आपकी स्लैब दर से टैक्स लगता है।</p>
+    <div class="card table-wrap">
+      <table class="rules">
+        <thead><tr><th>बॉन्ड कैसे मिला</th><th>कैसे निकले</th><th>मुनाफ़े पर टैक्स</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">इश्यू के समय आरबीआई से</th><td>मैच्योरिटी (8 साल) तक रखा</td><td><strong>टैक्स-फ़्री</strong></td></tr>
+          <tr><th scope="row">इश्यू के समय आरबीआई से</th><td>आरबीआई के साथ जल्दी निकले (5वें से 8वें साल)</td><td>12.5% + सेस, <em>विवादित</em><sup>1</sup></td></tr>
+          <tr><th scope="row">एक्सचेंज पर</th><td>मैच्योरिटी तक रखा, या आरबीआई के साथ निकले</td><td>12 महीने से ज़्यादा रखा तो 12.5% + सेस, वरना आपकी स्लैब दर</td></tr>
+          <tr><th scope="row">कोई भी</th><td>एक्सचेंज पर बेचा</td><td>12 महीने से ज़्यादा रखा तो 12.5% + सेस, वरना आपकी स्लैब दर</td></tr>
+          <tr><th scope="row">कोई भी</th><td>1 अप्रैल 2026 से पहले निकल गए</td><td>टैक्स-फ़्री (पुराना नियम)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted small" style="margin-top:10px">
+      1. बजट 2026 की <a href="https://www.nism.ac.in/blog/how-budget-2026-changes-sovereign-gold-bond-sgb-taxation">NISM की व्याख्या</a> के अनुसार सिर्फ़
+      मैच्योरिटी पर रिडेम्पशन ही टैक्स-फ़्री है; कुछ लोग आरबीआई के साथ जल्दी रिडेम्पशन को भी अब तक छूट वाला मानते हैं। कैलकुलेटर सख़्त व्याख्या
+      दिखाता है और उस पर ध्यान दिलाता है। फ़रवरी 2024 के बाद कोई नई एसजीबी सीरीज़ जारी नहीं हुई। यह सीखने का साधन है, टैक्स सलाह नहीं।
+    </p>
+  </section>
+</>) : (<>
+  <div class="hero-band" data-motif="gold">
+  <section class="hero wrap">
+      <h1>What's my gold bond worth?</h1>
+      <p class="lede">
+        Own a Sovereign Gold Bond? Fill in a few details from your statement and see how much you'd get back after tax, and when
+        it's best to cash out. Gold today: <strong>{rupees(g.latest.per_gram)}</strong> a gram (IBJA, {date(g.latest.date)}).
+      </p>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <SgbCalculator client:load today={g.latest.date} goldToday={g.latest.per_gram} daily={g.ibja_daily} weekly={g.weekly} lang={lang} />
+  </div>
+
+  <section class="wrap section" aria-labelledby="rules-h">
+    <h2 id="rules-h">The tax rules, in one table</h2>
+    <p class="muted">From 1 April 2026 (Budget 2026). Interest is always taxed at your slab rate.</p>
+    <div class="card table-wrap">
+      <table class="rules">
+        <thead><tr><th>How you got the bond</th><th>How you exit</th><th>Tax on the gain</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">From the RBI at issue</th><td>Hold to maturity (8 years)</td><td><strong>Tax-free</strong></td></tr>
+          <tr><th scope="row">From the RBI at issue</th><td>Early exit with the RBI (year 5 to 8)</td><td>12.5% + cess, <em>disputed</em><sup>1</sup></td></tr>
+          <tr><th scope="row">On the exchange</th><td>Hold to maturity, or exit with the RBI</td><td>12.5% + cess if held over 12 months, else your slab</td></tr>
+          <tr><th scope="row">Anyone</th><td>Sell on the exchange</td><td>12.5% + cess if held over 12 months, else your slab</td></tr>
+          <tr><th scope="row">Anyone</th><td>Exited before 1 April 2026</td><td>Tax-free (old rule)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted small" style="margin-top:10px">
+      1. <a href="https://www.nism.ac.in/blog/how-budget-2026-changes-sovereign-gold-bond-sgb-taxation">NISM's reading</a> of Budget 2026 is that only redemption at
+      maturity is exempt; others read early RBI redemptions as still exempt. The calculator shows the stricter reading and flags it. No new SGB series have been
+      issued since February 2024. This is a learning tool, not tax advice.
+    </p>
+  </section>
+</>)}
+</Base>
+
+<style is:global>
+  .sgb-form legend { margin-bottom: 8px; }
+  tr.current th, tr.current td { background: var(--info-bg); }
+  .rules td, .rules th { text-align: left; }
+</style>

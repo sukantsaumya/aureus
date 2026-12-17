@@ -72,14 +72,17 @@ export interface GainTax {
   rule: string;
   contested: boolean;
   exempt: boolean;
+  /** Which rule applied, so the page can word it in any language. */
+  kind: 'old-rule' | 'held-to-maturity' | 'early-redemption' | 'exchange';
+  longTerm: boolean;
 }
 
 export function gainTaxRule(h: Holding, redemption: ISODate, slab: number): GainTax {
   if (redemption < RULE_CHANGE)
-    return { rate: 0, rule: 'Tax-free: redeemed with RBI before 1 April 2026, under the old rule.', contested: false, exempt: true };
+    return { rate: 0, rule: 'Tax-free: redeemed with RBI before 1 April 2026, under the old rule.', contested: false, exempt: true, kind: 'old-rule', longTerm: true };
   const atMaturity = redemption >= maturity(h);
   if (h.boughtAtIssue && atMaturity)
-    return { rate: 0, rule: 'Tax-free: you subscribed at issue and held to maturity.', contested: false, exempt: true };
+    return { rate: 0, rule: 'Tax-free: you subscribed at issue and held to maturity.', contested: false, exempt: true, kind: 'held-to-maturity', longTerm: true };
   const longTerm = daysBetween(costDate(h), redemption) > 365;
   const rate = (longTerm ? LTCG_RATE : slab) * (1 + CESS);
   const term = longTerm ? 'long-term, 12.5%' : 'short-term, at your slab rate';
@@ -89,12 +92,16 @@ export function gainTaxRule(h: Holding, redemption: ISODate, slab: number): Gain
       rule: `Taxable (${term}): early redemption, per NISM's reading of Budget 2026.`,
       contested: true,
       exempt: false,
+      kind: 'early-redemption',
+      longTerm,
     };
   return {
     rate,
     rule: `Taxable (${term}): bonds bought on the exchange lost the exemption, even at maturity.`,
     contested: false,
     exempt: false,
+    kind: 'exchange',
+    longTerm,
   };
 }
 

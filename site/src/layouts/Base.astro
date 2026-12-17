@@ -1,7 +1,12 @@
 ---
 import '../styles/global.css';
-import { india } from '../lib/data';
-import { date } from '../lib/format';
+import { india, byBucket } from '../lib/data';
+import { date, pct, rupees } from '../lib/format';
+import { href, langOf, enPath, otherLang } from '../lib/i18n';
+import Assistant from '../components/Assistant';
+import Logo from '../components/Logo.astro';
+import type { Facts } from '../lib/faq';
+import newsRaw from '../../public/data/news.json';
 
 interface Props {
   title: string;
@@ -9,34 +14,85 @@ interface Props {
 }
 const { title, description } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const nav = [
-  { href: '/start', label: 'Start here', cls: 'nav-start' },
-  { href: '/india', label: "Today's rates" },
-  { href: '/india/check-quote', label: 'Check a price' },
-  { href: '/india/gold-bond', label: 'Gold bonds' },
-  { href: '/india/news', label: 'News' },
-];
+const lang = langOf(path);
+const hi = lang === 'hi';
+const t = hi
+  ? {
+      home: 'होम',
+      skip: 'सीधे सामग्री पर जाएँ',
+      nav: ['शुरुआत करें', 'आज की दरें', 'कीमत जाँचें', 'गोल्ड बॉन्ड', 'ख़बरें'],
+      navLabel: 'मुख्य',
+      switchTo: 'English',
+      switchLabel: 'Read this page in English',
+      dark: 'डार्क मोड चालू करें',
+      light: 'लाइट मोड चालू करें',
+    }
+  : {
+      home: 'Home',
+      skip: 'Skip to content',
+      nav: ['Start here', "Today's rates", 'Check a price', 'Gold bonds', 'News'],
+      navLabel: 'Main',
+      switchTo: 'हिन्दी',
+      switchLabel: 'यह पेज हिन्दी में पढ़ें',
+      dark: 'Switch to dark mode',
+      light: 'Switch to light mode',
+    };
+const nav = ['/start', '/india', '/india/check-quote', '/india/gold-bond', '/india/news'].map((p, i) => ({
+  href: href(lang, p),
+  label: t.nav[i],
+  cls: i === 0 ? 'nav-start' : undefined,
+}));
+const other = otherLang(lang);
+const otherHref = href(other, enPath(path));
 const updated = india.generated_at.slice(0, 10);
+const policy = (newsRaw as { policy: { repo_rate: number; repo_rate_since: string } }).policy;
+// Today's numbers for the question helper, from the same data every page uses.
+const facts: Facts = {
+  asOf: date(india.curve.date, lang),
+  bill3m: pct(byBucket('91D')!.ytm),
+  bill1y: pct(byBucket('364D')!.ytm),
+  bond10y: pct(byBucket('9Y')!.ytm),
+  goldPerGram: rupees(india.gold.latest.per_gram),
+  goldDate: date(india.gold.latest.date, lang),
+  repo: pct(policy.repo_rate),
+  repoSince: date(policy.repo_rate_since, lang),
+};
+const site = 'Aureus';
+const tagline = hi ? 'बॉन्ड और सोना, आसान भाषा में' : 'Bonds & gold, explained';
+const isHome = enPath(path) === '/';
 ---
 
 <!doctype html>
-<html lang="en-IN">
+<html lang={hi ? 'hi-IN' : 'en-IN'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title === 'Home' ? 'Bonds & gold, explained' : `${title} · Bonds & gold, explained`}</title>
+    <title>{isHome && title === t.home ? `${site} · ${tagline}` : `${title} · ${site}`}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0f6b5c" />
+    <meta name="theme-color" content="#a06c0a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang="en-IN" href={href('en', enPath(path))} />
+    <link rel="alternate" hreflang="hi-IN" href={href('hi', enPath(path))} />
+    <script is:inline>
+      // Apply a saved light/dark choice before first paint, so the page never flashes the other theme.
+      try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
+    </script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{t.skip}</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">₹</span>Bonds &amp; gold, explained</a>
-        <nav class="nav" aria-label="Main">
+        <a class="brand" href={href(lang, '/')} aria-label={hi ? `${site}, होम` : `${site}, home`}><Logo id="logo-head" /></a>
+        <nav class="nav" aria-label={t.navLabel}>
           {nav.map((n) => <a href={n.href} class={n.cls} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
         </nav>
+        <div class="header-tools">
+          <a class="lang-switch" href={otherHref} lang={other} hreflang={other === 'hi' ? 'hi-IN' : 'en-IN'} aria-label={t.switchLabel} title={t.switchLabel}>{t.switchTo}</a>
+          <button class="theme-toggle" type="button" data-label-dark={t.dark} data-label-light={t.light} aria-label={t.dark} title={t.dark}>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></svg>
+          </button>
+        </div>
       </div>
     </header>
     <main id="main">
@@ -44,16 +100,59 @@ const updated = india.generated_at.slice(0, 10);
     </main>
     <footer class="site-footer">
       <div class="wrap">
-        <p>
-          Data updated {date(updated)} from public sources:{' '}
-          {Object.values(india.sources).map((s, i) => <>{i ? ', ' : ' '}<a href={s.url}>{s.name}</a></>)}.
-          Rates change daily; check with your bank or broker before investing.
-        </p>
-        <p>
-          A learning tool, not investment or tax advice. Tax rules are as of Budget 2026 (in force from 1 April 2026).{' '}
-          <a href="https://github.com/sukantsaumya/FixedIncomeAnalysis">Source code and methods</a>.
-        </p>
+        <p class="footer-brand"><Logo id="logo-foot" size={22} /><span>{tagline}</span></p>
+        {hi ? (
+          <>
+            <p>
+              डेटा {date(updated, lang)} को सार्वजनिक स्रोतों से अपडेट किया गया:{' '}
+              {Object.values(india.sources).map((s, i) => <>{i ? ', ' : ' '}<a href={s.url} lang="en">{s.name}</a></>)}।
+              दरें रोज़ बदलती हैं; निवेश करने से पहले अपने बैंक या ब्रोकर से पुष्टि कर लें।
+            </p>
+            <p>
+              यह सीखने का एक साधन है, निवेश या टैक्स की सलाह नहीं। टैक्स नियम बजट 2026 के अनुसार हैं (1 अप्रैल 2026 से लागू)।{' '}
+              <a href="https://github.com/sukantsaumya/FixedIncomeAnalysis">सोर्स कोड और तरीके</a>।
+            </p>
+          </>
+        ) : (
+          <>
+            <p>
+              Data updated {date(updated)} from public sources:{' '}
+              {Object.values(india.sources).map((s, i) => <>{i ? ', ' : ' '}<a href={s.url}>{s.name}</a></>)}.
+              Rates change daily; check with your bank or broker before investing.
+            </p>
+            <p>
+              A learning tool, not investment or tax advice. Tax rules are as of Budget 2026 (in force from 1 April 2026).{' '}
+              <a href="https://github.com/sukantsaumya/FixedIncomeAnalysis">Source code and methods</a>.
+            </p>
+          </>
+        )}
       </div>
     </footer>
+    <Assistant client:idle facts={facts} lang={lang} />
+    <script>
+      // Light/dark switch: flips whichever theme is showing now (saved choice, else the system's) and remembers it.
+      const root = document.documentElement;
+      const dark = matchMedia('(prefers-color-scheme: dark)');
+      // The header shows a soft shadow only once content scrolls under it.
+      const header = document.querySelector('.site-header')!;
+      const onScroll = () => header.classList.toggle('scrolled', scrollY > 4);
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      const btn = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
+      const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : dark.matches);
+      const label = () => {
+        const text = (isDark() ? btn.dataset.labelLight : btn.dataset.labelDark) ?? '';
+        btn.setAttribute('aria-label', text);
+        btn.title = text;
+      };
+      btn.addEventListener('click', () => {
+        const next = isDark() ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch {}
+        label();
+      });
+      dark.addEventListener('change', label);
+      label();
+    </script>
   </body>
 </html>

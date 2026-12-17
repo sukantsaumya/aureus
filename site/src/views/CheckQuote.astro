@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+import QuoteChecker from '../components/QuoteChecker';
+import { india } from '../lib/data';
+import { date } from '../lib/format';
+import type { Lang } from '../lib/i18n';
+
+// Check a price, in English (/india/check-quote) or Hindi (/hi/india/check-quote).
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+---
+
+<Base
+  title={hi ? 'बॉन्ड की कीमत जाँचें' : 'Check a bond quote'}
+  description={hi
+    ? 'क्या बॉन्ड ऐप की बताई कीमत सही है? इसकी तुलना आज की आधिकारिक सरकारी बॉन्ड यील्ड से करें और रुपये में मार्कअप देखें।'
+    : "Is the price a bond app quotes you fair? Compare it with today's official government bond yields and see any markup in rupees."}
+>
+{hi ? (<>
+  <div class="hero-band" data-motif="seal">
+  <section class="hero wrap">
+      <h1>क्या यह बॉन्ड की कीमत सही है?</h1>
+      <p class="lede">
+        बॉन्ड ऐप अक्सर "ज़ीरो फ़ीस" कहते हैं, पर अपना हिस्सा कीमत में जोड़ देते हैं। ऐप में जो दिख रहा है वह डालें, हम उसकी तुलना
+        {date(india.curve.date, lang)} को मिलते-जुलते बॉन्ड के असली सौदों से करेंगे, और बताएँगे कि कहीं आप ज़्यादा तो नहीं दे रहे।
+      </p>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <QuoteChecker client:load points={india.curve.points} curveDate={india.curve.date} lang={lang} />
+  </div>
+
+  <section class="wrap section" aria-labelledby="how-h">
+    <div class="grid grid-2">
+      <div class="card">
+        <h2 id="how-h" style="font-size:1.15rem">मार्कअप कीमत में कैसे छिपता है</h2>
+        <p class="muted">
+          कोई प्लेटफ़ॉर्म बाज़ार से बॉन्ड ख़रीदकर आपको थोड़ा महँगा बेच सकता है। आपको कोई फ़ीस नहीं दिखती, पर आप ज़्यादा पैसे देते हैं और
+          इसलिए कम यील्ड कमाते हैं। बॉन्ड की कीमत और यील्ड उल्टी दिशा में चलती हैं, इसलिए थोड़ी ज़्यादा कीमत का मतलब थोड़ी कम यील्ड है।
+        </p>
+        <p class="muted" style="margin:0">
+          दो ऑफ़र की तुलना का सही तरीका है <em>एक ही</em> बॉन्ड की, <em>एक ही</em> सेटलमेंट तारीख़ पर, यील्ड टू मैच्योरिटी देखना। यह पेज
+          यही निकालता है, बाज़ार के तरीके से: सरकारी बॉन्ड में हर छह महीने ब्याज, 30/360 दिन गिनती, और क्लीन प्राइस के साथ उपार्जित ब्याज।
+        </p>
+      </div>
+      <div class="card">
+        <h2 style="font-size:1.15rem">यह क्या बता सकता है और क्या नहीं</h2>
+        <ul class="muted" style="margin:0;padding-left:1.1rem">
+          <li>हमारा पैमाना पिछले दिन की क्लोज़िंग है। दिन में कीमतें बदलती हैं, इसलिए बहुत छोटे अंतर (प्रतिशत के कुछ सौवें हिस्से) का कोई मतलब नहीं।</li>
+          <li>CCIL कुछ ही सरकारी बॉन्ड की सूची देता है, इसलिए उनके बीच हम एक सीधी रेखा खींचते हैं; हम बताते हैं कि किन बॉन्ड का इस्तेमाल हुआ।</li>
+          <li>राज्य बॉन्ड हर राज्य के अलग होते हैं; हम आज की राज्य यील्ड की रेंज इस्तेमाल करते हैं।</li>
+          <li>कंपनी बॉन्ड में हम सरकारी बॉन्ड से ज़्यादा यील्ड दिखाते हैं, पर उसे परख नहीं सकते: यह ज़्यादातर क्रेडिट जोखिम की क़ीमत है।</li>
+          <li>
+            सरकारी बॉन्ड और टी-बिल आरबीआई नीलामी में{' '}
+            <a href="https://rbiretaildirect.org.in/">आरबीआई रिटेल डायरेक्ट</a> से बिना फ़ीस भी ख़रीदे जा सकते हैं। वहाँ मैच्योरिटी से पहले बेचना धीमा हो सकता है।
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</>) : (<>
+  <div class="hero-band" data-motif="seal">
+  <section class="hero wrap">
+      <h1>Is this bond price fair?</h1>
+      <p class="lede">
+        Bond apps often say "zero fees" but add their cut to the price. Type in what the app shows, and we'll compare it with what
+        similar bonds really traded at on {date(india.curve.date)}, and tell you if you're overpaying.
+      </p>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <QuoteChecker client:load points={india.curve.points} curveDate={india.curve.date} lang={lang} />
+  </div>
+
+  <section class="wrap section" aria-labelledby="how-h">
+    <div class="grid grid-2">
+      <div class="card">
+        <h2 id="how-h" style="font-size:1.15rem">How a markup hides in the price</h2>
+        <p class="muted">
+          A platform can buy a bond from the market and sell it to you a little higher. You see no fee, but you pay more and so earn a
+          lower yield. Because bond prices and yields move opposite ways, a slightly higher price is the same as a lower yield.
+        </p>
+        <p class="muted" style="margin:0">
+          The fair way to compare two offers is the yield to maturity of the <em>same</em> bond on the <em>same</em> settlement date.
+          That's what this page calculates, using the market's convention: interest every six months for government bonds, 30/360 day
+          count, clean price plus accrued interest.
+        </p>
+      </div>
+      <div class="card">
+        <h2 style="font-size:1.15rem">What this can and can't tell you</h2>
+        <ul class="muted" style="margin:0;padding-left:1.1rem">
+          <li>Our benchmark is the previous day's close. Prices move during the day, so tiny differences (a few hundredths of a percent) mean nothing.</li>
+          <li>CCIL lists only a handful of government bonds, so between them we draw a straight line; we say which bonds we used.</li>
+          <li>State bonds differ by state; we use the range of today's state yields.</li>
+          <li>For company bonds we show the extra yield over government bonds but can't judge it: it's mostly pay for credit risk.</li>
+          <li>
+            Government bonds and T-bills can also be bought at RBI auctions through{' '}
+            <a href="https://rbiretaildirect.org.in/">RBI Retail Direct</a>, with no fees. Selling before maturity there can be slow.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</>)}
+</Base>
+
+<style is:global>
+  .verdict-box { border-radius: 4px; padding: 14px 16px; background: var(--accent-soft); }
+  .verdict-box p { margin: 6px 0 0; }
+  .verdict-box.meh, .verdict-box.bad { background: var(--warn-bg); }
+  .verdict-label { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; }
+  .verdict-box.ok .verdict-label { color: var(--accent); }
+  .verdict-box.bad .verdict-label { color: var(--bad); }
+</style>
