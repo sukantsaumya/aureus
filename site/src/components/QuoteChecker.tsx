@@ -270,6 +270,11 @@ export default function QuoteChecker({ points, curveDate, lang = 'en' }: Props) 
               </label>
             ))}
           </div>
+          <span className="hint">
+            <a href={lang === 'hi' ? '/hi/india/bond-types' : '/india/bond-types'}>
+              {lang === 'hi' ? 'पता नहीं यह किस तरह का बॉन्ड है? सभी प्रकार देखें और तुलना करें →' : 'Not sure what kind of bond this is? See every type and compare →'}
+            </a>
+          </span>
         </fieldset>
 
         <div className="grid grid-2" style={{ gap: 12, marginTop: 14 }}>

@@ -16,6 +16,10 @@ describe('tokens', () => {
 describe('match', () => {
   const cases: [string, string][] = [
     ['What is a bond?', 'what-is-bond'],
+    ['what types of bonds are there', 'bond-types'],
+    ['compare different bonds', 'bond-types'],
+    ['what are 54EC bonds', 'bond-types'],
+    ['rbi floating rate bonds', 'bond-types'],
     ['how do bonds work', 'what-is-bond'],
     ['what are t-bills', 'tbill'],
     ['what is a treasury bill', 'tbill'],
@@ -75,6 +79,8 @@ describe('bank', () => {
 describe('Hindi questions', () => {
   const cases: [string, string][] = [
     ['बॉन्ड क्या होता है?', 'what-is-bond'],
+    ['बॉन्ड कितने प्रकार के होते हैं', 'bond-types'],
+    ['अलग अलग बॉन्ड की तुलना', 'bond-types'],
     ['टी-बिल क्या है', 'tbill'],
     ['ट्रेज़री बिल क्या होते हैं?', 'tbill'],
     ['क्या सरकारी बॉन्ड सुरक्षित हैं?', 'safe'],

@@ -1,0 +1,101 @@
+---
+// "How to read a bond's name": a drawn government bond certificate whose name is split into
+// coupon / issuer / maturity, each colour-matched to a plain-language key below it.
+import type { Lang } from '../../lib/i18n';
+
+interface Props { lang: Lang; name: string }
+const { lang, name } = Astro.props;
+const hi = lang === 'hi';
+const m = name.match(/^([\d.]+)%\s+GS\s+(\d{4})$/);
+const coupon = m ? Number(m[1]) : 7;
+const year = m ? m[2] : '2035';
+const half = String(Number((coupon / 2).toFixed(3)));
+const t = hi
+  ? {
+      issuer: 'भारत सरकार',
+      kind: 'सरकारी प्रतिभूति',
+      face: 'फेस वैल्यू ₹100',
+      every: 'हर छह महीने ब्याज',
+      sample: 'उदाहरण',
+      keys: [
+        ['कूपन', `फेस वैल्यू पर सालाना ब्याज: हर ₹100 पर ₹${coupon}, जो हर छह महीने ₹${half} करके मिलता है।`],
+        ['जारीकर्ता', 'GS यानी गवर्नमेंट सिक्योरिटी: केंद्र सरकार का बॉन्ड। राज्य के बॉन्ड में राज्य का नाम और SDL लिखा होता है।'],
+        ['मैच्योरिटी', `वह साल जब आपको ₹100 की फेस वैल्यू वापस मिलती है: ${year}।`],
+      ],
+      caption: 'बॉन्ड का नाम कैसे पढ़ें। ऐसे नाम आपको आज की दरों में और अपने ब्रोकर ऐप में दिखेंगे।',
+      label: `बॉन्ड ${name} का चित्र: ${coupon}% कूपन, भारत सरकार द्वारा जारी, ${year} में मैच्योर`,
+    }
+  : {
+      issuer: 'Government of India',
+      kind: 'Government Security',
+      face: 'Face value ₹100',
+      every: 'Interest every 6 months',
+      sample: 'Example',
+      keys: [
+        ['Coupon', `Interest a year on the face value: ₹${coupon} for every ₹100, paid as ₹${half} every six months.`],
+        ['Issuer', 'GS means Government Security: a central government bond. State bonds carry the state’s name and SDL instead.'],
+        ['Maturity', `The year you get the ₹100 face value back: ${year}.`],
+      ],
+      caption: 'How to read a bond’s name. You’ll see names like this in today’s rates and in your broker app.',
+      label: `Drawing of the bond ${name}: ${coupon}% coupon, issued by the Government of India, maturing in ${year}`,
+    };
+---
+
+<figure class="bond-name">
+  <div class="cert" role="img" aria-label={t.label}>
+    <span class="cert-sample">{t.sample}</span>
+    <div class="cert-top">
+      <span class="cert-seal" aria-hidden="true">₹</span>
+      <span><strong>{t.issuer}</strong><br /><span class="muted small">{t.kind}</span></span>
+    </div>
+    <div class="cert-name" lang="en">
+      <span class="part p1">{coupon}%</span>
+      <span class="part p2">GS</span>
+      <span class="part p3">{year}</span>
+    </div>
+    <div class="cert-foot small"><span>{t.face}</span><span>{t.every}</span></div>
+  </div>
+  <ol class="keys">
+    {t.keys.map(([k, v], i) => (
+      <li class={`key k${i + 1}`}>
+        <span class="chip" lang="en">{[`${coupon}%`, 'GS', year][i]}</span>
+        <span><strong>{k}.</strong> {v}</span>
+      </li>
+    ))}
+  </ol>
+  <figcaption class="muted small">{t.caption}</figcaption>
+</figure>
+
+<style>
+  .bond-name { margin: 18px 0 8px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px 32px; align-items: center; }
+  .bond-name figcaption { grid-column: 1 / -1; margin: 0; }
+  .bond-name { --c1: var(--accent); --c2: var(--series-2); --c3: var(--gold); }
+  .cert {
+    position: relative; isolation: isolate; overflow: hidden;
+    padding: 22px 24px 18px; border-radius: 14px;
+    background: color-mix(in srgb, var(--gold) 7%, var(--surface));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 35%, transparent), inset 0 0 0 7px var(--surface), inset 0 0 0 8px color-mix(in srgb, var(--gold) 25%, transparent), 0 10px 30px -18px rgb(0 0 0 / 0.35);
+  }
+  /* the same engraved rosette as the page backgrounds, as a watermark */
+  .cert::after {
+    content: ''; position: absolute; z-index: -1; right: -60px; top: -40px; width: 240px; height: 240px;
+    background: var(--gold); opacity: 0.16;
+    -webkit-mask: url('/motifs/rosette.svg') center / contain no-repeat; mask: url('/motifs/rosette.svg') center / contain no-repeat;
+  }
+  .cert-sample { position: absolute; top: 12px; right: 14px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); border: 1px solid var(--line); border-radius: 99px; padding: 1px 8px; background: var(--surface); }
+  .cert-top { display: flex; gap: 12px; align-items: center; line-height: 1.3; }
+  .cert-seal { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: var(--surface); background: var(--gold); box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px color-mix(in srgb, var(--gold) 50%, transparent); }
+  .cert-name { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 6vw, 2.9rem); letter-spacing: -0.02em; line-height: 1; margin: 22px 0 18px; display: flex; gap: 0.3em; flex-wrap: wrap; }
+  .part { padding-bottom: 6px; border-bottom: 5px solid; }
+  .p1 { color: var(--c1); border-color: var(--c1); }
+  .p2 { color: var(--c2); border-color: var(--c2); }
+  .p3 { color: var(--c3); border-color: var(--c3); }
+  .cert-foot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; color: var(--text-2); border-top: 1px dashed color-mix(in srgb, var(--gold) 40%, transparent); padding-top: 10px; }
+  .keys { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .key { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; line-height: 1.5; }
+  .chip { font-family: var(--font-display); font-weight: 800; font-size: 0.85rem; padding: 3px 9px; border-radius: 8px; color: var(--surface); min-width: 3.4em; text-align: center; }
+  .k1 .chip { background: var(--c1); }
+  .k2 .chip { background: var(--c2); }
+  .k3 .chip { background: var(--c3); }
+  @media (max-width: 760px) { .bond-name { grid-template-columns: 1fr; } }
+</style>

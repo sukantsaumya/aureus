@@ -92,9 +92,24 @@ def wave():  # News: a banknote border band
     return svg(w, h, paths, closed=False)
 
 
+def lattice():  # Bond types: a row of interlocking engraved rings, one per kind of bond, side by side
+    w, h, paths = 1600, 800, []
+    for k, cx in enumerate(range(200, 1600, 300)):
+        cy = 400 + (60 if k % 2 else -60)
+        for j in range(7):
+            ph = j * 0.08
+            pts = []
+            for i in range(169):
+                t = 2 * math.pi * i / 168
+                r = 190 + 22 * math.sin(12 * t + ph * 30) + j * 5
+                pts.append((cx + r * math.cos(t), cy + r * math.sin(t)))
+            paths.append(poly(pts))
+    return svg(w, h, paths)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, fn in {"rosette": rosette, "gold": gold, "seal": seal, "curve": curve, "wave": wave}.items():
+    for name, fn in {"rosette": rosette, "gold": gold, "seal": seal, "curve": curve, "wave": wave, "lattice": lattice}.items():
         s = fn()
         (OUT / f"{name}.svg").write_text(s)
         print(f"{name}.svg {len(s) // 1024} KB")

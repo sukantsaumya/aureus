@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import SgbCalculator from '../components/SgbCalculator';
+import SgbWhere from '../components/pictures/SgbWhere.astro';
 import { india } from '../lib/data';
 import { rupees, date } from '../lib/format';
 import type { Lang } from '../lib/i18n';
@@ -29,6 +30,7 @@ const g = india.gold;
   </div>
 
   <div class="wrap">
+    <SgbWhere lang={lang} />
     <SgbCalculator client:load today={g.latest.date} goldToday={g.latest.per_gram} daily={g.ibja_daily} weekly={g.weekly} lang={lang} />
   </div>
 
@@ -65,6 +67,7 @@ const g = india.gold;
   </div>
 
   <div class="wrap">
+    <SgbWhere lang={lang} />
     <SgbCalculator client:load today={g.latest.date} goldToday={g.latest.per_gram} daily={g.ibja_daily} weekly={g.weekly} lang={lang} />
   </div>
 

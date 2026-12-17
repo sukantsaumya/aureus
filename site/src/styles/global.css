@@ -347,6 +347,7 @@ body:has(.hero-band[data-motif='curve']) { --hue: var(--series-1); }
 body:has(.hero-band[data-motif='seal']) { --hue: var(--series-2); }
 body:has(.hero-band[data-motif='gold']) { --hue: var(--gold); }
 body:has(.hero-band[data-motif='wave']) { --hue: #5a68c8; }
+body:has(.hero-band[data-motif='lattice']) { --hue: #148a86; }
 body:has(.hero-band[data-motif]) {
   background:
     radial-gradient(70% 60% at 0% 100%, color-mix(in srgb, var(--hue) 7%, transparent), transparent 70%) fixed,
@@ -358,16 +359,19 @@ body:has(.hero-band[data-motif='curve']) { --accent: #1f5fae; }
 body:has(.hero-band[data-motif='seal']) { --accent: #a8461a; }
 body:has(.hero-band[data-motif='gold']) { --accent: #7d5200; }
 body:has(.hero-band[data-motif='wave']) { --accent: #4250a8; }
+body:has(.hero-band[data-motif='lattice']) { --accent: #0b6f6b; }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme='light'])) body:has(.hero-band[data-motif='curve']) { --accent: #6aa8f0; }
   :root:where(:not([data-theme='light'])) body:has(.hero-band[data-motif='seal']) { --accent: #f0905e; }
   :root:where(:not([data-theme='light'])) body:has(.hero-band[data-motif='gold']) { --accent: #e6b450; }
   :root:where(:not([data-theme='light'])) body:has(.hero-band[data-motif='wave']) { --accent: #9aa6f2; }
+  :root:where(:not([data-theme='light'])) body:has(.hero-band[data-motif='lattice']) { --accent: #5fd0c8; }
 }
 :root[data-theme='dark'] body:has(.hero-band[data-motif='curve']) { --accent: #6aa8f0; }
 :root[data-theme='dark'] body:has(.hero-band[data-motif='seal']) { --accent: #f0905e; }
 :root[data-theme='dark'] body:has(.hero-band[data-motif='gold']) { --accent: #e6b450; }
 :root[data-theme='dark'] body:has(.hero-band[data-motif='wave']) { --accent: #9aa6f2; }
+:root[data-theme='dark'] body:has(.hero-band[data-motif='lattice']) { --accent: #5fd0c8; }
 body:has(.hero-band[data-motif]:not([data-motif='rosette'])) { --accent-soft: color-mix(in srgb, var(--accent) 16%, var(--page)); }
 /* a "fair price" verdict keeps the brand green: on the terracotta page it must not read as a warning */
 .verdict-box.ok { --accent: var(--brand); --accent-soft: var(--brand-soft); }
@@ -385,6 +389,7 @@ body:has(.hero-band[data-motif]) main :is(th, td) { border-bottom-color: color-m
 .hero-band[data-motif='seal'] { --motif: url('/motifs/seal.svg'); }
 .hero-band[data-motif='gold'] { --motif: url('/motifs/gold.svg'); }
 .hero-band[data-motif='wave'] { --motif: url('/motifs/wave.svg'); }
+.hero-band[data-motif='lattice'] { --motif: url('/motifs/lattice.svg'); }
 .hero-band[data-motif] {
   --motif-ink: var(--hue);
   background:
@@ -394,11 +399,11 @@ body:has(.hero-band[data-motif]) main :is(th, td) { border-bottom-color: color-m
 .hero-band[data-motif] h1 { color: color-mix(in srgb, var(--hue) 28%, var(--text)); }
 body:has(.hero-band[data-motif]) main .callout.info { background: color-mix(in srgb, var(--hue) 12%, var(--surface)); }
 .hero-band[data-motif]::before { opacity: 0.22; }
-.hero-band[data-motif='curve']::before, .hero-band[data-motif='wave']::before { width: clamp(560px, 62vw, 1100px); aspect-ratio: 2; right: -8vw; }
+.hero-band:is([data-motif='curve'], [data-motif='wave'], [data-motif='lattice'])::before { width: clamp(560px, 62vw, 1100px); aspect-ratio: 2; right: -8vw; }
 .hero-band[data-motif='gold']::before { opacity: 0.26; }
 @media (max-width: 760px) {
   .hero-band[data-motif]::before { width: 340px; right: -130px; top: 0; translate: 0 -18%; opacity: 0.11; }
-  .hero-band[data-motif='curve']::before, .hero-band[data-motif='wave']::before { width: 520px; right: -200px; }
+  .hero-band:is([data-motif='curve'], [data-motif='wave'], [data-motif='lattice'])::before { width: 520px; right: -200px; }
 }
 
 /* skip link */

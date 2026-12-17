@@ -1,0 +1,145 @@
+---
+import Base from '../layouts/Base.astro';
+import BondTypes from '../components/BondTypes';
+import { india, byBucket, states } from '../lib/data';
+import { date } from '../lib/format';
+import { href, type Lang } from '../lib/i18n';
+import type { Live } from '../lib/bondTypes';
+
+// Every kind of bond in India, with a side-by-side compare. English (/india/bond-types) or Hindi (/hi/india/bond-types).
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+const to = (p: string) => href(lang, p);
+const c = india.curve;
+const bill = byBucket('364D')!;
+const five = byBucket('4Y') ?? byBucket('5Y')!;
+const ten = byBucket('9Y')!;
+const sdl = [...states()].sort((a, b) => Math.abs(a.years - 10) - Math.abs(b.years - 10))[0];
+const live: Live = {
+  tbill: bill.ytm,
+  gsec5: five.ytm,
+  gsec10: ten.ytm,
+  sdl: ten.ytm + (c.sdl_spread_bp ?? 0) / 100,
+  tbillName: bill.security,
+  gsec10Name: ten.security,
+  sdlName: sdl ? sdl.security.replace(/\*+$/, '').trim() : 'State Development Loan',
+  asOf: date(c.date, lang),
+};
+---
+
+<Base
+  title={hi ? 'बॉन्ड के प्रकार' : 'Types of bonds'}
+  description={hi
+    ? 'भारत में हर तरह का बॉन्ड, एक जगह: टी-बिल, सरकारी और राज्य बॉन्ड, आरबीआई फ्लोटिंग रेट बॉन्ड, गोल्ड बॉन्ड, 54EC, टैक्स-फ़्री और कंपनी बॉन्ड। सुरक्षा, यील्ड, टैक्स और न्यूनतम राशि की आमने-सामने तुलना।'
+    : 'Every kind of bond in India in one place: T-bills, central and state bonds, RBI floating rate bonds, gold bonds, 54EC, tax-free and company bonds. Compare safety, yield, tax and minimums side by side.'}
+>
+  <div class="hero-band" data-motif="lattice">
+    <section class="hero wrap">
+      {hi ? (
+        <>
+          <h1>भारत में बॉन्ड के प्रकार</h1>
+          <p class="lede">
+            बॉन्ड कई तरह के होते हैं, बिल्कुल सुरक्षित सरकारी टी-बिल से लेकर ऊँचे ब्याज वाले कंपनी बॉन्ड तक। हर एक को एक ही तरह से देखें, जो आपके
+            मक़सद में फ़िट हो उसे चुनें, और आमने-सामने तुलना करें। एफडी भी साथ में है, तुलना के लिए।
+          </p>
+          <p class="muted small" style="max-width:40rem">नए हैं? पहले <a href={to('/start')}>बुनियादी बातें</a> पढ़ें। किसी ख़ास बॉन्ड की कीमत जाँचनी है? <a href={to('/india/check-quote')}>कीमत जाँचें</a>।</p>
+        </>
+      ) : (
+        <>
+          <h1>Types of bonds in India</h1>
+          <p class="lede">
+            Bonds come in many kinds, from rock-solid government T-bills to high-interest company bonds. See each one described the same
+            way, pick what fits what you want, and compare them side by side. A fixed deposit is included, as the yardstick.
+          </p>
+          <p class="muted small" style="max-width:40rem">New to this? Read <a href={to('/start')}>the basics</a> first. Checking a price you were quoted? <a href={to('/india/check-quote')}>Check a price</a>.</p>
+        </>
+      )}
+    </section>
+  </div>
+
+  <div class="wrap">
+    <BondTypes client:load live={live} lang={lang} />
+    <p class="muted small" style="margin-top:28px">
+      {hi
+        ? `सरकारी बॉन्ड और टी-बिल की यील्ड CCIL से (${live.asOf})। बाक़ी दरें आरबीआई की घोषणाओं और कई बॉन्ड प्लेटफ़ॉर्म से, दिसंबर 2026 में जाँची गईं; निवेश से पहले मौजूदा दर ज़रूर देखें। सुरक्षा के अंक हमारा अपना आसान पैमाना हैं, आधिकारिक रेटिंग नहीं। यह सीखने का साधन है, निवेश सलाह नहीं।`
+        : `Government bond and T-bill yields from CCIL (${live.asOf}). Other rates from RBI announcements and several bond platforms, checked in December 2026; always check the current rate before investing. The safety dots are our own plain-language scale, not an official rating. A learning tool, not investment advice.`}
+    </p>
+  </div>
+</Base>
+
+<style is:global>
+  .bt-goals { margin-bottom: 18px; }
+  .bt-goals-label { display: block; font-weight: 650; margin-bottom: 8px; }
+  .chips-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips-row button {
+    font: inherit; font-size: 0.92rem; padding: 7px 14px; border-radius: 99px; cursor: pointer;
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); background: var(--surface); color: var(--text);
+  }
+  .chips-row button:hover { border-color: var(--accent); }
+  .chips-row button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+  .bt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+  .bt-dim { margin-top: 14px; }
+  .bt-dim .bt-card { opacity: 0.8; }
+  .bt-others { margin-top: 14px; }
+  .bt-card { --tone: var(--accent); position: relative; display: flex; flex-direction: column; gap: 12px; padding-top: 22px; overflow: hidden; scroll-margin-top: 90px; }
+  .bt-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--tone); }
+  .tone-gov { --tone: var(--accent); }
+  .tone-gold { --tone: var(--gold); }
+  .tone-psu { --tone: var(--series-2); }
+  .tone-risk { --tone: var(--bad); }
+  .tone-fund { --tone: #7a5cc8; }
+  .tone-base { --tone: color-mix(in srgb, var(--text) 45%, transparent); }
+  .bt-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+  .bt-head h3 { margin: 0; font-size: 1.12rem; }
+  .bt-pick { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); cursor: pointer; color: var(--text-2); }
+  .bt-pick input { accent-color: var(--accent); margin: 0; }
+  .bt-pick.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .bt-flag { align-self: flex-start; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; color: var(--tone); background: color-mix(in srgb, var(--tone) 12%, transparent); margin-top: -4px; }
+  .bt-what { margin: 0; color: var(--text-2); line-height: 1.55; }
+  .bt-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin: 0; }
+  .bt-stats dt, .bt-table th[scope='row'] { font-size: 0.78rem; font-weight: 650; letter-spacing: 0.02em; color: var(--text-2); text-transform: uppercase; }
+  :lang(hi) .bt-stats dt, :lang(hi) .bt-table th[scope='row'] { text-transform: none; letter-spacing: 0; font-size: 0.85rem; }
+  .bt-stats dd { margin: 3px 0 0; display: grid; gap: 2px; font-size: 0.93rem; }
+  .bt-yield { font-family: var(--font-display); font-size: 1.35rem; letter-spacing: -0.02em; color: var(--tone); }
+  .dots { display: inline-flex; gap: 4px; padding: 4px 0; }
+  .dots span { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--text) 14%, transparent); }
+  .dots span.on { background: var(--brand); }
+  .dots[data-level='3'] span.on { background: var(--gold); }
+  .dots[data-level='2'] span.on, .dots[data-level='1'] span.on { background: var(--bad); }
+  .bt-examples ul { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .bt-examples li { font-size: 0.8rem; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--tone) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--tone) 22%, transparent); font-variant-numeric: tabular-nums; }
+  .bt-card details.more { margin-top: auto; }
+  .bt-more { margin: 8px 0 0; display: grid; gap: 4px; font-size: 0.92rem; line-height: 1.5; }
+  .bt-more dt { font-weight: 650; margin-top: 6px; }
+  .bt-more dd { margin: 0; color: var(--text-2); }
+
+  .bt-compare { scroll-margin-top: 80px; }
+  .bt-compare .section-head { align-items: flex-end; flex-wrap: wrap; gap: 12px; }
+  .bt-slab { min-width: 9rem; }
+  .bt-table { min-width: 640px; table-layout: fixed; }
+  .bt-table th, .bt-table td { text-align: left; vertical-align: top; font-size: 0.92rem; line-height: 1.45; }
+  .bt-table td { display: table-cell; }
+  .bt-table td > * { display: block; }
+  .bt-table td .dots { display: inline-flex; }
+  .bt-table thead th { position: relative; padding-top: 14px; padding-right: 28px; font-family: var(--font-display); font-size: 0.98rem; border-top: 4px solid var(--tone); }
+  .bt-table th[scope='row'] { width: 150px; position: sticky; left: 0; z-index: 1; background: color-mix(in srgb, var(--hue, var(--accent)) 5%, var(--surface)); }
+  .bt-compare .table-wrap { padding-left: 0; }
+  .bt-table th[scope='row'], .bt-table thead td { padding-left: 18px; }
+  .bt-table thead td { position: sticky; left: 0; z-index: 2; background: color-mix(in srgb, var(--hue, var(--accent)) 5%, var(--surface)); }
+  .bt-key th[scope='row'] { background: color-mix(in srgb, var(--accent-soft) 100%, var(--surface)); }
+  @media (max-width: 640px) {
+    .bt-table { min-width: 560px; }
+    .bt-table th[scope='row'] { width: 108px; box-shadow: 6px 0 10px -8px rgb(0 0 0 / 0.35); }
+  }
+  .bt-x { position: absolute; top: 8px; right: 4px; border: 0; background: none; color: var(--text-2); font-size: 1.2rem; line-height: 1; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
+  .bt-x:hover { color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); }
+  .bt-key td { background: var(--accent-soft); }
+  .bt-key strong { font-family: var(--font-display); font-size: 1.15rem; }
+  .bt-bar {
+    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 20;
+    background: var(--text); color: var(--page); padding: 10px 18px; border-radius: 99px; font-weight: 650; font-size: 0.92rem;
+    text-decoration: none; box-shadow: 0 10px 28px -10px rgb(0 0 0 / 0.5);
+  }
+  @media (max-width: 640px) { .bt-bar { left: 16px; transform: none; bottom: 16px; } }
+</style>

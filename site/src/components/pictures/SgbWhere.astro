@@ -1,0 +1,124 @@
+---
+// "Where do I find these numbers?": two drawn examples, a gold bond holding statement and a broker app's
+// holdings row, with numbered markers matching the calculator's fields. Drawn, not copied: values are examples.
+import type { Lang } from '../../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const hi = lang === 'hi';
+const t = hi
+  ? {
+      summary: 'ये नंबर कहाँ मिलेंगे?',
+      intro: 'कैलकुलेटर का हर खाना कहाँ से भरें। नीचे दिए आँकड़े सिर्फ़ उदाहरण हैं।',
+      stmtTitle: 'अगर आपने इश्यू के समय लिया',
+      stmtWhere: 'बैंक, डाकघर या आरबीआई से मिला होल्डिंग स्टेटमेंट (ईमेल या कागज़ पर)',
+      stmtHead: 'सॉवरेन गोल्ड बॉन्ड · होल्डिंग स्टेटमेंट',
+      rows: [['सीरीज़', 'SGB 2020-21'], ['इश्यू की तारीख़', '31/12/2020'], ['इश्यू कीमत', '₹5,000 प्रति ग्राम'], ['मात्रा', '10 यूनिट (ग्राम)'], ['ब्याज दर', '2.50% सालाना']],
+      appTitle: 'अगर आपने एक्सचेंज पर ख़रीदा',
+      appWhere: 'आपके ब्रोकर ऐप में होल्डिंग्स',
+      appHead: 'होल्डिंग्स',
+      qty: 'मात्रा', avg: 'औसत कीमत', ltp: 'आज का भाव',
+      appNote: 'ख़रीद की तारीख़ ऑर्डर हिस्ट्री में मिलेगी। आपकी सीरीज़ की इश्यू तारीख़ और कीमत आरबीआई की वेबसाइट पर उस सीरीज़ की घोषणा में होती है।',
+      keys: ['इश्यू की तारीख़', 'इश्यू कीमत', 'कितने ग्राम', 'आपने कितना दिया'],
+      example: 'उदाहरण',
+    }
+  : {
+      summary: 'Where do I find these numbers?',
+      intro: 'Where each calculator field comes from. The figures below are only examples.',
+      stmtTitle: 'If you got it at issue',
+      stmtWhere: 'The holding statement from your bank, post office or the RBI (by email or on paper)',
+      stmtHead: 'Sovereign Gold Bond · Holding statement',
+      rows: [['Series', 'SGB 2020-21'], ['Issue date', '31/12/2020'], ['Issue price', '₹5,000 per gram'], ['Quantity', '10 units (grams)'], ['Interest rate', '2.50% a year']],
+      appTitle: 'If you bought on the exchange',
+      appWhere: 'Holdings in your broker app',
+      appHead: 'Holdings',
+      qty: 'Qty', avg: 'Avg. price', ltp: 'Today',
+      appNote: 'The date you bought is in your order history. Your series’ issue date and price are in the RBI’s announcement for that series, on rbi.org.in.',
+      keys: ['Issue date', 'Issue price', 'How many grams', 'Price you paid'],
+      example: 'Example',
+    };
+// which statement rows carry a marker, and its number
+const mark: Record<number, number> = { 1: 1, 2: 2, 3: 3 };
+---
+
+<details class="card sgb-where">
+  <summary><strong>{t.summary}</strong></summary>
+  <p class="muted small">{t.intro}</p>
+  <div class="where-grid">
+    <figure>
+      <figcaption><strong>{t.stmtTitle}</strong><br /><span class="muted small">{t.stmtWhere}</span></figcaption>
+      <div class="paper" role="img" aria-label={`${t.example}: ${t.rows.map(([k, v]) => `${k} ${v}`).join(', ')}`}>
+        <span class="tag-example">{t.example}</span>
+        <div class="paper-head"><span class="seal" aria-hidden="true"></span>{t.stmtHead}</div>
+        <dl>
+          {t.rows.map(([k, v], i) => (
+            <div class={mark[i] ? 'hl' : ''}>
+              <dt>{k}</dt>
+              <dd>{v}{mark[i] && <span class="pin" aria-hidden="true">{mark[i]}</span>}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </figure>
+    <figure>
+      <figcaption><strong>{t.appTitle}</strong><br /><span class="muted small">{t.appWhere}</span></figcaption>
+      <div class="phone" role="img" aria-label={`${t.example}: SGB, ${t.qty} 10, ${t.avg} ₹7,000`}>
+        <span class="tag-example">{t.example}</span>
+        <div class="phone-bar"><span></span></div>
+        <div class="phone-head">{t.appHead}</div>
+        <div class="holding">
+          <div class="h-name"><strong lang="en">SGB…</strong><span class="muted small">NSE</span></div>
+          <div class="h-cols small">
+            <span>{t.qty}<b class="hl-inline">10<span class="pin" aria-hidden="true">3</span></b></span>
+            <span>{t.avg}<b class="hl-inline">₹7,000<span class="pin" aria-hidden="true">4</span></b></span>
+            <span>{t.ltp}<b>₹12,490</b></span>
+          </div>
+        </div>
+        <div class="holding ghost" aria-hidden="true"><div class="bar"></div><div class="bar short"></div></div>
+      </div>
+      <p class="muted small" style="margin:10px 0 0">{t.appNote}</p>
+    </figure>
+  </div>
+  <ol class="where-keys small">
+    {t.keys.map((k, i) => <li><span class="pin">{i + 1}</span>{k}</li>)}
+  </ol>
+</details>
+
+<style>
+  .sgb-where { margin-bottom: 16px; }
+  .sgb-where > summary { cursor: pointer; }
+  .where-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px 28px; margin-top: 8px; }
+  .where-grid figure { margin: 0; display: grid; gap: 12px; align-content: start; }
+  .pin { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: var(--accent-ink, #fff); font-size: 0.72rem; font-weight: 800; margin-left: 8px; flex: none; }
+  .tag-example { position: absolute; top: 10px; right: 12px; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); border: 1px solid var(--line); border-radius: 99px; padding: 1px 7px; background: var(--surface); }
+
+  /* the paper statement */
+  .paper { position: relative; background: color-mix(in srgb, var(--gold) 5%, var(--surface)); border-radius: 6px; padding: 18px 18px 10px; box-shadow: 0 1px 0 var(--line), 0 14px 28px -20px rgb(0 0 0 / 0.45); transform: rotate(-0.6deg); }
+  .paper-head { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.85rem; padding-bottom: 10px; margin-bottom: 6px; border-bottom: 2px solid color-mix(in srgb, var(--gold) 45%, transparent); padding-right: 64px; }
+  .seal { width: 18px; height: 18px; border-radius: 50%; background: var(--gold); flex: none; }
+  .paper dl { margin: 0; }
+  .paper dl div { display: flex; justify-content: space-between; gap: 10px; padding: 6px 8px; border-radius: 6px; font-size: 0.88rem; }
+  .paper dt { color: var(--text-2); }
+  .paper dd { margin: 0; font-weight: 600; display: flex; align-items: center; font-variant-numeric: tabular-nums; }
+  .paper .hl { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent); margin: 2px 0; }
+
+  /* the phone */
+  .phone { position: relative; width: min(100%, 290px); justify-self: center; border-radius: 26px; padding: 12px 12px 16px; background: var(--surface); box-shadow: 0 0 0 6px color-mix(in srgb, var(--text) 82%, transparent), 0 18px 34px -18px rgb(0 0 0 / 0.5); }
+  .phone .tag-example { top: 30px; }
+  .phone-bar { display: grid; place-items: center; height: 14px; }
+  .phone-bar span { width: 64px; height: 6px; border-radius: 9px; background: color-mix(in srgb, var(--text) 20%, transparent); }
+  .phone-head { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; margin: 8px 4px 10px; }
+  .holding { border-radius: 12px; background: color-mix(in srgb, var(--text) 4%, transparent); padding: 10px 12px; margin-bottom: 8px; }
+  .h-name { display: flex; justify-content: space-between; align-items: baseline; }
+  .h-cols { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 6px; margin-top: 8px; color: var(--text-2); }
+  .h-cols span { display: grid; gap: 2px; }
+  .h-cols b { color: var(--text); font-variant-numeric: tabular-nums; display: flex; align-items: center; }
+  .hl-inline { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 6px; padding: 1px 4px; margin-left: -4px; }
+  .hl-inline .pin { margin-left: 5px; width: 17px; height: 17px; font-size: 0.65rem; }
+  .ghost .bar { height: 9px; border-radius: 9px; background: color-mix(in srgb, var(--text) 10%, transparent); width: 55%; }
+  .ghost .bar.short { width: 80%; margin-top: 8px; }
+
+  .where-keys { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .where-keys li { display: flex; align-items: center; flex-direction: row-reverse; justify-content: flex-end; gap: 6px; }
+  .where-keys .pin { margin: 0; }
+</style>

@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import BondName from '../components/pictures/BondName.astro';
+import Seesaw from '../components/pictures/Seesaw.astro';
 import { href, type Lang } from '../lib/i18n';
 import { india, byBucket } from '../lib/data';
 import { pct, rupees, date } from '../lib/format';
@@ -109,6 +111,7 @@ const asOf = date(india.curve.date, lang);
         </div>
       </div>
     </div>
+    <p style="margin:16px 0 0">फ्लोटिंग रेट बॉन्ड, 54EC, टैक्स-फ़्री बॉन्ड और बाक़ी सब भी देखने हैं? <a href={to('/india/bond-types')}>बॉन्ड के सभी प्रकार देखें और तुलना करें →</a></p>
   </section>
 
   <!-- 3. vs FD -->
@@ -146,6 +149,7 @@ const asOf = date(india.curve.date, lang);
           ₹1,00,000 वापस मिलेंगे। टी-बिल जैसे छोटे बॉन्ड की कीमत लगभग नहीं हिलती, यह भी एक वजह है कि वे पहला क़दम रखने के लिए अच्छे हैं।
         </p>
       </div>
+      <Seesaw lang={lang} />
     </div>
   </section>
 
@@ -179,6 +183,7 @@ const asOf = date(india.curve.date, lang);
   <section class="wrap section" aria-labelledby="words-h" id="words">
     <h2 id="words-h">जो शब्द आप देखेंगे, आसान भाषा में</h2>
     <div class="card">
+      <BondName lang={lang} name={ten.security} />
       <dl class="glossary">
         <div><dt>फेस वैल्यू (Face value)</dt><dd>वह रक़म जो आपको अंत में वापस मिलती है। आमतौर पर ₹100 प्रति यूनिट; कीमतें ₹100 के हिसाब से बताई जाती हैं।</dd></div>
         <div><dt>कूपन (Coupon)</dt><dd>वह तय ब्याज जो बॉन्ड हर साल देता है, फेस वैल्यू के % में। बॉन्ड के नाम में लिखा %।</dd></div>
@@ -287,6 +292,7 @@ const asOf = date(india.curve.date, lang);
         </div>
       </div>
     </div>
+    <p style="margin:16px 0 0">Want floating rate bonds, 54EC, tax-free bonds and the rest too? <a href={to('/india/bond-types')}>See every type of bond and compare them →</a></p>
   </section>
 
   <!-- 3. vs FD -->
@@ -324,6 +330,7 @@ const asOf = date(india.curve.date, lang);
           ₹1,00,000 back. Shorter bonds like T-bills barely move, which is another reason they're a good first step.
         </p>
       </div>
+      <Seesaw lang={lang} />
     </div>
   </section>
 
@@ -357,6 +364,7 @@ const asOf = date(india.curve.date, lang);
   <section class="wrap section" aria-labelledby="words-h" id="words">
     <h2 id="words-h">Words you'll see, in plain English</h2>
     <div class="card">
+      <BondName lang={lang} name={ten.security} />
       <dl class="glossary">
         <div><dt>Face value</dt><dd>The amount you get back at the end. Usually ₹100 per unit; prices are quoted per ₹100.</dd></div>
         <div><dt>Coupon</dt><dd>The fixed interest the bond pays each year, as a % of face value. The % in a bond's name.</dd></div>
@@ -405,7 +413,7 @@ const asOf = date(india.curve.date, lang);
   .tag.warn { background: var(--warn-bg); color: var(--gold); }
   .compare th, .compare td { text-align: left; vertical-align: top; }
   .compare thead th { font-size: 0.85rem; color: var(--text); }
-  .rule { display: flex; gap: 18px; align-items: flex-start; background: var(--gold-soft); border: 0; }
+  .rule { display: flex; gap: 28px; align-items: center; background: var(--gold-soft); border: 0; }
   @media (max-width: 640px) { .rule { flex-direction: column; } }
   .next { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--accent-soft); border: 0; }
 </style>

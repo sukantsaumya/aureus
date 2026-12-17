@@ -1,0 +1,74 @@
+---
+// The price–yield seesaw: interest rates on one end, the price of a bond you already own on the other.
+// Two buttons tip it either way, so the reader sees both directions of the rule.
+import type { Lang } from '../../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const hi = lang === 'hi';
+const t = hi
+  ? { rates: 'ब्याज दरें', price: 'आपके बॉन्ड की कीमत', up: 'दरें बढ़ें', down: 'दरें घटें', group: 'सी-सॉ को झुकाएँ',
+      label: 'सी-सॉ: एक तरफ़ ब्याज दरें, दूसरी तरफ़ आपके बॉन्ड की कीमत। एक ऊपर जाता है तो दूसरा नीचे।' }
+  : { rates: 'Interest rates', price: 'Your bond’s price', up: 'Rates go up', down: 'Rates go down', group: 'Tip the seesaw',
+      label: 'A seesaw: interest rates on one end, the price of your bond on the other. When one goes up, the other goes down.' };
+---
+
+<figure class="seesaw" data-dir="up">
+  <svg viewBox="0 0 360 210" role="img" aria-label={t.label}>
+    <g class="ss-labels" font-family="inherit">
+      <text x="72" y="26" text-anchor="middle" class="ss-name">{t.rates}</text>
+      <text x="288" y="26" text-anchor="middle" class="ss-name">{t.price}</text>
+      <text x="72" y="54" text-anchor="middle" class="ss-arrow a-rates"><tspan class="when-up">▲</tspan><tspan class="when-down">▼</tspan></text>
+      <text x="288" y="54" text-anchor="middle" class="ss-arrow a-price"><tspan class="when-up">▼</tspan><tspan class="when-down">▲</tspan></text>
+    </g>
+    <g class="plank">
+      <rect x="28" y="140" width="304" height="11" rx="5.5" class="ss-board" />
+      <g transform="translate(72 112)">
+        <rect x="-28" y="0" width="56" height="28" rx="8" class="ss-rates" />
+        <text y="20" text-anchor="middle" class="ss-sym">%</text>
+      </g>
+      <g transform="translate(288 112)">
+        <rect x="-28" y="0" width="56" height="28" rx="8" class="ss-price" />
+        <text y="20" text-anchor="middle" class="ss-sym">₹</text>
+      </g>
+    </g>
+    <path d="M180 151 L156 196 H204 Z" class="ss-pivot" />
+    <circle cx="180" cy="146" r="5" class="ss-pin" />
+  </svg>
+  <div class="segmented ss-buttons" role="group" aria-label={t.group}>
+    <button type="button" data-set="up" aria-pressed="true">{t.up}</button>
+    <button type="button" data-set="down" aria-pressed="false">{t.down}</button>
+  </div>
+</figure>
+
+<script>
+  for (const fig of document.querySelectorAll<HTMLElement>('.seesaw')) {
+    for (const b of fig.querySelectorAll<HTMLButtonElement>('[data-set]')) {
+      b.addEventListener('click', () => {
+        fig.dataset.dir = b.dataset.set;
+        fig.querySelectorAll('[data-set]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      });
+    }
+  }
+</script>
+
+<style>
+  .seesaw { margin: 0; flex: none; width: min(100%, 340px); display: grid; gap: 10px; justify-items: center; }
+  .seesaw svg { width: 100%; height: auto; overflow: visible; }
+  .ss-name { font-size: 15px; font-weight: 650; fill: var(--text); }
+  .ss-arrow { font-size: 20px; }
+  .a-rates { fill: var(--accent); }
+  .a-price { fill: var(--gold); }
+  .ss-board { fill: color-mix(in srgb, var(--text) 70%, transparent); }
+  .ss-rates { fill: var(--accent); }
+  .ss-price { fill: var(--gold); }
+  .ss-sym { font-size: 18px; font-weight: 800; fill: var(--surface); }
+  .ss-pivot { fill: color-mix(in srgb, var(--text) 30%, transparent); }
+  .ss-pin { fill: var(--surface); stroke: color-mix(in srgb, var(--text) 70%, transparent); stroke-width: 2; }
+  .plank { transform-box: view-box; transform-origin: 180px 146px; transform: rotate(13deg); transition: transform 0.7s cubic-bezier(0.34, 1.4, 0.5, 1); }
+  .seesaw[data-dir='down'] .plank { transform: rotate(-13deg); }
+  .when-down { display: none; }
+  .seesaw[data-dir='down'] .when-up { display: none; }
+  .seesaw[data-dir='down'] .when-down { display: inline; }
+  @media (prefers-reduced-motion: reduce) { .plank { transition: none; } }
+</style>

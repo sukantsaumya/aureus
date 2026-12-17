@@ -35,6 +35,7 @@ const RATES = { href: '/india', label: "Today's rates" };
 const CHECK = { href: '/india/check-quote', label: 'Check a bond price' };
 const GOLD = { href: '/india/gold-bond', label: 'Gold bond calculator' };
 const NEWS = { href: '/india/news', label: 'Bond news, explained' };
+const TYPES = { href: '/india/bond-types', label: 'Types of bonds, compared' };
 const RDG = { href: 'https://www.rbiretaildirect.org.in/', label: 'RBI Retail Direct ↗' };
 
 export const FAQS: Faq[] = [
@@ -81,7 +82,16 @@ export const FAQS: Faq[] = [
     weak: ['ncd', 'company', 'corporate'],
     answer: () =>
       'Company bonds (NCDs) are loans to companies. They pay more because a company can fail to repay. The credit rating tells you how risky one is: AAA is the safest, and below A gets risky.',
-    links: [START, CHECK],
+    links: [TYPES, CHECK],
+  },
+  {
+    id: 'bond-types',
+    q: 'What types of bonds are there in India?',
+    keys: ['type bond', 'kind bond', 'bond type', 'bond kind', 'compare bond', 'bond compare', 'different bond', 'option bond', 'floating rate', 'floating rate bond', 'frsb', '54ec', '54ec bond', 'what 54ec bond', 'capital gain bond', 'tax free bond', 'what tax free bond', 'perpetual', 'perpetual bond', 'at1', 'at1 bond', 'bond fund', 'bharat bond', 'psu bond', 'what psu bond'],
+    weak: ['type', 'kind', 'compare', 'option'],
+    answer: (f) =>
+      `The main ones: T-bills and central government bonds (the safest), state government bonds (a little more), RBI Floating Rate Savings Bonds (7 years, rate reset every six months), Sovereign Gold Bonds (only on the exchange now), 54EC bonds (to save tax after selling property), tax-free PSU bonds, PSU and company bonds, and bond funds.\n\nToday a 1-year T-bill pays ${f.bill1y} and the 10-year government bond ${f.bond10y}. The Types of bonds page lists them all with safety, yield, tax and minimums, and lets you compare any four side by side.`,
+    links: [TYPES, START],
   },
   {
     id: 'fd',
@@ -89,7 +99,7 @@ export const FAQS: Faq[] = [
     keys: ['fd', 'fd tbill', 'fd gsec', 'fd bond', 'fd difference', 'fd compare', 'fd better', 'bank deposit'],
     answer: (f) =>
       `A bank FD is a loan to your bank, insured up to ₹5 lakh per bank. A government bond or T-bill is a loan to the Government of India, the safest borrower in India.\n\nIf you need money early, you break an FD and pay a small penalty; a bond you sell, and the price may be a bit higher or lower. Interest on all of them is added to your income and taxed at your rate.\n\nToday a 1-year T-bill pays ${f.bill1y}, against big-bank FDs of about 6.5–6.75% for 1–2 years.`,
-    links: [START, RATES],
+    links: [TYPES, RATES],
   },
   {
     id: 'safe',
@@ -340,6 +350,7 @@ const HINDI_WORDS: [string, string][] = [
   ['रेपो', 'repo'], ['रेटिंग', 'rating'], ['न्यूनतम', 'minimum'], ['सलाह', 'advice'], ['सुझाव', 'suggest'], ['चाहिये', 'need should'],
   ['स्रोत', 'source'], ['आँकड़े', 'data'], ['आंकड़े', 'data'], ['डेटा', 'data'], ['मुफ़्त', 'free'], ['मुफ्त', 'free'], ['विज्ञापन', 'ads'],
   ['ख़बर*', 'news'], ['खबर*', 'news'], ['ख़बरें', 'news'], ['खबरें', 'news'], ['राज्य', 'state'], ['कंपनी', 'company'], ['कीमत', 'price'], ['दाम', 'price'],
+  ['प्रकार*', 'type'], ['तरह के', 'kind'], ['क़िस्म*', 'kind'], ['किस्म*', 'kind'], ['तुलना*', 'compare'], ['फ्लोटिंग रेट*', 'floating rate'], ['फ़्लोटिंग रेट*', 'floating rate'], ['विकल्प*', 'option'],
   ['भाव', 'price'], ['ब्याज', 'interest'], ['आज', 'today'], ['मेरे', 'my'], ['मेरा', 'my'], ['मेरी', 'my'], ['गिर*', 'fall'], ['घट*', 'fall'], ['बढ़*', 'rise'], ['पैन', 'pan'], ['आधार', 'aadhaar'], ['केवाईसी', 'kyc'],
 ];
 
