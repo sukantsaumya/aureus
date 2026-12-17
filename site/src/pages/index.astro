@@ -36,7 +36,7 @@ const terms: Term[] = [
     </div>
   </section>
 
-  <section class="wrap section" aria-labelledby="do-h">
+  <section class="wrap section home-split" aria-labelledby="do-h">
     <h2 id="do-h">What would you like to do?</h2>
     <ul class="tasks">
       <li>
@@ -73,7 +73,7 @@ const terms: Term[] = [
     </ul>
   </section>
 
-  <section class="wrap section trust" aria-labelledby="trust-h">
+  <section class="wrap section home-split trust" aria-labelledby="trust-h">
     <h2 id="trust-h">Where the numbers come from</h2>
     <p>
       Bond rates are the closing yields published by <strong>CCIL</strong>, which settles India's government bond trades. Gold prices
@@ -84,33 +84,57 @@ const terms: Term[] = [
 </Base>
 
 <style>
-  .home-hero { background: var(--brand-deep); color: #eef6f3; padding: clamp(40px, 8vw, 88px) 0; }
-  .home-hero h1 { color: #ffffff; font-size: clamp(2.2rem, 5.2vw, 3.4rem); max-width: 16ch; }
-  .home-hero .lede { color: #c5dbd4; font-size: clamp(1.05rem, 2vw, 1.2rem); }
-  .home-hero-grid { display: grid; gap: clamp(28px, 5vw, 56px); grid-template-columns: minmax(0, 1fr); align-items: center; }
-  @media (min-width: 900px) { .home-hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
-  .btn-light { background: #ffffff; color: var(--brand-deep); }
-  .btn-light:hover { background: #e4f3ee; }
-  .btn-outline { color: #ffffff; border-color: rgb(255 255 255 / 0.45); }
-  .btn-outline:hover { border-color: #ffffff; }
-  .lend-card { color: var(--text); }
-  .trust p { font-size: 1.05rem; color: var(--text-2); }
+  .home-hero { background: var(--brand-deep); color: #eef6f3; padding: clamp(32px, 7vw, 96px) 0 clamp(36px, 7vw, 96px); }
+  .home-hero h1 { color: #ffffff; font-size: clamp(2.2rem, 5.2vw, 3.5rem); line-height: 1.06; letter-spacing: -0.025em; max-width: 15ch; margin-bottom: 0.45em; }
+  .home-hero .lede { color: #c5dbd4; font-size: clamp(1.05rem, 1.7vw, 1.2rem); line-height: 1.6; max-width: 46ch; margin-bottom: 0; }
+  .home-hero-grid { display: grid; gap: clamp(32px, 5vw, 64px); grid-template-columns: minmax(0, 1fr); align-items: center; }
+  @media (min-width: 900px) { .home-hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+
+  /* one clear primary: the white button is the brightest object in the hero */
+  .home-hero .btn-row { margin-top: clamp(24px, 3vw, 32px); gap: 12px; }
+  .home-hero .btn { font-size: 1.05rem; padding: 14px 24px; min-height: 54px; justify-content: center; }
+  .btn-light { background: #ffffff; color: var(--brand-deep); box-shadow: 0 10px 28px -12px rgb(0 0 0 / 0.55); }
+  .btn-light:hover { background: #e4f3ee; transform: translateY(-1px); }
+  .btn-outline { color: #d9ebe5; font-weight: 600; border-color: rgb(255 255 255 / 0.3); }
+  .btn-outline:hover { color: #ffffff; border-color: rgb(255 255 255 / 0.7); }
+  @media (max-width: 560px) { .home-hero .btn { flex: 1 1 100%; } }
+
+  /* the calculator supports the pitch: tinted off-white, so it no longer outshines the primary button */
+  .lend-card { color: var(--text); background: color-mix(in srgb, var(--surface) 93%, var(--accent)); border: 0; box-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.6); }
+  @media (max-width: 899px) { .lend-card { padding: 20px; } }
+
+  /* sections: label column + content column on wide screens */
+  .home-split { display: grid; gap: 18px; }
+  .home-split > h2 { margin: 0; }
+  @media (min-width: 900px) {
+    .home-split { grid-template-columns: minmax(0, 0.85fr) minmax(0, 2fr); gap: 48px; align-items: start; }
+    .home-split > h2 { padding-top: 22px; max-width: 11ch; }
+  }
+  .section.home-split { margin-top: clamp(48px, 8vw, 88px); }
+  @media (min-width: 900px) { .trust.home-split > h2 { padding-top: 2px; } }
+  .trust p { font-size: clamp(1.05rem, 1.6vw, 1.15rem); line-height: 1.65; color: var(--text); max-width: 58ch; margin: 0; }
 </style>
 
 <style is:global>
-  .lend-title { font-size: 1.15rem; margin-bottom: 14px; }
-  .lend-amount { display: flex; align-items: center; gap: 6px; border: 1px solid var(--axis); border-radius: var(--radius-sm); padding: 0 12px; }
+  .lend-title { font-size: 1.05rem; font-weight: 650; color: var(--text-2); margin-bottom: 16px; letter-spacing: 0; }
+  .lend .field label, .lend .field legend { font-size: 0.85rem; color: var(--text-2); font-weight: 600; }
+  .lend-amount { display: flex; align-items: center; gap: 6px; border: 1px solid var(--axis); border-radius: var(--radius-sm); padding: 0 14px; background: var(--surface); }
+  .lend-amount:has(input[aria-invalid='true']) { border-color: var(--bad); }
   .lend-amount:focus-within { outline: 2px solid var(--accent); border-color: transparent; }
   .lend-amount span { font-size: 1.4rem; font-weight: 600; color: var(--text-2); }
-  .lend-amount input { border: 0; padding: 8px 0; font-size: 1.4rem; font-weight: 650; min-height: 52px; outline: none !important; }
-  .lend-presets { display: flex; gap: 6px; flex-wrap: wrap; }
-  .lend-presets button { font: inherit; font-size: 0.9rem; border: 1px solid var(--line); background: var(--surface); color: var(--text-2); border-radius: 99px; padding: 4px 12px; cursor: pointer; }
+  .lend-amount input { border: 0; padding: 8px 0; font-size: 1.4rem; font-weight: 650; min-height: 52px; outline: none !important; background: transparent; font-variant-numeric: tabular-nums; }
+  .lend-presets { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .lend-presets button { font: inherit; font-size: 0.9rem; font-variant-numeric: tabular-nums; border: 1px solid var(--line); background: var(--surface); color: var(--text-2); border-radius: 99px; padding: 6px 14px; min-height: 36px; cursor: pointer; }
+  .lend-presets button:hover { border-color: var(--axis); color: var(--text); }
+  @media (pointer: coarse) { .lend-presets button { min-height: 44px; } }
   .lend-presets button[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
   .lend-terms { display: flex; width: 100%; }
-  .lend-terms button { flex: 1; padding: 8px 6px; font-size: 0.95rem; }
-  .lend-out { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); min-height: 6.5em; }
-  .lend-big { font-family: var(--font-display); font-size: clamp(1.3rem, 3vw, 1.6rem); margin: 0 0 4px; line-height: 1.25; }
-  .lend-big strong { color: var(--accent); }
+  .lend-terms { background: color-mix(in srgb, var(--surface-2) 80%, var(--accent) 6%); }
+  .lend-terms button { flex: 1; padding: 8px 4px; font-size: 0.95rem; min-height: 40px; white-space: nowrap; }
+  .lend-out { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); min-height: 6.5em; }
+  .lend-big { font-family: var(--font-display); font-size: clamp(1.35rem, 3vw, 1.65rem); font-weight: 500; margin: 0 0 6px; line-height: 1.2; letter-spacing: -0.01em; }
+  .lend-big strong { color: var(--accent); font-weight: 750; font-size: 1.15em; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .lend-out .error { color: var(--bad); font-weight: 600; }
   .lend-note { color: var(--text-2); margin: 0; }
-  .lend-foot { color: var(--text-2); font-size: 0.85rem; margin: 12px 0 0; }
+  .lend-foot { color: var(--text-2); font-size: 0.82rem; line-height: 1.5; margin: 14px 0 0; }
 </style>

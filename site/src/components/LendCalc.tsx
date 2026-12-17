@@ -27,7 +27,7 @@ export default function LendCalc({ terms, asOf }: { terms: Term[]; asOf: string 
         <label htmlFor="lend-amt">If I lend</label>
         <div className="lend-amount">
           <span aria-hidden="true">₹</span>
-          <input id="lend-amt" type="number" inputMode="numeric" min={1000} step={1000} value={amount} onChange={(e) => setAmount(Number(e.target.value))} />
+          <input id="lend-amt" type="number" inputMode="numeric" min={1000} step={1000} value={amount} aria-invalid={!ok} aria-describedby="lend-out" onChange={(e) => setAmount(Number(e.target.value))} />
         </div>
         <div className="lend-presets">
           {PRESETS.map((v) => (
@@ -43,7 +43,7 @@ export default function LendCalc({ terms, asOf }: { terms: Term[]; asOf: string 
           ))}
         </div>
       </fieldset>
-      <div className="lend-out" aria-live="polite">
+      <div className="lend-out" id="lend-out" aria-live="polite">
         {ok ? (
           t.bill ? (
             <>
@@ -59,7 +59,7 @@ export default function LendCalc({ terms, asOf }: { terms: Term[]; asOf: string 
             </>
           )
         ) : (
-          <p className="lend-note">Enter an amount of ₹1,000 or more.</p>
+          <p className="lend-note error">Enter an amount of ₹1,000 or more.</p>
         )}
       </div>
       <p className="lend-foot">Today's government rates (CCIL, {asOf}), before tax. Bonds assumed bought near face value.</p>
