@@ -7,7 +7,7 @@ Two pages on live data:
 
 The analysis also runs as a Streamlit app, and the US part from the command line.
 
-**[Website: Bonds & gold, explained](https://bonds-gold-explained.14saumya2004.workers.dev/)** · [Streamlit dashboard](https://fixedincomeanalysis.streamlit.app/)
+**[Website: Bonds & gold, explained](https://bondsexplained.14saumya2004.workers.dev/)** · [Streamlit dashboard](https://fixedincomeanalysis.streamlit.app/)
 
 The website (`site/`, Astro + React on Cloudflare Workers) is the consumer-facing version, rebuilt daily by a GitHub Actions job (`pipeline/`):
 
