@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T16:33+05:30",
+ "generated_at": "2026-12-17T16:47+05:30",
  "model": "gemini-3.5-flash-lite",
  "ai_enabled": true,
  "policy": {
@@ -22,7 +22,16 @@
    "published": "2026-12-17T14:11+05:30",
    "summary": "",
    "id": "787166f054f7",
-   "ai": null,
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "State government bond yields have risen above a certain percentage, making them look appealing.",
+    "why_it_matters": "Higher yields mean you might earn more on these specific government-backed loans.",
+    "bond_effect": "prices_down",
+    "affected": [
+     "state_bonds"
+    ],
+    "misreading": "Seeing higher yields might sound great, but it means the prices of existing state bonds dropped."
+   },
    "claim": null,
    "check": null,
    "flag": null
@@ -174,7 +183,7 @@
    "kind": "news",
    "feed": "gnews",
    "title": "Indian bonds fall, hit by higher oil prices, US yields",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPdzduWG14N3RPT2pFdFJTc3JYMW41Y2hvUVBIdnBvOEtfVjhyS0hsUVFlUjFONWJ5TW9seU1SdU1tOVoxY0VkS2VOUFdWcmZYREpiazRBY3JDbS1PdTUyYjFXZ2dXUEdnRGN3MndiYlUxX1M2SGVXTFNTSG53TlYwS3U0d1U2UFBpdkFjYTFLRWh1bkxTaTMtd1c2UVFveElfVTN0NWhJRldUa2g3V0U5U3AwU1dZaEI5aG1PUNIBwgFBVV95cUxNWWJsMUprTHRBMFQxSWdQUWVDTDZibFoyenJOUnAxWFhNREo1THgxWG9WVXg2M3J2cjRicUpqSHdONFNVTGlJS0swZENBRmY2X1M4NUFvUmNfWU12eGFsb3VyYXFDcExoWXdpVDdLLTR2VGR3ODZWek5zQVFpdGx2VlRSbXFsWDRya2FxZUxpQWs1TWVLNzRhNWM1WVJ6S0RfZlJydHhfRkxPOC1VVFpNQXIzcXdZaGtLWWxLOEVRb09wQQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNWWJsMUprTHRBMFQxSWdQUWVDTDZibFoyenJOUnAxWFhNREo1THgxWG9WVXg2M3J2cjRicUpqSHdONFNVTGlJS0swZENBRmY2X1M4NUFvUmNfWU12eGFsb3VyYXFDcExoWXdpVDdLLTR2VGR3ODZWek5zQVFpdGx2VlRSbXFsWDRya2FxZUxpQWs1TWVLNzRhNWM1WVJ6S0RfZlJydHhfRkxPOC1VVFpNQXIzcXdZaGtLWWxLOEVRb09wQdIBwgFBVV95cUxNWWJsMUprTHRBMFQxSWdQUWVDTDZibFoyenJOUnAxWFhNREo1THgxWG9WVXg2M3J2cjRicUpqSHdONFNVTGlJS0swZENBRmY2X1M4NUFvUmNfWU12eGFsb3VyYXFDcExoWXdpVDdLLTR2VGR3ODZWek5zQVFpdGx2VlRSbXFsWDRya2FxZUxpQWs1TWVLNzRhNWM1WVJ6S0RfZlJydHhfRkxPOC1VVFpNQXIzcXdZaGtLWWxLOEVRb09wQQ?oc=5",
    "publisher": "The Economic Times",
    "published": "2026-12-16T18:25+05:30",
    "summary": "",
@@ -320,7 +329,16 @@
    "published": "2026-12-16T12:16+05:30",
    "summary": "",
    "id": "eea93fdbc719",
-   "ai": null,
+   "ai": {
+    "category": "gold_bonds",
+    "what_happened": "An early redemption of a sovereign gold bond generated a significant return, multiplying the initial investment.",
+    "why_it_matters": "This shows how gold bond values can grow substantially over time when cashed out early.",
+    "bond_effect": "unclear",
+    "affected": [
+     "gold_bonds"
+    ],
+    "misreading": ""
+   },
    "claim": null,
    "check": null,
    "flag": null
@@ -597,7 +615,17 @@
    "published": "2026-12-15T00:07+05:30",
    "summary": "",
    "id": "a10c36d18f31",
-   "ai": null,
+   "ai": {
+    "category": "inflation",
+    "what_happened": "Consumer inflation crossed the central bank's upper limit again, leading people to expect potential rate hikes.",
+    "why_it_matters": "Rising inflation and expectations of rate hikes can push existing bond prices down.",
+    "bond_effect": "prices_down",
+    "affected": [
+     "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": "Expectations of rate hikes can sound alarming, but it directly impacts the value of what you currently hold."
+   },
    "claim": null,
    "check": null,
    "flag": null
@@ -611,7 +639,17 @@
    "published": "2026-12-14T22:18+05:30",
    "summary": "",
    "id": "6c24470288d9",
-   "ai": null,
+   "ai": {
+    "category": "inflation",
+    "what_happened": "High inflation and a large trade deficit are putting pressure on the Reserve Bank of India.",
+    "why_it_matters": "Pressure on the central bank often relates to how they manage interest rates, which affects bond holders.",
+    "bond_effect": "unclear",
+    "affected": [
+     "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
    "claim": null,
    "check": null,
    "flag": null
@@ -625,7 +663,16 @@
    "published": "2026-12-14T20:57+05:30",
    "summary": "",
    "id": "73aef66e2679",
-   "ai": null,
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "Banks changed their fixed deposit rates after a previous rate change by the Reserve Bank of India.",
+    "why_it_matters": "Savers with fixed deposits will see changes in the interest earned on their savings.",
+    "bond_effect": "unclear",
+    "affected": [
+     "fd_savers"
+    ],
+    "misreading": ""
+   },
    "claim": null,
    "check": null,
    "flag": null
@@ -634,12 +681,22 @@
    "kind": "news",
    "feed": "gnews",
    "title": "India bonds gain as inflation print undershoots forecasts",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQeWtWNVVQYkxKMlFucE5YSU9SOV9GYkxMV19JbU5OMjF5VmJUUkU1UHBwNklYSGVPUHU3ZGhrUng4bTc2bEJuaENybk9RTzMzMmY2WE56SXlpSVBnQzVZeDhLcGtmalByazMzM0pZekFyWncyM24xZTlqbU1oTWtnMWs5XzdMRlJ6WDV6MmJSOU5weWJIRmtlamxMWUxBY1Z2VTVSZ29iakpjQk91TWxja0RrdTBjWFdSZFRqRTA1cGdYQ3PSAcgBQVVfeXFMTnBMM1NFVTQ3SUJ5UFVaNE9JVS03ZDRTbVZzZkNqdklmZEthcVBVX1NMSGFQRXFyUENPcjA3SUR4Z3g4dEU3ak9TcTFqSko0d3djN2VQaUd2YmZ1Zmt3U3hSR1p3LUl4Z0NFM0V6VXFkLUZGa2NLWHU3RDBBc2NiR19FclBoRGZwM2p4M1NPb1BGUHdkc19FOExQZ0gwVlp6WDVUakl6XzVGc3RTQkgyenNjZHVsb1JMbWlnZ1dBTjl5ZHdGNlFGQ1Q?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOcEwzU0VVNDdJQnlQVVo0T0lVLTdkNFNtVnNmQ2p2SWZkS2FxUFVfU0xIYVBFcXJQQ09yMDdJRHhneDh0RTdqT1NxMWpKSjR3d2M3ZVBpR3ZiZnVma3dTeFJHWnctSXhnQ0UzRXpVcWQtRkZrY0tYdTdEMEFzY2JHX0VyUGhEZnAzangzU09vUEZQd2RzX0U4TFBnSDBWWnpYNVRqSXpfNUZzdFNCSDJ6c2NkdWxvUkxtaWdnV0FOOXlkd0Y2UUZDVNIByAFBVV95cUxOcEwzU0VVNDdJQnlQVVo0T0lVLTdkNFNtVnNmQ2p2SWZkS2FxUFVfU0xIYVBFcXJQQ09yMDdJRHhneDh0RTdqT1NxMWpKSjR3d2M3ZVBpR3ZiZnVma3dTeFJHWnctSXhnQ0UzRXpVcWQtRkZrY0tYdTdEMEFzY2JHX0VyUGhEZnAzangzU09vUEZQd2RzX0U4TFBnSDBWWnpYNVRqSXpfNUZzdFNCSDJ6c2NkdWxvUkxtaWdnV0FOOXlkd0Y2UUZDVA?oc=5",
    "publisher": "The Economic Times",
    "published": "2026-12-14T18:21+05:30",
    "summary": "",
    "id": "81859480db2b",
-   "ai": null,
+   "ai": {
+    "category": "inflation",
+    "what_happened": "Bond prices increased because inflation came in lower than expected.",
+    "why_it_matters": "When bonds gain value, people holding them see their holdings become worth more.",
+    "bond_effect": "prices_up",
+    "affected": [
+     "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
    "claim": {
     "subject": "prices",
     "yields": "down",
