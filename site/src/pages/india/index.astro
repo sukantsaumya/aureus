@@ -27,10 +27,9 @@ const tip = {
 <Base title="Today's rates" description="Indian government bond yields, gold prices in rupees, and India vs US interest rates, updated daily.">
   <div class="hero-band">
   <section class="hero wrap">
-        <span class="eyebrow">📈 Today's rates</span>
       <h1>Today's rates</h1>
       <p class="lede">What the Indian government pays when it borrows from you, how gold is moving, and how India compares with the US.</p>
-        <div class="callout info" style="max-width:44rem">
+        <div class="callout info" style="max-width:38rem">
           <p>
             <strong>In short:</strong> lending to the government for 1 year earns {pct(byBucket('364D')!.ytm)} a year today; for 10 years,
             {' '}{pct(byBucket('9Y')!.ytm)}. Gold is {rupees(g.latest.per_gram)} a gram. New to this? <a href="/start">Start with the basics</a>.

@@ -20,7 +20,6 @@ const asOf = date(india.curve.date);
 <Base title="Start here: bonds for beginners" description="New to bonds? What a bond is, how it compares with an FD, the one rule to know, and how to buy your first Treasury bill, with today's real numbers.">
   <div class="hero-band">
     <section class="hero wrap">
-      <span class="eyebrow">🌱 Beginner's guide · 5 minutes</span>
       <h1>Bonds, explained from zero</h1>
       <p class="lede">
         A bond is just a loan that you give. You lend money, you get interest, and you get your money back on a fixed date. Here's
@@ -32,30 +31,27 @@ const asOf = date(india.curve.date);
   <!-- 1. what is a bond -->
   <section class="wrap" aria-labelledby="what-h">
     <h2 id="what-h">1. A bond is a loan you give</h2>
-    <p class="muted" style="max-width:44rem">
+    <p class="muted">
       When the government needs money, it borrows from people like you. The simplest version is a <strong>Treasury bill</strong>{' '}
       (T-bill): a loan to the Government of India for up to one year. Here's what a 1-year T-bill looked like on {asOf}:
     </p>
     <div class="flow" role="img" aria-label={`You pay ${rupees(billPrice)} today and get ₹10,000 back in one year`}>
       <div class="card flow-step">
-        <span class="icon">🙋</span>
         <strong>Today you pay</strong>
         <span class="flow-num">{rupees(billPrice)}</span>
       </div>
       <span class="flow-arrow" aria-hidden="true">→</span>
       <div class="card flow-step">
-        <span class="icon blue">🏛️</span>
         <strong>The government uses it</strong>
         <span class="muted small">for 1 year</span>
       </div>
       <span class="flow-arrow" aria-hidden="true">→</span>
       <div class="card flow-step">
-        <span class="icon gold">💰</span>
         <strong>Then you get back</strong>
         <span class="flow-num">₹10,000</span>
       </div>
     </div>
-    <p class="muted" style="max-width:44rem;margin-top:14px">
+    <p class="muted" style="margin-top:14px">
       The {rupees(10000 - billPrice)} difference is your interest: <strong>{pct(bill.ytm)} a year</strong>. The Government of India
       has never failed to repay its rupee loans, which is why these are seen as the safest way to lend in India.
     </p>
@@ -64,44 +60,38 @@ const asOf = date(india.curve.date);
   <!-- 2. kinds -->
   <section class="wrap section" aria-labelledby="kinds-h">
     <h2 id="kinds-h">2. The kinds you'll come across</h2>
-    <div class="grid grid-2">
-      <div class="card kind">
-        <span class="icon">🏛️</span>
+    <div class="kinds">
+      <div class="kind">
         <div>
           <h3>Treasury bills <span class="tag good">Best to start</span></h3>
           <p class="muted">Lend to the central government for 3, 6 or 12 months. Today: {pct(short.ytm)} to {pct(bill.ytm)} a year. No interest payments: you just get more back at the end.</p>
         </div>
       </div>
-      <div class="card kind">
-        <span class="icon">📜</span>
+      <div class="kind">
         <div>
           <h3>Government bonds (G-secs)</h3>
           <p class="muted">Same lender, longer loans (2 to 40 years). Pay interest every six months. A 10-year one pays about {pct(ten.ytm)} a year today.</p>
         </div>
       </div>
-      <div class="card kind">
-        <span class="icon blue">🗺️</span>
+      <div class="kind">
         <div>
           <h3>State bonds (SDLs)</h3>
           <p class="muted">Loans to a state government. Pay a little more than central bonds, and are still considered very safe.</p>
         </div>
       </div>
-      <div class="card kind">
-        <span class="icon gold">🪙</span>
+      <div class="kind">
         <div>
           <h3>Sovereign Gold Bonds</h3>
           <p class="muted">Track the price of gold and pay 2.5% interest on top. No new ones since Feb 2024, but you can buy old ones on the stock exchange.</p>
         </div>
       </div>
-      <div class="card kind">
-        <span class="icon orange">🏢</span>
+      <div class="kind">
         <div>
           <h3>Company bonds (NCDs) <span class="tag warn">Riskier</span></h3>
           <p class="muted">Loans to companies. They pay more because a company can fail to repay. The credit rating (AAA is safest) tells you how risky.</p>
         </div>
       </div>
-      <div class="card kind">
-        <span class="icon">🏦</span>
+      <div class="kind">
         <div>
           <h3>Bank FD (for comparison)</h3>
           <p class="muted">Not a bond, but the closest thing most people know. A loan to your bank, insured up to ₹5 lakh per bank.</p>
@@ -130,7 +120,6 @@ const asOf = date(india.curve.date);
   <!-- 4. the one rule -->
   <section class="wrap section" aria-labelledby="rule-h">
     <div class="card rule">
-      <span class="icon gold" style="width:56px;height:56px;font-size:28px">⚖️</span>
       <div>
         <h2 id="rule-h">4. The one rule worth knowing</h2>
         <p style="font-size:1.1rem;margin-bottom:10px">
@@ -211,13 +200,14 @@ const asOf = date(india.curve.date);
 <style>
   .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: center; margin-top: 18px; }
   .flow-step { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
-  .flow-num { font-size: 1.6rem; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; }
+  .flow-num { font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; color: var(--accent); letter-spacing: -0.02em; }
   .flow-arrow { font-size: 1.6rem; color: var(--text-2); }
   @media (max-width: 640px) {
     .flow { grid-template-columns: 1fr; }
     .flow-arrow { transform: rotate(90deg); justify-self: center; }
   }
-  .kind { display: flex; gap: 14px; align-items: flex-start; }
+  .kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); column-gap: 40px; border-top: 1px solid var(--line); }
+  .kind { padding: 18px 0; border-bottom: 1px solid var(--line); }
   .kind h3 { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .kind p { margin: 0; }
   .tag { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
@@ -225,7 +215,7 @@ const asOf = date(india.curve.date);
   .tag.warn { background: var(--warn-bg); color: var(--gold); }
   .compare th, .compare td { text-align: left; vertical-align: top; }
   .compare thead th { font-size: 0.85rem; color: var(--text); }
-  .rule { display: flex; gap: 18px; align-items: flex-start; background: linear-gradient(135deg, var(--gold-soft), var(--surface) 60%); }
+  .rule { display: flex; gap: 18px; align-items: flex-start; background: var(--gold-soft); border: 0; }
   @media (max-width: 640px) { .rule { flex-direction: column; } }
-  .next { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: linear-gradient(135deg, var(--accent-soft), var(--surface) 70%); }
+  .next { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--accent-soft); border: 0; }
 </style>

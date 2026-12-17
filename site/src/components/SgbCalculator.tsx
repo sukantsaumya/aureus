@@ -302,7 +302,7 @@ export default function SgbCalculator({ today, goldToday, daily, weekly }: Props
 
       {table.length > 1 && (
         <section className="card section" aria-labelledby="sgb-all-h">
-          <h3 id="sgb-all-h">When is the best time to cash out?</h3>
+          <h2 id="sgb-all-h" style={{ fontSize: "1.3rem" }}>When is the best time to cash out?</h2>
           <p className="muted small">
             Same bond, same assumptions, after all tax. {s.mode === 'issue' && 'For subscribers, only holding to maturity keeps the gain tax-free under the 2026 rules.'}
           </p>

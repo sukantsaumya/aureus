@@ -10,7 +10,7 @@ interface Props {
 const { title, description } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const nav = [
-  { href: '/start', label: '🌱 Start here', cls: 'nav-start' },
+  { href: '/start', label: 'Start here', cls: 'nav-start' },
   { href: '/india', label: "Today's rates" },
   { href: '/india/check-quote', label: 'Check a price' },
   { href: '/india/gold-bond', label: 'Gold bonds' },

@@ -8,7 +8,6 @@ import { date } from '../../lib/format';
 <Base title="Check a bond quote" description="Is the price a bond app quotes you fair? Compare it with today's official government bond yields and see any markup in rupees.">
   <div class="hero-band">
   <section class="hero wrap">
-        <span class="eyebrow">🔍 Price checker</span>
       <h1>Is this bond price fair?</h1>
       <p class="lede">
         Bond apps often say "zero fees" but add their cut to the price. Type in what the app shows, and we'll compare it with what
@@ -53,12 +52,10 @@ import { date } from '../../lib/format';
 </Base>
 
 <style is:global>
-  .verdict-box { border-radius: var(--radius-sm); padding: 12px 14px; border: 1px solid; }
+  .verdict-box { border-radius: 4px; padding: 14px 16px; background: var(--accent-soft); }
   .verdict-box p { margin: 6px 0 0; }
-  .verdict-box.ok { border-color: var(--good); }
-  .verdict-box.meh { border-color: var(--warn-line); background: var(--warn-bg); }
-  .verdict-box.bad { border-color: var(--bad); background: var(--warn-bg); }
-  .verdict-label { font-weight: 750; font-size: 1.25rem; }
-  .verdict-box.ok .verdict-label { color: var(--good); }
+  .verdict-box.meh, .verdict-box.bad { background: var(--warn-bg); }
+  .verdict-label { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; }
+  .verdict-box.ok .verdict-label { color: var(--accent); }
   .verdict-box.bad .verdict-label { color: var(--bad); }
 </style>

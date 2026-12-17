@@ -1,108 +1,116 @@
 ---
 import Base from '../layouts/Base.astro';
+import LendCalc, { type Term } from '../components/LendCalc';
 import { india, byBucket } from '../lib/data';
-import { pct, rupees, fracPct, date } from '../lib/format';
+import { rupees, fracPct, date } from '../lib/format';
 import newsRaw from '../../public/data/news.json';
 
 const newsCount = (newsRaw as { items: unknown[] }).items.length;
-const bill = byBucket('364D')!;
-const ten = byBucket('9Y')!;
 const gold = india.gold;
 const yearChange = gold.cagr['1'] ?? 0;
+const terms: Term[] = [
+  { label: '3 months', years: 0.25, ytm: byBucket('91D')!.ytm, bill: true },
+  { label: '1 year', years: 1, ytm: byBucket('364D')!.ytm, bill: true },
+  { label: '5 years', years: 5, ytm: byBucket('4Y')!.ytm, bill: false },
+  { label: '10 years', years: 10, ytm: byBucket('9Y')!.ytm, bill: false },
+];
 ---
 
 <Base title="Home" description="Bonds and gold in India, explained for beginners with today's real numbers: a starter guide, today's rates, a bond price checker and a gold bond calculator.">
-  <div class="hero-band">
-    <section class="hero wrap">
-      <span class="eyebrow">🇮🇳 Free · No sign-up · Updated daily</span>
-      <h1>Safe ways to grow your money,<br class="wide-only" /> explained simply.</h1>
-      <p class="lede">
-        Government bonds, T-bills and gold bonds can earn more than a savings account, with very little risk. We explain them in
-        plain words, with today's real numbers, and help you check you're getting a fair deal.
-      </p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="/start">New to bonds? Start here →</a>
-        <a class="btn btn-ghost" href="/india">See today's rates</a>
+  <section class="home-hero">
+    <div class="wrap home-hero-grid">
+      <div>
+        <h1>Grow your savings by lending to the government.</h1>
+        <p class="lede">
+          Government bonds and Treasury bills pay a fixed rate, are backed by the Government of India, and you can start with
+          ₹10,000. We explain how they work in plain words, with today's real rates.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-light" href="/start">New to bonds? Start here</a>
+          <a class="btn btn-outline" href="/india">See today's rates</a>
+        </div>
       </div>
-    </section>
-  </div>
-
-  <section class="wrap" aria-labelledby="today-h">
-    <div class="section-head">
-      <h2 id="today-h">Today in 10 seconds</h2>
-      <p class="muted small">Market close, {date(india.curve.date)}</p>
-    </div>
-    <div class="today">
-      <div class="card">
-        <span class="muted">Lend to the government for <strong>1 year</strong></span>
-        <span class="big teal num">{pct(bill.ytm)} <span class="muted small">a year</span></span>
-        <span class="muted small">₹10,000 grows to about {rupees(10000 * (1 + bill.ytm / 100))}</span>
-      </div>
-      <div class="card">
-        <span class="muted">Lend to the government for <strong>10 years</strong></span>
-        <span class="big teal num">{pct(ten.ytm)} <span class="muted small">a year</span></span>
-        <span class="muted small">Paid as interest every six months</span>
-      </div>
-      <div class="card">
-        <span class="muted">Price of <strong>1 gram of gold</strong></span>
-        <span class="big gold num">{rupees(gold.latest.per_gram)}</span>
-        <span class="muted small">{yearChange >= 0 ? 'Up' : 'Down'} {fracPct(Math.abs(yearChange))} over the past year</span>
+      <div class="card lend-card">
+        <LendCalc client:load terms={terms} asOf={date(india.curve.date)} />
       </div>
     </div>
   </section>
 
   <section class="wrap section" aria-labelledby="do-h">
     <h2 id="do-h">What would you like to do?</h2>
-    <div class="grid grid-pair">
-      <a class="card question" href="/start">
-        <span class="icon">🌱</span>
-        <span class="q">Understand bonds from scratch</span>
-        <span class="a">What a bond is, how it compares with an FD, and how to buy your first T-bill. 5 minutes, no jargon.</span>
-        <span class="go">Read the beginner's guide →</span>
-      </a>
-      <a class="card question" href="/india/check-quote">
-        <span class="icon blue">🔍</span>
-        <span class="q">Check if a bond price is fair</span>
-        <span class="a">Bond apps often hide their fee in the price. Type in what the app shows and see if you're overpaying.</span>
-        <span class="go">Check a price →</span>
-      </a>
-      <a class="card question" href="/india/gold-bond">
-        <span class="icon gold">🪙</span>
-        <span class="q">Find out what my gold bond is worth</span>
-        <span class="a">For Sovereign Gold Bonds: how much you'd get back after tax, and the best date to cash out.</span>
-        <span class="go">Open the calculator →</span>
-      </a>
-      <a class="card question" href="/india/news">
-        <span class="icon orange">📰</span>
-        <span class="q">Make sense of the news</span>
-        <span class="a">{newsCount} recent headlines about bonds and the RBI, each explained in one or two plain sentences.</span>
-        <span class="go">Read the news, explained →</span>
-      </a>
-    </div>
+    <ul class="tasks">
+      <li>
+        <a href="/start">
+          <span class="task-title">Understand bonds from scratch</span>
+          <span class="task-desc">What a bond is, how it compares with an FD, and how to buy your first T-bill. Five minutes, no jargon.</span>
+          <span class="task-go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="/india/check-quote">
+          <span class="task-title">Check if a bond price is fair</span>
+          <span class="task-desc">Bond apps often hide their fee in the price. Type in what the app shows and see if you're overpaying.</span>
+          <span class="task-go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="/india/gold-bond">
+          <span class="task-title">Find out what my gold bond is worth</span>
+          <span class="task-desc">
+            How much your Sovereign Gold Bond pays back after tax, and the best date to cash out. Gold is {rupees(gold.latest.per_gram)} a gram
+            today, {yearChange >= 0 ? 'up' : 'down'} {fracPct(Math.abs(yearChange))} on a year ago.
+          </span>
+          <span class="task-go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="/india/news">
+          <span class="task-title">Make sense of the news</span>
+          <span class="task-desc">{newsCount} recent headlines about bonds and the RBI, each explained in a sentence or two.</span>
+          <span class="task-go" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
   </section>
 
-  <section class="wrap section">
-    <div class="card">
-      <h2>Why trust these numbers?</h2>
-      <div class="grid grid-3">
-        <div>
-          <h3>✅ Official sources</h3>
-          <p class="muted">
-            Bond rates come from CCIL, which settles India's government bond trades. Gold prices come from IBJA, the rate the RBI
-            itself uses.
-          </p>
-        </div>
-        <div>
-          <h3>🔄 Updated every day</h3>
-          <p class="muted">Fresh numbers are fetched every evening, and every figure shows the date it's from.</p>
-        </div>
-        <div>
-          <h3>🤝 Nothing to sell</h3>
-          <p class="muted">
-            No ads, no sign-up, no products. Where the rules are unclear, we say so instead of guessing.
-          </p>
-        </div>
-      </div>
-    </div>
+  <section class="wrap section trust" aria-labelledby="trust-h">
+    <h2 id="trust-h">Where the numbers come from</h2>
+    <p>
+      Bond rates are the closing yields published by <strong>CCIL</strong>, which settles India's government bond trades. Gold prices
+      are <strong>IBJA</strong>'s, the rate the RBI itself uses for gold bonds. Both are fetched every evening, and each figure shows the
+      date it's from. We have nothing to sell: no ads, no sign-up, no products. Where a rule is unclear, we say so.
+    </p>
   </section>
 </Base>
+
+<style>
+  .home-hero { background: var(--brand-deep); color: #eef6f3; padding: clamp(40px, 8vw, 88px) 0; }
+  .home-hero h1 { color: #ffffff; font-size: clamp(2.2rem, 5.2vw, 3.4rem); max-width: 16ch; }
+  .home-hero .lede { color: #c5dbd4; font-size: clamp(1.05rem, 2vw, 1.2rem); }
+  .home-hero-grid { display: grid; gap: clamp(28px, 5vw, 56px); grid-template-columns: minmax(0, 1fr); align-items: center; }
+  @media (min-width: 900px) { .home-hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+  .btn-light { background: #ffffff; color: var(--brand-deep); }
+  .btn-light:hover { background: #e4f3ee; }
+  .btn-outline { color: #ffffff; border-color: rgb(255 255 255 / 0.45); }
+  .btn-outline:hover { border-color: #ffffff; }
+  .lend-card { color: var(--text); }
+  .trust p { font-size: 1.05rem; color: var(--text-2); }
+</style>
+
+<style is:global>
+  .lend-title { font-size: 1.15rem; margin-bottom: 14px; }
+  .lend-amount { display: flex; align-items: center; gap: 6px; border: 1px solid var(--axis); border-radius: var(--radius-sm); padding: 0 12px; }
+  .lend-amount:focus-within { outline: 2px solid var(--accent); border-color: transparent; }
+  .lend-amount span { font-size: 1.4rem; font-weight: 600; color: var(--text-2); }
+  .lend-amount input { border: 0; padding: 8px 0; font-size: 1.4rem; font-weight: 650; min-height: 52px; outline: none !important; }
+  .lend-presets { display: flex; gap: 6px; flex-wrap: wrap; }
+  .lend-presets button { font: inherit; font-size: 0.9rem; border: 1px solid var(--line); background: var(--surface); color: var(--text-2); border-radius: 99px; padding: 4px 12px; cursor: pointer; }
+  .lend-presets button[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .lend-terms { display: flex; width: 100%; }
+  .lend-terms button { flex: 1; padding: 8px 6px; font-size: 0.95rem; }
+  .lend-out { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); min-height: 6.5em; }
+  .lend-big { font-family: var(--font-display); font-size: clamp(1.3rem, 3vw, 1.6rem); margin: 0 0 4px; line-height: 1.25; }
+  .lend-big strong { color: var(--accent); }
+  .lend-note { color: var(--text-2); margin: 0; }
+  .lend-foot { color: var(--text-2); font-size: 0.85rem; margin: 12px 0 0; }
+</style>
