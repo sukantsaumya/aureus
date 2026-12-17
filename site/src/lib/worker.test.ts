@@ -34,6 +34,7 @@ describe('/api/ask', () => {
     expect(p.contents[0].parts[0].text).toHaveLength(600);
     expect(p.contents[4].parts[0].text).toContain('LANGUAGE: hi');
     expect(p.systemInstruction.parts[0].text).toContain('Never tell the person what to buy');
+    expect(p.systemInstruction.parts[0].text).toContain('bond ladders');
   });
 
   it('falls back quietly when Gemini fails or is rate-limited', async () => {
