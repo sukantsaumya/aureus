@@ -5,9 +5,16 @@ Two pages on live data:
 - **US Treasuries**: fits the yield curve with Nelson-Siegel and Nelson-Siegel-Svensson models, prices bonds off it to find rich and cheap issues, measures interest rate risk (duration, convexity, key rate durations), and models 10-year yield volatility with GARCH(1,1).
 - **India: bonds & gold**: the government bond curve from CCIL with state-bond spreads, India vs US rates and the rupee, gold in rupees, and a Sovereign Gold Bond calculator with the Budget 2026 tax rules.
 
-Runs as a Streamlit app, and the US analysis also from the command line.
+The analysis also runs as a Streamlit app, and the US part from the command line.
 
-**[Live dashboard](https://fixedincomeanalysis.streamlit.app/)**
+**[Website: Bonds & gold, explained](https://bonds-gold-explained.14saumya2004.workers.dev/)** · [Streamlit dashboard](https://fixedincomeanalysis.streamlit.app/)
+
+The website (`site/`, Astro + React on Cloudflare Workers) is the consumer-facing version, rebuilt daily by a GitHub Actions job (`pipeline/`):
+
+- **Markets**: today's government bond yields from CCIL, gold in rupees from IBJA, India vs US rates.
+- **News, explained**: the week's RBI announcements and bond headlines. Code reads what each headline claims and checks it against CCIL closing yields; Gemini writes a plain-language explanation, which is dropped if it contains any number not in the source or our data, or anything resembling advice.
+- **Check a quote**: is the price a bond app quotes fair? Yield to maturity by Indian market conventions (30/360, clean price plus accrued), compared with CCIL yields of the nearest government bonds, with any markup in rupees.
+- **Gold bonds**: what a Sovereign Gold Bond is worth after tax under Budget 2026, for every RBI exit date.
 
 ## What it does
 
