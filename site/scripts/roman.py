@@ -1,8 +1,8 @@
 """Generate the engraved Roman and Greek background drawings in public/motifs/.
 
 One per page: a triumphal arch (Start), an aqueduct (Today's rates), a row of Roman coins (Bond types),
-a balance scale (Check a price), a gold aureus (Gold bonds), the Colosseum (News), plus a fluted Ionic
-column for every page hero and a temple front for the home page. Coin lettering uses Cinzel capitals
+a balance scale (Check a price), a gold aureus (Gold bonds), the Colosseum (News), plus fluted Ionic
+pilasters for the page margins and a temple front for the home page. Coin lettering uses Cinzel capitals
 (OFL), stored as outlines in scripts/roman_glyphs.json.
 
 Each SVG is used as a CSS mask, so the stroke colour is
@@ -93,38 +93,6 @@ def shaft(cx, top, bottom, r_top, r_bot, flutes=11, hatch=True):
             a = math.asin(min(u, 0.995))
             paths.append(poly([(cx + r_at(y) * math.sin(a), y) for y in ys if top + 20 <= y <= bottom - 20]))
     return paths
-
-
-def column():
-    w, h, cx = 420, 1300, 210
-    p = []
-    # abacus (thin slab on top) with hatching
-    p.append(poly([(40, 70), (380, 70), (380, 96), (40, 96)], True))
-    p += [line(250 + i * 9, 72, 250 + i * 9, 94) for i in range(14)]
-    # Ionic capital: two volutes joined by a sagging channel, egg-and-dart band below
-    p.append("M40 96 C 120 104, 300 104, 380 96")
-    p.append("M78 118 C 150 150, 270 150, 342 118")
-    for side, vx in ((-1, 82), (1, 338)):
-        p.append(spiral(vx, 150, 52, 2.3, direction=side))
-        p.append(spiral(vx, 150, 44, 2.1, direction=side))
-    for i in range(7):  # eggs
-        ex = 130 + i * 27
-        p.append(f"M{ex - 10} 152 Q{ex} 178 {ex + 10} 152 Q{ex} 146 {ex - 10} 152Z")
-    p.append(line(110, 186, 310, 186))
-    # astragal (bead) under the capital
-    p.append(line(118, 196, 302, 196))
-    p += [f"M{x} 199a5 5 0 1 0 0.1 0" for x in range(124, 300, 12)]
-    p.append(line(118, 206, 302, 206))
-    # shaft
-    p += shaft(cx, 208, 1110, 94, 104)
-    # Attic base: torus, scotia, torus, plinth
-    p.append("M100 1110 C 92 1112, 92 1132, 100 1136 L 320 1136 C 328 1132, 328 1112, 320 1110")
-    p.append("M104 1142 C 120 1150, 300 1150, 316 1142")
-    p.append("M86 1152 C 72 1156, 72 1186, 86 1190 L 334 1190 C 348 1186, 348 1156, 334 1152 Z")
-    p.append(poly([(60, 1196), (360, 1196), (360, 1250), (60, 1250)], True))
-    p += [line(240 + i * 9, 1198, 240 + i * 9, 1248) for i in range(13)]
-    p += [line(300 + i * 4, 1153, 300 + i * 4, 1189) for i in range(9)]
-    return svg(w, h, p, stroke=1.7)
 
 
 def temple():
@@ -445,6 +413,63 @@ def colosseum():
     return svg(w, h, p, stroke=1.6, soft=True)
 
 
+# Pilaster: a flat, wall-mounted Ionic column for the empty page margins on wide screens. Drawn in three
+# pieces of the same width so CSS can stack them to any height without stretching: a capital, a fluted
+# shaft segment that tiles seamlessly in y, and an Attic base. The shaft runs x 22..138 in all three.
+PW = 160
+SHAFT_L, SHAFT_R = 22, 138
+FLUTES = [SHAFT_L + 12 + i * 23 for i in range(5)]  # flute centre lines
+
+
+def _flute_pair(x, y0, y1):
+    return [line(x - 6, y0, x - 6, y1), line(x + 6, y0, x + 6, y1)]
+
+
+def pilaster_capital():
+    w, h = PW, 120
+    p = [poly([(2, 4), (158, 4), (158, 22), (2, 22)], True)]  # abacus
+    p += [line(108 + i * 6, 6, 108 + i * 6, 20) for i in range(8)]  # hatching on the shaded side
+    p.append("M6 22 C 50 30, 110 30, 154 22")  # channel between the volutes
+    p.append("M34 40 C 64 56, 96 56, 126 40")
+    for side, vx in ((-1, 26), (1, 134)):
+        p.append(spiral(vx, 44, 22, 2.2, direction=side, n=90))
+        p.append(spiral(vx, 44, 17, 2.0, direction=side, n=90))
+    for i in range(4):  # eggs
+        ex = 50 + i * 20
+        p.append(f"M{ex - 7} 46 Q{ex} 64 {ex + 7} 46 Q{ex} 42 {ex - 7} 46Z")
+    p.append(line(SHAFT_L - 4, 74, SHAFT_R + 4, 74))  # astragal with beads
+    p += [f"M{x} 79a4 4 0 1 0 0.1 0" for x in range(SHAFT_L + 2, SHAFT_R, 9)]
+    p.append(line(SHAFT_L - 4, 86, SHAFT_R + 4, 86))
+    p += [line(SHAFT_L, 86, SHAFT_L, h), line(SHAFT_R, 86, SHAFT_R, h)]  # necking runs into the shaft
+    for x in FLUTES:  # rounded flute tops
+        p.append(f"M{x - 6} {h}L{x - 6} 104Q{x} 94 {x + 6} 104L{x + 6} {h}")
+    return svg(w, h, p, stroke=1.7)
+
+
+def pilaster_shaft():
+    """One segment of fluted shaft. Only full-height verticals, so copies stacked in y join seamlessly."""
+    w, h = PW, 200
+    p = [line(SHAFT_L, 0, SHAFT_L, h), line(SHAFT_R, 0, SHAFT_R, h)]
+    for x in FLUTES:
+        p += _flute_pair(x, 0, h)
+    p += [line(SHAFT_R - 3 - i * 3, 0, SHAFT_R - 3 - i * 3, h) for i in range(3)]  # shade on the right
+    return svg(w, h, p, stroke=1.7)
+
+
+def pilaster_base():
+    w, h = PW, 110
+    p = [line(SHAFT_L, 0, SHAFT_L, 30), line(SHAFT_R, 0, SHAFT_R, 30)]
+    for x in FLUTES:  # rounded flute bottoms
+        p.append(f"M{x - 6} 0L{x - 6} 16Q{x} 26 {x + 6} 16L{x + 6} 0")
+    p.append(f"M{SHAFT_L - 4} 30 C {SHAFT_L - 10} 32, {SHAFT_L - 10} 46, {SHAFT_L - 4} 48 "
+             f"L {SHAFT_R + 4} 48 C {SHAFT_R + 10} 46, {SHAFT_R + 10} 32, {SHAFT_R + 4} 30 Z")  # upper torus
+    p.append(f"M{SHAFT_L} 54 C 50 60, 110 60, {SHAFT_R} 54")  # scotia
+    p.append("M12 60 C 2 63, 2 82, 12 84 L 148 84 C 158 82, 158 63, 148 60 Z")  # lower torus
+    p.append(poly([(2, 88), (158, 88), (158, 108), (2, 108)], True))  # plinth
+    p += [line(108 + i * 6, 90, 108 + i * 6, 106) for i in range(8)]
+    return svg(w, h, p, stroke=1.7)
+
+
 def home_coin():
     """A single large aureus for the home banner's left edge."""
     return aureus()
@@ -452,8 +477,9 @@ def home_coin():
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    pieces = {"column": column, "temple": temple, "aureus": aureus, "coins": coins, "scales": scales,
-              "aqueduct": aqueduct, "arch": triumphal_arch, "colosseum": colosseum}
+    pieces = {"temple": temple, "aureus": aureus, "coins": coins, "scales": scales,
+              "aqueduct": aqueduct, "arch": triumphal_arch, "colosseum": colosseum,
+              "pilaster-capital": pilaster_capital, "pilaster-shaft": pilaster_shaft, "pilaster-base": pilaster_base}
     for name, fn in pieces.items():
         s = fn()
         (OUT / f"{name}.svg").write_text(s)

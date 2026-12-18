@@ -422,29 +422,49 @@ body:has(.hero-band[data-motif]) main :is(th, td) { border-bottom-color: color-m
 .hero-band[data-motif='gold'] { --motif: url('/motifs/aureus.svg'); }
 .hero-band[data-motif='wave'] { --motif: url('/motifs/colosseum.svg'); }
 .hero-band[data-motif='lattice'] { --motif: url('/motifs/coins.svg'); }
-.hero-band[data-motif] {
-  --motif-ink: var(--hue);
-  background:
-    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--hue) 16%, transparent), transparent 60%),
-    linear-gradient(180deg, color-mix(in srgb, var(--hue) 9%, var(--page)), transparent);
-}
+.hero-band[data-motif] { --motif-ink: var(--hue); }
 .hero-band[data-motif] h1 { color: color-mix(in srgb, var(--hue) 28%, var(--text)); }
 body:has(.hero-band[data-motif]) main .callout.info { background: color-mix(in srgb, var(--hue) 12%, var(--surface)); }
 .hero-band[data-motif]::before { opacity: 0.22; }
 .hero-band:is([data-motif='curve'], [data-motif='wave'], [data-motif='lattice'])::before { width: clamp(560px, 62vw, 1100px); aspect-ratio: 2; right: -8vw; }
 .hero-band[data-motif='gold']::before { opacity: 0.2; }
-/* a single engraved Ionic column (scripts/roman.py) standing at the hero's right edge, cropped at the top like a
-   photographed pillar, fading out at the foot. Wide screens only, so phones keep a clean hero. */
-@media (min-width: 900px) {
-  .hero-band[data-motif]::after {
-    content: ''; position: absolute; z-index: -1; pointer-events: none;
-    right: max(12px, calc((100vw - var(--max)) / 2 - 150px)); top: -12%; height: 128%; aspect-ratio: 42 / 130;
-    background: var(--motif-ink, var(--accent)); opacity: 0.24;
-    -webkit-mask: url('/motifs/column.svg') center / contain no-repeat, linear-gradient(#000 60%, transparent 96%);
-    -webkit-mask-composite: source-in;
-    mask: url('/motifs/column.svg') center / contain no-repeat intersect, linear-gradient(#000 60%, transparent 96%);
+/* the hero's glow fades out before the band ends, so it never stops in a hard line */
+.hero-band[data-motif]::after {
+  content: ''; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--hue) 16%, transparent), transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--hue) 9%, var(--page)), transparent);
+  -webkit-mask: linear-gradient(#000 45%, transparent);
+  mask: linear-gradient(#000 45%, transparent);
+}
+
+/* engraved Ionic pilasters (scripts/roman.py) framing the centred content in the side margins. Only where
+   the margins are wide enough to hold them clear of the content; capital, tiled shaft and base are separate
+   pieces so they reach any height without stretching. Behind everything, faint, in the page's own colour. They come before <main>, so positioned content (the
+   home banner, every hero band) paints over them. */
+.pilaster { display: none; }
+@media (min-width: 1320px) {
+  .pilaster {
+    --w: clamp(52px, calc((100vw - var(--max)) / 2 * 0.34), 84px);
+    display: flex; flex-direction: column; position: fixed; pointer-events: none;
+    top: 92px; bottom: 104px; width: var(--w); /* the base stands clear of the question button */
+    left: calc((100vw - var(--max)) / 4 - var(--w) / 2);
+    opacity: 0.2;
   }
-  /* the page's drawing steps left of the column; the square ones are sized to fit inside the hero */
+  /* the home page's solid banner would cut them in half */
+  body:has(.home-hero) .pilaster { display: none; }
+  @media (prefers-color-scheme: dark) { :root:where(:not([data-theme='light'])) .pilaster { opacity: 0.3; } }
+  :root[data-theme='dark'] .pilaster { opacity: 0.3; }
+  .pilaster.right { left: auto; right: calc((100vw - var(--max)) / 4 - var(--w) / 2); }
+  .pilaster > span { display: block; background: var(--hue, var(--accent)); }
+  .pilaster .cap { aspect-ratio: 160 / 120; -webkit-mask: url('/motifs/pilaster-capital.svg') top / 100% 100% no-repeat; mask: url('/motifs/pilaster-capital.svg') top / 100% 100% no-repeat; }
+  .pilaster .shaft { flex: 1; -webkit-mask: url('/motifs/pilaster-shaft.svg') top / 100% auto repeat-y; mask: url('/motifs/pilaster-shaft.svg') top / 100% auto repeat-y; }
+  .pilaster .base { aspect-ratio: 160 / 110; -webkit-mask: url('/motifs/pilaster-base.svg') bottom / 100% 100% no-repeat; mask: url('/motifs/pilaster-base.svg') bottom / 100% 100% no-repeat; }
+  /* each page's drawing stays inside the content column, clear of the right pilaster */
+  .hero-band[data-motif]::before { right: calc((100vw - var(--max)) / 2); }
+  .hero-band[data-motif]:not([data-motif='curve'], [data-motif='wave'], [data-motif='lattice'])::before { width: clamp(300px, 30vw, 400px); right: calc((100vw - var(--max)) / 2 + 40px); }
+}
+@media (min-width: 900px) and (max-width: 1319.98px) {
   .hero-band[data-motif]::before { right: 6vw; }
   .hero-band[data-motif]:not([data-motif='curve'], [data-motif='wave'], [data-motif='lattice'])::before { width: clamp(300px, 30vw, 400px); right: calc(6vw + 90px); }
 }
