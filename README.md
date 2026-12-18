@@ -1,74 +1,144 @@
-# Aureus: bonds & gold, explained
+<div align="center">
 
-**[bondsexplained.14saumya2004.workers.dev](https://bondsexplained.14saumya2004.workers.dev/)**
+<img src="site/public/logo.svg" alt="Aureus logo" width="96">
 
-A free website that explains Indian bonds, T-bills, fixed deposits and gold bonds in plain language,
-in English and Hindi, on live market data that refreshes every evening.
+# Aureus
 
-Most Indian savers only know fixed deposits. Government bonds have been open to individuals since
-RBI Retail Direct (2021) and bond apps now sell corporate bonds to anyone, but the information is
-either jargon for professionals or marketing from the people selling them. Aureus shows today's
-numbers, explains what they mean, and checks the prices you're quoted.
+**Indian bonds, T-bills, fixed deposits and gold bonds, explained in plain language on live market data.**
 
-## Pages
+English and हिन्दी · light and dark · refreshed every evening
 
-- **Start here**: what a bond is, in five minutes.
-- **Today's rates**: government bond yields from CCIL, gold in rupees from IBJA, India vs US rates,
-  and "if I lend ₹X to the government for Y years, what do I get?"
-- **Types of bonds, compared**: FDs, T-bills, G-secs, state bonds, Floating Rate Savings Bonds, gold
-  bonds, 54EC bonds, tax-free, PSU and corporate bonds, AT1s and debt funds. Pick a goal ("beat my
-  FD", "I pay 30% tax"), compare any of them side by side, and see what ₹1 lakh grows to after tax
-  at your slab.
-- **Where to park money**: savings account, FD, T-bills, a government bond held to maturity, liquid
-  and arbitrage funds, ranked by what you keep after tax for your amount, period and slab. Tax is
-  modelled by when it's paid (yearly on interest, at sale for funds, as equity for arbitrage funds),
-  which is what changes the ranking.
-- **Check a bond price**: is the price a bond app quotes fair? Yield to maturity by Indian market
-  conventions (30/360, clean price plus accrued), compared with CCIL yields of the nearest
-  government bonds, with any markup in rupees.
-- **Gold bond calculator**: what a Sovereign Gold Bond is worth after tax under Budget 2026, for
-  every RBI exit date.
-- **Bond news, explained**: the week's RBI announcements and bond headlines. Code reads what each
-  headline claims and checks it against CCIL closing yields; Gemini writes a plain-language
-  explanation, which is dropped if it contains any number not in the source or our data, or
-  anything resembling advice.
-- **Question helper**: answers common questions from its own FAQ, and sends the rest to Gemini,
-  grounded in the site's content and today's data.
+[**Open the live site →**](https://bondsexplained.14saumya2004.workers.dev/)
 
-Every page is also in Hindi, with light and dark modes.
+[![Live site](https://img.shields.io/badge/live-bondsexplained.workers.dev-0f5c4a?style=flat-square)](https://bondsexplained.14saumya2004.workers.dev/)
+[![Daily data](https://img.shields.io/github/actions/workflow/status/sukantsaumya/aureus/daily-data.yml?label=daily%20data&style=flat-square)](https://github.com/sukantsaumya/aureus/actions/workflows/daily-data.yml)
+[![Astro](https://img.shields.io/badge/Astro-7-bc52ee?style=flat-square&logo=astro&logoColor=white)](https://astro.build/)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?style=flat-square&logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
+[![Python](https://img.shields.io/badge/Python-3.11+-3776ab?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-c99a48?style=flat-square)](LICENSE)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/home-dark.webp">
+  <img src="docs/screenshots/home-light.webp" alt="Aureus home page: 'Grow your savings by lending to the government', with a calculator showing ₹10,000 lent for 1 year returns ₹10,673 at today's rate" width="100%">
+</picture>
+
+</div>
+
+## Why it exists
+
+Most Indian savers only know fixed deposits. Individuals have been able to buy government bonds
+directly since RBI Retail Direct launched in 2021, and bond apps now sell corporate bonds to anyone.
+But what's written about them is either jargon for professionals or marketing from the people
+selling them.
+
+Aureus shows today's numbers, explains what they mean, and checks the prices you're quoted. It runs
+on public data, with no accounts, tracking or ads.
+
+## Contents
+
+- [Screenshots](#screenshots)
+- [Features](#features)
+- [How it works](#how-it-works)
+- [Tech stack](#tech-stack)
+- [Methods](#methods)
+- [Running it locally](#running-it-locally)
+- [Tests](#tests)
+- [Project layout](#project-layout)
+- [Background](#background)
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://bondsexplained.14saumya2004.workers.dev/india/park-money/"><img src="docs/screenshots/park-money.webp" alt="Where to park money: five options ranked by what you keep after tax"></a></td>
+    <td width="50%"><a href="https://bondsexplained.14saumya2004.workers.dev/india/"><img src="docs/screenshots/todays-rates.webp" alt="Today's rates in dark mode: T-bill and bond yields, fitted yield curve and a plain-language summary"></a></td>
+  </tr>
+  <tr>
+    <td><b>Where to park money.</b> Savings account, FD, T-bills, liquid and arbitrage funds ranked by what you keep after tax.</td>
+    <td><b>Today's rates.</b> CCIL yields, a fitted Nelson-Siegel curve and what the numbers mean (dark mode).</td>
+  </tr>
+  <tr>
+    <td><a href="https://bondsexplained.14saumya2004.workers.dev/india/check-quote/"><img src="docs/screenshots/check-quote.webp" alt="Check a bond price: enter a bond app's quote and get a verdict on whether it's fair"></a></td>
+    <td><a href="https://bondsexplained.14saumya2004.workers.dev/india/gold-bond/"><img src="docs/screenshots/gold-bond.webp" alt="Gold bond calculator: Sovereign Gold Bond value after tax"></a></td>
+  </tr>
+  <tr>
+    <td><b>Check a bond price.</b> Is a bond app's quote fair? Yield to maturity compared with the market, with any markup in rupees.</td>
+    <td><b>Gold bond calculator.</b> What a Sovereign Gold Bond pays back after tax under Budget 2026, for every exit date.</td>
+  </tr>
+  <tr>
+    <td><a href="https://bondsexplained.14saumya2004.workers.dev/india/bond-types/"><img src="docs/screenshots/bond-types.webp" alt="Types of bonds in India: filter by goal and compare side by side"></a></td>
+    <td><a href="https://bondsexplained.14saumya2004.workers.dev/india/news/"><img src="docs/screenshots/news.webp" alt="Bond news, explained: headlines checked against closing yields"></a></td>
+  </tr>
+  <tr>
+    <td><b>Types of bonds.</b> Twelve kinds of bonds, deposits and funds described the same way, filtered by goal and compared side by side.</td>
+    <td><b>Bond news, explained.</b> The week's headlines in plain language, checked against the day's closing yields.</td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/screenshots/mobile.webp" alt="Aureus on a phone: Hindi home page, today's rates in dark mode, and the after-tax ranking" width="85%">
+  <br>
+  <sub>On a phone: the Hindi home page, today's rates in dark mode, and the after-tax ranking.</sub>
+</p>
+
+## Features
+
+| Page | What it does |
+| --- | --- |
+| **Start here** | What a bond is, in five minutes. |
+| **Today's rates** | Government bond yields from CCIL, gold in rupees from IBJA, India vs US rates, and "if I lend ₹X to the government for Y years, what do I get?" |
+| **Types of bonds** | FDs, T-bills, G-secs, state bonds, Floating Rate Savings Bonds, gold bonds, 54EC, tax-free, PSU and corporate bonds, AT1s and debt funds. Pick a goal ("beat my FD", "I pay 30% tax"), compare any of them side by side, and see what ₹1 lakh grows to after tax at your slab. |
+| **Where to park money** | Savings account, FD, T-bills, a government bond held to maturity, liquid and arbitrage funds, ranked by what you keep after tax for your amount, period and slab. Tax is modelled by when it's paid (yearly on interest, at sale for funds, as equity for arbitrage funds), because the timing is what changes the ranking. |
+| **Check a bond price** | Yield to maturity by Indian market conventions (30/360, clean price plus accrued interest), compared with CCIL yields of the nearest government bonds, with any markup in rupees. |
+| **Gold bond calculator** | What a Sovereign Gold Bond is worth after tax under Budget 2026, for every RBI exit date. |
+| **Bond news, explained** | The week's RBI announcements and bond headlines. Code checks each headline's claim against CCIL closing yields, then Gemini writes a plain-language explanation. That explanation is dropped if it contains any number not found in the source or the site's data, or anything that reads like advice. |
+| **Question helper** | Answers common questions from its own FAQ, and sends the rest to Gemini, grounded in the site's content and today's data. |
+
+Every page is also available in Hindi, in light and dark modes, and works on phones.
 
 ## How it works
 
-```
-GitHub Actions, 20:00 IST daily
-  pipeline/build.py   CCIL, IBJA, FRED, Yahoo  ->  fit curves  ->  site/public/data/india.json
-  pipeline/news.py    RSS + RBI  ->  claim checks  ->  Gemini  ->  site/public/data/news.json
-  commit history/ and site/public/data/
-        |
-        v
-Cloudflare Workers Builds (on every push to main)
-  site/   Astro + React, built to static pages
-  site/worker/index.ts   POST /api/ask only: Gemini fallback for the question helper,
-                         rate-limited to 10 questions a minute per visitor
+```mermaid
+flowchart LR
+    subgraph Daily["GitHub Actions · 20:00 IST daily"]
+        A["pipeline/build.py<br/>CCIL · IBJA · FRED · Yahoo"] --> B["Fit yield curves"]
+        B --> C["site/public/data/india.json"]
+        D["pipeline/news.py<br/>RSS · RBI"] --> E["Claim checks"] --> F["Gemini"] --> G["site/public/data/news.json"]
+    end
+    C & G --> H["Commit history/ and data/"]
+    H -->|push to main| I["Cloudflare Workers Builds"]
+    I --> J["Static Astro + React pages"]
+    I --> K["Worker: POST /api/ask<br/>Gemini fallback, 10 req/min"]
 ```
 
-CCIL and IBJA publish only recent days, so each run appends what they show to `history/` and the
-history grows by itself. If a source is down, the previous day's section is kept and flagged as
-stale, so the site never goes blank. The site has no database and no server beyond the one API
-route.
+CCIL and IBJA only publish their last few days of data, so each run appends what they show to `history/`
+and the history grows over time. If a source is down, the previous day's section is kept and
+flagged as stale, so the site never goes blank. There is no database and no server beyond the one
+API route.
+
+## Tech stack
+
+| Layer | Tools |
+| --- | --- |
+| Data pipeline | Python 3.11+, NumPy, pandas, SciPy |
+| Website | Astro 7, React 19, TypeScript, static output |
+| API | Cloudflare Worker (one route), Workers rate limiting |
+| AI | Google Gemini (news explanations and question fallback), with checks on every number it outputs |
+| Hosting and CI | Cloudflare Workers Builds (deploys on push), GitHub Actions (daily data) |
+| Tests | pytest, ruff, Vitest |
 
 ## Methods
 
 **Bond curve.** CCIL's daily indicative yields for central government T-bills and bonds (91 days
 to 30 years) and benchmark state bonds (SDLs). The central curve is fitted with Nelson-Siegel and
-Svensson, and each state bond is compared with the fitted curve at its maturity to show the extra
-yield states pay. FBIL's official benchmark uses a cubic spline, so this is an independent fit.
+Svensson models, and each state bond is compared with the fitted curve at its maturity to show the
+extra yield states pay. FBIL's official benchmark uses a cubic spline, so this is an independent fit.
 
 **India vs US.** India's 10-year yield (OECD, monthly, via FRED) against the US 10-year, and
 USD/INR.
 
-**Gold in rupees.** IBJA's closing 999 rate, the reference the RBI uses for gold bonds, with Nippon
-India Gold BeES scaled to IBJA for the years before that.
+**Gold in rupees.** IBJA's closing 999 rate, which the RBI uses as the reference for gold bonds.
+For the years before IBJA's data starts, Nippon India Gold BeES prices are scaled to IBJA.
 
 **Sovereign Gold Bonds.** Interest at 2.5% a year on the issue price, paid half-yearly; redemption
 on RBI exit dates (from year 5) or at maturity; after-tax return as an XIRR. Tax follows Budget
@@ -81,33 +151,40 @@ on RBI exit dates (from year 5) or at maturity; after-tax return as an XIRR. Tax
 | Bought on the exchange | Taxable even at maturity: 12.5% after 12 months, slab rate before |
 | Any redemption before 1 April 2026 | Exempt (old rule) |
 
-Interest is taxed at the holder's slab rate every year; 4% cess applies throughout. Surcharge is
-ignored. The model is written in Python (`src/sgb.py`) and ported to TypeScript for the site; a
-parity test checks the port against cases the Python model generates (`pipeline/sgb_vectors.py`).
+Interest is taxed at the holder's slab rate every year, and the 4% cess applies throughout.
+Surcharge is ignored. The model is written in Python (`src/sgb.py`) and ported to TypeScript for
+the site. A parity test checks the TypeScript port against test cases generated by the Python
+model (`pipeline/sgb_vectors.py`).
 
-This is a learning tool, not investment or tax advice.
+**Where to park money.** Liquid funds are estimated as the 3-month T-bill yield minus a 0.2% fee,
+and arbitrage funds as 0.5% below that. The page labels these as estimates, and visitors can edit
+the FD and savings rates.
 
-Sources: [CCIL](https://www.ccilindia.com/web/ccil/tenorwise-indicative-yields),
-[IBJA](https://ibjarates.com/), [FRED](https://fred.stlouisfed.org/), Yahoo Finance (GOLDBEES.NS),
-[RBI Retail Direct FAQ](https://www.rbi.org.in/scripts/FS_FAQs.aspx?Id=145),
-[NISM on SGB tax after Budget 2026](https://www.nism.ac.in/blog/how-budget-2026-changes-sovereign-gold-bond-sgb-taxation).
+> [!NOTE]
+> Aureus is a learning tool, not investment or tax advice. Rates change daily; check with your
+> bank or broker before investing.
 
-## Running it
+**Sources:** [CCIL](https://www.ccilindia.com/web/ccil/tenorwise-indicative-yields) ·
+[IBJA](https://ibjarates.com/) · [FRED](https://fred.stlouisfed.org/) · Yahoo Finance (GOLDBEES.NS) ·
+[RBI Retail Direct FAQ](https://www.rbi.org.in/scripts/FS_FAQs.aspx?Id=145) ·
+[NISM on SGB tax after Budget 2026](https://www.nism.ac.in/blog/how-budget-2026-changes-sovereign-gold-bond-sgb-taxation)
+
+## Running it locally
 
 ```bash
 # data pipeline (Python 3.11+)
 pip install -r requirements.txt
-python -m pipeline.build            # writes site/public/data/india.json
-GEMINI_API_KEY=... python -m pipeline.news   # optional: news.json
+python -m pipeline.build                      # writes site/public/data/india.json
+GEMINI_API_KEY=... python -m pipeline.news    # optional: news.json
 
 # website (Node 22+)
 cd site
 npm install
-npm run dev                         # http://localhost:4321
+npm run dev                                   # http://localhost:4321
 ```
 
-No keys are needed for market data: every source is public. Without a Gemini key the news page
-is built from templates and the question helper answers from its FAQ only.
+Market data needs no keys, because every source is public. Without a Gemini key, the news page is
+built from templates and the question helper answers from its FAQ only.
 
 ## Tests
 
@@ -117,11 +194,12 @@ pytest && ruff check . --exclude site
 cd site && npm test
 ```
 
-Python tests cover the CCIL and IBJA parsers (on saved pages), curve calibration, the SGB tax
-cases, the news claim checks and the data cache. Site tests cover bond maths (prices, yield to maturity, duration),
-quote checking, the SGB port's parity with Python, the FAQ matcher and the Worker.
+The Python tests cover the CCIL and IBJA parsers (on saved pages), curve calibration, the SGB tax
+cases, the news claim checks and the data cache. The site tests cover bond maths (prices, yield to
+maturity, duration), quote checking, the after-tax comparison, the SGB port's parity with Python,
+the FAQ matcher and the Worker.
 
-## Layout
+## Project layout
 
 ```
 pipeline/            daily data and news jobs
@@ -129,15 +207,16 @@ src/                 shared Python: CCIL/IBJA/FRED parsers, curve models, SGB mo
 history/             CCIL and IBJA history, appended daily
 site/                the website (Astro + React, Cloudflare Worker)
 tests/               Python tests
-research/            the earlier US Treasury analysis (Streamlit), see research/README.md
+research/            the earlier US Treasury analysis (Streamlit)
+docs/screenshots/    images used in this README
 ```
 
-## Research
+## Background
 
-Aureus started as a fixed income analysis project: US Treasury curve fitting, relative value,
-duration, convexity, key rate durations and GARCH volatility. That work is in
-[`research/`](research/README.md), with its Streamlit dashboard.
+Aureus started as a fixed income analysis project covering US Treasury curve fitting, relative
+value, duration, convexity, key rate durations and GARCH volatility. That work is in
+[`research/`](research/README.md), along with its Streamlit dashboard.
 
 ## License
 
-MIT
+[MIT](LICENSE) © Sukant Saumya
