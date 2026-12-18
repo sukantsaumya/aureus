@@ -1,18 +1,23 @@
 """
 Command-line run of the whole analysis on the latest Treasury curve.
 
-    python main.py [--shock BPS]
+    python research/main.py [--shock BPS]
 """
 
 from __future__ import annotations
 
 import argparse
 import logging
+import sys
+from pathlib import Path
 
 import pandas as pd
 
-from src import analysis, data, forecasting
-from src.portfolio import EXAMPLE_PORTFOLIO
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from research.lab import analysis, forecasting
+from research.lab.portfolio import EXAMPLE_PORTFOLIO
+from src import data
 from src.yield_curve_model import calibrate_ns, calibrate_nss
 
 

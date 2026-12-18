@@ -7,8 +7,9 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from src import analysis, data, forecasting
-from src.portfolio import EXAMPLE_PORTFOLIO
+from research.lab import analysis, forecasting
+from research.lab.portfolio import EXAMPLE_PORTFOLIO
+from src import data
 from src.yield_curve_model import calibrate_ns, calibrate_nss
 
 plt.style.use("dark_background")
