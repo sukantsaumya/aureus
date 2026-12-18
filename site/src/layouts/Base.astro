@@ -20,7 +20,7 @@ const t = hi
   ? {
       home: 'होम',
       skip: 'सीधे सामग्री पर जाएँ',
-      nav: ['शुरुआत करें', 'आज की दरें', 'बॉन्ड के प्रकार', 'कीमत जाँचें', 'गोल्ड बॉन्ड', 'ख़बरें'],
+      nav: ['शुरुआत करें', 'आज की दरें', 'बॉन्ड के प्रकार', 'पैसा कहाँ रखें', 'कीमत जाँचें', 'गोल्ड बॉन्ड', 'ख़बरें'],
       navLabel: 'मुख्य',
       switchTo: 'English',
       switchLabel: 'Read this page in English',
@@ -30,14 +30,14 @@ const t = hi
   : {
       home: 'Home',
       skip: 'Skip to content',
-      nav: ['Start here', "Today's rates", 'Bond types', 'Check a price', 'Gold bonds', 'News'],
+      nav: ['Start here', "Today's rates", 'Bond types', 'Park money', 'Check a price', 'Gold bonds', 'News'],
       navLabel: 'Main',
       switchTo: 'हिन्दी',
       switchLabel: 'यह पेज हिन्दी में पढ़ें',
       dark: 'Switch to dark mode',
       light: 'Switch to light mode',
     };
-const nav = ['/start', '/india', '/india/bond-types', '/india/check-quote', '/india/gold-bond', '/india/news'].map((p, i) => ({
+const nav = ['/start', '/india', '/india/bond-types', '/india/park-money', '/india/check-quote', '/india/gold-bond', '/india/news'].map((p, i) => ({
   href: href(lang, p),
   label: t.nav[i],
   cls: i === 0 ? 'nav-start' : undefined,

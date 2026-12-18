@@ -19,6 +19,10 @@ numbers, explains what they mean, and checks the prices you're quoted.
   bonds, 54EC bonds, tax-free, PSU and corporate bonds, AT1s and debt funds. Pick a goal ("beat my
   FD", "I pay 30% tax"), compare any of them side by side, and see what ₹1 lakh grows to after tax
   at your slab.
+- **Where to park money**: savings account, FD, T-bills, a government bond held to maturity, liquid
+  and arbitrage funds, ranked by what you keep after tax for your amount, period and slab. Tax is
+  modelled by when it's paid (yearly on interest, at sale for funds, as equity for arbitrage funds),
+  which is what changes the ranking.
 - **Check a bond price**: is the price a bond app quotes fair? Yield to maturity by Indian market
   conventions (30/360, clean price plus accrued), compared with CCIL yields of the nearest
   government bonds, with any markup in rupees.

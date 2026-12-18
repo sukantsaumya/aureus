@@ -27,6 +27,7 @@ const PAGES: Record<string, { en: string; hi: string }> = {
   '/start': { en: 'Start here guide', hi: 'शुरुआती गाइड' },
   '/india': { en: "Today's rates", hi: 'आज की दरें' },
   '/india/bond-types': { en: 'Types of bonds, compared', hi: 'बॉन्ड के प्रकार, तुलना के साथ' },
+  '/india/park-money': { en: 'Where to park money, after tax', hi: 'पैसा कहाँ रखें, टैक्स के बाद' },
   '/india/check-quote': { en: 'Check a bond price', hi: 'बॉन्ड की कीमत जाँचें' },
   '/india/gold-bond': { en: 'Gold bond calculator', hi: 'गोल्ड बॉन्ड कैलकुलेटर' },
   '/india/news': { en: 'Bond news, explained', hi: 'बॉन्ड की ख़बरें, आसान भाषा में' },

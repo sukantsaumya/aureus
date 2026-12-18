@@ -72,6 +72,15 @@ const terms: Term[] = [
         </a>
       </li>
       <li>
+        <a href={to('/india/park-money')}>
+          <span class="task-title">{hi ? 'तय करें कि पैसा कहाँ रखें' : 'Decide where to park money'}</span>
+          <span class="task-desc">{hi
+            ? 'बचत खाता, FD, टी-बिल या फ़ंड? अपनी रक़म, समय और टैक्स स्लैब डालें और देखें कि टैक्स के बाद किसमें सबसे ज़्यादा बचता है।'
+            : 'Savings account, FD, T-bills or a fund? Enter your amount, how long and your tax slab, and see which leaves you the most after tax.'}</span>
+          <span class="task-go" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
         <a href={to('/india/check-quote')}>
           <span class="task-title">{hi ? 'जाँचें कि बॉन्ड की कीमत सही है या नहीं' : 'Check if a bond price is fair'}</span>
           <span class="task-desc">{hi

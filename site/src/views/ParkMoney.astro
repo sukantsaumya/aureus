@@ -1,0 +1,158 @@
+---
+import Base from '../layouts/Base.astro';
+import ParkMoney, { type ParkLive } from '../components/ParkMoney';
+import { india, byBucket, centre } from '../lib/data';
+import { date } from '../lib/format';
+import { href, type Lang } from '../lib/i18n';
+import { FD_RATE, FRSB_RATE } from '../lib/bondTypes';
+import { SAVINGS_RATE, FUND_FEE, ARB_GAP } from '../lib/park';
+
+// Where to park money, after tax. English (/india/park-money) or Hindi (/hi/india/park-money).
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+const to = (p: string) => href(lang, p);
+const asOf = date(india.curve.date, lang);
+const live: ParkLive = {
+  bill91: byBucket('91D')!.ytm,
+  bill182: byBucket('182D')!.ytm,
+  bill364: byBucket('364D')!.ytm,
+  points: centre().map((p) => ({ years: p.years, ytm: p.ytm })),
+  fd: FD_RATE,
+};
+---
+
+<Base
+  title={hi ? 'पैसा कहाँ रखें' : 'Where to park money'}
+  description={hi
+    ? 'कुछ महीनों या सालों के लिए पैसा कहाँ रखें? बचत खाता, FD, टी-बिल, सरकारी बॉन्ड, लिक्विड और आर्बिट्राज फ़ंड की टैक्स के बाद तुलना, आपके स्लैब और आज की दरों पर।'
+    : 'Where should you keep money for a few months or years? Savings account, FD, T-bills, government bonds, liquid and arbitrage funds compared after tax, at your slab and today’s rates.'}
+>
+  <div class="hero-band" data-motif="temple">
+    <section class="hero wrap">
+      {hi ? (
+        <>
+          <h1>पैसा कहाँ रखें?</h1>
+          <p class="lede">
+            कुछ पैसा है जिसकी ज़रूरत कुछ महीनों या सालों बाद पड़ेगी? देखें कि हर जगह टैक्स के बाद आपके पास कितना बचेगा। रक़म, समय और अपना टैक्स
+            स्लैब चुनें; हम आज की सरकारी दरों पर हिसाब लगाते हैं।
+          </p>
+        </>
+      ) : (
+        <>
+          <h1>Where should I park this money?</h1>
+          <p class="lede">
+            Have money you'll need in a few months or years? See what you'd actually keep in each place, after tax. Pick the amount, how
+            long, and your tax slab; we work it out on today's government rates.
+          </p>
+        </>
+      )}
+    </section>
+  </div>
+
+  <div class="wrap">
+    <ParkMoney client:load live={live} lang={lang} />
+  </div>
+
+  <section class="wrap section" aria-labelledby="why-h">
+    {hi ? (
+      <div class="grid grid-2">
+        <div class="card">
+          <h2 id="why-h" style="font-size:1.15rem">टैक्स कब लगता है, यह क्यों मायने रखता है</h2>
+          <ul class="muted" style="margin:0;padding-left:1.1rem">
+            <li><strong>बचत, FD और बॉन्ड:</strong> ब्याज पर हर साल आपके स्लैब से टैक्स। सिर्फ़ टैक्स के बाद बची रक़म आगे बढ़ती है।</li>
+            <li><strong>टी-बिल:</strong> मैच्योरिटी पर मिली छूट (डिस्काउंट) पर स्लैब से टैक्स।</li>
+            <li><strong>लिक्विड फ़ंड:</strong> स्लैब से ही टैक्स, पर सिर्फ़ बेचने पर। तब तक पूरी रक़म बढ़ती है, इसलिए कुछ सालों में यह FD से आगे निकल सकता है।</li>
+            <li><strong>आर्बिट्राज फ़ंड:</strong> शेयरों की तरह टैक्स: एक साल तक 20%, उसके बाद 12.5%, और हर साल ₹1.25 लाख तक का लंबी अवधि का मुनाफ़ा टैक्स-फ़्री। ऊँचे स्लैब वालों के लिए यह बड़ा फ़र्क़ है।</li>
+          </ul>
+          <p class="muted small" style="margin:12px 0 0">सभी पर 4% सेस जोड़ा गया है; सरचार्ज नहीं।</p>
+        </div>
+        <div class="card">
+          <h2 style="font-size:1.15rem">सिर्फ़ रिटर्न नहीं</h2>
+          <ul class="muted" style="margin:0;padding-left:1.1rem">
+            <li>जो पैसा कभी भी चाहिए हो सकता है (इमरजेंसी फ़ंड), उसे वहाँ रखें जहाँ से तुरंत निकले, भले थोड़ा कम मिले।</li>
+            <li>फ़ंड की कोई गारंटी नहीं: हम आज की टी-बिल दर से अंदाज़ा लगाते हैं (लिक्विड फ़ंड: 3 महीने का टी-बिल घटा {FUND_FEE}% फ़ीस; आर्बिट्राज: उससे {ARB_GAP}% कम)। असली रिटर्न बदलेगा।</li>
+            <li>FD और बचत की दरें आपके बैंक पर निर्भर हैं; अपनी दर डालें। बचत खाते की डिफ़ॉल्ट दर {SAVINGS_RATE}% है, बड़े बैंकों जैसी।</li>
+            <li>7 साल के लिए पैसा बंद कर सकते हैं? आरबीआई फ्लोटिंग रेट सेविंग्स बॉन्ड अभी {FRSB_RATE}% देते हैं: <a href={to('/india/bond-types')}>बॉन्ड के प्रकार</a> देखें।</li>
+          </ul>
+        </div>
+      </div>
+    ) : (
+      <div class="grid grid-2">
+        <div class="card">
+          <h2 id="why-h" style="font-size:1.15rem">Why it matters when tax is paid</h2>
+          <ul class="muted" style="margin:0;padding-left:1.1rem">
+            <li><strong>Savings, FDs and bonds:</strong> interest is taxed every year at your slab. Only what's left after tax keeps growing.</li>
+            <li><strong>T-bills:</strong> the discount you earn is taxed at your slab when the bill matures.</li>
+            <li><strong>Liquid funds:</strong> also taxed at your slab, but only when you sell. Until then the whole amount grows, so over a few years they can pull ahead of an FD.</li>
+            <li><strong>Arbitrage funds:</strong> taxed like shares: 20% within a year, 12.5% after, with ₹1.25 lakh of long-term gains a year tax-free. For high slabs that's a big difference.</li>
+          </ul>
+          <p class="muted small" style="margin:12px 0 0">All figures include the 4% cess; surcharge is ignored.</p>
+        </div>
+        <div class="card">
+          <h2 style="font-size:1.15rem">It's not only about the return</h2>
+          <ul class="muted" style="margin:0;padding-left:1.1rem">
+            <li>Money you might need at any moment (an emergency fund) belongs somewhere you can get it out at once, even if it earns a little less.</li>
+            <li>Funds aren't guaranteed: we estimate them from today's T-bill rate (liquid funds: the 3-month T-bill minus a {FUND_FEE}% fee; arbitrage funds: {ARB_GAP}% less than that). Real returns will differ.</li>
+            <li>FD and savings rates depend on your bank: type yours in. The savings default is {SAVINGS_RATE}%, as at the big banks.</li>
+            <li>Can you lock money away for 7 years? RBI Floating Rate Savings Bonds pay {FRSB_RATE}% now: see <a href={to('/india/bond-types')}>bond types</a>.</li>
+          </ul>
+        </div>
+      </div>
+    )}
+    <p class="muted small" style="margin-top:28px">
+      {hi
+        ? `टी-बिल और सरकारी बॉन्ड की यील्ड CCIL से (${asOf})। टैक्स नियम दिसंबर 2026 में जाँचे गए। यह सीखने का साधन है, निवेश या टैक्स सलाह नहीं।`
+        : `T-bill and government bond yields from CCIL (${asOf}). Tax rules checked in December 2026. A learning tool, not investment or tax advice.`}
+    </p>
+  </section>
+</Base>
+
+<style is:global>
+  body:has(.hero-band[data-motif='temple']) { --hue: #6b7d2a; --accent: #566b14; }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme='light'])) body:has(.hero-band[data-motif='temple']) { --accent: #b9cf6e; --accent-ink: #1d2306; }
+  }
+  :root[data-theme='dark'] body:has(.hero-band[data-motif='temple']) { --accent: #b9cf6e; --accent-ink: #1d2306; }
+  .hero-band[data-motif='temple'] { --motif: url('/motifs/temple.svg'); }
+
+  .park { display: grid; gap: 20px; }
+  .park-inputs { display: grid; gap: 16px; }
+  .park-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 14px; }
+  .park-amount { display: flex; align-items: center; gap: 6px; border: 1px solid var(--axis); border-radius: var(--radius-sm); padding: 0 14px; background: var(--surface); max-width: 22rem; }
+  .park-amount:has(input[aria-invalid='true']) { border-color: var(--bad); }
+  .park-amount:focus-within { outline: 2px solid var(--accent); border-color: transparent; }
+  .park-amount span { font-size: 1.3rem; font-weight: 600; color: var(--text-2); }
+  .park-amount input { border: 0; padding: 8px 0; font-size: 1.3rem; font-weight: 650; min-height: 48px; width: 100%; outline: none !important; background: transparent; color: var(--text); font-variant-numeric: tabular-nums; }
+  .park-presets { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .park-presets button { font: inherit; font-size: 0.9rem; font-variant-numeric: tabular-nums; border: 1px solid var(--line); background: var(--surface); color: var(--text-2); border-radius: 99px; padding: 6px 14px; min-height: 36px; cursor: pointer; }
+  .park-presets button:hover { border-color: var(--axis); color: var(--text); }
+  .park-presets button[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  @media (pointer: coarse) { .park-presets button { min-height: 44px; } }
+  .park-terms { display: flex; flex-wrap: wrap; max-width: 36rem; }
+  .park-terms button { flex: 1; padding: 8px 6px; font-size: 0.95rem; min-height: 40px; white-space: nowrap; }
+  @media (max-width: 480px) { .park-terms { flex-wrap: nowrap; } .park-terms button { padding: 8px 2px; font-size: 0.82rem; } }
+  .park-rate { display: flex; align-items: center; gap: 6px; }
+  .park-rate input { width: 6.5rem; font-variant-numeric: tabular-nums; }
+
+  .park-list > li { max-width: none; }
+  .park-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .park-item {
+    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px 20px; align-items: start;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px;
+  }
+  .park-top { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .park-head { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+  .park-head > div { display: flex; flex-direction: column; }
+  .park-rank { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); font-weight: 650; font-size: 0.9rem; }
+  .park-top .park-rank { background: var(--accent); color: var(--accent-ink); }
+  .park-name { margin: 0; font-size: 1.02rem; line-height: 1.3; }
+  .park-badge { font-size: 0.75rem; font-weight: 650; color: var(--accent); background: var(--accent-soft); border-radius: 99px; padding: 2px 10px; }
+  .park-figs .small { max-width: none; }
+  .park-figs { display: flex; flex-direction: column; gap: 3px; }
+  .park-end { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.2; }
+  .park-bar { display: block; height: 6px; border-radius: 3px; background: var(--surface-2); margin: 4px 0 2px; overflow: hidden; }
+  .park-bar span { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+  .park-facts { margin: 0; padding-left: 1rem; color: var(--text-2); }
+  .park-facts li + li { margin-top: 4px; }
+  @media (max-width: 760px) { .park-item { grid-template-columns: 1fr; } }
+</style>
