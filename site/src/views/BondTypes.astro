@@ -25,6 +25,8 @@ const live: Live = {
   sdlName: sdl ? sdl.security.replace(/\*+$/, '').trim() : 'State Development Loan',
   asOf: date(c.date, lang),
 };
+import { bondsData } from '../lib/bonds';
+const bondCount = bondsData.bonds.length.toLocaleString('en-IN');
 ---
 
 <Base
@@ -43,6 +45,7 @@ const live: Live = {
             मक़सद में फ़िट हो उसे चुनें, और आमने-सामने तुलना करें। एफडी भी साथ में है, तुलना के लिए।
           </p>
           <p class="muted small" style="max-width:40rem">नए हैं? पहले <a href={to('/start')}>बुनियादी बातें</a> पढ़ें। किसी ख़ास बॉन्ड की कीमत जाँचनी है? <a href={to('/india/check-quote')}>कीमत जाँचें</a>।</p>
+          <p><a class="btn btn-primary" href={to('/india/bonds')}>NSE पर ट्रेड होने वाले सभी {bondCount} बॉन्ड देखें →</a></p>
         </>
       ) : (
         <>
@@ -52,6 +55,7 @@ const live: Live = {
             way, pick what fits what you want, and compare them side by side. A fixed deposit is included, as the yardstick.
           </p>
           <p class="muted small" style="max-width:40rem">New to this? Read <a href={to('/start')}>the basics</a> first. Checking a price you were quoted? <a href={to('/india/check-quote')}>Check a price</a>.</p>
+          <p><a class="btn btn-primary" href={to('/india/bonds')}>Browse all {bondCount} bonds that trade on NSE →</a></p>
         </>
       )}
     </section>
@@ -70,13 +74,6 @@ const live: Live = {
 <style is:global>
   .bt-goals { margin-bottom: 18px; }
   .bt-goals-label { display: block; font-weight: 650; margin-bottom: 8px; }
-  .chips-row { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chips-row button {
-    font: inherit; font-size: 0.92rem; padding: 7px 14px; border-radius: 99px; cursor: pointer;
-    border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); background: var(--surface); color: var(--text);
-  }
-  .chips-row button:hover { border-color: var(--accent); }
-  .chips-row button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
   .bt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
   .bt-dim { margin-top: 14px; }

@@ -272,6 +272,15 @@ details.more[open] > summary::before { content: '−'; }
 .callout.info { background: var(--info-bg); }
 .callout.warn { background: var(--warn-bg); }
 
+/* filter chips (Compare bonds, the bond finder) */
+.chips-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips-row button {
+  font: inherit; font-size: 0.92rem; padding: 7px 14px; border-radius: 99px; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); background: var(--surface); color: var(--text);
+}
+.chips-row button:hover { border-color: var(--accent); }
+.chips-row button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
 /* tables */
 table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 th, td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
@@ -312,7 +321,7 @@ tbody th { font-weight: 500; }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field label, .field legend { font-weight: 600; font-size: 0.92rem; }
 .field .hint { color: var(--text-2); font-size: 0.8rem; }
-input[type='number'], input[type='date'], select {
+input[type='number'], input[type='date'], input[type='search'], select {
   font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--axis); border-radius: var(--radius-sm);
   padding: 10px 12px; width: 100%; min-height: 44px;
 }

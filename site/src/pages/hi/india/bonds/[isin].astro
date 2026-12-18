@@ -1,0 +1,10 @@
+---
+import Bond from '../../../../views/Bond.astro';
+import { bondsData } from '../../../../lib/bonds';
+
+export function getStaticPaths() {
+  return bondsData.bonds.map((bond) => ({ params: { isin: bond.isin }, props: { bond } }));
+}
+---
+
+<Bond lang="hi" bond={Astro.props.bond} />

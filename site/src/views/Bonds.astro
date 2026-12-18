@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import BondFinder from '../components/BondFinder';
+import { bondsData, rows } from '../lib/bonds';
+import { date } from '../lib/format';
+import { href, type Lang } from '../lib/i18n';
+
+// Every bond traded on NSE: English (/india/bonds) or Hindi (/hi/india/bonds).
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+const to = (p: string) => href(lang, p);
+const all = rows();
+const total = all.length.toLocaleString('en-IN');
+const asOf = date(bondsData.asof, lang);
+const since = date(bondsData.bonds.reduce((m, b) => (b.history[0]?.[0] < m ? b.history[0][0] : m), bondsData.asof), lang);
+---
+
+<Base
+  title={hi ? 'भारत के सभी बॉन्ड' : 'Every bond in India you can buy'}
+  description={hi
+    ? `NSE पर ट्रेड होने वाले ${total} बॉन्ड: केंद्र और राज्य सरकार के बॉन्ड, टी-बिल, गोल्ड बॉन्ड, टैक्स-फ़्री और कंपनी बॉन्ड, आज की कीमत और यील्ड के साथ।`
+    : `All ${total} bonds that trade on NSE: central and state government bonds, T-bills, gold bonds, tax-free and company bonds, with today's price and yield.`}
+>
+  <div class="hero-band" data-motif="lattice">
+    <section class="hero wrap">
+      {hi ? (
+        <>
+          <h1>भारत के सभी बॉन्ड</h1>
+          <p class="lede">
+            NSE पर ट्रेड होने वाला हर बॉन्ड, एक जगह: {total} बॉन्ड, आज की कीमत और यील्ड के साथ। किसी पर क्लिक करें और देखें कि वह कैसे चल रहा है,
+            कितना कमा सकते हैं और कैसे ख़रीदें।
+          </p>
+        </>
+      ) : (
+        <>
+          <h1>Every bond you can buy</h1>
+          <p class="lede">
+            Every bond that trades on NSE, in one place: {total} of them, with today's price and yield. Open any one to see how it's
+            been doing, what it would earn you and how to buy it.
+          </p>
+        </>
+      )}
+    </section>
+  </div>
+
+  <div class="wrap">
+    <BondFinder client:load rows={all} lang={lang} days={bondsData.days_of_history} />
+  </div>
+
+  <section class="wrap section">
+    <div class="callout info small">
+      {hi ? (
+        <p>
+          <strong>ये कीमतें कहाँ से हैं:</strong> NSE की रोज़ की बंद कीमत (bhavcopy), {asOf} तक। हर बॉन्ड रोज़ ट्रेड नहीं होता, इसलिए "आख़िरी कीमत" उस दिन की
+          है जब वह आख़िरी बार बिका। यील्ड इसी कीमत से निकाली है; जहाँ सिर्फ़ मैच्योरिटी का साल पता है, वहाँ यह अनुमान है। सरकारी बॉन्ड की असली
+          नीलामी दरें <a href={to('/india')}>आज की दरें</a> पर हैं। हमने {since} से रिकॉर्ड करना शुरू किया, इसलिए चार्ट रोज़ लंबे होंगे।
+        </p>
+      ) : (
+        <p>
+          <strong>Where these prices come from:</strong> NSE's daily closing prices (the bhavcopy), up to {asOf}. Not every bond
+          trades every day, so "last price" is from the last day it changed hands. Yields are worked out from that price; where only
+          the maturity year is published, they're approximate. Government bond yields from the main market are on
+          <a href={to('/india')}>Rates today</a>. We started recording on {since}, so the price charts grow every day.
+        </p>
+      )}
+      <p style="margin-top:8px">
+        {hi
+          ? 'यह सीखने का टूल है, निवेश सलाह नहीं। कम रेटिंग वाले कंपनी बॉन्ड में पूरा पैसा डूब सकता है।'
+          : 'A learning tool, not investment advice. With lower-rated company bonds you can lose everything you put in.'}
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  .bf-controls { display: grid; grid-template-columns: 1fr minmax(180px, 240px); gap: 14px; margin-bottom: 14px; }
+  @media (max-width: 640px) { .bf-controls { grid-template-columns: 1fr; } }
+  .bf-search input { font-size: 1rem; }
+  .bf-kinds { margin-bottom: 12px; }
+  .bf-n { opacity: 0.7; font-size: 0.82em; margin-left: 2px; font-variant-numeric: tabular-nums; }
+  .bf-state { max-width: 260px; margin-bottom: 12px; }
+  .bf-table th[scope='row'] a { font-weight: 600; text-decoration: none; }
+  .bf-table th[scope='row'] a:hover { text-decoration: underline; }
+  .bf-sub { display: block; color: var(--text-2); font-size: 0.8rem; font-weight: 400; }
+  .bf-table td { white-space: nowrap; }
+  .bf-liq { font-size: 0.78rem; padding: 2px 8px; border-radius: 99px; }
+  .bf-liq-high { background: color-mix(in srgb, var(--good) 16%, transparent); }
+  .bf-liq-some { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .bf-liq-low { background: color-mix(in srgb, var(--warn-line) 22%, transparent); }
+  .bf-more { margin-top: 14px; }
+  @media (max-width: 640px) {
+    .bf-table :is(th, td):is(:nth-child(2), :nth-child(6)) { display: none; }
+    .bf-table td { white-space: normal; }
+  }
+</style>

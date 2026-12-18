@@ -1,6 +1,6 @@
 name: Daily data
 
-# Fetch CCIL, IBJA, Yahoo and FRED, rebuild the site's JSON, explain the day's bond
+# Fetch CCIL, IBJA, Yahoo, FRED and NSE's daily bond prices, rebuild the site's JSON, explain the day's bond
 # news, and commit the results. Cloudflare rebuilds the site when the commit lands.
 on:
   schedule:
@@ -27,6 +27,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Market data
         run: python -m pipeline.build
+      - name: Bond directory (every bond traded on NSE)
+        run: python -m pipeline.bonds
       - name: Bond news
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
