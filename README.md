@@ -54,24 +54,24 @@ on public data, with no accounts, tracking or ads.
     <td width="50%"><a href="https://bondsexplained.14saumya2004.workers.dev/india/"><img src="docs/screenshots/todays-rates.webp" alt="Today's rates in dark mode: T-bill and bond yields, fitted yield curve and a plain-language summary"></a></td>
   </tr>
   <tr>
-    <td><b>Where to park money.</b> Savings account, FD, T-bills, liquid and arbitrage funds ranked by what you keep after tax.</td>
-    <td><b>Today's rates.</b> CCIL yields, a fitted Nelson-Siegel curve and what the numbers mean (dark mode).</td>
+    <td><b>Where to park?</b> Savings account, FD, T-bills, liquid and arbitrage funds ranked by what you keep after tax.</td>
+    <td><b>Rates today.</b> CCIL yields, a fitted Nelson-Siegel curve and what the numbers mean (dark mode).</td>
   </tr>
   <tr>
     <td><a href="https://bondsexplained.14saumya2004.workers.dev/india/check-quote/"><img src="docs/screenshots/check-quote.webp" alt="Check a bond price: enter a bond app's quote and get a verdict on whether it's fair"></a></td>
     <td><a href="https://bondsexplained.14saumya2004.workers.dev/india/gold-bond/"><img src="docs/screenshots/gold-bond.webp" alt="Gold bond calculator: Sovereign Gold Bond value after tax"></a></td>
   </tr>
   <tr>
-    <td><b>Check a bond price.</b> Is a bond app's quote fair? Yield to maturity compared with the market, with any markup in rupees.</td>
-    <td><b>Gold bond calculator.</b> What a Sovereign Gold Bond pays back after tax under Budget 2026, for every exit date.</td>
+    <td><b>Is it fair?</b> Is a bond app's quote fair? Yield to maturity compared with the market, with any markup in rupees.</td>
+    <td><b>Gold bonds.</b> What a Sovereign Gold Bond pays back after tax under Budget 2026, for every exit date.</td>
   </tr>
   <tr>
     <td><a href="https://bondsexplained.14saumya2004.workers.dev/india/bond-types/"><img src="docs/screenshots/bond-types.webp" alt="Types of bonds in India: filter by goal and compare side by side"></a></td>
     <td><a href="https://bondsexplained.14saumya2004.workers.dev/india/news/"><img src="docs/screenshots/news.webp" alt="Bond news, explained: headlines checked against closing yields"></a></td>
   </tr>
   <tr>
-    <td><b>Types of bonds.</b> Twelve kinds of bonds, deposits and funds described the same way, filtered by goal and compared side by side.</td>
-    <td><b>Bond news, explained.</b> The week's headlines in plain language, checked against the day's closing yields.</td>
+    <td><b>Compare bonds.</b> Twelve kinds of bonds, deposits and funds described the same way, filtered by goal and compared side by side.</td>
+    <td><b>News.</b> The week's headlines in plain language, checked against the day's closing yields.</td>
   </tr>
 </table>
 
@@ -85,13 +85,13 @@ on public data, with no accounts, tracking or ads.
 
 | Page | What it does |
 | --- | --- |
-| **Start here** | What a bond is, in five minutes. |
-| **Today's rates** | Government bond yields from CCIL, gold in rupees from IBJA, India vs US rates, and "if I lend ₹X to the government for Y years, what do I get?" |
-| **Types of bonds** | FDs, T-bills, G-secs, state bonds, Floating Rate Savings Bonds, gold bonds, 54EC, tax-free, PSU and corporate bonds, AT1s and debt funds. Pick a goal ("beat my FD", "I pay 30% tax"), compare any of them side by side, and see what ₹1 lakh grows to after tax at your slab. |
-| **Where to park money** | Savings account, FD, T-bills, a government bond held to maturity, liquid and arbitrage funds, ranked by what you keep after tax for your amount, period and slab. Tax is modelled by when it's paid (yearly on interest, at sale for funds, as equity for arbitrage funds), because the timing is what changes the ranking. |
-| **Check a bond price** | Yield to maturity by Indian market conventions (30/360, clean price plus accrued interest), compared with CCIL yields of the nearest government bonds, with any markup in rupees. |
-| **Gold bond calculator** | What a Sovereign Gold Bond is worth after tax under Budget 2026, for every RBI exit date. |
-| **Bond news, explained** | The week's RBI announcements and bond headlines. Code checks each headline's claim against CCIL closing yields, then Gemini writes a plain-language explanation. That explanation is dropped if it contains any number not found in the source or the site's data, or anything that reads like advice. |
+| **New here?** | What a bond is, in five minutes. |
+| **Rates today** | Government bond yields from CCIL, gold in rupees from IBJA, India vs US rates, and "if I lend ₹X to the government for Y years, what do I get?" |
+| **Compare bonds** | FDs, T-bills, G-secs, state bonds, Floating Rate Savings Bonds, gold bonds, 54EC, tax-free, PSU and corporate bonds, AT1s and debt funds. Pick a goal ("beat my FD", "I pay 30% tax"), compare any of them side by side, and see what ₹1 lakh grows to after tax at your slab. |
+| **Where to park?** | Savings account, FD, T-bills, a government bond held to maturity, liquid and arbitrage funds, ranked by what you keep after tax for your amount, period and slab. Tax is modelled by when it's paid (yearly on interest, at sale for funds, as equity for arbitrage funds), because the timing is what changes the ranking. |
+| **Is it fair?** | Yield to maturity by Indian market conventions (30/360, clean price plus accrued interest), compared with CCIL yields of the nearest government bonds, with any markup in rupees. |
+| **Gold bonds** | What a Sovereign Gold Bond is worth after tax under Budget 2026, for every RBI exit date. |
+| **News** | The week's RBI announcements and bond headlines. Code checks each headline's claim against CCIL closing yields, then Gemini writes a plain-language explanation. That explanation is dropped if it contains any number not found in the source or the site's data, or anything that reads like advice. |
 | **Question helper** | Answers common questions from its own FAQ, and sends the rest to Gemini, grounded in the site's content and today's data. |
 
 Every page is also available in Hindi, in light and dark modes, and works on phones.
