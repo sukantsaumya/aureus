@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T16:47+05:30",
+ "generated_at": "2026-12-18T23:03+05:30",
  "model": "gemini-3.5-flash-lite",
  "ai_enabled": true,
  "policy": {
@@ -16,10 +16,488 @@
   {
    "kind": "news",
    "feed": "gnews",
+   "title": "RBI minutes show governor Malhotra made strongest case for sharper rate hike",
+   "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNU0FRMXIxMV9wOEVGVVJBZ1pTVlRVMmRFVXlnTXBYaU14S3p0c0ZBZDdzODlQdUxtczNXTzBHTW1tY3lWNk02VnRTWkVZV3ROLUo1M3FtOWRwNFJENGpKLVFzZ2FkaXZTdFpRbzN4eHh0S2U4MWpoRF83WmZ3VzNmNU42UGNscGYybFdKU2J5UFRuck9iZGNyaDhaNW9BakhhR3hCeEcxcmkwV1VNVkxsUFFBb1pFVDVkWEliYlM0b2NxVkg3MjliUWVtTFBVbUJFS1BLVHJ0VUFGNjlOVVFGNm5MWnNyY3U5emItT2Jwc2nSAfYBQVVfeXFMTzd4SDdvc1l2Q3J4SHRqY1RKN0xjYi1MNGktWGY2b2tZZ0w1OFdPLXpabmVjeExMakc5RXl0VnlKNy1JajNWMDF2WWJQbjVNWGRhSS1HZ2ZFTzg5ZWg2bkFTOFM3LVpuT24wck1ORGhpN2VfdlNoaG43bXNiQlN4S2twbWlHYUd1amNHeVo1V0tEYkVndFVoNmhqTXRUSVFsd3BjUVFtbUNVcWU3bnFWbGFvdGIzY2JQRmFma2ZpdUNndWxDZjYxZkNFekgyRjU1UDdDdUhnT0R1Zk95enJIM0JnMF84UnFNaXBtbmM5V0dMVlRUQ3pR?oc=5",
+   "publisher": "Livemint",
+   "published": "2026-12-18T21:33+05:30",
+   "summary": "",
+   "id": "ff539389a464",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "Official records from the Reserve Bank of India show that Governor Malhotra argued strongly for a larger increase in the benchmark interest rate.",
+    "why_it_matters": "When interest rates set by the central bank go up, the prices of existing government bonds generally fall, though fixed deposits may eventually offer higher returns.",
+    "bond_effect": "prices_down",
+    "affected": [
+     "short_bonds",
+     "long_bonds",
+     "t_bills",
+     "state_bonds",
+     "fd_savers"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "RBI MPC minutes: Six-member panel votes 5-1 for 50-bps rate hike; inflation seen around 6% for three quarters",
+   "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOQTNxN2k3a1hlMWFPdGZfT0tIS3dzeW1QY0ZmbDRVSzctYVlJWHFXNVREeUNfZ1hHcC16UkpiNkJXTUFzdm9Lb3RSdXE2b1dqNWpDWnBPTjRVTG83QnIwb3pZbmdidU9fTkwzTF9CRmgwQWpPOE1URVd1NTUtNUpOTWdLdVRRYWdCRHBwYlo2MTZUWUpsMkl2dXdGS2R1dkp2X3IycTlfSno5TG1lMXF3Ul9kVFNtZkJDbnJjUHpXZEFUYk9Dc21rRFJlWmE2aXlZdHYwcDF5VzktWTlXWkZwQ3BtY005VkJVZGlNSGRaZWUwRXpJMXAtSUEyc01uUUhfX0JaMtIBkgJBVV95cUxNWkxSUGlBajU2c1RLS0ZMaEhfZUNtdEJRUG5ocmUxMmNDY183SVRNTmMza01CdmZxdmhGUE5aQ3l1XzZxYnFGaDgzdi1lbXhCa3BHYmZiY0RSejJzdk1PSWo5UGREVTk4eTR3djEwSkpUOHRCc2hINDY5UkVNZmQ2LXplSHhtOGZPaTg1RERoSUExRnlMNHNzOFlsMUxkZ1VqR2FyUUUxbDVMY3dubHF2bnp2VmVCQ1N6dVdSZU5sanFDLW1Xb1pYdGlCLWFVLWtZUFVEZUFsbWNyT19kWFFpM0ZoY1M5REM4VEVWeGpPVWgtV0htaVJkOEQ2UVROLWw5ek41TFNFcDhTcm9mdng3VUpn?oc=5",
+   "publisher": "Fortune India",
+   "published": "2026-12-18T20:33+05:30",
+   "summary": "",
+   "id": "5a7945a07dab",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "The Reserve Bank's rate-setting panel voted 5 to 1 to increase the repo rate (the rate at which banks borrow from the central bank) by 50 basis points, and expects inflation to stay around 6% for three quarters.",
+    "why_it_matters": "Higher policy rates typically lower the market prices of bonds you already own, while pushing future returns on fixed deposits and new bonds higher.",
+    "bond_effect": "prices_down",
+    "affected": [
+     "short_bonds",
+     "long_bonds",
+     "t_bills",
+     "state_bonds",
+     "fd_savers"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "RBI's 50 bps repo hike gets 5-1 backing; MPC divided on policy stance",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPUDhsRXJnTV9SY250OU9mUHlUR1ZUUXVmT3ItT0Vac2VyUHc1UURsME1tSWJUYWl4c0ppUTRUdEh6WTVHd0FMa2FxOEtReEFXQngyUnFzSFFVSE9ibzUwWTVLYWJuU3J5cEVPaS1obEhLTWZ1QzFZSl9YQXlSUlo3cFROV1hCU1VvcVJVWnc4NkRLZlk2SkpYZjUtdDg4c3Bfdk0ySUpobnltMWVocGlHdlIxdE8xcHZlRE5Hekp2WkxGeFNEQ1E40gHMAUFVX3lxTE9LVDlXTUhyc3VIY0tTZWljVlRyX0ZTWHF2ZXp0YjBHb3ctME9SVEFOOUR0Tl9NZC0yX3BtN2RWRlY5Z1gyY19nR1owZWp0RFJwVE05TmI3aTRFbnpzOXFtMnVFZjVIa1lTUGVzNEZxaUNXQjRuQjhCcEdxbG1HampxeUhaX3FvTTFIQldDcVpadFlZem1WanhvX2dmLVc2cEp5T0Q4U0F3YVNQbnRLbXRvRzUtcWVUMEo0aU9TYnQ4RkZkM1M3bEtDRmI1Zw?oc=5",
+   "publisher": "bfsi.economictimes.indiatimes.com",
+   "published": "2026-12-18T20:24+05:30",
+   "summary": "",
+   "id": "a945e4c8315c",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "The Reserve Bank's decision to raise the repo rate by 50 basis points received a 5-1 majority vote, though members disagreed on the future direction of policy.",
+    "why_it_matters": "A higher repo rate usually causes existing bond prices to fall while signaling that safer fixed returns might improve.",
+    "bond_effect": "prices_down",
+    "affected": [
+     "short_bonds",
+     "long_bonds",
+     "t_bills",
+     "state_bonds",
+     "fd_savers"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "RBI Governor favours continued tightening as inflation risks persist: MPC minutes",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOYWFub1BkXzEwOU9aS1B1OENEQ2dQQko0WThiWUpNbU5TNTZyVmttQVoySUR3bHc1am40MllpS1BrM3RZQnJGN09wTExveXZ6MllFUUtUcl83eXlXV0RjY19iR1QwQzd0LUhlc01SX3hfcnRLU255RjMzbHpZUlhxUTBLRTNqQmcydVJIMFA4Uko2N1A0NGRjV0FYanpLa2RMV2V0dU95Z3I3dm44Vm9IZEI2TnhMR0RzbHFJNUszNFVrUzTSAcoBQVVfeXFMTmhYUzF3ekhDdkFvY25Qd0xscWQxdE9jLWJtSHdCZXhPZzMybkpWWGxjR2tsTjhmb1Bjdi15eDZpLTFLclU4NVVUbkZGSnFjMEtnOExJajZuWjVrcEJweDlOa2FCNVBRanBGTFBKU1IwYlVqdE9LcXlBdDdUcGtiMWhqOXdUNVZjT2k4dXNQS3d1VXlVRmE3emRjbUhoNTdPdHMxd2V6TEhDb1k3WTVlSnlSNUlqR0F1eFg1blF1YjdVOFduRXFPTVVhdw?oc=5",
+   "publisher": "The Indian Express",
+   "published": "2026-12-18T19:57+05:30",
+   "summary": "",
+   "id": "6f7b8d3944f5",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "Meeting minutes reveal that the RBI Governor supports keeping monetary policy tight because inflation risks are still present.",
+    "why_it_matters": "Continued tight policy and higher interest rates generally push down the market prices of existing bonds.",
+    "bond_effect": "prices_down",
+    "affected": [
+     "short_bonds",
+     "long_bonds",
+     "t_bills",
+     "state_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "Rate cuts off the table for now, but no 'preset path' on policy: RBI",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNZElBLTBCWVI2eklHWGhHNktpNHB6SlZBdnZ2RlV6MVlBUjhpU2hTRHVDX3dTdzJLazN0VkMtRUhBb29TSXhRQ3M0aXZzcGFxUFdOR2JSSzBfRWo1d201WkxyOFJhcExyV0Joc0l5UW1tcXloNzhkM2FBdGJuMVdad0pJNUhfaXJGbmNzUE9lNllSOHdiUTA2b3RrcWlxRmRJTXQwTzlHRlNyeTFjM1hEZGRzWHRPV29zZnpZa3dCdUJnbTVlR2ZFaWhNdF9KNk9GaDVlWW8wZjNwZDYydTBCbjc4VHbSAeoBQVVfeXFMT1dxcU1MQlBkQzBmbDFYYUcwamhuUEFMODdkd0RfbVhvYnNWUHRVN1ZacjRzdENNVHJxbG1zV1pVUWVMdHdzUHYxSTAtS0RWQTFkeEJlMkxSbXBEa0VVbnZ4VTBBdldwbkZ2V3hsVTRrUjY2UTZZSXhDR2RmT0IwUWxOZVVMdzF1MDFTOGppeHNYdG9oY0FhNmI5UU1wb2pPTDRieW5wN211UGgwdVEtTXVWSmtqbm1nY0k2Qmw0YldseXF2cjVQdlhLc2lTOUN2MkwweGxiUS1acmdBY3ExM0Z5X3ktRUZhbmpB?oc=5",
+   "publisher": "The Times of India",
+   "published": "2026-12-18T19:20+05:30",
+   "summary": "",
+   "id": "700c384bbcc4",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "The Reserve Bank stated that interest rate cuts are not happening right now, and future moves are not locked into a fixed path.",
+    "why_it_matters": "This suggests borrowing costs and interest rates will remain elevated for now, affecting existing bond valuations and future fixed deposit rates.",
+    "bond_effect": "unclear",
+    "affected": [
+     "short_bonds",
+     "long_bonds",
+     "t_bills",
+     "state_bonds",
+     "fd_savers"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "RBI to conduct 28-day Variable Rate Repo (VRR) auction under LAF on December 21, 2026",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64224",
+   "publisher": "RBI press releases",
+   "published": "2026-12-18T19:05+05:30",
+   "summary": "On a review of current and evolving liquidity conditions, it has been decided to conduct a Variable Rate Repo (VRR) auction on Monday, December 21, 2026, as under: Sl. No. Notified Amount (₹ crore) Tenor (day) Window Timing Date of Reversal 1 1,00,000 28 09:30 AM to 10:00 AM January 18, 2027 (Monday) 2. The operational guidelines for the auction will be same as given in Reserve Bank’s Press Release 2021-2022/1572 dated January 20, 2022 . Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1746",
+   "id": "6bbcca95b6be",
+   "ai": {
+    "category": "auction",
+    "what_happened": "The RBI announced it will conduct a 28-day Variable Rate Repo auction to manage liquidity in the banking system.",
+    "why_it_matters": "This is a routine central bank tool to manage money supply in the banking system and usually has a minor, indirect impact on everyday savers.",
+    "bond_effect": "unclear",
+    "affected": [],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "RBI's December repo rate hike of 50 bps could reduce need for further sharp rate increases: Deputy Governor ..",
+   "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxONm9wU2IxbVg1X0V3dEVCdGxnWVpPcjVNQ1oxSXBDMG8zUnRnRWppaTV5cmZjd2lfTG9fbWFIUlZOZjk4ajhhalVhalFiZWc1LUxmdTlZOG1USENldW1laGdBckNWX0FTZmFaOTIzUDJHRFpuSWdFMkt3a0FEU3pjTWlPY1BJcVpwQlJLWUFKd2tza1lRX1U1dEx4d2dFdnYwUlV3UXZzYmZNdTZrdHlkSWpGVW1LNTVmcFVzRnhrbXc5NnA4UnctVkhka01ET0kzODI0UExXYzRxRmctZHdOM09qbEc4al9Vd2JxTWdEWnkwTGV6ZTdrYlhhdFY4d09YOUpiZUVlcVV2SzjSAZACQVVfeXFMT05WWUpuSnFrQUEwYlh1VVFwTktHWE5qQ19WUGxSSlNuM3BxclVwMVo3T3VWc2xUcno5alZQV3pRTGxkdmtScXNXMWdIeEUzRWlrblYzYXNFcndyUlAyX1FESW5pdGxWTmVOSGpNWnIyMVU2SFNRQ3YtQ3JmOXpINDhiTVo2c1ZObDR1MjJLaW96V1dEUUN5YzhDVE1ydGJicXduRTFGNUJKMWVyZnRPT1cxTkVRVy1lN0IwVjUtQzZmTV9QbW16aFRLX25mN1ZtZEwzSDhsSkJBdEREN0JzTG9tV3JEVTJpOTRKRXpWQU1tWEVsc2JrSm1hbEdRRWNyXzl0WDBhQkQ0SUdWck1ka20?oc=5",
+   "publisher": "bfsi.economictimes.indiatimes.com",
+   "published": "2026-12-18T19:00+05:30",
+   "summary": "",
+   "id": "05ef643429d9",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "A Reserve Bank Deputy Governor noted that the recent 50 basis point repo rate hike might decrease the necessity for additional aggressive rate increases later.",
+    "why_it_matters": "If fewer rate hikes are needed ahead, it could stabilize the prices of bonds that people already hold.",
+    "bond_effect": "unclear",
+    "affected": [
+     "short_bonds",
+     "long_bonds",
+     "t_bills",
+     "state_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "Inflation At 6.1% Wasn't The Only Worry: RBI Minutes Flag A Deeper Problem After 75 Bps Rate Hike",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQMFdrQmtRZzFraVNNSzhiOEhNdV9FRHNtUGNSVG5SMUdCeUhnbk93Y3pVRFZkdXpxVFY0Tjl6NzFPRzJ5Z2JOZ2hrYkY5cmVaR1pXVVBDT192Vk9raklYYVZ5WDRVbjU3NlVhdEh6eFJKcGUtSzVIVlc3WHN5eGN0WVJlUFlvQlB6U25QSmFMa0RlRVZBR1I4ZFVhNUpPbnJuUW1xdEl0X2JsT2FKVURBVlZxbVBJLTRwT29TTjhRX24xWm15cUZTUlBzbWd0WFhDQ1ZPM9IB3AFBVV95cUxNdnA0OTZtRVNzOEZOY2VTRE8zX1ZodHlKSXpQd085SXFMbzBsNktzMkhob2MtZUhwa0phLXhGV2FaMXlfUDhWbEx5c1FtR19qSnZ4UGFRY09CY0N4ZDBxb1FRc1hNUUkzWkF0b3QzUHBjRjVwTmhaV051VjFBMDlQc182c3VXRDFXN3B2NGlPZ3lSeXAwRW0zZ2tPZFV1dDQwRlZTWEt3TlVRbGhuSmlTSU52bmlqZWVhZ1NsejhXZGZ0a2lVcVFqNDdrWThzc0NSY0pENWR6YkhCQ0tO?oc=5",
+   "publisher": "NDTV Profit",
+   "published": "2026-12-18T18:36+05:30",
+   "summary": "",
+   "id": "0febb1e34d50",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "Meeting minutes indicate that the Reserve Bank looked beyond a 6.1% inflation reading and worried about other economic problems following a previous 75 basis point rate hike.",
+    "why_it_matters": "Persistent worries about inflation and higher rates mean existing bond prices remain under downward pressure.",
+    "bond_effect": "prices_down",
+    "affected": [
+     "short_bonds",
+     "long_bonds",
+     "t_bills",
+     "state_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "Auction of State Government Securities",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64223",
+   "publisher": "RBI press releases",
+   "published": "2026-12-18T18:30+05:30",
+   "summary": "The following State Governments have offered to sell stock by way of auction, for an aggregate amount of ₹36,550 Crore (Face Value). Sr No State/UT Amount to be raised (₹ Crore) Tenor (Year) Type of Auction 1. Assam 700 Re-issue of 7.66% Assam SGS 2036, issued on June 17, 2026 Price 800 Re-issue of 7.83% Assam SGS 2046, issued on April 29, 2026 Price 2. Bihar 2000 Re-issue of 8.18% Bihar SGS 2035, issued on October 28, 2026 Price 1600 Re-issue of 7.84% Bihar SGS 2041, issued on May 27, 2026 Price 3. Chhattisgarh 1000 Re-issue of 7.88% Chhattisgarh SGS 2038, issued on September 16, 2026 Price 800 Re-issue of 7.99% Chhattisgarh SGS 2047, issued on September 16, 2026 Price 4. Gujarat 1000 Re-is",
+   "id": "dfca1b67fa7d",
+   "ai": {
+    "category": "auction",
+    "what_happened": "State governments are offering to sell state bonds to raise money.",
+    "why_it_matters": "New state bonds are coming to the market, providing more options for investors who like state-backed debt.",
+    "bond_effect": "unclear",
+    "affected": [
+     "state_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "India bonds end week flat as oil spike spooks bulls",
+   "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxPV3hlS0pFaENnYzBTR1dHOTlXZGtzaW9jbUZkRy1URzRrWkk3d3FQa0RjV2Y4bTdvenNTM1hKV2g3MkFEU2FrdWtoRHpBc1hvWG9WcUtZQnpseGQ2cFdqbHN3b2U5MjN1N3E4QmZHdjktOHJ1R01Xci1jeFVwekwxMjlFY0JadHRDT3p4eExmU1Itb0ptYnU5dVNDdnFIMHB6MUplRzBHQlBMcVducXlEUTNjVG5lNjRRM3pObHBDSGsyVTNSdVNIWmRaMzBuUEliSl94MzhXamxnaV9pLXh4Z0FBTjhYNmZoc1E0cUpVd0V2RjF0ZTNCdDFfMnV6Sl9GQ2VRYmpKd0tXS1ZEWjRnSUZGN3hIWS1IcUg4R1BmUVAtS2NE0gHAAUFVX3lxTE5NNEJySUpzRVhHLWFUYUFrQlJCVnltV19tU0k0WEZOTml0ZG1DYmx0bWV0MldWcFJLRE1JNXMyRXB5UThWc0xEN0F6cURJVTloV3hJMnVDdDVib0ZIa3RseEJOM2x2dmlBWjdlRDUyU3E4emprVHJJZ3MyYWpFWlpKMndSOUpkXzFqQUY1MUdGTjlVRmM5RGRZS09ScDY3WHBtblN1MlpjR2VsYm5rSUVvNElFRzdsTDhkTXFTdzNYXw?oc=5",
+   "publisher": "The Economic Times",
+   "published": "2026-12-18T18:21+05:30",
+   "summary": "",
+   "id": "cd222d62e1d9",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "Bond prices finished the week without moving much because rising oil costs worried investors.",
+    "why_it_matters": "If you hold existing bonds, their market value stayed mostly steady over the week.",
+    "bond_effect": "none",
+    "affected": [
+     "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": {
+    "subject": "prices",
+    "yields": "flat",
+    "forecast": false
+   },
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "Rate cut off the table for now but no 'preset path': RBI Governor Malhotra",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOMzhqdW5PZktheWpLWW9yZWJwLWhLU21ETllsVEI5ZEZMLWEtN3ZmMFllRTU4NzdBaEdmZWd4SUFEZ0taTFZhaFpPb2VmQVZtM0ZMMmx1c3FhMU12T2FMUUZ0NGlBQUV2OEI2VGJQYlplcmRjbDdnMW9BRnY2Sl91RGIzREpIVGphcElBalF2blhEWGF6R2kwRXd2Tk54ekktRVlWT043MXlkanlXYThsdFVBbEtldHdXM1JmOG5aSWRBT0YzX2g5dHNqSnVmUEw0aVHSAdcBQVVfeXFMTnhzT0xpTDU3b2xnOHJIRWV0UWZBTnpjdEgtaGN2SEVzdHVLWWQydFFfaFZKUG9uWEZ0Y2p2NkwtZ3Ayai1reVJJQnV5YW1iUXUyT05fOHFZekxzYXZYeThnRHI2N19wVi1sajZtNUJrOU9RV2dIVXdTQVlOSmFBY2xlcHZiN0kxZ1VVRHU2Y1hOUVc1aFVGV056REhNR2ZkUnlyMjFjVm16VGJXbGw5bklEZF95Qk9fSFVkYUhRNWM0YmZTRGVDSlcxVXZXZE9PRHdBSXRBb0U?oc=5",
+   "publisher": "Business Standard",
+   "published": "2026-12-18T18:09+05:30",
+   "summary": "",
+   "id": "9a67d2136055",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "The RBI Governor stated that interest rate cuts are not happening right now, though future moves depend on incoming data.",
+    "why_it_matters": "Savers should not expect lower borrowing or lending rates immediately, meaning fixed deposit and bond returns remain at current levels for now.",
+    "bond_effect": "none",
+    "affected": [
+     "fd_savers",
+     "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "RBI Governor Sanjay Malhotra rules out rate cuts for now, says inflation to remain above 4% target",
+   "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOcjRJU3IxRGd2eWl6ekpUcnlGdDdyWDJEZnNuUXpVRExkUEFhSWc1U2Rid1N2VVlNM2JUY2RYVF9lQlUzTGJJUThMLTBmUkFJUDRGRlhHSzJ0LXQ4bXJBc2dDWmhWa1F5QmdQZHJ1aU9sZ045NmNsbVUyTVI4Z240bkZTSEtfR2xHRGg1TERpWTdOWnFxaTBtMVRLYVlUX290RHVsNHEzQnNyNk9fT1hKNEJlQ3ZUM0M0TEpSeHFXRTJrRmxVMXEzbDBYSnhSTDB5QlFJWHlWd0szTUVNUzlFb3ljZ1BsQlhhblU5QUxiSmZ2eERGaXUxYjQ2ZTNnMm_SAYQCQVVfeXFMTjBWVkZOY3BTSEtpSGxrekQycnNhd0xFOWpXSFZsLUlZQVFZRmZVaU51WWNveV9FNmJhM1V1N3ZSSUgtMVktcjA4MVRKc0U1ajVBdW1HZkptZmNxZTFRMDE1R05uZEFuRGRic3NIWnk2ejZLQUwwdFU0aFBaN2JlNHlXQnI1eEVRUV9ROF9Bb25HdWJEV3l5LVdsQjhGSEJKQmVpWUZGeEd1djFpUUJPVHN3Y0pST0Zaelo5V2hfaVByY3E3cnk4NWw3eXA2Ymd6Yl9uR0loaTRBVGM0YTVlWEZqak1SMFQ3UVcxb2loTG1GQjVPMjZuclJtMGJ3NFZROVJoci0?oc=5",
+   "publisher": "The Economic Times",
+   "published": "2026-12-18T18:08+05:30",
+   "summary": "",
+   "id": "46c076e640d9",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "The RBI Governor ruled out cutting interest rates immediately because inflation is expected to stay above the target level.",
+    "why_it_matters": "Since rates are staying put for now, existing bond and fixed deposit returns will not see a boost from rate cuts.",
+    "bond_effect": "none",
+    "affected": [
+     "fd_savers",
+     "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "Auction of 91-Day, 182-Day and 364-Day Treasury Bills",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64222",
+   "publisher": "RBI press releases",
+   "published": "2026-12-18T17:30+05:30",
+   "summary": "Reserve Bank of India announces the auction of Government of India Treasury Bills as per the following details: Sr. No. Treasury Bill Notified Amount (₹ crore) Auction Date Settlement Date 1 91-Day 8,000 December 23, 2026 (Wednesday) December 24, 2026 (Thursday) 2 182-Day 8,000 3 364-Day 7,000 Total 23,000 The sale will be subject to the terms and conditions specified in the General Notification F.No.4(2)-B(W&M)/2018 dated March 26, 2025 , issued by Government of India, as amended from time to time. State Governments, Union Territories with legislature, eligible Provident Funds in India, designated Foreign Central Banks and any person or institution specified by the Bank in this regard can p",
+   "id": "3177d0d9017b",
+   "ai": {
+    "category": "auction",
+    "what_happened": "The Reserve Bank of India announced an auction to sell short-term government debt known as Treasury Bills.",
+    "why_it_matters": "Investors and institutions have a fresh opportunity to park money in safe, short-term government paper.",
+    "bond_effect": "none",
+    "affected": [
+     "t_bills"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "Minutes of the Monetary Policy Committee Meeting, December 2 to 4, 2026",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64220",
+   "publisher": "RBI press releases",
+   "published": "2026-12-18T17:00+05:30",
+   "summary": "[Under Section 45ZL of the Reserve Bank of India Act, 1934] The sixty fourth meeting of the Monetary Policy Committee (MPC), constituted under Section 45ZB of the Reserve Bank of India Act, 1934, was held during December 2 to 4, 2026. 2. The meeting was chaired by Shri Sanjay Malhotra, Governor and was attended by all the members – Dr. Nagesh Kumar, Director and Chief Executive, Institute for Studies in Industrial Development, New Delhi; Shri Saugata Bhattacharya, Economist, Mumbai; Professor Ram Singh, Director, Delhi School of Economics, Delhi; Dr. Poonam Gupta, Deputy Governor in charge of monetary policy and Shri Indranil Bhattacharyya, Executive Director (the officer of the Reserve Bank",
+   "id": "3e8e547f184e",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "The central bank released the official notes from its latest meeting explaining why it kept interest rates unchanged.",
+    "why_it_matters": "It helps ordinary savers understand the economic reasons behind why their fixed deposit and bond returns are staying steady.",
+    "bond_effect": "none",
+    "affected": [
+     "fd_savers",
+     "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "Government Stock - Full Auction Results",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64219",
+   "publisher": "RBI press releases",
+   "published": "2026-12-18T15:05+05:30",
+   "summary": "(Amount in ₹ Crore) Auction Results 6.53% GS 2031 7.71% GS 2066 I. Notified Amount 19,000 14,000 II. Competitive Bids Received (i) Number 262 254 (ii) Amount 50,658.000 32,198.000 III. Cut-off price (₹) / Yield 97.59 99.38 (YTM: 7.1378%) (YTM: 7.7597%) IV. Competitive Bids Accepted (i) Number 92 108 (ii) Amount 18,991.977 13,966.611 V. Partial Allotment Percentage of Competitive Bids 46.5752% 39.4028% (33 bids) (10 bids) VI. Weighted Average Price (₹) / Yield 97.61 99.45 (WAY: 7.1327%) (WAY: 7.7540%) VII. Non-Competitive Bids Received (i) Number 3 7 (ii) Amount 8.023 33.389 VIII. Non-Competitive Bids Accepted (i) Number 3 7 (ii) Amount 8.023 33.389 (iii) Partial Allotment Percentage IX. Unde",
+   "id": "c741590fafdc",
+   "ai": {
+    "category": "auction",
+    "what_happened": "The government successfully sold batches of long-term bonds to raise funds from the market.",
+    "why_it_matters": "The auction results set the benchmark return rates for these specific long-term government securities.",
+    "bond_effect": "none",
+    "affected": [
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "Government Stock - Auction Results: Cut-off",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64218",
+   "publisher": "RBI press releases",
+   "published": "2026-12-18T14:15+05:30",
+   "summary": "6.53% GS 2031 7.71% GS 2066 I. Notified Amount ₹19,000 crore ₹14,000 crore II. Cut off Price (₹) / Implicit Yield at cut-off 97.59/7.1378% 99.38/7.7597% III. Amount accepted in the auction ₹19,000 crore ₹14,000 crore IV. Devolvement on Primary Dealers NIL NIL Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1740",
+   "id": "068d748bc547",
+   "ai": {
+    "category": "auction",
+    "what_happened": "The RBI published the final cut-off prices and yields for the government bonds sold at the recent auction.",
+    "why_it_matters": "These final figures show the exact return investors will get on the newly issued portions of these government bonds.",
+    "bond_effect": "none",
+    "affected": [
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "India bonds sink further on oil spike, supply glut",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQMFF3WklNLW5VUENNZ2pRenZoeXdZTHBKQXlhNFVOWVQ4dDQwb3VHZHl4d0dhS0g0UXFVVFVIdVhCZ1hVdFRCVEgycm5iNFJhZzJiazFsNkhWdVFxYjdhZnNaSTZLZ0JONElmeHE0bS1YRFZla1pGckgwOUxXNFFOYnJoSW1MTFV3UHlLUDctN04yZTh0c25vRE5neUZnQnBQcWdPTlRULXhrbDFTXzBBYjVJSXlpVExC0gG-AUFVX3lxTE1CbXlBSXJqWVVkRzkzcDNUcDB1eGxVaWRzTXVqZFV0c3NwSlhGM2hMTmFQOEZJMUt5Mm5GbnBFcGlvd2FqM0dCR1QtUTdlQzBTaG9VeE1oVlM3T0VhNk95dGQzTXp4WjZNeXlnRTMwYkZiRF9DWGpfMnpydU1VbFJMOFhhSTBKZDF6Q2FKQk1ZQ1F4NTcxT1prcGFUdllZOVU4NFFzcW5tNlZSV2ZnMmxvdy1QTC02Q1pYaXpEaXc?oc=5",
+   "publisher": "The Economic Times",
+   "published": "2026-12-18T11:42+05:30",
+   "summary": "",
+   "id": "c989b15e3323",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "Bond prices fell due to rising oil prices and too many bonds being supplied.",
+    "why_it_matters": "If you hold existing government bonds, their market value would have dropped today.",
+    "bond_effect": "prices_down",
+    "affected": [
+     "short_bonds",
+     "long_bonds",
+     "state_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "Result of Underwriting Auction conducted on December 18, 2026",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64216",
+   "publisher": "RBI press releases",
+   "published": "2026-12-18T10:30+05:30",
+   "summary": "In the underwriting auction conducted on December 18, 2026, for Additional Competitive Underwriting (ACU) of the undernoted Government securities, the Reserve Bank of India has set the cut-off rate for underwriting commission payable to Primary Dealers as given below: Nomenclature of the Security Notified Amount (₹ crore) Minimum Underwriting Commitment (MUC) Amount (₹ crore) Additional Competitive Underwriting Amount Accepted (₹ crore) Total Amount underwritten (₹ crore) ACU Commission Cut-off rate (paise per ₹100) 6.53% GS 2031 19,000 9,513 9,487 19,000 0.41 7.71% GS 2066 14,000 7,014 6,986 14,000 0.69 Auction for the sale of securities will be held on December 18, 2026. Ajit Prasad Deputy",
+   "id": "c55d5930658a",
+   "ai": {
+    "category": "auction",
+    "what_happened": "The Reserve Bank of India set the underwriting commission costs for the upcoming government bond auction.",
+    "why_it_matters": "This is routine plumbing for the bond market and does not directly change the returns on bonds you already hold.",
+    "bond_effect": "unclear",
+    "affected": [
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "INDIA BONDS-India bonds slip on crude spike, liquidity shortfall",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPSFZlYW9kdzNkWV92aXJIWDRsbnI0Mmh5aGYyemxNbXRjSnZiTlNmZXhOcXo3aUh3YjNJLUZwR2xabHZnR0RzcWZySEFkcmpwRlEwTUl5dFluU0ppdDBsX1JCX1hvNm5GOWpMUWg3MmMyeHVlMWV0S293S2RqTzUzUTB0UkNvd3JtNl9YY2V4Nm1PazJ5OHpBNkVjb2RCaDRZLWpmNTlEb1NRMGs4MVdmclpETTlxYldCZGFqS2ozdDUxd9IBxwFBVV95cUxNc01tSVlWVG9zNHBiUzlWMlA4WjVsYTVtUE9zUm5vdGFQOFNGcS02c0loRC1lcXNmOE1uLUQtMWw4M0xKZlBvVlBIVndMWk16dFFndVJfSDBnaDFXdXVtUzBOVXhnc2RQRER5eHdRSFZ5NVcxcS10WHFLYmJKVF9sRlByWFVqTHJZenZQcDQ4Y1lKbEhvcEJmRHBUYl9HTkRiNV9IWkEwSTREUGlaZEljVFZiSUFmaFpLbjhVZW12LXVGRElzMFdz?oc=5",
+   "publisher": "bfsi.economictimes.indiatimes.com",
+   "published": "2026-12-17T17:32+05:30",
+   "summary": "",
+   "id": "2b8619b76389",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "Bond prices dropped because crude oil prices increased and there is a shortage of cash in the banking system.",
+    "why_it_matters": "This means the market value of bonds you currently own has decreased.",
+    "bond_effect": "prices_down",
+    "affected": [
+     "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": {
+    "subject": "prices",
+    "yields": "up",
+    "forecast": false
+   },
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
    "title": "Indian state bonds look attractive as yields top 8%, Kotak Life official says",
    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOQTJTM0pHR3VMZXNYYnRUejBZb3dZTk9DSEtxYXpNUXhHUWwzU1JyTHNTMDNnNDNZT0h1WEdTNk9lQ3RZUGdtS1MtVFZfS0w3LXZYbjVqSWIxT04zdlVlMlQ0RGsxcmx3Y3o1OWJmRDdlcmYtVFZVTlNQOFVlYzJzMVBfRG1PUDRrYzNxVTlQWk12cVl6NVRSaEJaX3FFdUlIcGdsY1d1OTN3SGRXOUV3RWZyTUhkbUlDY1QtcVNSYzNGX1hsbXh5eFNnaWFpNGxMQkHSAdcBQVVfeXFMUDVxM1l4eG9LeU83bzlCdXBKRGR3RlJxenJabkRKSWN4UThVbndrbjQ0cVdGWEpZRm40bFAxUUxSVE5JQmVkTElOMnJzb2l0VDJ0dHIwSWgzb2cwLU9fdmRJSUVnRGFRRmtZT0NPOEF1SHJYQ0t1blF3cnhTUmFfb1cwMDBueTAtSUJOWnBoSEtoLVBxOG5PWWlCMTM1VEpIR2l3NzRTMHpyYnFNRUhJaTRYcmtBczV2N3VmYURWR3NYX2toYldZZ0ItdGh5aU52WTNCNk1QT0U?oc=5",
    "publisher": "bfsi.economictimes.indiatimes.com",
-   "published": "2026-12-17T14:11+05:30",
+   "published": "2026-12-17T17:22+05:30",
    "summary": "",
    "id": "787166f054f7",
    "ai": {
@@ -31,6 +509,55 @@
      "state_bonds"
     ],
     "misreading": "Seeing higher yields might sound great, but it means the prices of existing state bonds dropped."
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "rbi repo rate hike forecast",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1icFdQY0JnTkdnQzhoWWptTzRTa2JYSVIyMXNJak16YU9zMEpNdTRFSGY2TUt6cnp0cG1KTkR2RVVXd3pqN3U4dGxvMTlra29TUkxLSHNQT1VNYTVNR3dQN0VBZ3JiemlVMUJWcEtUSHlZZFk4YzZtUXVWanVnUQ?oc=5",
+   "publisher": "bfsi.economictimes.indiatimes.com",
+   "published": "2026-12-17T14:37+05:30",
+   "summary": "",
+   "id": "d2429400af16",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "Forecasters are discussing expectations for future changes to the RBI repo rate.",
+    "why_it_matters": "Opinions and forecasts can sway bond prices today, affecting the current value of your holdings.",
+    "bond_effect": "unclear",
+    "affected": [
+     "t_bills",
+     "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "RBI may go on extended pause, cut repo rate by 100 bps in 2024: Deutsche Bank",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQbkFMQ3JNNVA1bWRfdzZCb0c3X3pYNnVTMEx0ZW4zTC1lLW80WEFZZ2ZHTWQ0ZFI0MHZLVEJtVWNtZUMxRkNXZmhEQmZXbDlMaEw5Y1gtT2otSE9fVWhYUFBsbjZQd1lNdW5NRU5MWjlFZjdNVjcwMVNJNDY0QUJqb3k4WEhVay1xUGxpTjNXN0dKUDRweU1CbTQ1STRjMnR2cUYzUm1SY2RLMVB1a2oxdmhEbWdBNi1KUnBOVUtSLTBCZ18xVVVDWGp5VmvSAdIBQVVfeXFMTkhvVzFWV0JGajhhcmNIQk5jLUpFVWQ0R2g0amwtTjdncTBMUGRHZFVZbVl1NGU0bDVISUw3V0cxdUxTU1h6NjBWa3JkT3VMODBSQnJYR3lPYlNvVk5FNGk4di1hMXdpRjNSQmVNa0pJYTM3NlRRaWM3RFlpNTNwT3lQb0g2Mi1ybnhVenhGOUdkMEZ2eVVyTUV0VzRCSU1IaEZCbkhtcHZCVnV3OWExb0JvandoMXJrcE5GYkZFN202NUk0V0lFenJqSjB2RDBIUHlB?oc=5",
+   "publisher": "bfsi.economictimes.indiatimes.com",
+   "published": "2026-12-17T14:04+05:30",
+   "summary": "",
+   "id": "bf8a3b06d721",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "An institution shared a prediction that interest rates might stay on pause before eventually falling.",
+    "why_it_matters": "Expectations of future rate cuts can influence the prices of government bonds you hold.",
+    "bond_effect": "unclear",
+    "affected": [
+     "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": ""
    },
    "claim": null,
    "check": null,
@@ -183,7 +710,7 @@
    "kind": "news",
    "feed": "gnews",
    "title": "Indian bonds fall, hit by higher oil prices, US yields",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNWWJsMUprTHRBMFQxSWdQUWVDTDZibFoyenJOUnAxWFhNREo1THgxWG9WVXg2M3J2cjRicUpqSHdONFNVTGlJS0swZENBRmY2X1M4NUFvUmNfWU12eGFsb3VyYXFDcExoWXdpVDdLLTR2VGR3ODZWek5zQVFpdGx2VlRSbXFsWDRya2FxZUxpQWs1TWVLNzRhNWM1WVJ6S0RfZlJydHhfRkxPOC1VVFpNQXIzcXdZaGtLWWxLOEVRb09wQdIBwgFBVV95cUxNWWJsMUprTHRBMFQxSWdQUWVDTDZibFoyenJOUnAxWFhNREo1THgxWG9WVXg2M3J2cjRicUpqSHdONFNVTGlJS0swZENBRmY2X1M4NUFvUmNfWU12eGFsb3VyYXFDcExoWXdpVDdLLTR2VGR3ODZWek5zQVFpdGx2VlRSbXFsWDRya2FxZUxpQWs1TWVLNzRhNWM1WVJ6S0RfZlJydHhfRkxPOC1VVFpNQXIzcXdZaGtLWWxLOEVRb09wQQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPdzduWG14N3RPT2pFdFJTc3JYMW41Y2hvUVBIdnBvOEtfVjhyS0hsUVFlUjFONWJ5TW9seU1SdU1tOVoxY0VkS2VOUFdWcmZYREpiazRBY3JDbS1PdTUyYjFXZ2dXUEdnRGN3MndiYlUxX1M2SGVXTFNTSG53TlYwS3U0d1U2UFBpdkFjYTFLRWh1bkxTaTMtd1c2UVFveElfVTN0NWhJRldUa2g3V0U5U3AwU1dZaEI5aG1PUNIBwgFBVV95cUxNWWJsMUprTHRBMFQxSWdQUWVDTDZibFoyenJOUnAxWFhNREo1THgxWG9WVXg2M3J2cjRicUpqSHdONFNVTGlJS0swZENBRmY2X1M4NUFvUmNfWU12eGFsb3VyYXFDcExoWXdpVDdLLTR2VGR3ODZWek5zQVFpdGx2VlRSbXFsWDRya2FxZUxpQWs1TWVLNzRhNWM1WVJ6S0RfZlJydHhfRkxPOC1VVFpNQXIzcXdZaGtLWWxLOEVRb09wQQ?oc=5",
    "publisher": "The Economic Times",
    "published": "2026-12-16T18:25+05:30",
    "summary": "",
@@ -463,275 +990,6 @@
    "claim": null,
    "check": null,
    "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "INDIA BONDS-India 10-year bond yield at 3-week low on lower oil prices, steady Treasury yields",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPUVpxMTV1V19yU0VULVJSSURtT0ZORVhNaFNuNjY5ejRYQzMxU21TUkFGTGZ0U2kxT2l0aVZubVprT3k3M29jMmc3bHMzZTVkSjUtNHlkczFrWjFjc3NQd0xwSVlnenJrNGh3dlhhNmFKQ3dsTlFwS0JXbjlta3htTkFmcmRYVVg4UExLWlFtWDdZT0MtVEJJX3RrQUVvY3hQMENDRW1SOXJnYkdIb3hFdDVjVVRULTdFVlBfS0U5VGxRRjR2ckRMTjlWRmVCSnlCOGNmcTJJRF9zY3hYdmdXNnRaaVhvLURfbVHSAe8BQVVfeXFMTmhoVDRtX2JuSVBtOTVGdDB4ZWp6QUJZZWNnQ0NraHQ1TVdSMVVja3AwZTVISDdJVUl6RDdfOGFPRkJ2WWx3VENRdVhRSWg2MERfS3FvTERNTHNGMU5hcVg4MndIb2pRTXZ2Y1NuRnQyTHNBSkVqOUcxUTQ3VEhndU9fQVlZbFFxdEQ3a2tSMDN5STVZSU5tZ2U5c2JFZEdtWlBrVXAyUnI0dWo1T1VVTU8wTG5pQjZWVFdkaGh4aElGTS1WQzVKaG1aY1ZERi1uNmo5MGxuX3U1Y1VhUW04TnVNRUZsNjVOWUJjYWxYdDA?oc=5",
-   "publisher": "bfsi.economictimes.indiatimes.com",
-   "published": "2026-12-15T18:51+05:30",
-   "summary": "",
-   "id": "85e42b07e274",
-   "ai": {
-    "category": "market_moves",
-    "what_happened": "The yield on the India 10-year bond hit a three-week low due to lower oil prices and steady Treasury yields.",
-    "why_it_matters": "Lower yields mean the prices of existing bonds have risen.",
-    "bond_effect": "prices_up",
-    "affected": [
-     "long_bonds"
-    ],
-    "misreading": "A drop in yields actually means bond prices went up, which is good for current holders."
-   },
-   "claim": {
-    "subject": "yields",
-    "yields": "down",
-    "forecast": false
-   },
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "RBI's rate hiking cycle 'effectively over', February pause likely despite inflation staying...",
-   "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNNkFjY3dOMElHbHUwckFQRGpFRkZUVGVGRnRTYjZHenlEUTBaZXViVUowWElEdHdTbHhtYlloWTBkSklsbFU1aUUtazBJdUhNM0VCVTBfcGxlRVBsUzU5WUZPc2kwTmR4b2NzTE5Gd3Y0ME1HcGlHTUwzMWticmIwOHI2M3RjRFIwRC1FbHoweHNfd3JDTk9jN2xKLVEyWncwSldmeld1ektjNFNuakMzazlaNmxXck43WTVPcF9FUU92ejd3SXZrSXRrOWpqZDVaRUFrdV9ibm9FUzRXUktadFdQcjBsQ01iNWdNaHN1UTBXYXZKcG9PMzRR0gH_AUFVX3lxTE9fUEVLSkt5eFlJbm4wMVpTY3VCRk9BS0o4RGMyalNiSldFSjBNN0tfWHFVUElsbTg3VU15QzdZVXpDWFlWNXJSM3dydzZ0bl9HbENpb21WRHFEekZjdWtRUHVNdktCMWxrazVIQkViMUJRN0NqZzVkRkhMeVNBa3RtV2VSSmFYSDg5R1JObDh6LUNDQ1VEaFZpc29wVGJ2SXJYSFo0Y3hJMW1XY0RvU21JYlFQZGlnNnNnS2llZk56NFR5enlPR0x3UTRFNHg3WTQ5bmZSUm9yc1czNXBEYWV4Y0ZMM3pFeHNQR1dRbHplSWp3YXVYR29aZnZrdk1vaw?oc=5",
-   "publisher": "Moneycontrol.com",
-   "published": "2026-12-15T15:51+05:30",
-   "summary": "",
-   "id": "6a76e0ccbd3d",
-   "ai": {
-    "category": "rates_policy",
-    "what_happened": "Reports suggest that the Reserve Bank of India's rate hiking cycle is effectively over, with a pause likely in February.",
-    "why_it_matters": "If interest rates stop rising, it removes upward pressure on market yields, which generally helps stabilize bond prices.",
-    "bond_effect": "unclear",
-    "affected": [
-     "short_bonds",
-     "long_bonds",
-     "fd_savers"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "brecorder",
-   "title": "Indian benchmark bond yield drops to 3-week low on easing oil, Treasury yields",
-   "url": "https://www.brecorder.com/news/40453708/indian-benchmark-bond-yield-drops-to-3-week-low-on-easing-oil-treasury-yields",
-   "publisher": "Business Recorder (Reuters)",
-   "published": "2026-12-15T11:41+05:30",
-   "summary": "MUMBAI: Indian government bonds rose in early trade on Tuesday, with the 10-year benchmark bond yield declining to its lowest level in three weeks as oil prices and US Treasury yields remained benign. The benchmark 6.94% 2036 bond yield was at 7.1845%, as of 09:45 a.m. IST, its lowest level since November 25, after ending at 7.2050% on Monday. The Indian rupee rose to two-week high of 91.89 after US President Donald Trump signed a bilateral trade deal with India on Monday. The deal was worth “at least $500 billion,” Trump said, including Indian purchases of new Boeing aircraft, but details including final tariff rates for Indian goods were not announced. “The agreement is expected to boost b",
-   "id": "624f15720992",
-   "ai": {
-    "category": "market_moves",
-    "what_happened": "Indian government bond prices rose and the benchmark yield dropped to a three-week low because of easing oil prices and US Treasury yields, alongside a trade deal.",
-    "why_it_matters": "When bond yields drop, the market prices of bonds you already own go up.",
-    "bond_effect": "prices_up",
-    "affected": [
-     "long_bonds"
-    ],
-    "misreading": "A drop in bond yields means bond prices went up, which benefits current holders."
-   },
-   "claim": {
-    "subject": "yields",
-    "yields": "down",
-    "forecast": false
-   },
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "Rupee strengthens on India-US interim trade deal; bond yields soften",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQTDd4RElpdFI3ZkJWTjZQb3oyTlVnSkdoQ1puTUYwY3hETHE2SlE1M2lBRnBuVDVwclQ4SEVnNXpacDFGZWtRQnJHLWlTUmItS1BmcndVeG82V2FZWVU4OWVDaWdfTUZ3X3JnT1dNVzQ3UjFUUjNpRkZ1QmFpZ1Y5RlZqNUFfNm5WaDJITS1xRFJpNy1RYV9La0pyeVdVbU9nWE10eUQtaDRISEVBc21Lc0Q3RUNtQzVDR2VB0gHAAUFVX3lxTE40TjAyU1NIeDhCeTl1T0pWMkdQcnFfejg1LXlYWlV3VkhVdlg3X0ZTQXQ3Q0FfRDQ3bVR0NUtnLUV5YUU1NmJSQ3pEVEFpM09sak01eHFnRmhDckJ0ZktRRnVCcndWYS1Yc3FuVWVVZWRhNEwwUDFlNTJPcWhKY1BWYmlEZURsR3AwOGhQaTVSYmNZYWF5ZjZWSC12d2o1MTh6NEJYVGF6UHNZa1NoQW9WRzcyTy00N1A0S3hBSWNKTA?oc=5",
-   "publisher": "Livemint",
-   "published": "2026-12-15T11:22+05:30",
-   "summary": "",
-   "id": "0350ed775f0e",
-   "ai": {
-    "category": "market_moves",
-    "what_happened": "The Indian rupee strengthened after an interim trade deal, and bond yields softened.",
-    "why_it_matters": "Softer yields mean that the market prices of existing government bonds have increased.",
-    "bond_effect": "prices_up",
-    "affected": [
-     "short_bonds",
-     "long_bonds"
-    ],
-    "misreading": "Softening yields mean prices went up."
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "India New Issue-Jio Credit accepts bids for 10-year bonds, bankers say",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNVk9vSDh4VlM2YVB0R2dmMUp0V3MxamVia0M1X0lpcTNhaktvOEdmZWZMcXk0bDJZdUpQd044dldCWm5yQUhvVUcyLXo4UWlhTG5ucEcxX1lld2Q1M1BXYVRMR29vazhJS2FGckdjcW1mSjNNY1k1SGlEc0g1a005WFZVWVF6dE5aSFktMzBXMURtVklhdUxtaWoxdjF3aHR2Um1ldlZIdDhBc1JTNDNDOW02WWx6NFdoUV9FdjJWWU1sVFZRV29kSTJ30gHPAUFVX3lxTFBjTlFub1J0ZG1MZndaYXNjTmJHVFkzTU9HcTMwZ1FZVFB3RUNKeXdoMk8yUUpUdktLMDNkOG4tdFBlYXBmNGpWOWZKakIzSERENDJoYXJQOGdnUlFMZFFWQzFtZ0FZblowWHFYTW9zdTBCV05lUEFVNkRhbWNZb1drYnJUZktmYXhzeWE2WW1pa1pCcUZKeVJGMUFleGFvWGluM05CaThoelJjT2JWZFFPZVlQa0psNEltYkVacVZTbjYwNzVVazZLcFREZ0JzQQ?oc=5",
-   "publisher": "bfsi.economictimes.indiatimes.com",
-   "published": "2026-12-15T11:16+05:30",
-   "summary": "",
-   "id": "ec2575ddd102",
-   "ai": null,
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "Inflation May Stay Above 6%, But Is RBI Done Hiking Rates? Here's What Brokerages Say",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNcVlhTC1JRVlmdzZuN3lvQndKNkZPcnBnbDQyTk5VRzhrUG1DZTc0NHJUVFRTYUEwWHd4dndZYWNQS0JJeTZQazdUWXVzMmdueVpuQjAxeWVCQzFKRUx2RnhCN1YzbERfME54RVNWRHV6NGRnTjNKQzQ5SmJMbEVDdF9QSDZuTjZnVzJrYy1CRWlsUGFhRHpDLV9vaERKTnROd0pEUURmRktLQVlGWUlfUHZON0RmcVVMeG9NallxQ0RybHp5OWtXeGJERVFwUdIB1gFBVV95cUxQamczX21LMTExRmsxRDZLbmV5aTlmNzc5djcyZVM5RWoxLWZsMDdUSjY1aDAwdS05c3YwQmpzWnhORHA0eElrS1N6NllIQ1IxX2NTZTBTRXV6Qy00WVl2Z0g3X0Z6eTlteXhpdnIzV2VveGtHMkJFOE1ORV85d2lrWFRsY2F3WW9JekRnUm5JWGdOVEFfaDR0QW1sQ3BZZElUV2tETlZnM0hIWHJfRUFZWlhMZFFhQV9EQUFrS1FaX2cxUzY1eFBzMEFIZ2VLMTd2U3dIUG9B?oc=5",
-   "publisher": "NDTV Profit",
-   "published": "2026-12-15T08:36+05:30",
-   "summary": "",
-   "id": "0afac5e30ede",
-   "ai": {
-    "category": "inflation",
-    "what_happened": "Brokerages discussed whether the Reserve Bank of India is done hiking rates even though inflation may stay above six percent.",
-    "why_it_matters": "Persistent inflation and rate decisions influence the future direction of bond yields and fixed deposit returns.",
-    "bond_effect": "unclear",
-    "affected": [
-     "short_bonds",
-     "long_bonds",
-     "fd_savers"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "Retail inflation breaches RBI's upper limit for second month, rate hike bets rise",
-   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQZl9rSFptbExTUjVqQ2xMOTUyS1VZcUtlcmRFMkN0YnNYZm5NNVVkdmZYeGdhdDRWMXFvSkJ5WmZEdHdjMElIQlQ2bHVFZWZXTTRrQnZOQTA2UW1iazFDalVudlE4bmNSVVRJR2x6TzRTcWZzLWR4UXBwSVdtT3cxMHlWSUFsOHQ5ckRqM1JQYjdGVVY3WW9RM2RVLVYzN01vUnhUN2ZpZ3NwVXRwU1IxODRGX3R6cjQ2Sllja2tjdk5tVWR4Sm51R1FXYWplTXpNOHJXUHVGYkNVVUszWmVWYnU2d25sSWF3TjlLdGJB0gHzAUFVX3lxTE9fYW0ybmdhYWJyQ3pIcnFnRXJPVUpwTHF1Z1Y4eVlJNmFXVE9hc0c0a3VCZG1va0tFWDY3ZlhrS3hNVXRfUFRiUFhZTXRMOXhDUzFnYTNJWkd6TVI5STg2X2NpWnNQa2xwcF9tU1ViSzlhQzVYOTRyUXk4ZHVSN05aUjU2WElzVDVHUXZGS3JwN3pxY0ZXdUlfUjBhdGJPWFBmUWJfSFNoODZPV3NMTFJmTFkwaU9UblVqbk9vRjFZTzl2QlRUeGxqRGRiazVmX2tlcnVPTS1zRmQwLThVTnpBS1REVmNVWFF2WVBMZ0poUHQtVQ?oc=5",
-   "publisher": "The Economic Times",
-   "published": "2026-12-15T00:07+05:30",
-   "summary": "",
-   "id": "a10c36d18f31",
-   "ai": {
-    "category": "inflation",
-    "what_happened": "Consumer inflation crossed the central bank's upper limit again, leading people to expect potential rate hikes.",
-    "why_it_matters": "Rising inflation and expectations of rate hikes can push existing bond prices down.",
-    "bond_effect": "prices_down",
-    "affected": [
-     "short_bonds",
-     "long_bonds"
-    ],
-    "misreading": "Expectations of rate hikes can sound alarming, but it directly impacts the value of what you currently hold."
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "India inflation, record trade deficit keep RBI under pressure",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPakh6Ymx3anA5OVJiUUp1ck9Gb0EwSnlNd0IxSjEwTlQtYVRYVVhFUDFtMXF0a1B0LXpaQ2xuRGs2b1FPRkR1TkNBQklreHBFNUw2UUNlRmRTTFFBb0Y2MDZfSVFfdFB2WkcwcG9nblo4RDlzRzM1YUZrVnVwbU9fSENYNzNHN0U5U2l4N1NQT2FiUG1ydjRTdFJWTGJIMkdlLUpTV1U2SXowanZINDlWdEdIQ2tmVWgtdnBiRVBybXR1ZDBsWTQtMF9xUDbSAdIBQVVfeXFMUGFRdjZ4UDdKd2RKNXFCX1NqS1M4VTI5MXowSC1SM1BFaDIxbUVCYlNHNDdmd1pXdzR6X1lER2Y4ci1NUXJDbDNkTFowZXNGTVJCanc0c3hBdGtMdElESUV3Q1BfUzJGUkwyN1FUTW5ZUzZGYWUtbHNPUG8zTkcwRjIxbm9jODhvZnRXcldZTTh4akhVQnBXUWk3aTVSNjE5bURfY19zb19VdldLZDJ5TmdyVzNtVXZGVGVvVExMd1VFZzJxRUZUZ0JKQ0FyZUhySlVR?oc=5",
-   "publisher": "Livemint",
-   "published": "2026-12-14T22:18+05:30",
-   "summary": "",
-   "id": "6c24470288d9",
-   "ai": {
-    "category": "inflation",
-    "what_happened": "High inflation and a large trade deficit are putting pressure on the Reserve Bank of India.",
-    "why_it_matters": "Pressure on the central bank often relates to how they manage interest rates, which affects bond holders.",
-    "bond_effect": "unclear",
-    "affected": [
-     "short_bonds",
-     "long_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "Bank of Baroda, ICICI Bank revise deposit rates following RBI repo hike",
-   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPbU5ZTTFmczhaZjZ4OTExWWpWU0JhMEx3RUdCV2dPUFM1SW1udFdRR0MxaFdJSzNrLW9DS21VZGYtS1FtN1BXblVnc2xlNXhMeks5TUQxbU1FczRaRlZWVW1lUmU3X1ppeHl5M3RGRU5RMDYyVmJFWkNWNHUtS1ZhU18xZUhNUk9NaXZPOVJ0VElvUkZEMmlRNzlYMm0tU0FoVUdncUZNZXk5bHdVamhGeTFKV1h2RUhHbHIxZVlSWGkzSjZKWkpGVjRSdGtaanl0M2gtZ2QwWjbSAd4BQVVfeXFMTmg4M2ViS1FUdXNNMm5zRWhXRVNqT1lKN1NTTm5vaEF6MlM5Y0dGUVM1V3hyZHhtMnZtNmc4UFNKUFRJLW9oTlVDcFJqTTZldGFva25pNXgwWEJoVGk5QVo4bi1qWUMzc1YtdnM1aTZZYWFLVlZQaHZ2YjBSaGhvYnlqVmtoTnE4RF9nbHZ5TGl0VFFfZmlIejZfRDJORGtYM09RNXhWM1ZHRmUwaEFyNERaU3BhcFRyY0Z1QjJ5QWRNajU5YW9wWlNEckdZWElGRWtWejAydzdvcDBiRVFR?oc=5",
-   "publisher": "Business Standard",
-   "published": "2026-12-14T20:57+05:30",
-   "summary": "",
-   "id": "73aef66e2679",
-   "ai": {
-    "category": "rates_policy",
-    "what_happened": "Banks changed their fixed deposit rates after a previous rate change by the Reserve Bank of India.",
-    "why_it_matters": "Savers with fixed deposits will see changes in the interest earned on their savings.",
-    "bond_effect": "unclear",
-    "affected": [
-     "fd_savers"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "India bonds gain as inflation print undershoots forecasts",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOcEwzU0VVNDdJQnlQVVo0T0lVLTdkNFNtVnNmQ2p2SWZkS2FxUFVfU0xIYVBFcXJQQ09yMDdJRHhneDh0RTdqT1NxMWpKSjR3d2M3ZVBpR3ZiZnVma3dTeFJHWnctSXhnQ0UzRXpVcWQtRkZrY0tYdTdEMEFzY2JHX0VyUGhEZnAzangzU09vUEZQd2RzX0U4TFBnSDBWWnpYNVRqSXpfNUZzdFNCSDJ6c2NkdWxvUkxtaWdnV0FOOXlkd0Y2UUZDVNIByAFBVV95cUxOcEwzU0VVNDdJQnlQVVo0T0lVLTdkNFNtVnNmQ2p2SWZkS2FxUFVfU0xIYVBFcXJQQ09yMDdJRHhneDh0RTdqT1NxMWpKSjR3d2M3ZVBpR3ZiZnVma3dTeFJHWnctSXhnQ0UzRXpVcWQtRkZrY0tYdTdEMEFzY2JHX0VyUGhEZnAzangzU09vUEZQd2RzX0U4TFBnSDBWWnpYNVRqSXpfNUZzdFNCSDJ6c2NkdWxvUkxtaWdnV0FOOXlkd0Y2UUZDVA?oc=5",
-   "publisher": "The Economic Times",
-   "published": "2026-12-14T18:21+05:30",
-   "summary": "",
-   "id": "81859480db2b",
-   "ai": {
-    "category": "inflation",
-    "what_happened": "Bond prices increased because inflation came in lower than expected.",
-    "why_it_matters": "When bonds gain value, people holding them see their holdings become worth more.",
-    "bond_effect": "prices_up",
-    "affected": [
-     "short_bonds",
-     "long_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": {
-    "subject": "prices",
-    "yields": "down",
-    "forecast": false
-   },
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "India's inflation stays above tolerance band, backing RBI’s steep rate hike",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQNzhiUHVDYjc5QXhaUUt1Z3FWN2hFWEJnVVlOWDdycFluN05weEdadmNlNDM0X3F0SXpjTWI4Y3I1N0ZTZi1zWUhCV1JQTjNmVloxY1VmdFNQX0hGQnJ1U2R6NDh5YWRKUGdvSjYwN1FoRGp3cU9VeS1raDRaNHk1c3JDZzdvSUdHMWZDNHo0bldLWkFBQXp3?oc=5",
-   "publisher": "Reuters",
-   "published": "2026-12-14T17:40+05:30",
-   "summary": "",
-   "id": "ee493c952a2f",
-   "ai": null,
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "NBFCs hike FD rates after RBI repo rate increase: Bajaj Finance, Shriram Finance offer up to 8.95%- Check latest offers",
-   "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPNFV5ckNtUGdjSk1PRzZYdnVmcWpsdXJaMjRiNnN1UHRYLXAwYm5zcXhpdjgxblNlbnY5VzRyT3M5eUR0TUFjMTNrbkpCbUp5Ym5TbFRMb2FGbUlLZm5KQWR0RjdVdEpBbnREanNwUUtfRS1Xd3hWc2Rac3dtbHh3YWo5cDUzRXNOV09xZEJ2ZHgxS1RVUXpNS3pHOFJlY0dSd0FWbkMtSkpkVE1VR2c4RS1uNFNyWlF5bVU0MlN0dV9LVVFmcUNnWEZSZ2tUMjg2b2RmY194bm9IVmJSdjFuQTA0bDhCZEdLWmpQRFdRWEVnenNsVFJ0c0xn0gH_AUFVX3lxTFBIbWNLdVN0b0xTVTBjWENJaXYtZUtQWjFUMjA4cndqdU03aDkxZWo0bGpxN0hKY05KWFFhY3BFWXQ1aWxlZDM3MV9tSVlkeXl1NHk0MFZ2R3FlTTRYcGhTSlJqX3BqNEs1aHB6a2NBMFlNSDFRQ1pZOVNMRlB4OEx0c0gyOEJUdWZna1RGS2xoNFpxZ1h0N2xUd2xvbVQtb25qeUgzOHkzdFBUYVpzSEdfazFUbGM0QnZLTXh3bEkyU1h1Y0kzbkFiRjhaWXNRUDFybER6aFpfOTVrRmZvSGRNX3VZYUFxcnhjek16UDQzUm1JSjB6WnR1QWI0NXlNRQ?oc=5",
-   "publisher": "Livemint",
-   "published": "2026-12-14T16:50+05:30",
-   "summary": "",
-   "id": "e8d112d5eb9b",
-   "ai": null,
-   "claim": null,
-   "check": null,
-   "flag": "This headline quotes a repo rate of 8.95%, but the current rate is 6.00% (since 2026-12-04). The story may be old or refer to an earlier decision."
   }
  ]
 }
