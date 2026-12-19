@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T00:41+05:30",
+ "generated_at": "2026-12-20T00:11+05:30",
  "model": "gemini-3.5-flash-lite",
  "ai_enabled": true,
  "policy": {
@@ -8,10 +8,15 @@
   "source": "RBI Monetary Policy Statement, 4 December 2026"
  },
  "ten_year": {
-  "date": "2026-12-16",
-  "ytm": 7.2024
+  "date": "2026-12-18",
+  "ytm": 7.2413
  },
- "errors": [],
+ "errors": [
+  "Google News: HTTP Error 503: Service Unavailable",
+  "Google News: HTTP Error 503: Service Unavailable",
+  "Google News: HTTP Error 503: Service Unavailable",
+  "Google News: HTTP Error 503: Service Unavailable"
+ ],
  "items": [
   {
    "kind": "news",
