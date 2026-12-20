@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-20T00:11+05:30",
- "model": "gemini-3.5-flash-lite",
+ "generated_at": "2026-12-21T00:14+05:30",
+ "model": "gemini-3.8-flash",
  "ai_enabled": true,
  "policy": {
   "repo_rate": 6.0,
@@ -11,13 +11,156 @@
   "date": "2026-12-18",
   "ytm": 7.2413
  },
- "errors": [
-  "Google News: HTTP Error 503: Service Unavailable",
-  "Google News: HTTP Error 503: Service Unavailable",
-  "Google News: HTTP Error 503: Service Unavailable",
-  "Google News: HTTP Error 503: Service Unavailable"
- ],
+ "errors": [],
  "items": [
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "Gap between India-US government bond yields narrows to a 23-month low",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPN3dyWkdWemZxb1RCdFk2cUpQQTJZa1I0bUxqOEY0RTZGbzdTdUdmVFRraklQQ2xsMzlqU0VLUnlJTDZFanlKeEt3dGFlNkZYWEJWdkp0S294LVU1XzNFUlN6Rlk1ek1mU3BxVnpwQkxfeFRLeWppQnR6SkF0QlRtcmtFem9nTmNTeXZadWptUTNON0Z3b0RiVDd0eHI2NDJfS3VzeDZ3UXI5NGdmQlRzLTAwVHRSeDFXczN4X3pGemh0dnpPLUFkYlF2WGdSdW9MVXVYdklOLW9HbTl2WFA3cURlMm3SAesBQVVfeXFMTnpkUlBwRlcwbHhWXzNEODRxZWhyakY3OUJYeVpYN0ZscExGdXc0ZEdLLUx1d0t4M1RPYzl3MUF4Z0F5bHJQb3Ffbmk1X180TDFpRjVvZzRuU0pjVHBVQl9mOGhUZ0hjMVV2OTJKdHpXNGx6MTREMjBNODBZVUNZOE9xV0oyU19rT2plaVpieThnU0JqOGRTbVQ2ZTZ2SU9RS2pSUFVBc1JHMlRjcTE5d1lvQ3hDZl9vRndYR3E1T09XeWZiSG9Vay1saE1aS2l2VG5QX0hEMS1PV3VQRGtxSmZWb0JDdlB0RThuMA?oc=5",
+   "publisher": "BusinessLine",
+   "published": "2026-12-20T18:48+05:30",
+   "summary": "",
+   "id": "1171b012265f",
+   "ai": {
+    "category": "global",
+    "what_happened": "The yield difference between Indian and US government bonds narrowed to its lowest point in 23 months.",
+    "why_it_matters": "A smaller return gap between Indian and US debt can affect foreign investment into Indian bonds.",
+    "bond_effect": "unclear",
+    "affected": [
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": {
+    "subject": "yields",
+    "yields": "down",
+    "forecast": false
+   },
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "Senior citizen FD rates up to 8.70% after RBI repo hike: Compare top 20 banks, including SBI, HDFC and Ujjivan",
+   "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNVktQc00zSEZNMS0wa0hycGo2T1dXbXNDemhNbnVpandqYnBwbEhEOXJBQ01UOGMzdUxLZEtsRXdkX2xaMG1HRDVZSDNoc05hYUVwX1FaUHVnY05YX2k3Tmp3WTRCX09BNktGd0wyWXprR0J3Ujc2d3lINTZOYWRmZm9SUjlaeGZMSHRFakp2VzBPZFZXNWRCSkJleG1mdHhuUXU2Uko5X1p2TUxERTRXazZsZkd0YWxjaERwQXBWa1FFUFljMDV5eUlFcUROZVAweW04VnZIWjJWZ0c1T2U2MklIZ3NJd1BKeGh4VmRtcHN3RHA2MjMzRG94NGlqZ1dsZmRNZ9IBigJBVV95cUxOWGIzUXNYVVlHRlJTLVhQdjZMV1J6aTZMZm5XTno1RGxFeHN1LWMxZXlyY1JCMjFzY1ZBUWYzbExlV3VLc2Z6Yk1wZjREUXNCaEZ0X1ktVGJBdUE4Y1NUS2p6aGgtQzl3Z3pLSVF6VHVFZWk0b2J5dFlXc1RabFdGUUdic1ZVNW53YTBoaEVzVklfVjhVUHNWR05sY2ppR3VCdkk3eHVSbk5QSHZFNUsyOGlicXg2WHcxNkVUVjRKNGNBTEFBOVF4b0RDbGlabFRFUlVHbVFWSV8tTUVOcFJXYmtvZmUzVGJkSExMb2pHc0QyeEFraE5QLXNrZUtXX3VSVWhCQVU4cWZyQQ?oc=5",
+   "publisher": "Livemint",
+   "published": "2026-12-20T17:34+05:30",
+   "summary": "",
+   "id": "cb8edb43017f",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "Banks are offering senior citizen fixed deposit rates reaching up to 8.70% following an RBI repo rate hike.",
+    "why_it_matters": "Senior savers can compare top bank offers to see current interest rates on fixed deposits.",
+    "bond_effect": "none",
+    "affected": [
+     "fd_savers"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": "This headline quotes a repo rate of 8.7%, but the current rate is 6.00% (since 2026-12-04). The story may be old or refer to an earlier decision."
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "RBI rate hikes aren't over yet, but India's earnings rally has more room to run: Garima Kapoor",
+   "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQdzBVUVI5NjlZQ2dCWkNmbnFWUU1FLXpybDJkSWpHMkc3aDdGeklXRDljS2F3NXlOTFlYSTd1d3g3M2FMZW56ZmdjVWdhNi1mNk5CcmNCbVBGT1Zpei1lZWUzSEJyTG9MOWFwaERBTllZSmZzajJDSlVZenZUQnhITjZuazJQOFo3bV9BdlZUU08wdjVMMkl0MXJuM1Y4bzJUTXBjRVlhamsyeENlX1JEM3IxWGNDa0tqWm1KXzI1NlNnd2I2MU1HOEFGbzN4ZkZBRDVIU2xEcnpsRUZjUk9SdUl4Q3RvTkdzVFJ1dEhTQmdOekY1ZEh30gH8AUFVX3lxTFAzSHZma29nSG1PaEdnOTVEcHZLQnlDQVN4MWlFaENDOU9EOGFGZ25qWTNZa3RkT3VldHJCbUJ0OURtTlVXN3dhX05XTGZBWUNYaXFocWk5U0o5Q1AwSU1GQ1dzVWM5czdkcHFIWXV3RnBWbjB3dzNaZVBVTVhuTFhzTXNyV0UtVjN6UllPM0NGMDI1YU5EanByNHF3UWNaLUZxOUY2c0JyckZxeV8zNlBxNS1sN0VCUnlLSWRLUjRxOExxVXFmTlRNZkVrel9sNUxrMGZ4UVppbnZQdVo0RXBuRGRXSHhGMVJnTUdiNElEd3NPazdDWTdBaVJhMQ?oc=5",
+   "publisher": "The Economic Times",
+   "published": "2026-12-20T12:35+05:30",
+   "summary": "",
+   "id": "5bc3f8edf41d",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "A market analyst stated that RBI interest rate hikes may not be over, though corporate earnings continue to show strength.",
+    "why_it_matters": "Any further changes in the central bank rate can alter returns on future fixed deposits and bond yields.",
+    "bond_effect": "unclear",
+    "affected": [
+     "short_bonds",
+     "long_bonds",
+     "fd_savers"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "RBI repo rate may peak below 6.5% if energy prices fall, says ICICI Bank",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQMFo5aUNzeWlHcDA4MHFKMi0zbVdldDliTlVzblB2UUIzMllURXluZHZqWGhNMWMxWS1zMkd4eGw0MzYwTW53bXJjem1KQ0pGYy05SjBuTXF5M25fMjJXSTRNZkRJaC0xZDJwejNaOHN2TFcwbDgwaEFZZnRIYjhSVEZHdnBTY3JDVmtESDB1amhrclQ1VzVMYlBEZ1Q4UTVmaEYxd244U2JJT3JNcGtmX1U5RUlvSUVqQTJVSXpiZVFfb0lQNGZmVFQzV3djSS00Tnc?oc=5",
+   "publisher": "BusinessLine",
+   "published": "2026-12-19T16:03+05:30",
+   "summary": "",
+   "id": "ea7f730b7e69",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "ICICI Bank projected that the RBI repo rate could peak below 6.5% if energy prices drop.",
+    "why_it_matters": "It offers savers an estimate of where key lending and deposit benchmark rates might top out.",
+    "bond_effect": "unclear",
+    "affected": [
+     "short_bonds",
+     "long_bonds",
+     "fd_savers"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": "This headline quotes a repo rate of 6.5%, but the current rate is 6.00% (since 2026-12-04). The story may be old or refer to an earlier decision."
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "Latest FD rates after RBI rate hike: Earn up to 8.25% interest | Public, private banks, SFB fixed deposit rates compared",
+   "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNRlVEUXRpSElOejFzOW43WTZoX09LME1tZ3pISVhZam9qS1kyM0syWktlSUJKWTNEbW43QUN4NmVZWVQwT0ttNGFNOW1LeUR3QUR6c09qcTZZOGlpZmhxOXpWVGxtRzRfWnBnM3FQaWowdFVOY0ZEX2dXcEtjSnBUemtYWTZibV9sSkgtQW55Ry1ZaTltYVlfOGJ5SnltQ2RtR3FEcDV0MjZBVldJZkJ4U05GdjFBZC04WXZpUV9fcUgzT3l4Z3lfM3RtUDc4QkE4MHplYzhGSm5XeWhsUEEwM1Z1OEFubDBxTkFLNlROLWE1YU90TTBmeFpVTTIxT1h1YmhoTmJNb0VyX2tYd2w40gGUAkFVX3lxTE5HNk9QWkRnakNOV200RVl4b0pzaW9ueWxGMDQtdHFkbFRDN3NyUkdsSDBsZTZtejE3aVR3ZXRGWVdmeDRnQ05QeUQwVS1GQ0g3QVNmZFk1STd5dHhZdE80U2d1S3pKdE1xV2MzcVRYeG5VczhNdjREcGFrSW5sdzBLTUo3WmZvUlg0Z1NEQzJ2MWpaQ1dXZEhqcGRQT2VLZG1uOEJISFVpcVpMaGZBSFBQT1B2QmlTUDF6SWxJMFlZSTMycEdZUWVieHNBREFhWE42WFRQUUl5TEs3UWRWemc3Q3BPSzh4SmotVnZaR19tQXd3OHVJckQxZVZVVG82dkJCcnhVYWJyb2xUTnAxZU1XbmEyag?oc=5",
+   "publisher": "Livemint",
+   "published": "2026-12-19T15:31+05:30",
+   "summary": "",
+   "id": "be3fc724599c",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "Bank fixed deposit rates reached up to 8.25% across public, private, and small finance banks following the RBI rate hike.",
+    "why_it_matters": "Savers can compare interest returns across different types of banks before opening new fixed deposits.",
+    "bond_effect": "none",
+    "affected": [
+     "fd_savers"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "rbi repo rate 6 per cent",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1ueDl0WmhxUXlBQlFURFp3SVl4ckQzZWx1ZUoxWk1fWDByYktLMXV2ZFhna1p6OFp4QklnT3FfVzNHQnAxZnd0ZFA3ZU1xSlMydGxVUjRjVHpxdVJaZjBSeDlNWS1YRlRmMWdOWnlzVUE2aHJtb3lLaFln?oc=5",
+   "publisher": "bfsi.economictimes.indiatimes.com",
+   "published": "2026-12-19T02:49+05:30",
+   "summary": "",
+   "id": "a86ab94b8176",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "The news report highlights the RBI repo rate standing at 6 per cent.",
+    "why_it_matters": "The repo rate is the benchmark borrowing rate set by the RBI, which guides bank deposit rates and government bond yields.",
+    "bond_effect": "none",
+    "affected": [
+     "fd_savers",
+     "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
   {
    "kind": "news",
    "feed": "gnews",
@@ -92,6 +235,30 @@
      "t_bills",
      "state_bonds",
      "fd_savers"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "RBI to conduct ₹1 trillion 28-day VRR auction on Monday amid liquidity gap",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNRmMzb2ljdlpPd1ZUenF6NFZZbWUzdUNjRld6S0VMNGdSNTdWME5fVjRXcmZuaHM0UkdzSFF3SkNaZUR4bmh0NHdpTWUxcUhjaDFlcXNXUzRYeTMyM1RlQ0g4dkhKdFZxLVFFNjVPZzlJeklTaXhmTnJsMERwd1RSdkNWNWIyQmRrNlV6NGRvcklad1R5a0dpc1ZpTmtGRjR2MmU0TUNvQ1plQXhZRVF6Q0ZoNzdZMDZrd1RzaFZCU2NRRTA5ZkxWVXltYUxBb1NoN0UyNVcwMNIB3AFBVV95cUxNNVhDNjdxMm1uQzZsQXlENkZXU0wzN2hQcnY2cDBpRlZJZE83Ni0xN3ByZ1JxYUtmSGo4SW12c2VTRWhjVU5KUWsxMnd1V2xRVUgyWExVWE1DV19RN0xFSDZYMzRZZWxfSWp3WUpINVJ4dzRvazJLWEtFNFB5cHZnTllZNVloUVZPV2tqOEhIbUNZTnljY2RwZ1BFajMzYllzRlRWQWN2UV9jcFNzTC0xa0t5LS1hZHZYaTl5TkZqQnZsWTlCOVprWnotZDYzRkN6TVdzVGxic0N2aEJK?oc=5",
+   "publisher": "Business Standard",
+   "published": "2026-12-18T20:23+05:30",
+   "summary": "",
+   "id": "119c818b4c64",
+   "ai": {
+    "category": "auction",
+    "what_happened": "The RBI planned an auction to inject ₹1 trillion into the banking system for 28 days to ease a cash shortage.",
+    "why_it_matters": "Short-term central bank lending helps commercial banks manage liquidity and keeps short-term market rates stable.",
+    "bond_effect": "unclear",
+    "affected": [
+     "t_bills",
+     "short_bonds"
     ],
     "misreading": ""
    },
@@ -179,7 +346,7 @@
    "title": "RBI's December repo rate hike of 50 bps could reduce need for further sharp rate increases: Deputy Governor ..",
    "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxONm9wU2IxbVg1X0V3dEVCdGxnWVpPcjVNQ1oxSXBDMG8zUnRnRWppaTV5cmZjd2lfTG9fbWFIUlZOZjk4ajhhalVhalFiZWc1LUxmdTlZOG1USENldW1laGdBckNWX0FTZmFaOTIzUDJHRFpuSWdFMkt3a0FEU3pjTWlPY1BJcVpwQlJLWUFKd2tza1lRX1U1dEx4d2dFdnYwUlV3UXZzYmZNdTZrdHlkSWpGVW1LNTVmcFVzRnhrbXc5NnA4UnctVkhka01ET0kzODI0UExXYzRxRmctZHdOM09qbEc4al9Vd2JxTWdEWnkwTGV6ZTdrYlhhdFY4d09YOUpiZUVlcVV2SzjSAZACQVVfeXFMT05WWUpuSnFrQUEwYlh1VVFwTktHWE5qQ19WUGxSSlNuM3BxclVwMVo3T3VWc2xUcno5alZQV3pRTGxkdmtScXNXMWdIeEUzRWlrblYzYXNFcndyUlAyX1FESW5pdGxWTmVOSGpNWnIyMVU2SFNRQ3YtQ3JmOXpINDhiTVo2c1ZObDR1MjJLaW96V1dEUUN5YzhDVE1ydGJicXduRTFGNUJKMWVyZnRPT1cxTkVRVy1lN0IwVjUtQzZmTV9QbW16aFRLX25mN1ZtZEwzSDhsSkJBdEREN0JzTG9tV3JEVTJpOTRKRXpWQU1tWEVsc2JrSm1hbEdRRWNyXzl0WDBhQkQ0SUdWck1ka20?oc=5",
    "publisher": "bfsi.economictimes.indiatimes.com",
-   "published": "2026-12-18T19:00+05:30",
+   "published": "2026-12-18T19:02+05:30",
    "summary": "",
    "id": "05ef643429d9",
    "ai": {
@@ -252,7 +419,7 @@
    "kind": "news",
    "feed": "gnews",
    "title": "India bonds end week flat as oil spike spooks bulls",
-   "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxPV3hlS0pFaENnYzBTR1dHOTlXZGtzaW9jbUZkRy1URzRrWkk3d3FQa0RjV2Y4bTdvenNTM1hKV2g3MkFEU2FrdWtoRHpBc1hvWG9WcUtZQnpseGQ2cFdqbHN3b2U5MjN1N3E4QmZHdjktOHJ1R01Xci1jeFVwekwxMjlFY0JadHRDT3p4eExmU1Itb0ptYnU5dVNDdnFIMHB6MUplRzBHQlBMcVducXlEUTNjVG5lNjRRM3pObHBDSGsyVTNSdVNIWmRaMzBuUEliSl94MzhXamxnaV9pLXh4Z0FBTjhYNmZoc1E0cUpVd0V2RjF0ZTNCdDFfMnV6Sl9GQ2VRYmpKd0tXS1ZEWjRnSUZGN3hIWS1IcUg4R1BmUVAtS2NE0gHAAUFVX3lxTE5NNEJySUpzRVhHLWFUYUFrQlJCVnltV19tU0k0WEZOTml0ZG1DYmx0bWV0MldWcFJLRE1JNXMyRXB5UThWc0xEN0F6cURJVTloV3hJMnVDdDVib0ZIa3RseEJOM2x2dmlBWjdlRDUyU3E4emprVHJJZ3MyYWpFWlpKMndSOUpkXzFqQUY1MUdGTjlVRmM5RGRZS09ScDY3WHBtblN1MlpjR2VsYm5rSUVvNElFRzdsTDhkTXFTdzNYXw?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQR2tmNG1lTXN4TXpTajk5T2cxaGludXIycGJiZDM0YzFaWlZEMkNscEJuSnhnV2Y5U2VOam1FY2xMcmh1VGdMOUtrWXc0Nk5yZmNDbGlpLVA5Wks5dUU1QklHTzJ0ZFNhY2ZlcEMxZk1TcnhBczN1SVpBSDc5TXd6NTN3WHhKa2otRFRTcFJiQ1NXNzhHSkZCMnJqRG9VYjVHUVhnTXhmaTh3akdEdXRmckN6U0ZOTFVya2VF0gHAAUFVX3lxTE5NNEJySUpzRVhHLWFUYUFrQlJCVnltV19tU0k0WEZOTml0ZG1DYmx0bWV0MldWcFJLRE1JNXMyRXB5UThWc0xEN0F6cURJVTloV3hJMnVDdDVib0ZIa3RseEJOM2x2dmlBWjdlRDUyU3E4emprVHJJZ3MyYWpFWlpKMndSOUpkXzFqQUY1MUdGTjlVRmM5RGRZS09ScDY3WHBtblN1MlpjR2VsYm5rSUVvNElFRzdsTDhkTXFTdzNYXw?oc=5",
    "publisher": "The Economic Times",
    "published": "2026-12-18T18:21+05:30",
    "summary": "",
@@ -273,7 +440,13 @@
     "yields": "flat",
     "forecast": false
    },
-   "check": null,
+   "check": {
+    "date": "2026-12-18",
+    "prev_date": "2026-12-16",
+    "change_bp": 3.9,
+    "verdict": "small",
+    "text": "At the close on 2026-12-18, the 10-year yield was 4 bp higher than on 2026-12-16 (CCIL)."
+   },
    "flag": null
   },
   {
@@ -471,6 +644,30 @@
   {
    "kind": "news",
    "feed": "gnews",
+   "title": "INDIA BONDS-Fresh debt supply, rising oil to weigh on India bonds",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOaXIzclN4WFJFWDZEN0d5ZVBMXzNZenFZOE9qejViVVBfa0FYSnc1b0pkaTV4emN4aFlYYWFrZWhMc3lONFNEUzBMSGlTMGhTYzFmT2wtajJ2dlR5SWtyRk5XeTVMaFlxWHJLOEpsUThOY3BES1V1c0pwQmd5aUR3V1pYLVZMOXdSU1d5d29LSVNZdnFhRUY4Wk84bm9UZ2VPM0RpeFRuWnQwU2dZLUw5cVgyZmpTaXNJcU9PRG54TFljOG_SAcgBQVVfeXFMUE5kZ2MyekhiZkRJc0tCQjZRYXE2Y3FsNEJHSFNvdnZEMnN5Z0ZQZHNDa1NmS081bVA2X1dNTjRfNWxHdnd0QWlYYW5sc0tXOE5ZSWNXdnRFaVM5M0NYN1FDN2pqRWt5bjNUSE5KeFpxbmcybEpfM0RkY0lhNWZjeDg1V3M2aU5Bc0Z0Y2tma0Y2ZmR4LUUxZ0RBWEJOdXhWTWh6R2RqeTlUT3VhUnNxdXROYTVlR3ozUUVjckQ1ZC0talVXbHRtSnM?oc=5",
+   "publisher": "bfsi.economictimes.indiatimes.com",
+   "published": "2026-12-18T08:39+05:30",
+   "summary": "",
+   "id": "06f0ea9bd80d",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "New government bond sales and rising crude oil prices are expected to exert downward pressure on Indian bonds.",
+    "why_it_matters": "When bond markets face downward pressure, market yields tend to rise, which reduces the resale value of existing bonds.",
+    "bond_effect": "prices_down",
+    "affected": [
+     "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
    "title": "INDIA BONDS-India bonds slip on crude spike, liquidity shortfall",
    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPSFZlYW9kdzNkWV92aXJIWDRsbnI0Mmh5aGYyemxNbXRjSnZiTlNmZXhOcXo3aUh3YjNJLUZwR2xabHZnR0RzcWZySEFkcmpwRlEwTUl5dFluU0ppdDBsX1JCX1hvNm5GOWpMUWg3MmMyeHVlMWV0S293S2RqTzUzUTB0UkNvd3JtNl9YY2V4Nm1PazJ5OHpBNkVjb2RCaDRZLWpmNTlEb1NRMGs4MVdmclpETTlxYldCZGFqS2ozdDUxd9IBxwFBVV95cUxNc01tSVlWVG9zNHBiUzlWMlA4WjVsYTVtUE9zUm5vdGFQOFNGcS02c0loRC1lcXNmOE1uLUQtMWw4M0xKZlBvVlBIVndMWk16dFFndVJfSDBnaDFXdXVtUzBOVXhnc2RQRER5eHdRSFZ5NVcxcS10WHFLYmJKVF9sRlByWFVqTHJZenZQcDQ4Y1lKbEhvcEJmRHBUYl9HTkRiNV9IWkEwSTREUGlaZEljVFZiSUFmaFpLbjhVZW12LXVGRElzMFdz?oc=5",
    "publisher": "bfsi.economictimes.indiatimes.com",
@@ -493,7 +690,13 @@
     "yields": "up",
     "forecast": false
    },
-   "check": null,
+   "check": {
+    "date": "2026-12-18",
+    "prev_date": "2026-12-16",
+    "change_bp": 3.9,
+    "verdict": "matches",
+    "text": "At the close on 2026-12-18, the 10-year yield was 4 bp higher than on 2026-12-16 (CCIL)."
+   },
    "flag": null
   },
   {
@@ -802,196 +1005,6 @@
     ],
     "misreading": ""
    },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "Treasury Bills: Full Auction Result",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64205",
-   "publisher": "RBI press releases",
-   "published": "2026-12-16T14:35+05:30",
-   "summary": "(Amount in ₹ crore) Auction Results 91-Day 182-Day 364-Day I. Notified Amount 8,000 8,000 7,000 II. Competitive Bids Received (i) Number 160 89 122 (ii) Amount 44,598.600 22,083.000 23,003.000 III. Cut-off price (₹) / Yield 98.4937 96.7952 93.7106 (YTM: 6.1342%) (YTM: 6.6400%) (YTM: 6.7300%) IV. Competitive Bids Accepted (i) Number 46 39 36 (ii) Amount 7,600.000 7,600.000 6,650.000 V. Partial Allotment Percentage of Competitive Bids 3.8952% 57.2632% 79.6757% (4 bids) (4 bids) (3 bids) VI. Weighted Average Price (₹)/Yield 98.4958 96.8012 93.7139 (WAY: 6.1255%) (WAY: 6.6272%) (WAY: 6.7262%) VII. Non-Competitive Bids Received (i) Number 10 5 4 (ii) Amount 12,581.637 1,126.715 1,067.781 VIII. No",
-   "id": "fc2a837740fb",
-   "ai": {
-    "category": "auction",
-    "what_happened": "The government sold short-term debt instruments known as Treasury bills for periods of 91 days, 182 days, and 364 days to raise funds from the market.",
-    "why_it_matters": "It shows the yields currently offered on short-term government loans, which guide short-term savings returns.",
-    "bond_effect": "unclear",
-    "affected": [
-     "t_bills"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "91-Day, 182-Day and 364-Day T-Bill Auction Result: Cut-off",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64204",
-   "publisher": "RBI press releases",
-   "published": "2026-12-16T13:10+05:30",
-   "summary": "T-Bill 91-Day 182-Day 364-Day I. Total Face Value Notified ₹8,000 Crore ₹8,000 Crore ₹7,000 Crore II. Cut-off Price (₹) and Implicit Yield at Cut-Off Price 98.4937 (YTM: 6.1342%) 96.7952 (YTM: 6.6400%) 93.7106 (YTM: 6.7300%) III. Total Face Value Accepted ₹8,000 Crore ₹8,000 Crore ₹7,000 Crore Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1726",
-   "id": "972cb7a04d2f",
-   "ai": {
-    "category": "auction",
-    "what_happened": "The official auction results for 91-day, 182-day, and 364-day Treasury bills were published, showing the accepted yields.",
-    "why_it_matters": "It tells you the exact return the government is currently paying to borrow money for short periods.",
-    "bond_effect": "unclear",
-    "affected": [
-     "t_bills"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "173% return on SGB premature redemption: Gold bond turns Rs 1 lakh investment into Rs 2.73 lakh",
-   "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPbV9vdkpSOWFjRl9RWFdFLVBLM0NkcUpxZHBXbXBVVXlFNGhidWxpenJMY2FoalpTLUg5TWJoczlnek81aUZqYjM3TGlqOGo1aTluR3hPMFZob0hZazZaLTFBekVsUlhobUgtekRoU1VoUU84MDFiUnhxS2tHQXlpcWQxTXB4eW1MYUlaZ3dzeUpOWW1BLTdHT0lyV05kRW1WdzBLY2VJMlBfNm1ENWZWQXRyUnduQ2Z0M1NsX0JVN0lEaDZZdWoxV29xb1FkMnpNS2RpM2pxQklZdkUzUElaaDA2eVlXUFNxcTgtM2c2c2ZLZ1HSAfgBQVVfeXFMTTkxMF94MUQ0bTNOUy04VzEwclgyaktHLV84MmFXZ2NudFRjcFBlMnBsV1dobjQ4RmpHamZMNVBlSEVtQzA2M05oS1VBOVZfQktVWnFxZWJrWEdmcjUzdjZnWXhoMEtzX0VLQmhpOHRJU1dWcHNOY2RRSFp5TVhyVXZZTDcxdy1nXzhfbTNhd2NmRENGT3BJOTh5dWZWclU4cVR5aHk5Q0VGOThGeEFteGVHb0JiVE1wV2VsaV94WTNvRjFTMVd2R0YxaW9IcElnb2htbl9qOGVtZElMRnpvZjFtQ29wck1ud2t6TTF6WFlnSDhPWE05amU?oc=5",
-   "publisher": "The Economic Times",
-   "published": "2026-12-16T12:16+05:30",
-   "summary": "",
-   "id": "eea93fdbc719",
-   "ai": {
-    "category": "gold_bonds",
-    "what_happened": "An early redemption of a sovereign gold bond generated a significant return, multiplying the initial investment.",
-    "why_it_matters": "This shows how gold bond values can grow substantially over time when cashed out early.",
-    "bond_effect": "unclear",
-    "affected": [
-     "gold_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "brecorder",
-   "title": "Indian bonds tiptoe as oil, US yields turn higher",
-   "url": "https://www.brecorder.com/news/40453883/indian-bonds-tiptoe-as-oil-us-yields-turn-higher",
-   "publisher": "Business Recorder (Reuters)",
-   "published": "2026-12-16T11:08+05:30",
-   "summary": "MUMBAI: Indian government bonds halted their rally in thin trading early on Wednesday, as crude prices and US yields both rebounded. Trading interest will likely remain subdued as the calendar year comes to an end, and with fewer domestic cues, any moves may hinge on oil prices and global yields, traders said. India’s benchmark 6.94% 2036 bond yield was at 7.2073% by 10:55 a.m. IST, marginally higher after hitting a three-week low on Tuesday. It had eased 6 basis points over the previous three sessions. The yield on the new 7.21% 2036 note also inched higher to 7.1843%. Yields move inversely to prices. Brent crude futures last traded a tad higher at $84 per barrel in Asian trade, bouncing of",
-   "id": "e404c73479e3",
-   "ai": {
-    "category": "global",
-    "what_happened": "Indian government bond prices stopped rising and edged slightly lower because crude oil prices and global yields went up.",
-    "why_it_matters": "When global factors push local bond yields higher, the market prices of the bonds you currently own go down slightly.",
-    "bond_effect": "prices_down",
-    "affected": [
-     "short_bonds",
-     "long_bonds"
-    ],
-    "misreading": "When yields go up, it means bond prices actually went down."
-   },
-   "claim": {
-    "subject": "prices",
-    "yields": "flat",
-    "forecast": false
-   },
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "INDIA BONDS-Indian bonds likely to extend gains as oil, US yields decline",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPUl91UjJHU1VDTW12bHpNNVhpMk81TUNFWl9xdzBPemx1ZUZ1WnhJNVdlRnNBNGNNb081ZmItVDh3WWhPRF8xeFRjY1hIcXF6ZFZkVmhxZXhsd1cxZ3c3SU1ibTBGZFVQd290dWFSazJ5RlRaTjRldnp0dEVnSUQzOUJjaWsyM0VSSjhYOGV4WGFvMjhEYjRBaGx0RUYwa09CUVNZYWs2enFyM2gtUmtfYmZHR0ViOE84Y2dMSnNGX3VMR01BVjRkaDVWUlN6Z9IB0wFBVV95cUxQd202R0Fyb2NmT082SDhBMmF3LXJKVHR0MlRaS1VTVmhHQzI5cHVhQ3VkbGx5SFcwNEZTS1lNdkVMVEdZQUx2VEg0YWpnM1NQQ0sxNFEzUGJWUENPVWRwTGxuOFhQYmI3c1A3TXBESk5qM0RIXzdZNy03NGFrajNmQjg0a0lrc1VobHBKbElhcUZGbTBWTUNhZC01b0JWWWZWbklEOHpQTkhHSHFObjBjRU9DbEFHaXF4U21wU3ZfSkJ6QS1ZQlE3azhYSDBPRnc5aUww?oc=5",
-   "publisher": "bfsi.economictimes.indiatimes.com",
-   "published": "2026-12-16T10:45+05:30",
-   "summary": "",
-   "id": "3ac63fdff6f4",
-   "ai": {
-    "category": "global",
-    "what_happened": "Indian bonds were expected to see further price increases because global oil prices and overseas yields decreased.",
-    "why_it_matters": "When global yields drop, local bond prices usually rise, which is good news for people holding existing bonds.",
-    "bond_effect": "prices_up",
-    "affected": [
-     "short_bonds",
-     "long_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": {
-    "subject": "prices",
-    "yields": "down",
-    "forecast": true
-   },
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "SGB 2020-21 Series III: Gold bond investors to gain up to 173% as RBI announces premature redemption",
-   "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOVWIwLXhGOC1xWkszdDliNDhLUFZDNU9SMHZQWjhjVUJrU01HaWtlendnREgteGNQQ2xKZFJ2eU43V0RZUlk3TXpENzJYTmlMSER2NElYaEM0STVTeFd5QVJRbmVMeWZEQ3FDWFVnMW53YnBORHB4b1Vra0VfOV9HOFZHemZZZXhyR21ScTF0ZXhKUmFNM3VmWmVzWmJOdjdYMW5BVTlnQ1FpeVI5ZTc4cVc4VWVNQ05XbEwtSWN1U25vT0JCc2JQMVM1U1B3RUd4TUw0QWlIWE90REJFX0JsVUQya1Vxc0lKRm1vTUhhcENmTkYzQnYtNkt30gH_AUFVX3lxTE0zSmtqVGV2YTRjSDlPbmZfTzJqMzduaGhvZFZlRm9ORlNYVlA3TU94MXM2RW03VDd0VjR2dGVZVTdIcTdiT0pqT0xIdHY3UUdBMmRfalN5NF9iQUtQVzZONkwwMzI1a3ptVVJKQzdRd0ZRVVRBZ0t6d1FOdlF3QlgycU52TzVCM1ZneXV2RWVEaWkxZWNhdzZmZUE0cDJFX1dZNGdmWWZKbnNfRzg1bVo3T1JCZE5SdmE2MzJoT0VtdC1aazJzZEk3MTltUUx4Y0kydzdHaXZSY25tb3lULUFiQTliazAtdG1oNXlPRWdlVFRYbzhjZ3dESjFuRzh5SQ?oc=5",
-   "publisher": "Livemint",
-   "published": "2026-12-16T07:06+05:30",
-   "summary": "",
-   "id": "61fbc7a40533",
-   "ai": {
-    "category": "gold_bonds",
-    "what_happened": "The Reserve Bank announced premature redemption for a specific older series of Sovereign Gold Bonds, offering notable gains to early investors.",
-    "why_it_matters": "If you own this specific series of gold bonds, you have the opportunity to cash them out early with strong historical returns.",
-    "bond_effect": "unclear",
-    "affected": [
-     "gold_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "India bonds fall, reversing gears on Bloomberg index disappointment",
-   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPMDdjWHZYaVZsNHZQTFNkU3h3RlBxbGpWLU1Zbmw0QmtFRkoyUnVVdGJyWlNXQzExR2l6N1o4aTF4aTlJbXdoZ2FnUk04R3JxS1RkcnlqSmVZcEEyeTlVcHZKTXNGM091UGlIVWE2Yl9CbG8wd29CMDFtaUdJSFhwSkRVak5NZlhOSy01Z3FXNjhNaFlac3pKdmRiX2tydDYyVS0zOFQ3Vm5ETVg5YktXenJKUXUyNkYxU0hyN29ZaVhuVkFzV2VkWmNqTWJnZTlTS2Y3YjFnNDZSeHRZQTdLWTVKREVQSEd2czdZM214SEFnYjROeFZ4MNIBwgFBVV95cUxOYUxkWnNYNFRLUGdaS0h2anFfTUVxWlJUN09EOXdHMWtpR3NNQW1XVmFQR21xRF83QTBhZFJQSjc2VjVOSGFaMHRSZnJvWFZoYi1JMm52VEZPZDA2TW5oQndkVzZzejZ4WHNyNGljZzBMUDRGRnJHMktpZ1Bjc2pOV2lRN1ptVEFqd3ZjSkFTZk9hbmVHb2E3Xy1HSTRCMmpDV25lRE84bVQ5c2ZtdjdJQnloRHVmM2JVODBxTHRaZkpBdw?oc=5",
-   "publisher": "bfsi.economictimes.indiatimes.com",
-   "published": "2026-12-16T06:43+05:30",
-   "summary": "",
-   "id": "41f1a8366425",
-   "ai": {
-    "category": "market_moves",
-    "what_happened": "Indian bond prices fell because of a disappointment regarding a Bloomberg index.",
-    "why_it_matters": "When bond prices fall, the value of what you hold drops if you want to sell before maturity.",
-    "bond_effect": "prices_down",
-    "affected": [
-     "short_bonds",
-     "long_bonds"
-    ],
-    "misreading": "When the headline says bonds fall, it means their market prices dropped."
-   },
-   "claim": {
-    "subject": "prices",
-    "yields": "up",
-    "forecast": false
-   },
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "Sovereign Gold Bond 2020-21 Series III: RBI fixes premature redemption price at ₹12,624 per unit",
-   "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOWDNqelFLaG9KNU5kYjBYNkFZaUFmY0pHWGJaMjg2a3R5ZjdrMExkYUFFRTFnMm9MUG9Ea1ZOY05CMElZS3lzTWhfeUtyMkJCbGFORFBTelk4dTdwR1FOWGZOZlR1LUNPVG1ub3gtd3hqcFZVbGNuVlRVeTJ0LUZoTkwyd3dzLWt3aWo0RlFrcmlCSHVacW9lWWpwNm12dHgxWmVLNDU5TmJrdDhsTGlzMHZFQ1JiT3dGa3Jyc2NBVE5FeFE4TU9MYlVnc0o2NlRHV3lYWll5T0doUmE2U25GR08tME9rd9IB6wFBVV95cUxQSEJYSWtZdnM3a0pzYXk3dm1HQ2RsU2k3T092Tmw3bnA3XzVwek9LaGZEZWlZMURRb1NYVG5Ea0R6Uk1TX1ZDVHRhRS1YazFMS29yUzlUcHQ3dlJNeGtDX2lTMnpzcGcySTdsWlBPRHR0ckI1eWJELXlpSi0tY0Q1VlN0TFU5TjdvVEpjXy1BakFreG5sbTZpY3loX0dOVlViYUNFV3VWT1lid1BYanRoaUdscHNuaEtMM1pmRGhqWkY2ZGpfdVV1N0tiRC1vYnVxb3c2VVZpc1dIUnd1bjRhUlczRjgtOGtHcVR3?oc=5",
-   "publisher": "CNBC TV18",
-   "published": "2026-12-15T23:24+05:30",
-   "summary": "",
-   "id": "310c3be92b3c",
-   "ai": null,
    "claim": null,
    "check": null,
    "flag": null
