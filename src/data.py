@@ -1,7 +1,9 @@
 """
-Treasury yield data from FRED, cached in a local SQLite file.
+Treasury yield data from treasury.gov, cached in a local SQLite file.
 
-FRED publishes every series as a public CSV (no API key needed). The first call
+The Treasury publishes its daily par yield curve as a public CSV per year (no API
+key needed). Columns keep FRED's series ids (DGS10 etc.), which carry the same
+numbers. The first call
 downloads daily constant-maturity Treasury yields from 2010; later calls only
 fetch the days after the newest one already stored.
 """
@@ -31,20 +33,45 @@ SERIES = {
 }
 MATURITIES = np.array(list(SERIES.values()))
 
-FRED_CSV_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv"
+# Treasury's own daily par yield curve: the source FRED copies its DGS series from.
+# FRED started refusing scripted downloads of its graph CSVs in Dec 2026.
+TREASURY_CSV_URL = (
+    "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+    "daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve"
+    "&field_tdr_date_value={year}&page&_format=csv"
+)
+# Treasury column -> FRED series id (kept as the cache's column names)
+TREASURY_COLUMNS = {
+    "1 Mo": "DGS1MO",
+    "3 Mo": "DGS3MO",
+    "6 Mo": "DGS6MO",
+    "1 Yr": "DGS1",
+    "2 Yr": "DGS2",
+    "5 Yr": "DGS5",
+    "10 Yr": "DGS10",
+    "30 Yr": "DGS30",
+}
 DEFAULT_DB = Path("data/treasury_data.db")
 HISTORY_START = dt.date(2010, 1, 1)
 REFRESH_EVERY = dt.timedelta(hours=6)
 
 
-def fetch_fred(start: dt.date, url: str = FRED_CSV_URL) -> pd.DataFrame:
-    """Download all series from `start` onwards. Days with any missing tenor are dropped."""
-    query = f"{url}?id={','.join(SERIES)}&cosd={start.isoformat()}"
-    log.info("Fetching Treasury yields from FRED since %s", start)
-    df = pd.read_csv(query, index_col=0, parse_dates=True, na_values=".")
+def fetch_treasury(
+    start: dt.date, url: str = TREASURY_CSV_URL, today: dt.date | None = None
+) -> pd.DataFrame:
+    """Download daily yields from `start` onwards, one CSV per year. Days with any missing
+    tenor are dropped."""
+    today = today or dt.date.today()
+    log.info("Fetching Treasury yields from treasury.gov since %s", start)
+    frames = []
+    for year in range(start.year, today.year + 1):
+        df = pd.read_csv(
+            url.format(year=year), index_col="Date", parse_dates=True, date_format="%m/%d/%Y"
+        )
+        frames.append(df.rename(columns=TREASURY_COLUMNS))
+    df = pd.concat(frames).sort_index()
     df.index.name = "date"
-    df = df[list(SERIES)]
-    # FRED returns the whole history for some series regardless of cosd.
+    df = df[list(SERIES)].apply(pd.to_numeric, errors="coerce")
     return df.loc[df.index >= pd.Timestamp(start)].dropna()
 
 
@@ -94,13 +121,13 @@ def read_cache(db_path: Path = DEFAULT_DB) -> pd.DataFrame:
 
 
 def load_treasury_data(
-    db_path: Path = DEFAULT_DB, fetch=fetch_fred, now: dt.datetime | None = None
+    db_path: Path = DEFAULT_DB, fetch=fetch_treasury, now: dt.datetime | None = None
 ) -> pd.DataFrame:
     """
-    Cached yields, topped up from FRED when the cache is behind and hasn't been
+    Cached yields, topped up from treasury.gov when the cache is behind and hasn't been
     checked in the last few hours.
 
-    If FRED can't be reached, returns whatever is cached; raises only when there is
+    If treasury.gov can't be reached, returns whatever is cached; raises only when there is
     nothing cached at all.
     """
     now = now or dt.datetime.now()
@@ -113,10 +140,12 @@ def load_treasury_data(
     if start <= now.date() and (cached.empty or not recently_checked):
         try:
             new = fetch(start)
-        except Exception as exc:  # network errors, FRED outages, malformed CSV
+        except Exception as exc:  # network errors, outages, malformed CSV
             if cached.empty:
-                raise RuntimeError(f"Could not download Treasury data from FRED: {exc}") from exc
-            log.warning("FRED fetch failed (%s); using cached data up to %s", exc, start)
+                raise RuntimeError(
+                    f"Could not download Treasury data from treasury.gov: {exc}"
+                ) from exc
+            log.warning("Treasury fetch failed (%s); using cached data up to %s", exc, start)
         else:
             with _connect(db_path) as conn:
                 if not new.empty:

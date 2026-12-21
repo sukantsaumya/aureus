@@ -1,6 +1,6 @@
 """
 Indian market data: the government bond curve (CCIL), gold in rupees (IBJA and
-Nippon India Gold BeES), India's 10-year yield and USD/INR (FRED).
+Nippon India Gold BeES), India's 10-year yield (OECD) and USD/INR (Yahoo Finance).
 
 Every download is stored in the same SQLite file as the US data, so the app keeps
 working from the last good copy when a source is down, and CCIL and IBJA (which
@@ -29,16 +29,19 @@ log = logging.getLogger(__name__)
 CCIL_URL = "https://www.ccilindia.com/web/ccil/tenorwise-indicative-yields"
 IBJA_URL = "https://ibjarates.com/"
 YAHOO_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?period1=0&period2=9999999999&interval=1d"
-FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}"
+# India's long-term government bond yield, monthly: the series FRED republished as
+# INDIRLTLT01STM, taken from the OECD directly since FRED blocks scripted downloads.
+OECD_INDIA_10Y_URL = (
+    "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/"
+    "IND.M.IRLT.PA.....?startPeriod=2000-01&format=csvfile"
+)
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) FixedIncomeAnalysis"
 REFRESH_EVERY = dt.timedelta(hours=6)
 
 
 def _get(url: str, timeout: int = 60) -> str:
-    # FRED stalls requests with browser-like user agents but answers Python's
-    # default one; CCIL, IBJA and Yahoo want a browser-like one.
-    headers = {} if "fred.stlouisfed.org" in url else {"User-Agent": USER_AGENT}
-    req = urllib.request.Request(url, headers=headers)
+    # CCIL, IBJA and Yahoo want a browser-like user agent.
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="replace")
 
@@ -129,7 +132,7 @@ def parse_ibja(page: str) -> pd.DataFrame:
     return df.drop_duplicates("date", keep="last").sort_values("date", ignore_index=True)
 
 
-# ---------------------------------------------------------------- Yahoo / FRED series
+# ---------------------------------------------------------------- Yahoo / OECD series
 
 
 def parse_yahoo(payload: str) -> pd.Series:
@@ -143,11 +146,16 @@ def parse_yahoo(payload: str) -> pd.Series:
     return close[(close / median - 1).abs() < 0.5]
 
 
-def parse_fred(csv_text: str) -> pd.Series:
+def parse_oecd(csv_text: str) -> pd.Series:
+    """Monthly values from an OECD SDMX CSV, indexed by the first of each month."""
     from io import StringIO
 
-    df = pd.read_csv(StringIO(csv_text), index_col=0, parse_dates=True, na_values=".")
-    return df.iloc[:, 0].dropna()
+    df = pd.read_csv(StringIO(csv_text), usecols=["TIME_PERIOD", "OBS_VALUE"])
+    s = pd.Series(
+        pd.to_numeric(df["OBS_VALUE"], errors="coerce").values,
+        index=pd.to_datetime(df["TIME_PERIOD"], format="%Y-%m"),
+    )
+    return s.dropna().sort_index().round(4)
 
 
 # ---------------------------------------------------------------- cache
@@ -229,8 +237,8 @@ def _refresh(store: Store, key: str, fetch, save, now: dt.datetime | None) -> st
 
 SOURCES = {
     "goldbees": ("yahoo", "GOLDBEES.NS"),
-    "usdinr": ("fred", "DEXINUS"),
-    "india_10y": ("fred", "INDIRLTLT01STM"),
+    "usdinr": ("yahoo", "INR=X"),
+    "india_10y": ("oecd", OECD_INDIA_10Y_URL),
 }
 
 
@@ -250,7 +258,7 @@ def refresh_all(store: Store, now: dt.datetime | None = None, get=_get) -> list[
         if kind == "yahoo":
             fetch = lambda ident=ident: parse_yahoo(get(YAHOO_URL.format(ticker=ident)))  # noqa: E731
         else:
-            fetch = lambda ident=ident: parse_fred(get(FRED_URL.format(series=ident)))  # noqa: E731
+            fetch = lambda ident=ident: parse_oecd(get(ident))  # noqa: E731
         errors.append(
             _refresh(store, name, fetch, lambda s, name=name: store.put_series(name, s), now)
         )
