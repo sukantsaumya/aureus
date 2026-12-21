@@ -11,8 +11,10 @@ import newsRaw from '../../public/data/news.json';
 interface Props {
   title: string;
   description: string;
+  /** Keep this page out of search results (the 404 page, which some hosts serve with status 200). */
+  noindex?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const lang = langOf(path);
 const hi = lang === 'hi';
@@ -69,6 +71,7 @@ const isHome = enPath(path) === '/';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{isHome && title === t.home ? `${site} · ${tagline}` : `${title} · ${site}`}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#a06c0a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" hreflang="en-IN" href={href('en', enPath(path))} />

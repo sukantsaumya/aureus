@@ -7,7 +7,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:server": "esbuild aws/server.ts --bundle --platform=node --target=node22 --format=esm --outfile=.server/server.mjs"
   },
   "engines": {
     "node": ">=22.12.0"
@@ -24,8 +25,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@aws-amplifygen3/adapter-nodejs": "^1.0.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
     "wrangler": "^4.175.0"
