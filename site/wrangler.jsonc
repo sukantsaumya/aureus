@@ -2,22 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "bondsexplained",
   "compatibility_date": "2026-12-11",
-  // Workers Builds runs `npx wrangler deploy` from site/; build the Astro site first.
-  "build": {
-    "command": "npm run build"
-  },
-  // Static pages come from ./dist; only /api/* runs the Worker (the question helper's Gemini fallback).
-  "main": "worker/index.ts",
-  "assets": {
-    "directory": "./dist",
-    "binding": "ASSETS",
-    "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
-  },
-  // At most 10 AI questions a minute per visitor, to keep Gemini usage (and cost) bounded.
-  "ratelimits": [
-    { "name": "ASK_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }
-  ]
-  // Secret, set in the Cloudflare dashboard (Worker > Settings > Variables and Secrets): GEMINI_API_KEY.
-  // Optional variable: GEMINI_MODEL, to override the model the daily news job picked.
+  // The site moved to AWS Amplify (amplify.jsonc). Workers Builds still deploys this on every push,
+  // so the old address keeps redirecting every URL to https://aureus.amplify.app (worker/redirect.ts).
+  "main": "worker/redirect.ts"
 }
