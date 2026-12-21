@@ -1,0 +1,11 @@
+// AWS Amplify Gen 3 settings for the website (aws amplifygen3 ... from this folder).
+// Amplify serves the static Astro build in dist/ and sends /api requests to aws/server.ts,
+// bundled to .server/ and packaged by the Node.js adapter. Secrets are set with `aws amplifygen3 var set`, never here.
+{
+  "name": "aureus",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build:server && npx adapter-nodejs build --entrypoint .server/server.mjs --route /api --static-dir dist",
+    "output_directory": ".amplify"
+  }
+}
