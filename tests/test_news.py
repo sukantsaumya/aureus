@@ -191,6 +191,7 @@ def test_build_without_key_and_with_fake_gemini(tmp_path):
         "gemini-9.5-flash-lite",
     ]
     assert ai["model"] == "gemini-8.0-flash"
+    assert ai["ask_model"] == "gemini-9.5-flash-lite"  # the question helper gets the fast one
     explained = [i for i in ai["items"] if i["ai"]]
     assert explained and len(explained) == len(ai["items"]) - 1
 

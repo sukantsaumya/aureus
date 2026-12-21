@@ -64,7 +64,7 @@ type India = {
   curve: { date: string; sdl_spread_bp: number | null; points: { issuer: string; bucket: string; security: string; ytm: number }[] };
   gold: { latest: { date: string; per_gram: number } };
 };
-type News = { model: string | null; policy: { repo_rate: number; repo_rate_since: string } };
+type News = { model: string | null; ask_model?: string | null; policy: { repo_rate: number; repo_rate_since: string } };
 
 /** Today's numbers and the site's own explanations, as plain text for the model. */
 export function context(india: India, news: News): string {
@@ -143,8 +143,9 @@ export async function ask(request: Request, env: Env, fetcher: typeof fetch = fe
     env.ASSETS.fetch(new Request(new URL('/data/india.json', request.url))).then((r) => r.json() as Promise<India>),
     env.ASSETS.fetch(new Request(new URL('/data/news.json', request.url))).then((r) => r.json() as Promise<News>),
   ]);
-  // The daily news job already picks a Gemini model that works with this key; use it unless one is set.
-  const model = env.GEMINI_MODEL || news.model;
+  // The daily news job picks a fast Gemini model that answers with this key (ask_model); use it unless
+  // one is set. Older news.json files only have the news model.
+  const model = env.GEMINI_MODEL || news.ask_model || news.model;
   if (!model) return json({ error: 'no-model' }, 503);
 
   const payload = {
@@ -162,6 +163,8 @@ export async function ask(request: Request, env: Env, fetcher: typeof fetch = fe
       method: 'POST',
       headers: { 'x-goog-api-key': env.GEMINI_API_KEY, 'content-type': 'application/json' },
       body: JSON.stringify(payload),
+      // A model that hangs shouldn't keep the visitor waiting: give up and let the helper fall back.
+      signal: AbortSignal.timeout(20_000),
     });
     if (!r.ok) return json({ error: 'upstream', status: r.status }, 503);
     const data = (await r.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };

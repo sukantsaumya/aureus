@@ -381,7 +381,10 @@ def candidate_models(key: str, get_json) -> list[str]:
 
 
 def pick_model(key: str, candidates: list[str], post) -> str:
-    """First candidate that answers a tiny request now (new models are often overloaded on the free tier)."""
+    """
+    First candidate that answers a tiny request quickly (new models are often overloaded on the
+    free tier, and some hang instead of failing, so a slow answer counts as unavailable).
+    """
     for name in candidates[:6]:
         try:
             post(
@@ -397,7 +400,7 @@ def pick_model(key: str, candidates: list[str], post) -> str:
 
 
 def _http_json(url: str, key: str, body: dict | None = None, quick: bool = False) -> dict:
-    timeout, tries = (30, 1) if quick else (120, 2)
+    timeout, tries = (15, 1) if quick else (120, 2)
     data = None if body is None else json.dumps(body).encode()
     req = urllib.request.Request(
         url, data=data, headers={"x-goog-api-key": key, "Content-Type": "application/json"}
@@ -571,11 +574,22 @@ def build(
         i["check"] = check_claim(i["claim"], i["published"], ten)
         i["flag"] = stale_rate(i["title"])
 
-    model = None
-    todo = [i for i in fresh if i["ai"] is None]
-    if key and todo:
+    model = ask_model = None
+    candidates: list[str] = []
+    if key:
+        # The site's question helper answers people while they wait, so it gets the fastest
+        # model that answers right now: Flash-Lite first, full Flash only if no Lite model does.
         try:
-            model = pick_model(key, candidate_models(key, lambda url, k: post(url, k, None)), post)
+            candidates = candidate_models(key, lambda url, k: post(url, k, None))
+            lite = [c for c in candidates if "lite" in c]
+            ask_model = pick_model(key, lite + [c for c in candidates if c not in lite], post)
+        except Exception as exc:
+            errors.append(f"gemini (question helper): {exc}")
+            log.warning("No Gemini model for the question helper: %s", exc)
+    todo = [i for i in fresh if i["ai"] is None]
+    if key and todo and candidates:
+        try:
+            model = pick_model(key, candidates, post)
             raw = explain(todo, context, key, model, post)
             for i in todo:
                 if i["id"] not in raw:
@@ -604,6 +618,7 @@ def build(
     out = {
         "generated_at": now.isoformat(timespec="minutes"),
         "model": model or previous.get("model"),
+        "ask_model": ask_model or previous.get("ask_model"),
         "ai_enabled": bool(key),
         "policy": POLICY,
         "ten_year": {"date": ten.index[-1], "ytm": round(float(ten.iloc[-1]), 4)}
