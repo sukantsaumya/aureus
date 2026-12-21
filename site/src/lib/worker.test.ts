@@ -43,6 +43,18 @@ describe('/api/ask', () => {
     expect((await ask(post({ question: 'q' }), limited, gemini({ text: 'x' }))).status).toBe(429);
   });
 
+  it('uses the fast model the news job picked for the helper', async () => {
+    const urls: string[] = [];
+    const recording = (async (url: string, init?: RequestInit) => {
+      urls.push(url);
+      return gemini({ text: 'ok' })(url, init);
+    }) as unknown as typeof fetch;
+    const withAsk = { fetch: async (r: Request | string) => new Response(JSON.stringify(String(typeof r === 'string' ? r : r.url).includes('news') ? { ...news, model: 'slow-flash', ask_model: 'fast-lite' } : india)) };
+    await ask(post({ question: 'q' }), { ASSETS: withAsk, GEMINI_API_KEY: 'k' }, recording);
+    await ask(post({ question: 'q' }), { ASSETS: withAsk, GEMINI_API_KEY: 'k', GEMINI_MODEL: 'pinned' }, recording);
+    expect(urls.map((u) => u.split('/models/')[1].split(':')[0])).toEqual(['fast-lite', 'pinned']);
+  });
+
   it('rejects empty and non-POST requests', async () => {
     expect((await ask(post({ question: '  ' }), env)).status).toBe(400);
     expect((await ask(new Request('https://x.test/api/ask'), env)).status).toBe(405);
