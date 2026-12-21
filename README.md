@@ -8,12 +8,12 @@
 
 English and हिन्दी · light and dark · refreshed every evening
 
-[**Open the live site →**](https://bondsexplained.14saumya2004.workers.dev/)
+[**Open the live site →**](https://aureus.amplify.app/)
 
-[![Live site](https://img.shields.io/badge/live-bondsexplained.workers.dev-0f5c4a?style=flat-square)](https://bondsexplained.14saumya2004.workers.dev/)
+[![Live site](https://img.shields.io/badge/live-aureus.amplify.app-0f5c4a?style=flat-square)](https://aureus.amplify.app/)
 [![Daily data](https://img.shields.io/github/actions/workflow/status/sukantsaumya/aureus/daily-data.yml?label=daily%20data&style=flat-square)](https://github.com/sukantsaumya/aureus/actions/workflows/daily-data.yml)
 [![Astro](https://img.shields.io/badge/Astro-7-bc52ee?style=flat-square&logo=astro&logoColor=white)](https://astro.build/)
-[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-f38020?style=flat-square&logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
+[![AWS Amplify](https://img.shields.io/badge/AWS-Amplify-ff9900?style=flat-square&logo=awsamplify&logoColor=white)](https://aws.amazon.com/amplify/)
 [![Python](https://img.shields.io/badge/Python-3.11+-3776ab?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-c99a48?style=flat-square)](LICENSE)
 
@@ -50,24 +50,24 @@ on public data, with no accounts, tracking or ads.
 
 <table>
   <tr>
-    <td width="50%"><a href="https://bondsexplained.14saumya2004.workers.dev/india/park-money/"><img src="docs/screenshots/park-money.webp" alt="Where to park money: five options ranked by what you keep after tax"></a></td>
-    <td width="50%"><a href="https://bondsexplained.14saumya2004.workers.dev/india/"><img src="docs/screenshots/todays-rates.webp" alt="Today's rates in dark mode: T-bill and bond yields, fitted yield curve and a plain-language summary"></a></td>
+    <td width="50%"><a href="https://aureus.amplify.app/india/park-money/"><img src="docs/screenshots/park-money.webp" alt="Where to park money: five options ranked by what you keep after tax"></a></td>
+    <td width="50%"><a href="https://aureus.amplify.app/india/"><img src="docs/screenshots/todays-rates.webp" alt="Today's rates in dark mode: T-bill and bond yields, fitted yield curve and a plain-language summary"></a></td>
   </tr>
   <tr>
     <td><b>Where to park?</b> Savings account, FD, T-bills, liquid and arbitrage funds ranked by what you keep after tax.</td>
     <td><b>Rates today.</b> CCIL yields, a fitted Nelson-Siegel curve and what the numbers mean (dark mode).</td>
   </tr>
   <tr>
-    <td><a href="https://bondsexplained.14saumya2004.workers.dev/india/check-quote/"><img src="docs/screenshots/check-quote.webp" alt="Check a bond price: enter a bond app's quote and get a verdict on whether it's fair"></a></td>
-    <td><a href="https://bondsexplained.14saumya2004.workers.dev/india/gold-bond/"><img src="docs/screenshots/gold-bond.webp" alt="Gold bond calculator: Sovereign Gold Bond value after tax"></a></td>
+    <td><a href="https://aureus.amplify.app/india/check-quote/"><img src="docs/screenshots/check-quote.webp" alt="Check a bond price: enter a bond app's quote and get a verdict on whether it's fair"></a></td>
+    <td><a href="https://aureus.amplify.app/india/gold-bond/"><img src="docs/screenshots/gold-bond.webp" alt="Gold bond calculator: Sovereign Gold Bond value after tax"></a></td>
   </tr>
   <tr>
     <td><b>Is it fair?</b> Is a bond app's quote fair? Yield to maturity compared with the market, with any markup in rupees.</td>
     <td><b>Gold bonds.</b> What a Sovereign Gold Bond pays back after tax under Budget 2026, for every exit date.</td>
   </tr>
   <tr>
-    <td><a href="https://bondsexplained.14saumya2004.workers.dev/india/bond-types/"><img src="docs/screenshots/bond-types.webp" alt="Types of bonds in India: filter by goal and compare side by side"></a></td>
-    <td><a href="https://bondsexplained.14saumya2004.workers.dev/india/news/"><img src="docs/screenshots/news.webp" alt="Bond news, explained: headlines checked against closing yields"></a></td>
+    <td><a href="https://aureus.amplify.app/india/bond-types/"><img src="docs/screenshots/bond-types.webp" alt="Types of bonds in India: filter by goal and compare side by side"></a></td>
+    <td><a href="https://aureus.amplify.app/india/news/"><img src="docs/screenshots/news.webp" alt="Bond news, explained: headlines checked against closing yields"></a></td>
   </tr>
   <tr>
     <td><b>Compare bonds.</b> Twelve kinds of bonds, deposits and funds described the same way, filtered by goal and compared side by side.</td>
@@ -108,9 +108,9 @@ flowchart LR
         N["pipeline/bonds.py<br/>NSE daily bhavcopy"] --> O["Parse every bond"] --> P["site/public/data/bonds.json"]
     end
     C & G & P --> H["Commit history/ and data/"]
-    H -->|push to main| I["Cloudflare Workers Builds"]
+    H -->|push to main| I["AWS Amplify (Gen 3)"]
     I --> J["Static Astro + React pages"]
-    I --> K["Worker: POST /api/ask<br/>Gemini fallback, 10 req/min"]
+    I --> K["Node.js server: POST /api/ask<br/>Gemini fallback, 10 req/min"]
 ```
 
 CCIL and IBJA only publish their last few days of data, so each run appends what they show to `history/`
@@ -124,9 +124,9 @@ API route.
 | --- | --- |
 | Data pipeline | Python 3.11+, NumPy, pandas, SciPy |
 | Website | Astro 7, React 19, TypeScript, static output |
-| API | Cloudflare Worker (one route), Workers rate limiting |
+| API | One Node.js route on Amplify compute, per-visitor rate limit |
 | AI | Google Gemini (news explanations and question fallback), with checks on every number it outputs |
-| Hosting and CI | Cloudflare Workers Builds (deploys on push), GitHub Actions (daily data) |
+| Hosting and CI | AWS Amplify Gen 3 (deploys on push), GitHub Actions (daily data) |
 | Tests | pytest, ruff, Vitest |
 
 ## Methods
@@ -201,7 +201,7 @@ cd site && npm test
 The Python tests cover the CCIL and IBJA parsers (on saved pages), curve calibration, the SGB tax
 cases, the news claim checks and the data cache. The site tests cover bond maths (prices, yield to
 maturity, duration), quote checking, the after-tax comparison, the SGB port's parity with Python,
-the FAQ matcher and the Worker.
+the FAQ matcher and the question API.
 
 ## Project layout
 
@@ -209,7 +209,7 @@ the FAQ matcher and the Worker.
 pipeline/            daily data and news jobs
 src/                 shared Python: CCIL/IBJA/OECD/Treasury parsers, curve models, SGB model
 history/             CCIL, IBJA and NSE bond price history, appended daily
-site/                the website (Astro + React, Cloudflare Worker)
+site/                the website (Astro + React; API in site/aws/server.ts)
 tests/               Python tests
 docs/screenshots/    images used in this README
 ```
