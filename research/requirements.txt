@@ -1,4 +1,0 @@
--r ../requirements.txt
-arch>=7.0
-matplotlib>=3.8
-streamlit>=1.40

@@ -1,5 +1,5 @@
 [tool.pytest.ini_options]
-testpaths = ["tests", "research/tests"]
+testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
@@ -12,6 +12,3 @@ select = ["E", "F", "I", "B", "UP"]
 # Long regexes, the model prompt and RSS fixtures read better unwrapped.
 "pipeline/news.py" = ["E501"]
 "tests/test_news.py" = ["E501"]
-# Entry points put the repo root on sys.path before importing project modules.
-"research/main.py" = ["E402"]
-"research/app.py" = ["E402"]
