@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-21T00:14+05:30",
- "model": "gemini-3.8-flash",
+ "generated_at": "2026-12-22T03:41+05:30",
+ "model": "gemini-3.5-flash-lite",
  "ask_model": "gemini-3.5-flash-lite",
  "ai_enabled": true,
  "policy": {
@@ -9,11 +9,185 @@
   "source": "RBI Monetary Policy Statement, 4 December 2026"
  },
  "ten_year": {
-  "date": "2026-12-18",
-  "ytm": 7.2413
+  "date": "2026-12-21",
+  "ytm": 7.2277
  },
  "errors": [],
  "items": [
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "RBI to conduct 28-day Variable Rate Repo (VRR) auction under LAF on December 22, 2026",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64232",
+   "publisher": "RBI press releases",
+   "published": "2026-12-21T19:10+05:30",
+   "summary": "On a review of current and evolving liquidity conditions, it has been decided to conduct a Variable Rate Repo (VRR) auction on Tuesday, December 22, 2026, as under: Sl. No. Notified Amount (₹ crore) Tenor (day) Window Timing Date of Reversal 1 1,25,000 28 09:30 AM to 10:00 AM January 19, 2027 (Tuesday) 2. The operational guidelines for the auction will be same as given in Reserve Bank’s Press Release 2021-2022/1572 dated January 20, 2022 . Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1754",
+   "id": "6bbcca95b6be",
+   "ai": {
+    "category": "auction",
+    "what_happened": "The RBI announced it will conduct a 28-day Variable Rate Repo auction to manage liquidity in the banking system.",
+    "why_it_matters": "This is a routine central bank tool to manage money supply in the banking system and usually has a minor, indirect impact on everyday savers.",
+    "bond_effect": "unclear",
+    "affected": [],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "INDIA BONDS-India 10-year bond suffers worst day in nearly a month on additional borrowing fears",
+   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOTnVpRVFVbTBfdHNtMmcyRVE1ZXBpNDFVWF9qNmRfaVhreHlNUUgweGJnaTdhbGg3ZG1vSk4xNXJSTk5mUGhZOXBTX193cTBZa3VsSkQ2c2c1TWFfODNRTjJXb1Vra0tfbmpqWHR0azByWEh5LVRUc2NpQzZVYzU5TUFrMXRBY05mR1hoTGp3RG5uZmQzeDlEanRmRE44ZzJtM1dWc0ZiQjQ4RC1YTk5rNWxvX0lHV0Z2VEUwTFBYNG9sTWpTOGI3dDdDOEM2V3FPd2JMYzduTnpIWXF6aVNvemdMOGtLay14NHBxTE130gHzAUFVX3lxTFBiSG4wbzk1blg5ZjRGQlQzMW40Qmduc3V0eFpacGNaQkQ0NXUyWWZKcnYtbkM1eVZmQzJzT1V5Ujg1QnpNN1BUZDd0b3ZEU1BENU5RM085ZmZBcmlRbk14YVNVNVgwUG41TmMyRUQwU3BlTzBVVUpPTHoyTzF5a3JYYzhJa3FDZGxaME83VE05bHFTQkloYUFya1d3QXc2N3diY1psM2dvSVpWN1JlaTVUU3NRcmVNUHpFbFNtY28xMjNQdWpteFo0MkZUa0tkLVh0MDM2XzBfZUtSd1IzVjExb1BybFo2OUZEYTY3QnN1enZkdw?oc=5",
+   "publisher": "bfsi.economictimes.indiatimes.com",
+   "published": "2026-12-21T18:56+05:30",
+   "summary": "",
+   "id": "37a65ef8bb7e",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "India's 10-year government bond experienced its worst day in nearly a month because of fears that the government will borrow more money.",
+    "why_it_matters": "When fears of extra borrowing push bond values down, people holding existing long-term government bonds see their current holdings lose value.",
+    "bond_effect": "prices_down",
+    "affected": [
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "Auction of Government of India Dated Securities",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64231",
+   "publisher": "RBI press releases",
+   "published": "2026-12-21T17:55+05:30",
+   "summary": "Government of India (GoI) has announced the sale (re-issue) of four dated securities for a notified amount of ₹33,000 crore as per the following details: Sr No Security Date of Repayment Notified Amount (₹ Crore) GoI specific Notification Auction Date Settlement Date 1 6.20% GS 2029 Aug 17, 2029 9,000 F.No.4(1)-B(W&M)/2026 dated December 21, 2026 December 24, 2026 (Thursday) December 28, 2026 (Monday) 2 6.57% GS 2033 Aug 17, 2033 12,000 3 7.63% GS 2056 Sep 15, 2056 9,000 4 7.50% GOI SGrB 2056 Apr 27, 2056 3,000 Total 33,000 2. GoI will have the option to retain additional subscription up to ₹2,000 crore against each security mentioned above. 3. The securities will be sold through Reserve Ban",
+   "id": "02385ce637ec",
+   "ai": {
+    "category": "auction",
+    "what_happened": "The government announced it will sell dated securities worth a total notified amount of 33,000 crore rupees through an auction.",
+    "why_it_matters": "New government bond auctions change the supply in the market, which can influence prices and yields for people who hold government bonds.",
+    "bond_effect": "unclear",
+    "affected": [
+     "long_bonds",
+     "short_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "RBI issues Reserve Bank of India (Secondary Market Transactions in Government Securities) Directions, 2026",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64230",
+   "publisher": "RBI press releases",
+   "published": "2026-12-21T17:40+05:30",
+   "summary": "The Reserve Bank of India issued the draft Master Direction - Reserve Bank of India (Secondary Market Transactions in Government Securities) Directions, 2026 on June 25, 2026 , consolidating extant instructions for undertaking secondary market transactions in Government Securities, seeking feedback from banks, market participants, investors and other interested stakeholders. 2. The feedback received on the draft directions has been examined and has been suitably incorporated in the final Directions. Some suggestions were for regulatory changes, which were outside the scope of this consolidation exercise, and hence have not been considered for the purpose of consolidation. The remaining comme",
+   "id": "bb408f6b0179",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "The Reserve Bank of India issued final directions consolidating existing rules for secondary market transactions in government securities.",
+    "why_it_matters": "This sets the official guidelines for how government securities are bought and sold after they are initially issued.",
+    "bond_effect": "none",
+    "affected": [
+     "long_bonds",
+     "short_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "India bonds tread water; oil rally keeps traders wary",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQZmlNMy1vNjB5QlpRelRrSlg5Q2c5c3V4eVgzWWE5dXlSVWVuT3h4dnI1WHFtaTVyall5eC1oMUQ4dXRmMTUzYi1ndkt3b0dZa096X0ZDT1IzUkhCWGdYQ0FzYXllN1REakZ2b2pnU0NLMUFfS00xdGJWNUw5TVJid0NNbG1MeGpWZzVCX2pTU0E1dHhDRWJPYWFEd1VuVjd0d1B2MlF0VlJuTXV0MHd2NHllOE4wcFMwOE5HWNIBwgFBVV95cUxORXczazg2YUZUUEs0MWVXTEZFb2NNcHU3eXpHckMxeGhqcmRVYmpRc3ZQQy1OcFRhaHpGU2FsOXAxRlRaT29rMk5iSUZ4MHRZX2N0a2d3SmM4WC1qdVNrT2RTLWdrMWV0dTNVb2NFU1hTb25TUUdGZTNLbXBEQjlHQ2Y0VkVCWDZCZjFvbVpxdjc3LTZFZ3owYmV5anE4SWZGYWVhaXVPS0NrQ1l0bzBwdUJuVjRzbHIxUmNYTDdnLWVqZw?oc=5",
+   "publisher": "The Economic Times",
+   "published": "2026-12-21T12:33+05:30",
+   "summary": "",
+   "id": "ccb327328232",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "India bond prices stayed mostly flat while traders remained cautious due to rising oil prices.",
+    "why_it_matters": "For ordinary savers holding bonds or fixed deposits, market stability means no major sudden changes in your current holding values today.",
+    "bond_effect": "none",
+    "affected": [
+     "long_bonds",
+     "short_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": {
+    "subject": "prices",
+    "yields": "flat",
+    "forecast": false
+   },
+   "check": {
+    "date": "2026-12-21",
+    "prev_date": "2026-12-18",
+    "change_bp": -1.4,
+    "verdict": "matches",
+    "text": "At the close on 2026-12-21, the 10-year yield was almost unchanged (-1 bp, CCIL)."
+   },
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "Result of the 28-day Variable Rate Repo (VRR) auction held on December 21, 2026",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64227",
+   "publisher": "RBI press releases",
+   "published": "2026-12-21T10:30+05:30",
+   "summary": "Tenor 28-day Notified Amount (in ₹ crore) 1,00,000 Total amount of bids received (in ₹ crore) 81,949 Amount allotted (in ₹ crore) 81,949 Cut off Rate (%) 6.01 Weighted Average Rate (%) 6.01 Partial Allotment Percentage of bids received at cut off rate (%) NA Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1749",
+   "id": "c81afa6c5849",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "The Reserve Bank of India held a 28-day variable rate repo auction, allotting 81,949 crore rupees at a weighted average rate of 6.01%.",
+    "why_it_matters": "This auction manages the flow of cash in the banking system, which indirectly influences short-term interest rates and money markets.",
+    "bond_effect": "unclear",
+    "affected": [
+     "t_bills",
+     "short_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "RBI VRR Auction: RBI to inject ₹1 lakh crore into banking system on December 21 to ease cash shortage",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPUVROb0tLRGQyN25WSE1PMEJKM3FzeW5pUXpqM0RNY1hQSmVWckd3cGVRaE1xRy1QT0V2b0E5QmJLYTJXTDlkcm9tcC1xdTFLNzAtbDZaLXY1QXZpNTBKVEFlTlhFVTdTenBuSllfUWloZnZLQ3d0UERJYkFiQ2RaWWNRcVB2TjdBaU9MQVRQM1VDeHBHa1hDSUVsYmN1Nm9OdFhaTGxMNHFPRldSUlpuSTZBN3FqRnNtRkpORXlqcFd6OUlFTGF0V2NjNnpEV3Nta1NETTNaWTJ1Uk54akluRDlIcnfSAeoBQVVfeXFMT2dxTFdnWF92LXZWMjcxVVhIaHc4U1RoMkwzSExhYzgwY21SNmlpUDNmTERXaVZMaEt5VnpMcmFZWXQ4SFVaeVMyVG9WNnBDTWZ1ZmtCN19wdEpQVWFJSWxoaHZreEI1dHl5VmJESVNrYXRSNzJqWEpFNkN4THU1WE9BZHRycFhLOHpvcWMwSVg4bU9KUkE5V1dxa05jeW1XY0VHQU5BMGViZVBpUGROUEc1VE5nSGlmaEN2SW1hR3JMVmJlREZsRkxNa3VoT3N4dkdHcVRvXzdGTVFqTDdYeTBIQndGN1lmVElR?oc=5",
+   "publisher": "Livemint",
+   "published": "2026-12-20T20:50+05:30",
+   "summary": "",
+   "id": "5e89cf523f24",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "The Reserve Bank of India planned to inject 1 lakh crore rupees into the banking system on December 21 using a variable rate repo auction to ease a cash shortage.",
+    "why_it_matters": "Pumping money into the banking system helps banks manage their daily cash needs and stabilizes short-term borrowing costs.",
+    "bond_effect": "unclear",
+    "affected": [
+     "t_bills",
+     "short_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
   {
    "kind": "news",
    "feed": "gnews",
@@ -38,7 +212,13 @@
     "yields": "down",
     "forecast": false
    },
-   "check": null,
+   "check": {
+    "date": "2026-12-21",
+    "prev_date": "2026-12-18",
+    "change_bp": -1.4,
+    "verdict": "small",
+    "text": "At the close on 2026-12-21, the 10-year yield was almost unchanged (-1 bp, CCIL)."
+   },
    "flag": null
   },
   {
@@ -93,7 +273,7 @@
    "kind": "news",
    "feed": "gnews",
    "title": "RBI repo rate may peak below 6.5% if energy prices fall, says ICICI Bank",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQMFo5aUNzeWlHcDA4MHFKMi0zbVdldDliTlVzblB2UUIzMllURXluZHZqWGhNMWMxWS1zMkd4eGw0MzYwTW53bXJjem1KQ0pGYy05SjBuTXF5M25fMjJXSTRNZkRJaC0xZDJwejNaOHN2TFcwbDgwaEFZZnRIYjhSVEZHdnBTY3JDVmtESDB1amhrclQ1VzVMYlBEZ1Q4UTVmaEYxd244U2JJT3JNcGtmX1U5RUlvSUVqQTJVSXpiZVFfb0lQNGZmVFQzV3djSS00Tnc?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQMFo5aUNzeWlHcDA4MHFKMi0zbVdldDliTlVzblB2UUIzMllURXluZHZqWGhNMWMxWS1zMkd4eGw0MzYwTW53bXJjem1KQ0pGYy05SjBuTXF5M25fMjJXSTRNZkRJaC0xZDJwejNaOHN2TFcwbDgwaEFZZnRIYjhSVEZHdnBTY3JDVmtESDB1amhrclQ1VzVMYlBEZ1Q4UTVmaEYxd244U2JJT3JNcGtmX1U5RUlvSUVqQTJVSXpiZVFfb0lQNGZmVFQzV3djSS00TnfSAdgBQVVfeXFMTU50Zi1iblo0RVhCSFFIMzV6cGduWGhPbEhNWjNLWmFZWTEwM0NGMkd6LTEyeF9TeDItaU9ESjZDYXVTU2E3WE9OOWVZN3JkdXFpeC00TjRNRjFOVnQtZFFoS0tRUzlBREc4NEl1ZEFjNFdIenpncXBVakhUUXppeEU3cTQwMWlkZ203VWFNTkQwTmx3ZUROd2VXTnVRVnBjaDNmeFA2dmp3WnhPZE04TnRoTVppbldzUHZLQnpuWEpfaFplaTNzZUJpYXl4enRqTnVUUWQ0UFhK?oc=5",
    "publisher": "BusinessLine",
    "published": "2026-12-19T16:03+05:30",
    "summary": "",
@@ -131,6 +311,27 @@
     "affected": [
      "fd_savers"
     ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "ETMarkets Smart Talk| NRIs can tap India's corporate bonds for 8-9% yields, but currency risk remains key:",
+   "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQVlQ5eEQza0dNWVIwVjVoYUlkZEpnNU4ycDlEMGswcGxSeUVRTFBJVVZEakZ5eGpZa2QwbEN3bTdZM2FkVE5Oc0JiaUE2YUdZYWtoNTdZdkNESFRjV0pCNFFHUDhNRmhyaDJoOFItSzAxb0dvdkp5VFNWTWV3a1NjQXB4eGo0SkxTSWttVTJ0UmFiMm9XV09mczFMWlMzRkdUUUlrZlV4UTIwUGNzY0hRSEl4Y1JEeDcyZ2hDMUdBYzNmUlRaSENWaWZ0V1dyR3NZR2ZZVUV2Mll3cGhPNW5MT09PeDdBeG1yb3JycVp3d0F6c09GcmJ6cVhEQnZmUF9NRW1TUjFNZ2gyYUZZNGs3Nm5R0gGfAkFVX3lxTFB4cTZvUXVScS1ucUJNRDlzeHdmbExrQVNVZ19ic0FfTzNGcmpsR1JFa2RSc2ZNNEdpMENZOGdscGJKTkI4RHQ0N2c3UTVwUHgyWm9vem5KQ1RFWURXNDNiNlg3MmtRQnNyTWVmQ0xxYzNwdzR5d3VaR21TWGFNRXRtSDBOQ2hZbFdGMnFjd1c3RDR1a204VGJIWi1JTGREY2dPYTUySU81a1RpQ3NUTFZxX293NDdPYmdoUkJwaVFZbHlWUWVLb2dKWkt5T01oY2JjVEhXaV9zZk05SlNPbmI1bkVPVmRra0VNVjVLUDVuOWpVR2dUYlpnNFdod2N3RGFPclJqTUQyeTdIVzRCSUtOaVBORXVYTFlHN0t1U3Ew?oc=5",
+   "publisher": "The Economic Times",
+   "published": "2026-12-19T12:07+05:30",
+   "summary": "",
+   "id": "67f5a2c38e29",
+   "ai": {
+    "category": "other",
+    "what_happened": "An expert discussion noted that Non-Resident Indians can target corporate bonds offering 8-9% yields, though currency risks remain.",
+    "why_it_matters": "This talks about corporate bonds for a specific group of investors, which is different from standard government-backed securities and fixed deposits.",
+    "bond_effect": "unclear",
+    "affected": [],
     "misreading": ""
    },
    "claim": null,
@@ -314,27 +515,6 @@
      "state_bonds",
      "fd_savers"
     ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "RBI to conduct 28-day Variable Rate Repo (VRR) auction under LAF on December 21, 2026",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64224",
-   "publisher": "RBI press releases",
-   "published": "2026-12-18T19:05+05:30",
-   "summary": "On a review of current and evolving liquidity conditions, it has been decided to conduct a Variable Rate Repo (VRR) auction on Monday, December 21, 2026, as under: Sl. No. Notified Amount (₹ crore) Tenor (day) Window Timing Date of Reversal 1 1,00,000 28 09:30 AM to 10:00 AM January 18, 2027 (Monday) 2. The operational guidelines for the auction will be same as given in Reserve Bank’s Press Release 2021-2022/1572 dated January 20, 2022 . Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1746",
-   "id": "6bbcca95b6be",
-   "ai": {
-    "category": "auction",
-    "what_happened": "The RBI announced it will conduct a 28-day Variable Rate Repo auction to manage liquidity in the banking system.",
-    "why_it_matters": "This is a routine central bank tool to manage money supply in the banking system and usually has a minor, indirect impact on everyday savers.",
-    "bond_effect": "unclear",
-    "affected": [],
     "misreading": ""
    },
    "claim": null,
@@ -835,174 +1015,6 @@
     "affected": [
      "t_bills",
      "short_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "India bonds slip as Brent surges 5.5% in two sessions, fans inflation worries",
-   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOUUFUd1g2Z1NrUUVJX01EY3ZMUG50OWltNHY2dXlGaHZNbmY5RUdGVW02RktpQnA5aE5DVXlQLWlzUnlLeU5QUFZ6QjBEMUtvN3hod3JjYUhJNXNLanhkMjFZaHhpaUZONC1oMjJVa1dKSGpjTmwzZjM4cVFYTUJRVDhEWGJBNUdhcnc4LWxBbkxEV0RpVy10bVZyR1c4UV9ka0N6bFJnZHV1VnNLVHZKcXZ2UmdXYU5aaUZVNW5lZ0pKR3l5bUgyZVNZdUVUVG1pVGZUR1VVOXoxT0XSAeABQVVfeXFMT3J2ZmhtUmNNZWNkY2lnY1F3S3ZlM1FVMW9XZzhLZ3pGekpKeDduS0owNF9nWlFkQlJPcEJ0QlFRSVp6cndXR08zd3A1cnlfaFZzQ1Y4MnB0bTJXdDRYM3l0a3VhR1F6eXBZR0pnbHBYQ18yN2QwYkprTjhCUlpxUUU1TTNrSzNJOGJtbnRXbEx2dWczMkhKamo5WThNRFZvUXZGaHlVNnVjVXJfYkN3TjlLWURwdllwbGxQanlYUG83TW0tWV9yaXdhX2NTcS1OYnM3dDF3YkQ2M29LUUhCUUI?oc=5",
-   "publisher": "The Economic Times",
-   "published": "2026-12-17T11:17+05:30",
-   "summary": "",
-   "id": "4dbed993f4a9",
-   "ai": {
-    "category": "inflation",
-    "what_happened": "Bond prices dropped because the price of oil went up quickly, making people worry about future inflation.",
-    "why_it_matters": "When inflation worries grow, existing bond values tend to take a hit.",
-    "bond_effect": "prices_down",
-    "affected": [
-     "short_bonds",
-     "long_bonds"
-    ],
-    "misreading": "Seeing that bonds 'slip' simply means their market prices dropped because yields rose."
-   },
-   "claim": {
-    "subject": "prices",
-    "yields": "up",
-    "forecast": false
-   },
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 17, 2026",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64208",
-   "publisher": "RBI press releases",
-   "published": "2026-12-17T10:05+05:30",
-   "summary": "On a review of current and evolving liquidity conditions, it has been decided to conduct a Variable Rate Repo (VRR) auction on Thursday, December 17, 2026, as under: Sl. No. Notified Amount (₹ crore) Tenor (day) Window Timing Date of Reversal 1 75,000 14 10:30 AM to 11:00 AM December 31, 2026 (Thursday) 2. The operational guidelines for the auction will be same as given in Reserve Bank’s Press Release 2021-2022/1572 dated January 20, 2022 . Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1730",
-   "id": "081fcd8d2f89",
-   "ai": {
-    "category": "rates_policy",
-    "what_happened": "The Reserve Bank of India announced it will lend money to banks for a two-week period to manage cash in the system.",
-    "why_it_matters": "These actions help the central bank control short-term liquidity without changing official policy rates.",
-    "bond_effect": "unclear",
-    "affected": [
-     "t_bills",
-     "short_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "ETMarkets Smart Talk| Indian bonds offer higher yields than US, UK markets, but currency risk remains key:",
-   "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxNYWFoV2NhelVQQ0dQYTN5bTNHbmduRHJGUUtXd2wtQlI1ZlVFRVZOMElfeFlkQnF5M25pdEIyMGxPRXZRYVN6NjM0RzQ4emdpeldUYl8zanU1clA3eXYtYlJUQWZIZDFkdXZuSDZ1cVN5d3VvNXV5ZEF1dnhici1WaDlma0ppLUtZa1ZrOTY5MUw3U0lqcTRIZ0tYUzNIM1pjOThqemM2U21nRVJDMHpxSEdVTEdEQ1ZPSFN2cDRuWTZIbzV0TW45WmJ6ZnVGVG1FSGlBOXU2VnJPSDJSME5mWnNYQTlHbmt6UFpFcmVNR1hJbm5sd3c2bEpZQmtqUHhQQ2ZfTVBxY1RqM0RfM1dnZW11LUlySGNTelHSAZ8CQVVfeXFMT2xSRUZHbVVBZHdYaGpfbDRwY3o4aEZxdXBISjQxbHYtdEF6bXByX0ZVbzA4cjhYZkVJbjBRVVZHTGNDa3hJc2FocHJQaWtwaEMtNkM4Mm1XdXpmMl83U010RG1FZmptVnp0aXkwYXpCNDhENERFRzkyMUV5UWZBWEhCczByVURndjJmNktGWU9ycHJHbFVaOXdGeFR3WmR2UVFkSnFDMWhCVjF6WHNEenZyUTIwdFdkaDN6aXkySHptU1hNSWlScGJOM3g1OXpjYXZPc0diQVF5QkdSN3dlWi03Vk1JR2VGaWJCZ0tZdzAzLTVJSmVWMDR0NTFDUzhTekVabzI4N1MxdFVhcXdnZlJOb2pqbmJzYjVDM1pkQ0k?oc=5",
-   "publisher": "The Economic Times",
-   "published": "2026-12-17T09:00+05:30",
-   "summary": "",
-   "id": "6712fc76bb3a",
-   "ai": {
-    "category": "global",
-    "what_happened": "An expert noted that Indian bonds currently pay higher returns than similar bonds in the US and UK, though currency changes are a risk.",
-    "why_it_matters": "Highlights how Indian fixed income returns compare internationally for global investors.",
-    "bond_effect": "none",
-    "affected": [],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "Indian bonds fall, hit by higher oil prices, US yields",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPdzduWG14N3RPT2pFdFJTc3JYMW41Y2hvUVBIdnBvOEtfVjhyS0hsUVFlUjFONWJ5TW9seU1SdU1tOVoxY0VkS2VOUFdWcmZYREpiazRBY3JDbS1PdTUyYjFXZ2dXUEdnRGN3MndiYlUxX1M2SGVXTFNTSG53TlYwS3U0d1U2UFBpdkFjYTFLRWh1bkxTaTMtd1c2UVFveElfVTN0NWhJRldUa2g3V0U5U3AwU1dZaEI5aG1PUNIBwgFBVV95cUxNWWJsMUprTHRBMFQxSWdQUWVDTDZibFoyenJOUnAxWFhNREo1THgxWG9WVXg2M3J2cjRicUpqSHdONFNVTGlJS0swZENBRmY2X1M4NUFvUmNfWU12eGFsb3VyYXFDcExoWXdpVDdLLTR2VGR3ODZWek5zQVFpdGx2VlRSbXFsWDRya2FxZUxpQWs1TWVLNzRhNWM1WVJ6S0RfZlJydHhfRkxPOC1VVFpNQXIzcXdZaGtLWWxLOEVRb09wQQ?oc=5",
-   "publisher": "The Economic Times",
-   "published": "2026-12-16T18:25+05:30",
-   "summary": "",
-   "id": "d742c15fbdaa",
-   "ai": {
-    "category": "market_moves",
-    "what_happened": "Indian bond prices fell due to rising oil costs and higher yields in the US market.",
-    "why_it_matters": "Higher global yields and oil prices usually push down the market value of existing Indian government securities.",
-    "bond_effect": "prices_down",
-    "affected": [
-     "long_bonds",
-     "short_bonds"
-    ],
-    "misreading": "When the news says bonds 'fall', it refers to their market prices dropping."
-   },
-   "claim": {
-    "subject": "prices",
-    "yields": "up",
-    "forecast": false
-   },
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "Bank of Baroda, ICICI Bank and Bajaj Finance hike FD rates after RBI repo rate increase; check latest returns",
-   "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxONmVxVXl1Z3RCLXRhcGhTSDdUNDE0eUZoSEhoUkx4ZTNxbWpXbjUtYzN5NjVENUdoMl9oN05paThqTmplSkZKLUVwdTkyR19qQng0VlZibDkyZ2FaX0FOZlRYOFVFRjBwTFI0dEtvNUI5ZFpMNjROYzRFdUVUYVdUbkhqTDRvbVA2UmliLU4wZHhlNXpDQ3hrQUxzZjZ6b25hUnVzSGRZemZNWXlfWkhwaVZRYlQ0V2F5WEJNYUQxc2VYNmkxakJkMk1VS1o0M0JNRVRSMVRnQ3V1aEROY2FQczlhcmpSbjY2OElnTldvTXc0SzJRa1dFR3dTcDlKVHVNLUpUc2FB0gGLAkFVX3lxTFA0dE5wWnlFV2dYVUJpSnhYa0o5ZzBmckNieUlRbjBoYmtMamdHTWVnOHNxMVNrSDJpQlNYeDB1YkZRWnJsQW9iYmkwY1RySFkybU9oMTlqOG9EYlBoMnJuSFFReGJkVXg1b0ViaW1jVm40S2VUbGxyTEpxTW5EQ05UbEh4Y2Q2QW5TWTR2aUZ4cTV4TWY0cmo3ak5aU0JqYlV5aXE5c0J2WVcwclpxUDI4bE0tbGZkckhOdEwyRWx1VXRzckc1bmFIM0ZzSzU3WnNSR2xmRzRLdmsxcTh0bHRtRGRXUzFKWGFmWEVDV05vUDBxUjVzOEkxYXVWZGR0Sk1BVUF4VjJJQTRsdw?oc=5",
-   "publisher": "Livemint",
-   "published": "2026-12-16T18:17+05:30",
-   "summary": "",
-   "id": "8da19ad917ec",
-   "ai": {
-    "category": "rates_policy",
-    "what_happened": "Several financial institutions raised their fixed deposit rates following a previous policy rate increase by the central bank.",
-    "why_it_matters": "Savers looking at fixed deposits can get higher returns on new deposits.",
-    "bond_effect": "none",
-    "affected": [
-     "fd_savers"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "Conversion/Switch of Government of India Dated Securities",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64206",
-   "publisher": "RBI press releases",
-   "published": "2026-12-16T17:40+05:30",
-   "summary": "Government of India undertakes conversion/switch operations with market participants as well as with the Reserve Bank with the objective of smoothening its liability profile as well as for market development. As part of these operations, Government has undertaken conversion/switch transactions with the Reserve Bank on December 16, 2026 (settlement on December 17, 2026). The transactions involved Government buying back securities maturing in FY 2027-28 from the Reserve Bank and issuing a security for equivalent market value using Financial Benchmarks India Pvt Ltd. (FBIL) prices as on December 15, 2026, as per the details given below: Security bought back by the Government from RBI Amount (Fa",
-   "id": "168f2bab5f03",
-   "ai": {
-    "category": "market_moves",
-    "what_happened": "The government swapped some of its older bonds with the Reserve Bank of India for new ones to manage its repayment schedule better.",
-    "why_it_matters": "This internal government and central bank transaction has no direct impact on the day-to-day returns or safety of your personal bond holdings.",
-    "bond_effect": "none",
-    "affected": [],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "FD rates rise after RBI repo rate hike: SBI, HDFC Bank, AU SFB, BoB revise rates; should you lock in?",
-   "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNUmRrQlNMa3hJTHF5UUJFV2hFSWsyaVBCWGljTWM4WGtka01vdTJqM21kazNGTzh5TmkyYXRLM3I0WGdfRFk4eFc5TGRUQUdNRnpvM09hSnNJT005U055RTNKdUdpVnBXNzNjbEd4WnZNSVlIdWdKOFFYdUZ1NVNCczVZSl9kc0c2MXZYSVZVVDliN0hTMllkRnVNMFpId0JlTkFwYnU4SnZJVUxVNmFNREdCZDd4S25ORExnVTIwTzZmQTd5Q3ZJbWRpME5EQW9mUzZYSWQ5MjZySENkUFczcmNabi1ZQTNYZVdfRWdBWEV4aHhqWFZuYXQwVzdXcUc3NnFrUkdtd9IBjAJBVV95cUxPSTdMOXR5Z09wdXFjSThTQ2Z5d0NrNllVbkpQVTA2bng5SUp4NWpVMUJubWRlNEpFWDdTOGJJaFJoMGFpMHBlZnh1ZzVUTEZ2bEtFNkVVd0wwNk1rc29LbkNzVUc5ek1JcUFwTUp6bDY1LVd1YmFsa045eFAzblZncnd5U3dwXzVHUDN1aXkwTFJIcXFFZnZOOG5CdGhKNnRDOHdpZGRGNERtaTZUOUx5dzBLbjVjVHk2eTczNGtMck5Wb05wQU1vTFpPWlI5QXpvNW95bmhiOU02NmRIWW9XNk1jV2tfSW9Qcmlkd3dNd0Z5SEdQdk1FVjBHRGdmVTl3NEhmeHRNalFmMVg1?oc=5",
-   "publisher": "Business Today",
-   "published": "2026-12-16T15:04+05:30",
-   "summary": "",
-   "id": "309b42c2e227",
-   "ai": {
-    "category": "rates_policy",
-    "what_happened": "Banks adjusted their fixed deposit interest rates following changes in the Reserve Bank of India's repo rate.",
-    "why_it_matters": "If you are considering a fixed deposit, you might get a different interest rate than before when locking in your savings.",
-    "bond_effect": "unclear",
-    "affected": [
-     "fd_savers"
     ],
     "misreading": ""
    },
