@@ -33,9 +33,17 @@ SOURCES = {
         "name": "Nippon India Gold BeES (NSE), via Yahoo Finance",
         "url": "https://finance.yahoo.com/quote/GOLDBEES.NS/",
     },
-    "fred": {
-        "name": "FRED, Federal Reserve Bank of St. Louis",
-        "url": "https://fred.stlouisfed.org/",
+    "oecd": {
+        "name": "OECD long-term interest rates (India 10-year)",
+        "url": "https://www.oecd.org/en/data/indicators/long-term-interest-rates.html",
+    },
+    "treasury": {
+        "name": "US Treasury daily par yield curve",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
+    },
+    "usdinr": {
+        "name": "USD/INR, via Yahoo Finance",
+        "url": "https://finance.yahoo.com/quote/INR=X/",
     },
 }
 
@@ -146,11 +154,22 @@ def gold_section(ibja: pd.Series, etf: pd.Series) -> dict:
     }
 
 
-def rates_section(india_10y: pd.Series, us_daily: pd.Series, usdinr: pd.Series) -> dict:
+def rates_section(
+    india_10y: pd.Series,
+    us_daily: pd.Series,
+    usdinr: pd.Series,
+    usdinr_archive: pd.Series | None = None,
+) -> dict:
+    """`usdinr_archive`: monthly averages for months before `usdinr` starts (Yahoo's
+    USD/INR begins in Dec 2003; earlier months come from FRED, saved before it was
+    blocked)."""
     us_monthly = us_daily.resample("MS").mean()
     both = pd.concat([india_10y.rename("in"), us_monthly.rename("us")], axis=1, sort=True).dropna()
     spread = (both["in"] - both["us"]) * 100
     usd_monthly = usdinr.resample("MS").mean().dropna()
+    if usdinr_archive is not None and not usdinr_archive.empty:
+        older = usdinr_archive.loc[: usd_monthly.index.min() - pd.Timedelta(days=1)]
+        usd_monthly = pd.concat([older, usd_monthly])
     return {
         "india_10y_monthly": points(india_10y, 3),
         "us_10y_monthly": points(us_monthly.loc[india_10y.index.min() :], 3),
@@ -174,7 +193,7 @@ def rates_section(india_10y: pd.Series, us_daily: pd.Series, usdinr: pd.Series) 
 # ---------------------------------------------------------------- main
 
 
-def build(out_dir: Path, history_dir: Path, get=india._get, fetch_us=data.fetch_fred) -> dict:
+def build(out_dir: Path, history_dir: Path, get=india._get, fetch_us=data.fetch_treasury) -> dict:
     out_path = out_dir / "india.json"
     previous = json.loads(out_path.read_text()) if out_path.exists() else {}
     stale: list[str] = []
@@ -234,10 +253,16 @@ def build(out_dir: Path, history_dir: Path, get=india._get, fetch_us=data.fetch_
     attempt("gold", gold)
 
     def rates():
-        in10 = india.parse_fred(get(india.FRED_URL.format(series="INDIRLTLT01STM")))
-        usd = india.parse_fred(get(india.FRED_URL.format(series="DEXINUS")))
+        in10 = india.parse_oecd(get(india.OECD_INDIA_10Y_URL))
+        usd = india.parse_yahoo(get(india.YAHOO_URL.format(ticker="INR=X")))
         us = fetch_us(dt.date(2010, 1, 1))["DGS10"]
-        return rates_section(in10, us, usd)
+        archive_path = history_dir / "usdinr_monthly_fred.csv"
+        archive = (
+            pd.read_csv(archive_path, index_col="month", parse_dates=True)["usdinr"]
+            if archive_path.exists()
+            else None
+        )
+        return rates_section(in10, us, usd, archive)
 
     attempt("rates", rates)
 

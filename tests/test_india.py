@@ -65,9 +65,16 @@ def test_parse_yahoo_drops_split_glitch():
     assert s.min() == 33.5
 
 
-def test_parse_fred():
-    s = india.parse_fred("observation_date,X\n2026-10-01,7.39\n2026-11-01,.\n2026-12-01,7.28\n")
-    assert list(s) == [7.39, 7.28]
+def test_parse_oecd():
+    csv = (
+        "DATAFLOW,REF_AREA,FREQ,TIME_PERIOD,OBS_VALUE,OBS_STATUS\n"
+        "X,IND,M,2026-11,7.28,A\n"
+        "X,IND,M,2026-09,7.0612,A\n"
+        "X,IND,M,2026-10,,A\n"
+    )
+    s = india.parse_oecd(csv)
+    assert [d.strftime("%Y-%m-%d") for d in s.index] == ["2026-09-01", "2026-11-01"]
+    assert list(s) == [7.0612, 7.28]
 
 
 # ---------------------------------------------------------------- store and refresh
@@ -77,7 +84,7 @@ def test_refresh_saves_and_falls_back(tmp_path):
     store = india.Store(tmp_path / "t.db")
     ccil = (FIXTURES / "ccil.html").read_text()
     ibja = (FIXTURES / "ibja.html").read_text()
-    fred = "observation_date,X\n2026-11-01,7.28\n"
+    oecd = "TIME_PERIOD,OBS_VALUE\n2026-11,7.28\n"
     yahoo = json.dumps(
         {
             "chart": {
@@ -95,7 +102,7 @@ def test_refresh_saves_and_falls_back(tmp_path):
             return ibja
         if "yahoo" in url:
             return yahoo
-        return fred
+        return oecd
 
     t0 = dt.datetime(2026, 12, 17, 9)
     assert india.refresh_all(store, now=t0, get=get) == []

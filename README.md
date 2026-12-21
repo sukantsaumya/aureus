@@ -102,7 +102,7 @@ Every page is also available in Hindi, in light and dark modes, and works on pho
 ```mermaid
 flowchart LR
     subgraph Daily["GitHub Actions · 20:00 IST daily"]
-        A["pipeline/build.py<br/>CCIL · IBJA · FRED · Yahoo"] --> B["Fit yield curves"]
+        A["pipeline/build.py<br/>CCIL · IBJA · OECD · Treasury · Yahoo"] --> B["Fit yield curves"]
         B --> C["site/public/data/india.json"]
         D["pipeline/news.py<br/>RSS · RBI"] --> E["Claim checks"] --> F["Gemini"] --> G["site/public/data/news.json"]
         N["pipeline/bonds.py<br/>NSE daily bhavcopy"] --> O["Parse every bond"] --> P["site/public/data/bonds.json"]
@@ -136,8 +136,8 @@ to 30 years) and benchmark state bonds (SDLs). The central curve is fitted with 
 Svensson models, and each state bond is compared with the fitted curve at its maturity to show the
 extra yield states pay. FBIL's official benchmark uses a cubic spline, so this is an independent fit.
 
-**India vs US.** India's 10-year yield (OECD, monthly, via FRED) against the US 10-year, and
-USD/INR.
+**India vs US.** India's 10-year yield (OECD, monthly) against the US 10-year (US Treasury), and
+USD/INR (Yahoo Finance; months before 2004 from FRED, kept in `history/`).
 
 **Gold in rupees.** IBJA's closing 999 rate, which the RBI uses as the reference for gold bonds.
 For the years before IBJA's data starts, Nippon India Gold BeES prices are scaled to IBJA.
@@ -169,7 +169,7 @@ the FD and savings rates.
 > bank or broker before investing.
 
 **Sources:** [CCIL](https://www.ccilindia.com/web/ccil/tenorwise-indicative-yields) ·
-[IBJA](https://ibjarates.com/) · [NSE bhavcopy](https://www.nseindia.com/all-reports) · [FRED](https://fred.stlouisfed.org/) · Yahoo Finance (GOLDBEES.NS) ·
+[IBJA](https://ibjarates.com/) · [NSE bhavcopy](https://www.nseindia.com/all-reports) · [OECD](https://www.oecd.org/en/data/indicators/long-term-interest-rates.html) · [US Treasury](https://home.treasury.gov/resource-center/data-chart-center/interest-rates) · Yahoo Finance (GOLDBEES.NS, INR=X) ·
 [RBI Retail Direct FAQ](https://www.rbi.org.in/scripts/FS_FAQs.aspx?Id=145) ·
 [NISM on SGB tax after Budget 2026](https://www.nism.ac.in/blog/how-budget-2026-changes-sovereign-gold-bond-sgb-taxation)
 
@@ -207,7 +207,7 @@ the FAQ matcher and the Worker.
 
 ```
 pipeline/            daily data and news jobs
-src/                 shared Python: CCIL/IBJA/FRED parsers, curve models, SGB model
+src/                 shared Python: CCIL/IBJA/OECD/Treasury parsers, curve models, SGB model
 history/             CCIL, IBJA and NSE bond price history, appended daily
 site/                the website (Astro + React, Cloudflare Worker)
 tests/               Python tests

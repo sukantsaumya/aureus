@@ -1,6 +1,6 @@
 name: Daily data
 
-# Fetch CCIL, IBJA, Yahoo, FRED and NSE's daily bond prices, rebuild the site's JSON, explain the day's bond
+# Fetch CCIL, IBJA, Yahoo, OECD, US Treasury and NSE's daily bond prices, rebuild the site's JSON, explain the day's bond
 # news, and commit the results. Cloudflare rebuilds the site when the commit lands.
 on:
   schedule:
