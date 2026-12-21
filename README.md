@@ -211,15 +211,15 @@ src/                 shared Python: CCIL/IBJA/FRED parsers, curve models, SGB mo
 history/             CCIL, IBJA and NSE bond price history, appended daily
 site/                the website (Astro + React, Cloudflare Worker)
 tests/               Python tests
-research/            the earlier US Treasury analysis (Streamlit)
 docs/screenshots/    images used in this README
 ```
 
 ## Background
 
 Aureus started as a fixed income analysis project covering US Treasury curve fitting, relative
-value, duration, convexity, key rate durations and GARCH volatility. That work is in
-[`research/`](research/README.md), along with its Streamlit dashboard.
+value, duration, convexity, key rate durations and GARCH volatility. That work now
+lives in its own repository, [FixedIncomeAnalysis](https://github.com/sukantsaumya/FixedIncomeAnalysis),
+along with its Streamlit dashboard.
 
 ## License
 
