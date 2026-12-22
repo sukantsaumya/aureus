@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T03:41+05:30",
+ "generated_at": "2026-12-23T02:00+05:30",
  "model": "gemini-3.5-flash-lite",
  "ask_model": "gemini-3.5-flash-lite",
  "ai_enabled": true,
@@ -9,11 +9,126 @@
   "source": "RBI Monetary Policy Statement, 4 December 2026"
  },
  "ten_year": {
-  "date": "2026-12-21",
-  "ytm": 7.2277
+  "date": "2026-12-22",
+  "ytm": 7.2748
  },
  "errors": [],
  "items": [
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 23, 2026",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64239",
+   "publisher": "RBI press releases",
+   "published": "2026-12-22T19:10+05:30",
+   "summary": "On a review of current and evolving liquidity conditions, it has been decided to conduct a Variable Rate Repo (VRR) auction on Wednesday, December 23, 2026, as under: Sl. No. Notified Amount (₹ crore) Tenor (day) Window Timing Date of Reversal 1 50,000 14 09:30 AM to 10:00 AM January 06, 2027 (Wednesday) 2. The operational guidelines for the auction will be same as given in Reserve Bank's Press Release 2021-2022/1572 dated January 20, 2022 . Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1761",
+   "id": "081fcd8d2f89",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "The Reserve Bank of India announced it will lend money to banks for fourteen days through a variable rate repo auction to manage cash flow in the banking system.",
+    "why_it_matters": "This is a behind-the-scenes tool used by the central bank to manage day-to-day money availability in the banking system and does not directly change your savings returns.",
+    "bond_effect": "unclear",
+    "affected": [],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "State Government Securities - Full Auction Result",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64238",
+   "publisher": "RBI press releases",
+   "published": "2026-12-22T17:00+05:30",
+   "summary": "The result of the auction of State Government Securities held on December 22, 2026 is as under: (Amount in ₹ Crore) ASSAM SGS 2036 * ASSAM SGS 2046 BIHAR SGS 2035 BIHAR SGS 2041 Notified Amount 700 800 2000 1600 Tenor Re-issue of 7.66% ASSAM SGS 2036 issued on 17-JUN-2026 Re-issue of 7.83% ASSAM SGS 2046 issued on 29-APR-2026 Re-issue of 8.18% BIHAR SGS 2035 issued on 28-OCT-2026 Re-issue of 7.84% BIHAR SGS 2041 issued on 27-MAY-2026 Competitive Bids Received (i) No. 23 43 48 76 (ii) Amount 1084 1460 2576.5 2480 Cut-off Yield (%) 7.9996 8.0787 8.0635 8.1002 Cut off Price (₹) 97.77 97.57 100.71 97.8 Competitive Bids Accepted (i) No. 11 15 35 52 (ii) Amount 639 787.823 1848.809 1521.918 Partia",
+   "id": "298d42524d3e",
+   "ai": {
+    "category": "auction",
+    "what_happened": "State governments like Assam and Bihar raised money from the market by selling new batches of their state development loans to investors.",
+    "why_it_matters": "If you hold state government bonds, this auction activity sets the prevailing market returns for state debt.",
+    "bond_effect": "unclear",
+    "affected": [
+     "state_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "Result of Yield/Price Based Auction of State Government Securities",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64237",
+   "publisher": "RBI press releases",
+   "published": "2026-12-22T15:50+05:30",
+   "summary": "Sr. No State/UT Amount to be raised (₹ Crore) Amount Accepted (₹ Crore) Cut off Price (₹)/ Yield (%) Tenor (Year) 1. Assam* 700 648.045 97.77/7.9996 Re-issue of 7.66% Assam SGS 2036, issued on June 17, 2026 800 800 97.57/8.0787 Re-issue of 7.83% Assam SGS 2046, issued on April 29, 2026 2. Bihar 2000 2000 100.71/8.0635 Re-issue of 8.18% Bihar SGS 2035, issued on October 28, 2026 1600 1600 97.80/8.1002 Re-issue of 7.84% Bihar SGS 2041, issued on May 27, 2026 3. Chhattisgarh # 1000 1000 98.79/8.0387 Re-issue of 7.88% Chhattisgarh SGS 2038, issued on September 16, 2026 800 501.058 98.69/8.1197 Re-issue of 7.99% Chhattisgarh SGS 2047, issued on September 16, 2026 4. Gujarat 1000 1000 99.30/7.9215",
+   "id": "25d434c5a136",
+   "ai": {
+    "category": "auction",
+    "what_happened": "Assam, Bihar, Chhattisgarh, and Gujarat successfully raised funds by issuing state government bonds at various yields and prices.",
+    "why_it_matters": "This shows the borrowing costs for various state governments, which serve as benchmarks if you invest in state government securities.",
+    "bond_effect": "unclear",
+    "affected": [
+     "state_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "brecorder",
+   "title": "India bonds find footing after supply fears trigger selloff",
+   "url": "https://www.brecorder.com/news/40454775/india-bonds-find-footing-after-supply-fears-trigger-selloff",
+   "publisher": "Business Recorder (Reuters)",
+   "published": "2026-12-22T12:06+05:30",
+   "summary": "MUMBAI: Indian government bonds steadied on Tuesday after fiscal concerns led to a selloff in the previous session, but sentiment remained fragile on fears of additional supply. New Delhi has sought parliament’s approval for 1.1 trillion rupees ($11.9 billion) in additional net spending in the fiscal year ending March, stoking fears it may need to borrow more even as the central bank’s tightening cycle leaves demand-supply dynamics unfavourable. Year-end risk aversion, elevated oil prices and rising US yields have also eroded demand, traders said. “The 10-year yield could gradually move toward 7.30%,” a private-bank trader said. The benchmark 6.94% 2036 bond yielded 7.2605% at 10:30 a.m. IST",
+   "id": "f9bd7ff6e658",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "Indian government bonds stabilized after a recent selloff, though worries about the government needing to borrow more money kept the market nervous.",
+    "why_it_matters": "When market sentiment is fragile and yields fluctuate, the day-to-day market value of your existing bonds can go up and down.",
+    "bond_effect": "prices_down",
+    "affected": [
+     "long_bonds",
+     "short_bonds"
+    ],
+    "misreading": "A selloff means bond prices fell, which is painful for people who want to sell before maturity."
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "Result of the 28-day Variable Rate Repo (VRR) auction held on December 22, 2026",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64235",
+   "publisher": "RBI press releases",
+   "published": "2026-12-22T10:20+05:30",
+   "summary": "Tenor 28-day Notified Amount (in ₹ crore) 1,25,000 Total amount of bids received (in ₹ crore) 51,335 Amount allotted (in ₹ crore) 51,335 Cut off Rate (%) 6.01 Weighted Average Rate (%) 6.01 Partial Allotment Percentage of bids received at cut off rate (%) NA Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1757",
+   "id": "c81afa6c5849",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "The Reserve Bank of India held a 28-day variable rate repo auction, allotting 81,949 crore rupees at a weighted average rate of 6.01%.",
+    "why_it_matters": "This auction manages the flow of cash in the banking system, which indirectly influences short-term interest rates and money markets.",
+    "bond_effect": "unclear",
+    "affected": [
+     "t_bills",
+     "short_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
   {
    "kind": "official",
    "feed": "rbi",
@@ -138,30 +253,6 @@
     "verdict": "matches",
     "text": "At the close on 2026-12-21, the 10-year yield was almost unchanged (-1 bp, CCIL)."
    },
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "Result of the 28-day Variable Rate Repo (VRR) auction held on December 21, 2026",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64227",
-   "publisher": "RBI press releases",
-   "published": "2026-12-21T10:30+05:30",
-   "summary": "Tenor 28-day Notified Amount (in ₹ crore) 1,00,000 Total amount of bids received (in ₹ crore) 81,949 Amount allotted (in ₹ crore) 81,949 Cut off Rate (%) 6.01 Weighted Average Rate (%) 6.01 Partial Allotment Percentage of bids received at cut off rate (%) NA Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1749",
-   "id": "c81afa6c5849",
-   "ai": {
-    "category": "rates_policy",
-    "what_happened": "The Reserve Bank of India held a 28-day variable rate repo auction, allotting 81,949 crore rupees at a weighted average rate of 6.01%.",
-    "why_it_matters": "This auction manages the flow of cash in the banking system, which indirectly influences short-term interest rates and money markets.",
-    "bond_effect": "unclear",
-    "affected": [
-     "t_bills",
-     "short_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
    "flag": null
   },
   {
@@ -321,7 +412,7 @@
    "kind": "news",
    "feed": "gnews",
    "title": "ETMarkets Smart Talk| NRIs can tap India's corporate bonds for 8-9% yields, but currency risk remains key:",
-   "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQVlQ5eEQza0dNWVIwVjVoYUlkZEpnNU4ycDlEMGswcGxSeUVRTFBJVVZEakZ5eGpZa2QwbEN3bTdZM2FkVE5Oc0JiaUE2YUdZYWtoNTdZdkNESFRjV0pCNFFHUDhNRmhyaDJoOFItSzAxb0dvdkp5VFNWTWV3a1NjQXB4eGo0SkxTSWttVTJ0UmFiMm9XV09mczFMWlMzRkdUUUlrZlV4UTIwUGNzY0hRSEl4Y1JEeDcyZ2hDMUdBYzNmUlRaSENWaWZ0V1dyR3NZR2ZZVUV2Mll3cGhPNW5MT09PeDdBeG1yb3JycVp3d0F6c09GcmJ6cVhEQnZmUF9NRW1TUjFNZ2gyYUZZNGs3Nm5R0gGfAkFVX3lxTFB4cTZvUXVScS1ucUJNRDlzeHdmbExrQVNVZ19ic0FfTzNGcmpsR1JFa2RSc2ZNNEdpMENZOGdscGJKTkI4RHQ0N2c3UTVwUHgyWm9vem5KQ1RFWURXNDNiNlg3MmtRQnNyTWVmQ0xxYzNwdzR5d3VaR21TWGFNRXRtSDBOQ2hZbFdGMnFjd1c3RDR1a204VGJIWi1JTGREY2dPYTUySU81a1RpQ3NUTFZxX293NDdPYmdoUkJwaVFZbHlWUWVLb2dKWkt5T01oY2JjVEhXaV9zZk05SlNPbmI1bkVPVmRra0VNVjVLUDVuOWpVR2dUYlpnNFdod2N3RGFPclJqTUQyeTdIVzRCSUtOaVBORXVYTFlHN0t1U3Ew?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxOTkgxQm0zUjZBU2V1YUhGNzFiY2NfV0VnQ2x3WTJQVkdiTk5nMEpxUEV5SUNudjBMdWt0VnhaNEpncjlMNTNpX0xYcHRkMkdVdUVHYVJROTZOQUtOakdadXllMGZNYkdGR3ZmWDgxZXBpc2R4RFFTZUlOdGpmZG92YWtYNGk3Y083ZURnSTNXNmdmaVM0Vlp3eHJtWGpQSDFuOHBobURUYmQ3LUpZRkpJNWRDOGd1XzA5S2RuWThvUGt6XzZFbGNsa0xJYU9NZWlLWTJMTmJKMHA5alVfRU81STZubzE4dWk5dkRXWU1PSnZkU3Ruckx4bXhQZzRuV2lsLWo1TmFUejZXRktmTnJvbGZGai1ldnhtNkHSAZcCQVVfeXFMT3JyUnRPbjdhbVBoaDZ2dEhGd0puLW5UWThmSC1zMHpoQXZEOHBSbjkwNmFvZ3dWeGJER2tFSnVhaWM5bXVPNi15SmxqRy1aRTZpTmVjOWlaY3hFMnFuaWszUEFGQVRUS2dBRThXX1FuQkVma0poRFdSQ3NVQ3Zhdk95T2x1b1dLWUhlbDE1TG9lMlFoLU1tbnIxVVlVRDNrWlZ2cDJtQlM5aFBRcGpXVmE0V3hJZEJyR1hSSF9tQ0pKZ3E2dGc4TUZYTzJMd3dTOXFaLXBsRzZsb3h5SHlSN0hPM29DYjhvTDhxU2pwdWg4dXJSeTNiYUF6aUM4TkNsb2d3Ui00NE1zbGdJaEFTWmdRWW96ZVYw?oc=5",
    "publisher": "The Economic Times",
    "published": "2026-12-19T12:07+05:30",
    "summary": "",
@@ -921,100 +1012,6 @@
      "t_bills",
      "short_bonds",
      "long_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "RBI may go on extended pause, cut repo rate by 100 bps in 2024: Deutsche Bank",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQbkFMQ3JNNVA1bWRfdzZCb0c3X3pYNnVTMEx0ZW4zTC1lLW80WEFZZ2ZHTWQ0ZFI0MHZLVEJtVWNtZUMxRkNXZmhEQmZXbDlMaEw5Y1gtT2otSE9fVWhYUFBsbjZQd1lNdW5NRU5MWjlFZjdNVjcwMVNJNDY0QUJqb3k4WEhVay1xUGxpTjNXN0dKUDRweU1CbTQ1STRjMnR2cUYzUm1SY2RLMVB1a2oxdmhEbWdBNi1KUnBOVUtSLTBCZ18xVVVDWGp5VmvSAdIBQVVfeXFMTkhvVzFWV0JGajhhcmNIQk5jLUpFVWQ0R2g0amwtTjdncTBMUGRHZFVZbVl1NGU0bDVISUw3V0cxdUxTU1h6NjBWa3JkT3VMODBSQnJYR3lPYlNvVk5FNGk4di1hMXdpRjNSQmVNa0pJYTM3NlRRaWM3RFlpNTNwT3lQb0g2Mi1ybnhVenhGOUdkMEZ2eVVyTUV0VzRCSU1IaEZCbkhtcHZCVnV3OWExb0JvandoMXJrcE5GYkZFN202NUk0V0lFenJqSjB2RDBIUHlB?oc=5",
-   "publisher": "bfsi.economictimes.indiatimes.com",
-   "published": "2026-12-17T14:04+05:30",
-   "summary": "",
-   "id": "bf8a3b06d721",
-   "ai": {
-    "category": "rates_policy",
-    "what_happened": "An institution shared a prediction that interest rates might stay on pause before eventually falling.",
-    "why_it_matters": "Expectations of future rate cuts can influence the prices of government bonds you hold.",
-    "bond_effect": "unclear",
-    "affected": [
-     "short_bonds",
-     "long_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "SGB 2020-21 Series III delivers 173% return: What investors earned",
-   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPaUJsbHRSZU9lTF9NZUlqeXoza2N5ZFFBSGl5VFRicU9jUGVrZks5cFZTMHByWkZpUUdoQlo5dUNYLWFjbm4tOVNVdWNQdjVTRG9wQk5fdGllVUNsc19HSktRVmprUndIX202b0UzM2JrTXdST09RbWk4aWU0WW5jQ09yNHB5RnZfanI4eW03eUNuVFI3S3RhTEZCRW0zdV9JMVZDYjNDemtta2FNa2JyS3J0Y1lGYzQxNGdzSlgxVWgtUmwxdjdMSDZickplbDJjeHJTR2VEUGVScjTSAeABQVVfeXFMUGc3c1QxbTdLcmExNy1Lc1l4TzNwZVk3RmJMdzd1dEVHM3RLbVZveDRYbWpLX2pkZ1habDhPTzRqQjZDYW54anZhTUk0LW5RRENiclQxcFhmUjZPZEZnd2xGQ3NrQlRNWWtTNWdLWjJWUlZDOUNtWEdUYTc1RVUyZWxtVmJRQUZhMWpJckRKQ0FydUxWRl9EVkduUWZpb2hSOTJ3NFd6RDlvcjRLRnExQU1wRHFrNUZ0RUxiZ0wydHIzM2laaURtTFFNT2JjQU9ZaHpvbG9tQWtjWS1pZTNIWUo?oc=5",
-   "publisher": "Business Standard",
-   "published": "2026-12-17T12:28+05:30",
-   "summary": "",
-   "id": "417da9d7d82d",
-   "ai": {
-    "category": "gold_bonds",
-    "what_happened": "An older Sovereign Gold Bond series delivered a high return to its investors.",
-    "why_it_matters": "Shows how historical gold bond investments have grown for savers holding them.",
-    "bond_effect": "none",
-    "affected": [
-     "gold_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "Underwriting Auction for sale of Government Securities for ₹33,000 crore on December 18, 2026",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64210",
-   "publisher": "RBI press releases",
-   "published": "2026-12-17T11:45+05:30",
-   "summary": "Government of India has announced the sale (re-issue) of Government Securities, as detailed below, through auction to be held on December 18, 2026 (Friday). As per the extant scheme of underwriting commitment notified on November 14, 2007, the amounts of Minimum Underwriting Commitment (MUC) and the minimum bidding commitment under Additional Competitive Underwriting (ACU) auction, applicable to each Primary Dealer (PD), are as under: (₹ crore) Security Notified Amount MUC amount per PD Minimum bidding commitment per PD under ACU auction 6.53% GS 2031 19,000 453 453 7.71% GS 2066 14,000 334 334 The underwriting auction will be conducted through multiple price-based method on December 18, 202",
-   "id": "ae30f087ddac",
-   "ai": {
-    "category": "auction",
-    "what_happened": "The government is arranging to sell new government securities worth a specific total amount through financial institutions.",
-    "why_it_matters": "This is part of routine government borrowing that sets new supply and can influence market yields.",
-    "bond_effect": "unclear",
-    "affected": [
-     "long_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 17, 2026",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64209",
-   "publisher": "RBI press releases",
-   "published": "2026-12-17T11:20+05:30",
-   "summary": "Tenor 14-day Notified Amount (in ₹ crore) 75,000 Total amount of bids received (in ₹ crore) 76,777 Amount allotted (in ₹ crore) 75,004 Cut off Rate (%) 6.01 Weighted Average Rate (%) 6.02 Partial Allotment Percentage of bids received at cut off rate (%) 94.84 Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1731",
-   "id": "cdbf0dd1dd56",
-   "ai": {
-    "category": "rates_policy",
-    "what_happened": "The Reserve Bank of India lent money to banks for two weeks through an auction at a rate slightly above the repo rate.",
-    "why_it_matters": "This is a routine central bank operation to manage the cash flow in the banking system.",
-    "bond_effect": "unclear",
-    "affected": [
-     "t_bills",
-     "short_bonds"
     ],
     "misreading": ""
    },
