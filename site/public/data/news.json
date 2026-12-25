@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-25T01:40+05:30",
- "model": "gemini-3.5-flash-lite",
+ "generated_at": "2026-12-26T01:31+05:30",
+ "model": "gemini-3.6-flash",
  "ask_model": "gemini-3.5-flash-lite",
  "ai_enabled": true,
  "policy": {
@@ -18,9 +18,9 @@
    "kind": "news",
    "feed": "gnews",
    "title": "RBI rejects 182 and 364-day Treasury bill bids amid liquidity deficit",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOOXVPUmMzYWw5OFJhS0dlQ0ZRMUJ4OG1DWHplQ2R5OEFqX1dIWkh6WU16eHkwOTVaNDUxdjdsTy0wbktWLUpCZURiQ0hrV0xwMGlWdERDdGVZdjJ5STRzZEpZUjFHTzZxNG1aWHdUa0xacmkzOEI0ajkya09NczhfZlNXOEN0NndYbGR1d2tKREJfR085TnVuN2UxVFdIU3JOcGdleURma2RId1U5d09Xc1FIRTlWVlhHa2hKMHppbldxaWtoUFFzR2p1anLSAdIBQVVfeXFMTXFFVHZpVUplOXFRd1VOWHJmVG1hTVEzbzUzUEJzcVluZWY2Y1ZTMWk4YXUwME1qQVY0TmNtWGJ5YlFKS0RyazBUSWNjZlh1dmN0T2VvaV90dkdoSDg4WEt2S0FGOXFlb3NTNjhoQk9waG9ZZkVGVEF4NzZOVmRxYWxncUF6NThuYzJMTTQyRTZyNjZlUkk5UDg4R19lMDRhWXpaakxGZDdQR1ZBSHNSbkI1ZjhJemdGdmt1eFZiT244NnlRMk93WjkzcFBEa2U0NXRR?oc=5",
-   "publisher": "cfo.economictimes.indiatimes.com",
-   "published": "2026-12-24T22:24+05:30",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOYlZkWlVvcU9Mc1hJSzhOaHBQdEhGUC0xTnRoVk9rRy1qQXJxb2I5WEdVcFlsX05QZGV3SUVPTTlCZlZXeHgyclVTTXlHQWM5bnJGZHJ0bWx6YVhKX3hYVzhaZS1YcHYyTVkwTDI1R3gyNXlIQmcxUGNLSVNMQ05EN1hzaTV1ajlWM1p4aFhud3lEMVZyT0lZOUJmU2xMR0luUG40ZFlncW1RRlB0dlhvNkRxQkt3ZTh6aGJFRFlpeFlDV3NNeFJYaGZn0gHPAUFVX3lxTE5fRGw5TjE2M3dZOEMtY21BalFNRmNTU1RScVNJeHctTENMQ2pMcU1TQ3dUdVNDQnRVdWphUEhzYmkxS3YwcVRmRnQyYkpuZy1HbWNKTGRwdF9JZ05GT05VTVZaSTV3ZWgxalhqSzRYX1hPSE1kX3ZHZGRIa0NFWkdyMU1kVlpES01pRWFmWHJJUl9fNzhBRzR5SHNDMXVzbEVfUDRDQm5hZFR5d2tkWUJta3JkeWl5YjhtQkJ6Z243OHdOTVYxVVJkZTVsTXp2QQ?oc=5",
+   "publisher": "bfsi.economictimes.indiatimes.com",
+   "published": "2026-12-24T23:38+05:30",
    "summary": "",
    "id": "94766d2cb249",
    "ai": {
@@ -56,6 +56,31 @@
      "short_bonds"
     ],
     "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "rbi repo rate hike fy27",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9BVnROS3V2a3JxN3N5OF9HNlBTSC1TTEpiWl9xTlhnN01qUHNNSnVsUTdJY1Nta0xyUjFjTV9Ha0dpd0p3ZktHbHFISVVaWE53cFR3ejBqbmU4YjBJRWZkbk1Oc2RmWTJFd0h0c2t0N1dtZ1hpZ2pUMw?oc=5",
+   "publisher": "bfsi.economictimes.indiatimes.com",
+   "published": "2026-12-24T19:20+05:30",
+   "summary": "",
+   "id": "c0c4bfe131fc",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "A news report discusses a potential RBI repo rate hike in FY27. The repo rate is the interest rate at which the central bank lends money to commercial banks.",
+    "why_it_matters": "If the central bank raises rates in the future, bank fixed deposit rates may rise, but prices of existing bonds typically drop.",
+    "bond_effect": "unclear",
+    "affected": [
+     "fd_savers",
+     "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": "A rate hike sounds negative, but for new cash looking to invest in fixed deposits or fresh bonds, it means higher interest earning opportunities later."
    },
    "claim": null,
    "check": null,
@@ -327,7 +352,18 @@
    "published": "2026-12-23T22:05+05:30",
    "summary": "",
    "id": "5b3b180d9dd5",
-   "ai": null,
+   "ai": {
+    "category": "inflation",
+    "what_happened": "Axis Mutual Fund projects that inflation could rise to 6.5% before starting to cool down in 2027.",
+    "why_it_matters": "Higher inflation erodes purchasing power and makes it harder for the central bank to cut interest rates, which affects returns on fixed income investments.",
+    "bond_effect": "unclear",
+    "affected": [
+     "fd_savers",
+     "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
    "claim": null,
    "check": null,
    "flag": null
@@ -358,6 +394,29 @@
   {
    "kind": "news",
    "feed": "gnews",
+   "title": "RBI cancels 182-day, 364-day T-bill auction amid liquidity crunch",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOMjFwNkRHaEFCY05lS3JTV2c4RnZBLUI0NmdVUkc3ZDFhdWV2WGxBbDRBcE1TOFczTFRwWlhUR0l0TEwwakFDa0h4ekVpZExKaFRkR1NKSG1VOThFYUpVYjVfdGtmTkZNZUJfdE1iWDJfOEQ4N09WWjJTbDRnYl8xYWlPVmZDSy1VY0d3M0RfNVRtTDRJWlYyNW9TTEVMRV9Od1hSUWpTUlhCWWZBZnd5T05kdkhHb1B6YUc4Q1NZcTBGMk50aDBmWlZFTUFnUDBzcDRBOEdn0gHcAUFVX3lxTE9jOTJuemJvZHNlQ21GWEkzTm01RElRc3duTDB2UGJhUk9ZRTRmZzl0eVdkVThmcE1XbmpZcUkxZGRiUGU4aUcxQ3ZhU2hwQ2NFTGdrSUVfWVhPamhtVk5ZYmJWNURhaVhXcWhRcHFLSzdnYzZlb3U3VVF3ZVlsWkNMUUhGaHIwdDZPN0VsTXYtTXUtbmEwaUdDWVRBYzFiNG1LOGxlaU5UNVVlT0l1eExQNTJybG5JNFlvQTVhajNCNTN0ZXZZd2xBc3VlbU1VVGcyTENOdUxIdlhLTFY?oc=5",
+   "publisher": "The Financial Express",
+   "published": "2026-12-23T20:49+05:30",
+   "summary": "",
+   "id": "753e56763f8f",
+   "ai": {
+    "category": "auction",
+    "what_happened": "The RBI cancelled an auction for 182-day and 364-day Treasury bills because of a cash shortage in the banking system.",
+    "why_it_matters": "When short-term government debt auctions are cancelled, investors looking for short-dated government papers have fewer new supply options.",
+    "bond_effect": "unclear",
+    "affected": [
+     "t_bills"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
    "title": "RBI rejects cancels 182-day, 364-day T-bill auction amid liquidity crunch",
    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOMjFwNkRHaEFCY05lS3JTV2c4RnZBLUI0NmdVUkc3ZDFhdWV2WGxBbDRBcE1TOFczTFRwWlhUR0l0TEwwakFDa0h4ekVpZExKaFRkR1NKSG1VOThFYUpVYjVfdGtmTkZNZUJfdE1iWDJfOEQ4N09WWjJTbDRnYl8xYWlPVmZDSy1VY0d3M0RfNVRtTDRJWlYyNW9TTEVMRV9Od1hSUWpTUlhCWWZBZnd5T05kdkhHb1B6YUc4Q1NZcTBGMk50aDBmWlZFTUFnUDBzcDRBOEdn0gHcAUFVX3lxTE9jOTJuemJvZHNlQ21GWEkzTm01RElRc3duTDB2UGJhUk9ZRTRmZzl0eVdkVThmcE1XbmpZcUkxZGRiUGU4aUcxQ3ZhU2hwQ2NFTGdrSUVfWVhPamhtVk5ZYmJWNURhaVhXcWhRcHFLSzdnYzZlb3U3VVF3ZVlsWkNMUUhGaHIwdDZPN0VsTXYtTXUtbmEwaUdDWVRBYzFiNG1LOGxlaU5UNVVlT0l1eExQNTJybG5JNFlvQTVhajNCNTN0ZXZZd2xBc3VlbU1VVGcyTENOdUxIdlhLTFY?oc=5",
    "publisher": "The Financial Express",
@@ -368,6 +427,29 @@
     "category": "auction",
     "what_happened": "The Reserve Bank of India cancelled certain treasury bill auctions due to a liquidity crunch.",
     "why_it_matters": "Directly impacts short-term savers who rely on regular treasury bill issuances to park cash.",
+    "bond_effect": "unclear",
+    "affected": [
+     "t_bills"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "Liquidity deficit: RBI rejects bids for 182-day, 364-day Treasury bills",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPR2VQSGtRWVdJeklZV2xjZHRaXzJCc1ZwYjNpM3JFbXJUYXljMlJha084cm5iaHVRQ0VObGtDOXVRVFJoSVhDOHc3MHp3SXJtTnU5Rk1OZ0R0QUtYMU5mX3ZPRTNpRjc5cTRBdDRFbTlqMVY3SlhZamh1ZzFQRHd4RzRXRnNIT3k4QzFzSGQ0ZGlOYXpOM1RWcDlfc3ZMalZzMU83M0hxMFNIbGZfVDB2amRkN3lEeGl5b2pkMVhiTTdDWDVwTnpfOExBQ1c3UkpSTW4zT2lOUdIB3AFBVV95cUxPejlEZC1sZExpbnc3TmZ5dnFYZWd6TUlFM19NMzBPRkhiTktDRlpMczlGU3otT0NlbXA4Skgxc0wtOGN0UTJSM2x2MkxCR0RUbUM5b2dRaVl2ekNNc2VtTGRLVUtDdUU2M2xuY0EzR1NIOU8tTFZieldTbGlUQXh2Z2R2aWRIbkc5MHdsLU5kcTVfRUlVakVmMUs5dks0U2JDaDh3RnZPMlk1bHZaNnRuZEJGZEEwT1AxQ2xXVFJyUzNNQU9SVHNYYzZVVDRHS0lhOFhIMTVpWF8xN3RI?oc=5",
+   "publisher": "Business Standard",
+   "published": "2026-12-23T19:16+05:30",
+   "summary": "",
+   "id": "0e78542b5e2b",
+   "ai": {
+    "category": "auction",
+    "what_happened": "The RBI rejected all bids for 182-day and 364-day Treasury bills due to a cash deficit in the financial system.",
+    "why_it_matters": "This indicates tight cash conditions among banks, leading the RBI to decline selling short-term debt at high yields.",
     "bond_effect": "unclear",
     "affected": [
      "t_bills"
@@ -738,6 +820,40 @@
    "flag": null
   },
   {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "India bonds tread water; oil rally keeps traders wary",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQdm5mcEhvbUh4LWQ5bDY5U2dYVlVTcW9sMlVfVW05c0QtbE1STjNWRDZkaVV5cW03eEpKeFR4c2I4MTZMejY3Q2xBOGxySlJVcVdwOHdpN2JMd0xlQmtZZmMxZkRLcEk5blZRN3ZBbUVnT2Z1S3NxcUEwMnBHUTNGYm9kNUN3elgwS2Zjd2FQLWJMOFRZYi1EeDNpcFJxTWRHSzBRT21TVXNyT3VoRVIwRGl2d9IBuAFBVV95cUxONU1YZDQ0SUg2NnBqN1dZR2p3Y0NaZXB6UmF0WVVPTTR6a0Z3dmdhaWNpVHpObi1pM3d6VXQ3WnkxaWZSak9Vc2FRYUlkY0VDME1jUUZkbWl1TFl6ZTBuMkJCcklaRmw5SFE0SmJGMjlqRHFaVll1UWt6RWo4a1VuRC0xOW15anRpODVTQ2ttUnFrS1hfOURVckMwQTRBVlgzaGZTc1p5cmt0amJFYzc1Vk1FcmRXVVVW?oc=5",
+   "publisher": "bfsi.economictimes.indiatimes.com",
+   "published": "2026-12-22T02:17+05:30",
+   "summary": "",
+   "id": "ccb327328232",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "India bond prices stayed mostly flat while traders remained cautious due to rising oil prices.",
+    "why_it_matters": "For ordinary savers holding bonds or fixed deposits, market stability means no major sudden changes in your current holding values today.",
+    "bond_effect": "none",
+    "affected": [
+     "long_bonds",
+     "short_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": {
+    "subject": "prices",
+    "yields": "flat",
+    "forecast": false
+   },
+   "check": {
+    "date": "2026-12-22",
+    "prev_date": "2026-12-21",
+    "change_bp": 4.7,
+    "verdict": "small",
+    "text": "At the close on 2026-12-22, the 10-year yield was 5 bp higher than on 2026-12-21 (CCIL)."
+   },
+   "flag": null
+  },
+  {
    "kind": "official",
    "feed": "rbi",
    "title": "RBI to conduct 28-day Variable Rate Repo (VRR) auction under LAF on December 22, 2026",
@@ -853,120 +969,6 @@
    "claim": null,
    "check": null,
    "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "India bonds tread water; oil rally keeps traders wary",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQZmlNMy1vNjB5QlpRelRrSlg5Q2c5c3V4eVgzWWE5dXlSVWVuT3h4dnI1WHFtaTVyall5eC1oMUQ4dXRmMTUzYi1ndkt3b0dZa096X0ZDT1IzUkhCWGdYQ0FzYXllN1REakZ2b2pnU0NLMUFfS00xdGJWNUw5TVJid0NNbG1MeGpWZzVCX2pTU0E1dHhDRWJPYWFEd1VuVjd0d1B2MlF0VlJuTXV0MHd2NHllOE4wcFMwOE5HWNIBwgFBVV95cUxORXczazg2YUZUUEs0MWVXTEZFb2NNcHU3eXpHckMxeGhqcmRVYmpRc3ZQQy1OcFRhaHpGU2FsOXAxRlRaT29rMk5iSUZ4MHRZX2N0a2d3SmM4WC1qdVNrT2RTLWdrMWV0dTNVb2NFU1hTb25TUUdGZTNLbXBEQjlHQ2Y0VkVCWDZCZjFvbVpxdjc3LTZFZ3owYmV5anE4SWZGYWVhaXVPS0NrQ1l0bzBwdUJuVjRzbHIxUmNYTDdnLWVqZw?oc=5",
-   "publisher": "The Economic Times",
-   "published": "2026-12-21T12:33+05:30",
-   "summary": "",
-   "id": "ccb327328232",
-   "ai": {
-    "category": "market_moves",
-    "what_happened": "India bond prices stayed mostly flat while traders remained cautious due to rising oil prices.",
-    "why_it_matters": "For ordinary savers holding bonds or fixed deposits, market stability means no major sudden changes in your current holding values today.",
-    "bond_effect": "none",
-    "affected": [
-     "long_bonds",
-     "short_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": {
-    "subject": "prices",
-    "yields": "flat",
-    "forecast": false
-   },
-   "check": {
-    "date": "2026-12-21",
-    "prev_date": "2026-12-18",
-    "change_bp": -1.4,
-    "verdict": "matches",
-    "text": "At the close on 2026-12-21, the 10-year yield was almost unchanged (-1 bp, CCIL)."
-   },
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "RBI VRR Auction: RBI to inject ₹1 lakh crore into banking system on December 21 to ease cash shortage",
-   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPUVROb0tLRGQyN25WSE1PMEJKM3FzeW5pUXpqM0RNY1hQSmVWckd3cGVRaE1xRy1QT0V2b0E5QmJLYTJXTDlkcm9tcC1xdTFLNzAtbDZaLXY1QXZpNTBKVEFlTlhFVTdTenBuSllfUWloZnZLQ3d0UERJYkFiQ2RaWWNRcVB2TjdBaU9MQVRQM1VDeHBHa1hDSUVsYmN1Nm9OdFhaTGxMNHFPRldSUlpuSTZBN3FqRnNtRkpORXlqcFd6OUlFTGF0V2NjNnpEV3Nta1NETTNaWTJ1Uk54akluRDlIcnfSAeoBQVVfeXFMT2dxTFdnWF92LXZWMjcxVVhIaHc4U1RoMkwzSExhYzgwY21SNmlpUDNmTERXaVZMaEt5VnpMcmFZWXQ4SFVaeVMyVG9WNnBDTWZ1ZmtCN19wdEpQVWFJSWxoaHZreEI1dHl5VmJESVNrYXRSNzJqWEpFNkN4THU1WE9BZHRycFhLOHpvcWMwSVg4bU9KUkE5V1dxa05jeW1XY0VHQU5BMGViZVBpUGROUEc1VE5nSGlmaEN2SW1hR3JMVmJlREZsRkxNa3VoT3N4dkdHcVRvXzdGTVFqTDdYeTBIQndGN1lmVElR?oc=5",
-   "publisher": "Livemint",
-   "published": "2026-12-20T20:50+05:30",
-   "summary": "",
-   "id": "5e89cf523f24",
-   "ai": {
-    "category": "rates_policy",
-    "what_happened": "The Reserve Bank of India planned to inject 1 lakh crore rupees into the banking system on December 21 using a variable rate repo auction to ease a cash shortage.",
-    "why_it_matters": "Pumping money into the banking system helps banks manage their daily cash needs and stabilizes short-term borrowing costs.",
-    "bond_effect": "unclear",
-    "affected": [
-     "t_bills",
-     "short_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "Gap between India-US government bond yields narrows to a 23-month low",
-   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPN3dyWkdWemZxb1RCdFk2cUpQQTJZa1I0bUxqOEY0RTZGbzdTdUdmVFRraklQQ2xsMzlqU0VLUnlJTDZFanlKeEt3dGFlNkZYWEJWdkp0S294LVU1XzNFUlN6Rlk1ek1mU3BxVnpwQkxfeFRLeWppQnR6SkF0QlRtcmtFem9nTmNTeXZadWptUTNON0Z3b0RiVDd0eHI2NDJfS3VzeDZ3UXI5NGdmQlRzLTAwVHRSeDFXczN4X3pGemh0dnpPLUFkYlF2WGdSdW9MVXVYdklOLW9HbTl2WFA3cURlMm3SAesBQVVfeXFMTnpkUlBwRlcwbHhWXzNEODRxZWhyakY3OUJYeVpYN0ZscExGdXc0ZEdLLUx1d0t4M1RPYzl3MUF4Z0F5bHJQb3Ffbmk1X180TDFpRjVvZzRuU0pjVHBVQl9mOGhUZ0hjMVV2OTJKdHpXNGx6MTREMjBNODBZVUNZOE9xV0oyU19rT2plaVpieThnU0JqOGRTbVQ2ZTZ2SU9RS2pSUFVBc1JHMlRjcTE5d1lvQ3hDZl9vRndYR3E1T09XeWZiSG9Vay1saE1aS2l2VG5QX0hEMS1PV3VQRGtxSmZWb0JDdlB0RThuMA?oc=5",
-   "publisher": "BusinessLine",
-   "published": "2026-12-20T18:48+05:30",
-   "summary": "",
-   "id": "1171b012265f",
-   "ai": {
-    "category": "global",
-    "what_happened": "The yield difference between Indian and US government bonds narrowed to its lowest point in 23 months.",
-    "why_it_matters": "A smaller return gap between Indian and US debt can affect foreign investment into Indian bonds.",
-    "bond_effect": "unclear",
-    "affected": [
-     "long_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": {
-    "subject": "yields",
-    "yields": "down",
-    "forecast": false
-   },
-   "check": {
-    "date": "2026-12-21",
-    "prev_date": "2026-12-18",
-    "change_bp": -1.4,
-    "verdict": "small",
-    "text": "At the close on 2026-12-21, the 10-year yield was almost unchanged (-1 bp, CCIL)."
-   },
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "Senior citizen FD rates up to 8.70% after RBI repo hike: Compare top 20 banks, including SBI, HDFC and Ujjivan",
-   "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNVktQc00zSEZNMS0wa0hycGo2T1dXbXNDemhNbnVpandqYnBwbEhEOXJBQ01UOGMzdUxLZEtsRXdkX2xaMG1HRDVZSDNoc05hYUVwX1FaUHVnY05YX2k3Tmp3WTRCX09BNktGd0wyWXprR0J3Ujc2d3lINTZOYWRmZm9SUjlaeGZMSHRFakp2VzBPZFZXNWRCSkJleG1mdHhuUXU2Uko5X1p2TUxERTRXazZsZkd0YWxjaERwQXBWa1FFUFljMDV5eUlFcUROZVAweW04VnZIWjJWZ0c1T2U2MklIZ3NJd1BKeGh4VmRtcHN3RHA2MjMzRG94NGlqZ1dsZmRNZ9IBigJBVV95cUxOWGIzUXNYVVlHRlJTLVhQdjZMV1J6aTZMZm5XTno1RGxFeHN1LWMxZXlyY1JCMjFzY1ZBUWYzbExlV3VLc2Z6Yk1wZjREUXNCaEZ0X1ktVGJBdUE4Y1NUS2p6aGgtQzl3Z3pLSVF6VHVFZWk0b2J5dFlXc1RabFdGUUdic1ZVNW53YTBoaEVzVklfVjhVUHNWR05sY2ppR3VCdkk3eHVSbk5QSHZFNUsyOGlicXg2WHcxNkVUVjRKNGNBTEFBOVF4b0RDbGlabFRFUlVHbVFWSV8tTUVOcFJXYmtvZmUzVGJkSExMb2pHc0QyeEFraE5QLXNrZUtXX3VSVWhCQVU4cWZyQQ?oc=5",
-   "publisher": "Livemint",
-   "published": "2026-12-20T17:34+05:30",
-   "summary": "",
-   "id": "cb8edb43017f",
-   "ai": {
-    "category": "rates_policy",
-    "what_happened": "Banks are offering senior citizen fixed deposit rates reaching up to 8.70% following an RBI repo rate hike.",
-    "why_it_matters": "Senior savers can compare top bank offers to see current interest rates on fixed deposits.",
-    "bond_effect": "none",
-    "affected": [
-     "fd_savers"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": "This headline quotes a repo rate of 8.7%, but the current rate is 6.00% (since 2026-12-04). The story may be old or refer to an earlier decision."
   }
  ]
 }
