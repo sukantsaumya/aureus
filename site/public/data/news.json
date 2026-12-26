@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T01:31+05:30",
+ "generated_at": "2026-12-27T00:31+05:30",
  "model": "gemini-3.6-flash",
  "ask_model": "gemini-3.5-flash-lite",
  "ai_enabled": true,
@@ -12,7 +12,12 @@
   "date": "2026-12-24",
   "ytm": 7.2517
  },
- "errors": [],
+ "errors": [
+  "Google News: HTTP Error 503: Service Unavailable",
+  "Google News: HTTP Error 503: Service Unavailable",
+  "Google News: HTTP Error 503: Service Unavailable",
+  "Google News: HTTP Error 429: Too Many Requests"
+ ],
  "items": [
   {
    "kind": "news",
