@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-27T00:31+05:30",
- "model": "gemini-3.6-flash",
+ "generated_at": "2026-12-28T00:31+05:30",
+ "model": "gemini-3.5-flash",
  "ask_model": "gemini-3.5-flash-lite",
  "ai_enabled": true,
  "policy": {
@@ -12,20 +12,65 @@
   "date": "2026-12-24",
   "ytm": 7.2517
  },
- "errors": [
-  "Google News: HTTP Error 503: Service Unavailable",
-  "Google News: HTTP Error 503: Service Unavailable",
-  "Google News: HTTP Error 503: Service Unavailable",
-  "Google News: HTTP Error 429: Too Many Requests"
- ],
+ "errors": [],
  "items": [
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "Inflation, forex reserve pressures to test RBI in 2027, say experts",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNZzlIeGpHdTVEeFhkYml2d25hOEtzbU1INFJrNkR2ZktsWGJ3bWpxRmdSMDNJY1FNb1JOTzVNbkxYM2lqTnVJMklRNFNzQ1RpT2NUeFBmLXBjYzVCM2N0dXgzc0ZDb05MZ1d0X0ZJaEcyQlYxMXpvc1JBRWluTHFvdEZFU0p6ZVVkdGNHQjdabEEtTEoxaC1QZVB4M0dUcGJDR2JSTkM5MlhDV01iM3BnUGhRZ2pxUkdmRHkzQ0lBUXlQbThYX2pFQVktU00xNXpFWS0wUXBEY9IB3gFBVV95cUxNYXliREt5eGFid3dqLUM3R29HejZ4N1JYT0MzaHk3NVh4QzFrS2V2V0pDc1ZtVjBUdHU5QkxGNDYwMm1Hd0swdGxlWlRyTDZiSXluMWhkbGVlMzBtMzk4YWpWUzVIeDVMdGhRRjc5MXNIZjM2bHYweDBvbm00UUtVbnphTzhxM043WVI0MmhoeEVZM3ZQZmE3WXMwXy1VSVlkajdqRDhJV0N0LXlIVWVpRWtKZnRaVnNBS3E4Z0hhTkw2dlZwcWZRVHVrOUtqT3F4M09JdHEwejdxRUNBcFE?oc=5",
+   "publisher": "BusinessLine",
+   "published": "2026-12-27T20:23+05:30",
+   "summary": "",
+   "id": "3892f6990161",
+   "ai": {
+    "category": "inflation",
+    "what_happened": "Experts state that inflation and foreign exchange reserve pressures will test the Reserve Bank of India in 2027.",
+    "why_it_matters": "Persistent inflation pressures can lead to prolonged higher interest rates, impacting returns on fixed deposits and government securities.",
+    "bond_effect": "unclear",
+    "affected": [
+     "fd_savers",
+     "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "More rate hikes loom as RBI officials warn inflation is becoming entrenched and broad-based",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQVXdPX25DM1lzYnRjTVNGVjNfYVQ3SkpLOThROW1iOWowWTBCU3Y0WnJ2YzFjYldGZDFvZjQ0TWlfNUZBMDBnOWRtNHNwQmFkTDR6SEo4S3AySEJJTW1WV1U5eUhFdlNNVmpWVkd3dS1lX1dDWmdFcXVsb0x1aU52ajJYcTJqRktCMng4LVNNUTRyU1c0dGVPa1p1UzFlMlJvaEh3dHdVVWg1dk9NRGtwWFdTRUU1UnNEQ0JnQU1OaVhrQjJScHNLb0ZWZS16RmNyUDV3ZFI0MnQtM1hFTTI3MWgzSDDSAeoBQVVfeXFMTWtISHVULWd3OVVpbTByVXJJc21EUnRXbUxfdVRGSDJleGZmLXM0cGlrSnI1NWpGLXkwRmZ6RklPWUgxNzdFd2p6andvWU8tdGkzallSeURvUmhuTUpCOHRVUk1RZTdLYUJXVm45Y2ozWDVORE1LaVY2TU0ya1ByR3pqOUN3akJsT2ZULWdpbWZDUEdIOVdvaExXRWVEVGp0RThKZFNMSGx0NzNLZXRRRWNKV0lpVl9PM2k5bFRBbl9aR2xkRTZhb0s4RWZTRGE0dkZTbVNOYWZzaVpFSmNqZGZOTjFWYk9tQjJ3?oc=5",
+   "publisher": "Business Today",
+   "published": "2026-12-25T15:07+05:30",
+   "summary": "",
+   "id": "a86f2d4ad4e7",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "Reserve Bank of India officials warned that inflation is becoming broad-based and entrenched, indicating that further interest rate increases may occur.",
+    "why_it_matters": "If the central bank raises interest rates, future fixed deposits may offer higher returns, while existing fixed-rate bonds could become less attractive.",
+    "bond_effect": "unclear",
+    "affected": [
+     "fd_savers",
+     "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
   {
    "kind": "news",
    "feed": "gnews",
    "title": "RBI rejects 182 and 364-day Treasury bill bids amid liquidity deficit",
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOYlZkWlVvcU9Mc1hJSzhOaHBQdEhGUC0xTnRoVk9rRy1qQXJxb2I5WEdVcFlsX05QZGV3SUVPTTlCZlZXeHgyclVTTXlHQWM5bnJGZHJ0bWx6YVhKX3hYVzhaZS1YcHYyTVkwTDI1R3gyNXlIQmcxUGNLSVNMQ05EN1hzaTV1ajlWM1p4aFhud3lEMVZyT0lZOUJmU2xMR0luUG40ZFlncW1RRlB0dlhvNkRxQkt3ZTh6aGJFRFlpeFlDV3NNeFJYaGZn0gHPAUFVX3lxTE5fRGw5TjE2M3dZOEMtY21BalFNRmNTU1RScVNJeHctTENMQ2pMcU1TQ3dUdVNDQnRVdWphUEhzYmkxS3YwcVRmRnQyYkpuZy1HbWNKTGRwdF9JZ05GT05VTVZaSTV3ZWgxalhqSzRYX1hPSE1kX3ZHZGRIa0NFWkdyMU1kVlpES01pRWFmWHJJUl9fNzhBRzR5SHNDMXVzbEVfUDRDQm5hZFR5d2tkWUJta3JkeWl5YjhtQkJ6Z243OHdOTVYxVVJkZTVsTXp2QQ?oc=5",
    "publisher": "bfsi.economictimes.indiatimes.com",
-   "published": "2026-12-24T23:38+05:30",
+   "published": "2026-12-25T13:30+05:30",
    "summary": "",
    "id": "94766d2cb249",
    "ai": {
@@ -35,6 +80,54 @@
     "bond_effect": "unclear",
     "affected": [
      "t_bills"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "Silver and gold prices in India under pressure as markets brace for more Fed rate hikes",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNOGpHRzhVS05QRnBaeGl2cGhYRVE4UVd6dk5mTFQwNnc2SlN0N3dNUC1MZGFZemIzMmlGejJiRHlDZV92YXBSMU5LYzRLMWZTTm9uTmdwYW1kMmlxN2lib0NPdUlmT20xMlZZbVdnVjE3T1JqTDNyMkduRWVvTXR5X0VXWXZWWUZLY2tEY2FuaEZYYWUzZlZ1NFdVRFpKTng2eHhKSzg5cmZBVXBRMzZVSmgtZl9FWlE4TlBJZ1dldUZhUkI1VGNDcmh4Qk1Zc3E1SjF5bDZpWGE2azZORmVz0gHmAUFVX3lxTFBSdnZwWkhlaWdXZXJoelRsQWk1eFJydk1HTDlTWG5vbFBZYUI5Y2E3Rng2eEFNenUtaTBGaTVYamx6cE1Cd2JnS1JNZnRMcmNvRFhYUVgwSXlrTW4ydktVMjA4MVd6aERYVWZpUTFRZjFRVUJYREFHWTlVUUNQUFpGWHhpeEt6WlhGc2FCbVBHUW1KdnZNc3NuTzN1TnAwYVhFaXN1MW4yRU1KZGg5UTBra1FVcm1ETllVeXJ4TTNidjRFVUFTUWZIOWZnSnhia3hjQXZld0JQN29EcTJUWU9mLVpRR2NB?oc=5",
+   "publisher": "The Financial Express",
+   "published": "2026-12-25T13:24+05:30",
+   "summary": "",
+   "id": "24b31bbb7ca5",
+   "ai": {
+    "category": "gold_bonds",
+    "what_happened": "Gold and silver prices in India face downward pressure as global markets prepare for prospective US Federal Reserve rate increases.",
+    "why_it_matters": "Investors holding Sovereign Gold Bonds may see the market value of their holdings track the changes in gold prices.",
+    "bond_effect": "unclear",
+    "affected": [
+     "gold_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "RBI flags broadening inflation pressures; sees FY27 growth at 7.5% in Dec bulletin",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQVzdzWVFvVXpqVjJVeXZvVXBFZ1BId1BqRVVGaXJxQVVIdTBlX0VxWjdybVJ6T1hXMWRfb3kzWWUzdGh3ZzlzMnFmVDFORllVaEJGc3UzUVdJS1lsV3JzdF84ZlNmVVlqNWduM0dRR1RvTVM0MGlaalQ1dlNUSDUwVWxuQUk1d0tEbDd3OEhMbG1hcS1wenJISDZiN0c5NUpzTktTZlZ4WGM5aGtmOWU5TnZVY0FGYzI4ZnhIdU9SM0xadDJTcGFycWJDUDJaZFFocVVaUHNzRdIB5AFBVV95cUxPYUJraFp3YjUwZFdRYVhDSDUwSVpFaFctX1ZjVkU2MU42b2l3aW9GMnZieWhTQ3M5cjZuZkxPM1Z0MUJCdHZnOGNWVGxNaVEwRl9uMlZmandVZHNfQ3JudUFGSzBHcHliSUlvbHJrbHdyYThELXBoaWVOMVEtaGhhTjZCLWs4aFhONXpBUVBEWjVmUW8yTmgtTWtMY25FS1JjYjVXa2hzY2dULWVTR29hQ3F2YWp6QVI2cEh0akNiRVhQYjNibmdoSGpTd3pWS21fR3VVaVV4NWZvNGRaTEF6dXVTYnY?oc=5",
+   "publisher": "Fortune India",
+   "published": "2026-12-24T19:49+05:30",
+   "summary": "",
+   "id": "98b20fa88991",
+   "ai": {
+    "category": "inflation",
+    "what_happened": "In its December bulletin, the Reserve Bank of India noted expanding inflation pressures while estimating economic growth for FY27 at 7.5%.",
+    "why_it_matters": "Rising inflation pressures can encourage the central bank to keep interest rates high to control prices.",
+    "bond_effect": "unclear",
+    "affected": [
+     "fd_savers",
+     "short_bonds",
+     "long_bonds"
     ],
     "misreading": ""
    },
@@ -86,6 +179,31 @@
      "long_bonds"
     ],
     "misreading": "A rate hike sounds negative, but for new cash looking to invest in fixed deposits or fresh bonds, it means higher interest earning opportunities later."
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "India's inflation may touch 6.4 pc in FY27: Report",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZExPYThaSHpBWm8yQW0xRTY5TEpVS19LVnlPTk9JeDlGdDkzbXh2OGJ5RmlLQnJuRXRCRF80YXFoN0hVRHFicmx1OXlySnFnSEpMaGhOT1c2RUNrdGJvVDdXT1RmVV8tS3E5eVpsUXppYzZsYjhucncwbVFlT3pxM1B1QmQzRHQxRkItaEdvNUdZVWZlU3BRTG9JV0J4WXFsSHhEa080YWRlM1Vad1HSAbMBQVVfeXFMTU1YSXFiWlczZFlrN2hBd2tsY1daalQwN01abGNLeWpLTHkzLW9UM0h0OVB6ZTdVMlVoR1NyMmYwc3pUZWNCSWJIejhrUHpSZGZwOXlUZXoyaTZCTVVvUzN6NktIeFJRY2pjOU9HaFlqdlcyNHhXM0FQTHhpWndWSW5XcVFVaHFNQmtQNGVNQ2ZIbXctRTN0cHZZcUtNM0ZFRUxrTGgzSDNXVVQ2OG93NW5LLTQ?oc=5",
+   "publisher": "bfsi.economictimes.indiatimes.com",
+   "published": "2026-12-24T19:00+05:30",
+   "summary": "",
+   "id": "083ca6e5aa62",
+   "ai": {
+    "category": "inflation",
+    "what_happened": "A report indicates that inflation in India might reach 6.4% in FY27.",
+    "why_it_matters": "Higher inflation reduces real returns for savers and makes it more likely that interest rates will stay high.",
+    "bond_effect": "unclear",
+    "affected": [
+     "fd_savers",
+     "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": ""
    },
    "claim": null,
    "check": null,
@@ -856,123 +974,6 @@
     "verdict": "small",
     "text": "At the close on 2026-12-22, the 10-year yield was 5 bp higher than on 2026-12-21 (CCIL)."
    },
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "RBI to conduct 28-day Variable Rate Repo (VRR) auction under LAF on December 22, 2026",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64232",
-   "publisher": "RBI press releases",
-   "published": "2026-12-21T19:10+05:30",
-   "summary": "On a review of current and evolving liquidity conditions, it has been decided to conduct a Variable Rate Repo (VRR) auction on Tuesday, December 22, 2026, as under: Sl. No. Notified Amount (₹ crore) Tenor (day) Window Timing Date of Reversal 1 1,25,000 28 09:30 AM to 10:00 AM January 19, 2027 (Tuesday) 2. The operational guidelines for the auction will be same as given in Reserve Bank’s Press Release 2021-2022/1572 dated January 20, 2022 . Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1754",
-   "id": "6bbcca95b6be",
-   "ai": {
-    "category": "auction",
-    "what_happened": "The RBI announced it will conduct a 28-day Variable Rate Repo auction to manage liquidity in the banking system.",
-    "why_it_matters": "This is a routine central bank tool to manage money supply in the banking system and usually has a minor, indirect impact on everyday savers.",
-    "bond_effect": "unclear",
-    "affected": [],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "INDIA BONDS-India 10-year bond suffers worst day in nearly a month on additional borrowing fears",
-   "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOOVBnb0QwRU1EZ2oyOWRLamRaTFFVM1BvOW00bm5yV3E3RkZKQ0l0UXZMMFVYalVtdldINlhtQlpyRGJVQ0Jxb3FWeFdNSEFYNjlHNWNJQ1ZSeVZZR0JxMnotTk5CRXNmUFRPX0toSVhodGRod1JyZFhYeGhudHBFZnRuSkRydVR2M2cwVENabnBpbVVoU3Bfc09nR2lmSFpqRzltZnJjdGZDYnIteFZ1WDlVa1R0b0RwRmp1a000NTNBS015VGptRUcxOWFaTW1oM1A1d2FkZjFqWEIyYXhlNkFqX3F3eGVldnNlRjVqSW5aazJ5eUI40gHzAUFVX3lxTFBiSG4wbzk1blg5ZjRGQlQzMW40Qmduc3V0eFpacGNaQkQ0NXUyWWZKcnYtbkM1eVZmQzJzT1V5Ujg1QnpNN1BUZDd0b3ZEU1BENU5RM085ZmZBcmlRbk14YVNVNVgwUG41TmMyRUQwU3BlTzBVVUpPTHoyTzF5a3JYYzhJa3FDZGxaME83VE05bHFTQkloYUFya1d3QXc2N3diY1psM2dvSVpWN1JlaTVUU3NRcmVNUHpFbFNtY28xMjNQdWpteFo0MkZUa0tkLVh0MDM2XzBfZUtSd1IzVjExb1BybFo2OUZEYTY3QnN1enZkdw?oc=5",
-   "publisher": "bfsi.economictimes.indiatimes.com",
-   "published": "2026-12-21T18:53+05:30",
-   "summary": "",
-   "id": "37a65ef8bb7e",
-   "ai": {
-    "category": "market_moves",
-    "what_happened": "India's 10-year government bond experienced its worst day in nearly a month because of fears that the government will borrow more money.",
-    "why_it_matters": "When fears of extra borrowing push bond values down, people holding existing long-term government bonds see their current holdings lose value.",
-    "bond_effect": "prices_down",
-    "affected": [
-     "long_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "Auction of Government of India Dated Securities",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64231",
-   "publisher": "RBI press releases",
-   "published": "2026-12-21T17:55+05:30",
-   "summary": "Government of India (GoI) has announced the sale (re-issue) of four dated securities for a notified amount of ₹33,000 crore as per the following details: Sr No Security Date of Repayment Notified Amount (₹ Crore) GoI specific Notification Auction Date Settlement Date 1 6.20% GS 2029 Aug 17, 2029 9,000 F.No.4(1)-B(W&M)/2026 dated December 21, 2026 December 24, 2026 (Thursday) December 28, 2026 (Monday) 2 6.57% GS 2033 Aug 17, 2033 12,000 3 7.63% GS 2056 Sep 15, 2056 9,000 4 7.50% GOI SGrB 2056 Apr 27, 2056 3,000 Total 33,000 2. GoI will have the option to retain additional subscription up to ₹2,000 crore against each security mentioned above. 3. The securities will be sold through Reserve Ban",
-   "id": "02385ce637ec",
-   "ai": {
-    "category": "auction",
-    "what_happened": "The government announced it will sell dated securities worth a total notified amount of 33,000 crore rupees through an auction.",
-    "why_it_matters": "New government bond auctions change the supply in the market, which can influence prices and yields for people who hold government bonds.",
-    "bond_effect": "unclear",
-    "affected": [
-     "long_bonds",
-     "short_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "RBI issues Reserve Bank of India (Secondary Market Transactions in Government Securities) Directions, 2026",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64230",
-   "publisher": "RBI press releases",
-   "published": "2026-12-21T17:40+05:30",
-   "summary": "The Reserve Bank of India issued the draft Master Direction - Reserve Bank of India (Secondary Market Transactions in Government Securities) Directions, 2026 on June 25, 2026 , consolidating extant instructions for undertaking secondary market transactions in Government Securities, seeking feedback from banks, market participants, investors and other interested stakeholders. 2. The feedback received on the draft directions has been examined and has been suitably incorporated in the final Directions. Some suggestions were for regulatory changes, which were outside the scope of this consolidation exercise, and hence have not been considered for the purpose of consolidation. The remaining comme",
-   "id": "bb408f6b0179",
-   "ai": {
-    "category": "rates_policy",
-    "what_happened": "The Reserve Bank of India issued final directions consolidating existing rules for secondary market transactions in government securities.",
-    "why_it_matters": "This sets the official guidelines for how government securities are bought and sold after they are initially issued.",
-    "bond_effect": "none",
-    "affected": [
-     "long_bonds",
-     "short_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "Falling energy prices, reversal in global rate hikes could limit further RBI rate hikes: ICICI Bank",
-   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPTFBtTktGSVRiM3o2YTduS1R2LVJOY2syTXZuSlRqRmt4RHVONDdVQVQ3R3QwVXN5MjdPZk1EVXlDbHZrRXR4VUNrWk1KVExESERSSDQzcS1CcThKVFpTTkQwT0FIMnMzamV4aGRrVHpWUXoxWVAzdndVZGphenA5TVY2cjlPdWtMSURSV0xYS1RMQ3dWRFV2ZnZRN2hmZUNNVnZHTDFiY3BnSkd1TmNRWUJTaEJPUDZ6SWRoZGpGQjZlaGtiQkJsSV9vVmxFZ050MkxNSGNDdjZtYU5RUDlFZHo1eDhEOXBZWTNnLVpQVdIB9AFBVV95cUxPQnJMWU9ZTXRJTHo2cXQ2TGUwYmZWbFhQNHUwVDNJa1FjbEoyM1Q4UkZteHJqWTFzejZtbXVoTDN1TWs1Z09QMmJOVExhREMzQ3dQSVFlTnA4YXJhSmd4QnVTYXJvSm5LazJ4ZnZfRVNpOFBuSjFuaGlvQURrNmZfOE5reHNlaTlZLUlqblJNU1lsSjk2Vl9HLWFnWjMtdHoxVDVnbzhlX3JrREdjNkdtSzg2LXJSV252RDNNYTAySVkwbEQzZ1VjRmFyRU5KZl83OEVGb01CbVNJM2ViSzlMemZsYi1Sa0dVU1JleFU3Y2F1cVpz?oc=5",
-   "publisher": "bfsi.economictimes.indiatimes.com",
-   "published": "2026-12-21T13:30+05:30",
-   "summary": "",
-   "id": "62c08a0bd990",
-   "ai": {
-    "category": "rates_policy",
-    "what_happened": "ICICI Bank suggested that falling energy prices and a turn in global rate increases could limit further RBI rate hikes.",
-    "why_it_matters": "If the central bank stops raising interest rates, bank FD rates and yields on new government bonds may flatten out.",
-    "bond_effect": "unclear",
-    "affected": [
-     "fd_savers",
-     "short_bonds",
-     "long_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
    "flag": null
   }
  ]
