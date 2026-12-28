@@ -31,11 +31,11 @@ const HOST = 'https://aws.amazon.com/privacy/';
     <>
       <section aria-labelledby="ask">
         <h2 id="ask">आप जो सवाल पूछते हैं</h2>
-        <p>कुछ सवालों के जवाब Aureus की अपनी सूची में हैं। बाक़ी सवाल हमारे सर्वर से होकर Google के AI, Gemini, के पास जाते हैं और जवाब वही लिखता है। उसे ये चीज़ें मिलती हैं:</p>
+        <p>अगर जवाब हमारी गाइड में न हो, तो आपका सवाल हमारे सर्वर से होकर Google के Gemini AI को जाता है और जवाब वही लिखता है। उसे ये चीज़ें मिलती हैं:</p>
         <ul>
           <li>आपका सवाल, ज़्यादा से ज़्यादा 500 अक्षर</li>
-          <li>उसी बातचीत के पिछले चार संदेश तक, ताकि वह आगे का सवाल समझ सके</li>
-          <li>आपकी भाषा और वह पेज जिस पर आप हैं</li>
+          <li>उसी बातचीत के पिछले 4 तक संदेश, ताकि वह आगे का सवाल समझ सके</li>
+          <li>आपकी भाषा और उस पेज का पता जिस पर आप हैं</li>
         </ul>
         <p>हम Google को आपका आईपी एड्रेस नहीं भेजते, और हमारा सर्वर आपके सवाल या जवाब सेव नहीं करता।</p>
         <p>Google इन्हें कुछ समय रखता है। उसके मुताबिक़ ग़लत इस्तेमाल पकड़ने के लिए वह सवाल और जवाब <a href={GOOGLE_KEEPS}>55 दिन</a> रखता है। उसकी मुफ़्त सेवा की <a href={GOOGLE_TERMS}>शर्तों</a> में वह इनसे अपने प्रोडक्ट भी बेहतर कर सकता है, और उसके लोग इन्हें पढ़ सकते हैं।</p>
@@ -43,7 +43,7 @@ const HOST = 'https://aws.amazon.com/privacy/';
       </section>
       <section aria-labelledby="limit">
         <h2 id="limit">सवालों की सीमा</h2>
-        <p>एक मिनट में सीमित सवाल ही पूछे जा सकते हैं। इसे गिनने के लिए सर्वर आपका आईपी एड्रेस (इंटरनेट पर आपके कनेक्शन का पता) थोड़ी देर अपनी मेमरी में रखता है। वह इसे किसी फ़ाइल या डेटाबेस में नहीं लिखता।</p>
+        <p>AI से हर विज़िटर एक मिनट में 10 तक सवाल पूछ सकता है। इन्हें गिनने के लिए सर्वर आपका आईपी एड्रेस (इंटरनेट पर आपके कनेक्शन का पता) थोड़ी देर अपनी मेमरी में रखता है। वह इसे किसी फ़ाइल या डेटाबेस में नहीं लिखता।</p>
       </section>
       <section aria-labelledby="visits">
         <h2 id="visits">विज़िट की गिनती</h2>
@@ -74,11 +74,11 @@ const HOST = 'https://aws.amazon.com/privacy/';
     <>
       <section aria-labelledby="ask">
         <h2 id="ask">Questions you ask</h2>
-        <p>Some questions are answered from Aureus's own list. The rest go through our server to Google's AI, Gemini, which writes the answer. It receives:</p>
+        <p>If our own guides can't answer your question, it goes through our server to Google's Gemini AI, which writes the answer. Gemini receives:</p>
         <ul>
           <li>your question, up to 500 characters</li>
-          <li>up to four earlier messages from the same chat, so it can follow the conversation</li>
-          <li>your language and the page you are on</li>
+          <li>up to 4 recent messages from the same chat, so it can follow the conversation</li>
+          <li>your language and the address of the page you are on</li>
         </ul>
         <p>We don't send Google your IP address, and our server doesn't save your questions or the answers.</p>
         <p>Google does keep them for a while. It says it stores questions and answers for <a href={GOOGLE_KEEPS}>55 days</a> to catch misuse. Under the <a href={GOOGLE_TERMS}>terms of its free service</a>, it may also use them to improve its products, and its reviewers may read them.</p>
@@ -86,7 +86,7 @@ const HOST = 'https://aws.amazon.com/privacy/';
       </section>
       <section aria-labelledby="limit">
         <h2 id="limit">The limit on questions</h2>
-        <p>You can ask only so many questions a minute. To count them, the server holds your IP address (the address of your internet connection) in its memory for a short time. It doesn't write it to a file or database.</p>
+        <p>The AI takes up to 10 questions a minute from each visitor. To count them, the server holds your IP address (the address of your internet connection) in its memory for a short time. It doesn't write it to a file or database.</p>
       </section>
       <section aria-labelledby="visits">
         <h2 id="visits">Counting visits</h2>
