@@ -123,3 +123,32 @@ def test_build_writes_bonds_json(tmp_path):
 def test_bond_entry_drops_bonds_that_stopped_trading():
     quiet = _rows("IN0020190362", "620GS2029", "GS", "GOI LOAN 6.20% 2029", [("2026-08-01", 99.0)])
     assert bonds.bond_entry(quiet, dt.date(2026, 12, 17), {}, {}, None) is None
+
+
+def test_tbill_yield_counts_from_the_day_of_its_price():
+    asof = dt.date(2026, 12, 24)
+    args = ("IN002026Y188", "182D040227", "TB", "GOI TBILL 182D-04/02/27")
+    old = bonds.bond_entry(_rows(*args, [("2026-10-12", 98.01)]), asof, {}, {}, None)
+    assert old["ytm"] == round((100 - 98.01) / 98.01 * 365 / 115 * 100, 2)  # not 17.64
+    near = bonds.bond_entry(
+        _rows(*args, [("2027-01-15", 99.7)]), dt.date(2027, 1, 15), {}, {}, None
+    )
+    assert near["ytm"] is None  # 20 days left: not the coupon-bond formula either
+
+
+def test_no_yield_for_a_coupon_bond_about_to_mature():
+    rows = _rows(
+        "INE031A07840", "820HUDCO27", "N2", "8.20 NCD05MAR27 FV 1000", [("2026-12-24", 1069.0)]
+    )
+    e = bonds.bond_entry(rows, dt.date(2026, 12, 24), {}, {}, None)
+    assert e["maturity"] == "2027-03-05" and e["ytm"] is None
+
+
+def test_national_housing_bank_bonds_have_a_face_value_of_5000():
+    rows = _rows(
+        "INE557F07132", "901NHB34", "N6", "BOND 9.01%PA TF TR-I S 3B", [("2026-12-23", 6649.0)]
+    )
+    e = bonds.bond_entry(
+        rows, dt.date(2026, 12, 24), {}, {"INE557F07132": dt.date(2034, 1, 13)}, None
+    )
+    assert e["face"] == 5000.0 and 3 < e["ytm"] < 6

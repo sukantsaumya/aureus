@@ -37,10 +37,12 @@ describe('where to park money', () => {
     expect(get(none, 'arbitrage').end).toBeLessThan(get(none, 'liquid').end);
   });
 
-  it('taxes arbitrage gains at 20% before a year and exempts ₹1.25 lakh after', () => {
+  it('taxes arbitrage gains at 20% up to and including 12 months and exempts ₹1.25 lakh after', () => {
     const short = get(park(100000, 0.5, 30, rates), 'arbitrage');
     const gain = 100000 * ((1 + short.rate / 100) ** 0.5 - 1);
     expect(short.tax).toBeCloseTo(gain * 0.208, 6);
+    const year = get(park(100000, 1, 30, rates), 'arbitrage'); // exactly 12 months is still short-term
+    expect(year.tax).toBeCloseTo(100000 * (year.rate / 100) * 0.208, 6);
     expect(get(park(100000, 5, 30, rates), 'arbitrage').tax).toBe(0); // gain well under ₹1.25 lakh
     const big = get(park(1e7, 5, 30, rates), 'arbitrage');
     const bigGain = 1e7 * ((1 + big.rate / 100) ** 5 - 1);

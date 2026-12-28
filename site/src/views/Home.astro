@@ -152,11 +152,19 @@ const more = hi
   .lc-note { font-size: 0.97rem; }
   .lc-pay { font-size: 0.95rem; color: var(--text-2); }
   .lc-pay strong { color: var(--text); font-weight: 700; }
-  .rosette { display: block; width: 100%; aspect-ratio: 1; overflow: visible; fill: none; stroke: var(--engrave); stroke-width: 0.32; }
-  /* phone: the top of the medallion rises from the coupons */
-  .lc-rosette { height: 64px; margin: var(--s2) calc(-1 * var(--bleed)) 0; overflow: hidden; }
-  .lc-rosette p { display: none; }
-  .lc-stubs { display: flex; margin: 0 calc(-1 * var(--bleed)); background: var(--band-bg); border-block: 1px solid var(--rule); font-family: var(--font-label); font-weight: 600; font-size: var(--size-label); line-height: 1; }
+  /* your money and the interest on it, year by year (GrowthChart.tsx) */
+  .lc-chart { margin-top: var(--s4); }
+  .lc-cols { display: flex; align-items: stretch; gap: 4px; height: 112px; border-bottom: 1px solid var(--rule); }
+  .lc-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; }
+  .lc-int { min-height: 2px; background: var(--accent); }
+  .lc-own { border: 1px solid var(--axis); border-bottom: 0; background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 5px); }
+  .lc-chart p { display: flex; margin: 6px 0 0; max-width: none; font-size: 0.85rem; line-height: 1.4; color: var(--text-2); }
+  .lc-ends { justify-content: space-between; }
+  .lc-key { flex-wrap: wrap; gap: 2px var(--s4); }
+  .lc-key span::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--axis); }
+  .lc-key .is-int::before { background: var(--accent); border-color: var(--accent); }
+  .lc-key .is-own::before { background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 4px); }
+  .lc-stubs { display: flex; margin: var(--s4) calc(-1 * var(--bleed)) 0; background: var(--band-bg); border-block: 1px solid var(--rule); font-family: var(--font-label); font-weight: 600; font-size: var(--size-label); line-height: 1; }
   .lc-stubs span { flex: 1 1 0; min-width: 0; display: grid; place-items: center; min-height: 34px; }
   .lc-stubs span + span { border-left: 1px dashed var(--rule); }
   .lc-stubs .lc-last { flex: 0 0 auto; padding: 0 var(--s2); background: var(--accent); color: var(--accent-ink); white-space: nowrap; }
@@ -170,9 +178,8 @@ const more = hi
     .lc-result { text-align: left; margin: 0; --face-h: 6.4rem; }
     .lc-note { font-size: 1.1rem; }
     .lc-pay { font-size: 1.1rem; margin-top: var(--s1) !important; }
-    .lc-rosette { height: auto; margin: 0; overflow: visible; }
-    .lc-rosette p { display: block; margin: var(--s2) 0 0; text-align: center; font-size: 0.85rem; line-height: 1.4; color: var(--text-2); }
-    .rosette { stroke-width: 0.26; }
+    .lc-chart { margin: 0; }
+    .lc-cols { height: 210px; }
     .lc-stubs { grid-column: 1 / -1; margin-top: var(--s4); }
     .lc-stubs span { min-height: 44px; }
     .lc-stubs .lc-last { padding: 0 var(--s6); }
