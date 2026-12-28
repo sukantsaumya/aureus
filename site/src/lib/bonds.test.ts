@@ -66,6 +66,7 @@ describe('what ₹10,000 would pay', () => {
     expect(payout({ ...gsec, face: null })).toBe('face');
     expect(payout({ ...gsec, kind: 'corporate', coupon: null })).toBe('coupon');
     expect(payout({ ...gsec, kind: 'corporate', coupon: 0 })).toBe('zero');
+    expect(payout({ ...gsec, kind: 'corporate', coupon: 0, maturity: bondsData.asof, years: 0 })).toBe('zero');
     expect(payout({ ...gsec, ytm: 18 })).toBe('odd');
     expect(payout({ ...gsec, price: 150, ytm: null })).toBe('overpriced');
     expect(payout({ ...gsec, maturity: bondsData.asof })).toBe('due');

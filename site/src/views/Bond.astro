@@ -20,7 +20,6 @@ const type = typeOf(b);
 const liq = liquidity(b, bondsData.days_of_history);
 const year = b.maturity.slice(0, 4);
 const gov = b.kind === 'gsec' || b.kind === 'sdl' || b.kind === 'tbill';
-const risky = !gov && b.kind !== 'sgb';
 const matures = b.maturity_exact ? date(b.maturity, lang) : year;
 const over = b.maturity_exact && b.maturity <= bondsData.asof;
 const left = over ? '' : timeLeft(b.years, b.maturity_exact, lang);
@@ -33,6 +32,11 @@ const age = priceAge(b);
 const signed = (x: number) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(x).toFixed(2)}%`;
 const days = (n: number) => (hi ? `${n} दिन` : `${n} day${n === 1 ? '' : 's'}`);
 const interest = b.coupon == null ? (hi ? 'NSE ने नहीं बताया' : 'Not given by NSE') : b.coupon === 0 ? (hi ? 'बीच में कुछ नहीं' : 'None along the way') : `${b.coupon}% ${hi ? 'सालाना' : 'a year'}`;
+
+// The price check, with what we know filled in. It needs an interest rate, so not for T-bills, gold or zero-coupon bonds.
+const checkLink = b.coupon && b.kind !== 'sgb' && !over
+  ? `${to('/india/check-quote')}?${new URLSearchParams({ issuer: b.kind === 'gsec' ? 'central' : b.kind === 'sdl' ? 'state' : 'company', rate: String(b.coupon), ...(b.maturity_exact ? { ends: b.maturity } : {}) })}`
+  : null;
 
 // Similar bonds: the same kind and risk (same state; PSU with PSU), same issuer first, then nearest in maturity
 const gap = (o: Bond) => Math.abs(Date.parse(o.maturity) - Date.parse(b.maturity));
@@ -274,7 +278,12 @@ const facts: [string, string][] = [
         <dd>{type.watch[lang]}</dd>
       </div>
     </dl>
-    {risky && <p><a href={to('/india/check-quote')}>{hi ? 'किसी ऐप ने कीमत बताई है? जाँचें कि वह सही है या नहीं' : 'Been quoted a price by an app? Check that it’s fair'}</a></p>}
+    {checkLink && (
+      <p>
+        <a href={checkLink}>{hi ? 'किसी ऐप ने कीमत बताई है? जाँचें कि वह सही है या नहीं' : 'Been quoted a price by an app? Check that it’s fair'}</a>{' '}
+        <span class="muted small">{b.maturity_exact ? (hi ? 'इस बॉन्ड की जानकारी भरी हुई मिलेगी।' : 'This bond’s details are already filled in.') : hi ? 'ब्याज दर भरी हुई मिलेगी; मैच्योरिटी की पूरी तारीख़ ऐप में देखें।' : 'The interest rate is filled in; you’ll need the full end date from the app.'}</span>
+      </p>
+    )}
   </Section>
 
   <Section id="history" title={hi ? 'कीमत कैसे चली है' : 'How its price has moved'} aside={hi ? `NSE की बंद कीमत, ${date(b.last_traded, lang)} तक` : `NSE closing prices, to ${date(b.last_traded, lang)}`}>

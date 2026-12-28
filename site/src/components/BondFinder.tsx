@@ -117,7 +117,15 @@ export default function BondFinder({ data, states, lang }: Props) {
     };
     read();
     addEventListener('popstate', read);
-    return () => removeEventListener('popstate', read);
+    // Coming back to a long list: the browser scrolls before those rows exist and lands in the wrong place, so do it here.
+    const y = history.state?.finderY;
+    if (y) {
+      history.scrollRestoration = 'manual';
+      requestAnimationFrame(() => scrollTo({ top: y, behavior: 'instant' }));
+    }
+    const leave = () => { try { history.replaceState({ ...history.state, finderY: Math.round(scrollY) }, ''); } catch { /* the reader just starts from the top */ } };
+    addEventListener('pagehide', leave);
+    return () => { removeEventListener('popstate', read); removeEventListener('pagehide', leave); };
   }, []);
   // Switching language keeps the choices too.
   useEffect(() => {

@@ -193,6 +193,7 @@ export type NoPayout = 'due' | 'stale' | 'odd' | 'overpriced' | 'face' | 'coupon
  */
 export function payout(b: Bond, amount = 10_000): Payout | NoPayout {
   if (b.kind === 'sgb') return 'gold';
+  if (b.coupon === 0 && b.kind !== 'tbill' && !(b.maturity_exact && b.maturity <= bondsData.asof)) return 'zero'; // may repay more than face value; NSE's file doesn't say
   if (b.maturity <= bondsData.asof) return 'due';
   if (b.face == null) return 'face';
   if (staleBill(b)) return 'stale';
@@ -202,7 +203,6 @@ export function payout(b: Bond, amount = 10_000): Payout | NoPayout {
   const base = { units, single: b.price > amount, cost: units * b.price, back: units * b.face };
   if (b.kind === 'tbill') return { ...base, yearly: 0, each: null, interest: 0, approx: false };
   if (b.coupon == null) return 'coupon';
-  if (b.coupon === 0) return 'zero'; // may repay more than face value; NSE's file doesn't say
   const yearly = (base.back * b.coupon) / 100;
   const each = b.kind === 'gsec' || b.kind === 'sdl' ? yearly / 2 : null; // others may pay monthly, yearly or at the end
   let interest: number | null = null;
