@@ -142,8 +142,8 @@ td p { max-width: none; }
 .band { height: 12px; background: var(--engrave); -webkit-mask: var(--band) 0 50% / 80px 12px round no-repeat; mask: var(--band) 0 50% / 80px 12px round no-repeat; }
 
 /* ---------- header ---------- */
-.site-header { background: var(--page); position: relative; }
-.site-header > .wrap { display: flex; align-items: center; min-height: 64px; border-bottom: 2px solid var(--rule); }
+.site-header { background: var(--page); position: relative; border-bottom: 2px solid var(--rule); }
+.site-header > .wrap { display: flex; align-items: center; min-height: 64px; }
 .brand { color: var(--text); text-decoration: none; display: flex; align-items: center; min-height: 48px; margin-right: auto; }
 /* Aureus logo: gold A mark, AUREUS, and a plain line saying what this is. Always gold. */
 .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--logo); }
@@ -151,10 +151,15 @@ td p { max-width: none; }
 .logo-text { display: grid; gap: 5px; }
 .logo-word { display: block; width: auto; color: var(--logo); }
 .logo-sub { font-family: var(--font-label); font-weight: 600; font-size: 0.72rem; line-height: 1; letter-spacing: 0.02em; color: var(--text-2); white-space: nowrap; }
-:lang(hi) .logo-sub { font-family: var(--font); font-size: 0.8rem; letter-spacing: 0; line-height: 1.3; }
-@media (max-width: 359.98px) { .site-header .logo-sub { display: none; } .site-header .logo { gap: 6px; } .site-header .logo svg { height: auto; min-width: 0; flex-shrink: 1; } .site-header .logo-mark { max-width: 30px; } .site-header .logo-word { max-width: 74px; } }
+:lang(hi) .logo-sub { font-family: var(--font); font-size: 0.8rem; letter-spacing: 0; line-height: 0.9; } /* the same height as the English line, so the name doesn't move */
+@media (max-width: 379.98px) { .site-header .logo { gap: 6px; } .site-header .logo-sub { font-size: 0.67rem; } :lang(hi) .site-header .logo-sub { font-size: 0.72rem; } }
+@media (max-width: 359.98px) { .site-header .logo-sub { display: none; } .site-header .logo { gap: 6px; } .site-header .logo svg { height: auto; min-width: 0; flex-shrink: 1; } .site-header .logo-mark { max-width: 34px; } .site-header .logo-word { max-width: 78px; } }
 .nav { display: none; }
-.header-tools { display: flex; align-items: center; }
+/* Tools opens a menu instead of a page: its arrow says so, and turns while the menu is open */
+.nav-more { margin-left: 8px; transition: transform 0.15s ease-out; }
+body:has(#tools-menu:popover-open) .nav-more { transform: rotate(180deg); }
+body:has(#tools-menu:popover-open) :is(.nav, .tabbar) [popovertarget='tools-menu']:not([aria-current]) { background: var(--accent-soft); box-shadow: inset 0 -4px var(--accent); }
+.header-tools { display: flex; align-items: center; margin-left: auto; }
 .lang-switch, .theme-toggle {
   display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 4px; color: var(--accent); background: none; border: 0;
   font: inherit; font-weight: 600; font-size: 0.92rem; text-decoration: none; cursor: pointer;
@@ -169,14 +174,16 @@ td p { max-width: none; }
   :root:where(:not([data-theme='light'])) .theme-toggle .icon-moon { display: none; }
 }
 @media (min-width: 900px) {
-  .site-header { position: sticky; top: 0; z-index: 30; border-bottom: 2px solid var(--rule); }
-  .site-header > .wrap { min-height: 70px; align-items: stretch; border-bottom: 0; }
+  .site-header { position: sticky; top: 0; z-index: 30; }
+  .site-header > .wrap { min-height: 70px; align-items: stretch; }
+  .site-header .brand { margin-right: clamp(16px, 4vw, 48px); } /* the menu starts beside the name, above its own second row */
   .nav { display: flex; margin-right: var(--s3); }
   .nav :is(a, button) {
     display: flex; align-items: center; padding: 0 22px; border: 0; border-left: 1px solid var(--line); background: none; cursor: pointer;
     font: inherit; font-size: 1.05rem; font-weight: 600; line-height: 1; color: var(--accent); text-decoration: none; transition: background-color 0.1s ease-out, color 0.1s ease-out;
   }
   @media (max-width: 999.98px) { .nav :is(a, button) { padding: 0 15px; } }
+  @media (max-width: 999.98px) { .site-header .brand { margin-right: 20px; } .site-header .nav :is(a, button) { padding: 0 12px; } :lang(hi) .site-header .nav :is(a, button) { padding: 0 16px; } .nav-more { margin-left: 5px; } }
   .nav > :last-child { border-right: 1px solid var(--line); }
   .nav :is(a, button):hover { background: var(--accent-soft); }
   .nav [aria-current], .nav [aria-current]:hover { background: var(--accent); color: var(--accent-ink); }
@@ -184,9 +191,17 @@ td p { max-width: none; }
   .nav [aria-current]:focus-visible { outline-color: var(--accent-ink); }
 }
 
-/* the second row: the pages inside Rates, Bonds and Tools */
+/* the second row: the pages inside Rates, Bonds and Tools. On a narrow screen it scrolls under the screen's edge, and
+   the script beside it brings the current page into view and fades whichever side has more. */
 .subnav { background: var(--band-bg); }
-.subnav .wrap { display: flex; gap: clamp(16px, 5vw, 32px); overflow-x: auto; scrollbar-width: none; }
+.subnav .wrap {
+  position: relative; display: flex; gap: clamp(12px, 3.2vw, 32px); width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); padding-inline: var(--gutter);
+  overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 40px;
+  --fade-l: 0px; --fade-r: 0px; -webkit-mask: linear-gradient(90deg, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent); mask: linear-gradient(90deg, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
+}
+.subnav [data-before] { --fade-l: 24px; }
+.subnav [data-after] { --fade-r: 24px; }
+@media (max-width: 479.98px) { .subnav .wrap a { font-size: 0.9rem; } }
 .subnav a { flex: none; display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 46px; color: var(--text-2); font-weight: 600; font-size: 0.95rem; text-decoration: none; border-block: 3px solid transparent; }
 .subnav a:hover { color: var(--accent); text-decoration: underline; }
 .subnav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); }
@@ -212,6 +227,7 @@ td p { max-width: none; }
 .tools-menu { border: 0; color: var(--text); background: var(--page); }
 .tools-menu:popover-open { position: fixed; inset: auto 0 var(--tabbar-h); width: auto; max-width: none; max-height: calc(100dvh - var(--tabbar-h)); margin: 0; padding: var(--s4) 0 var(--s6); overflow-y: auto; border-top: 2px solid var(--rule); }
 .tools-menu::backdrop { background: rgb(5 20 14 / 0.45); inset: 0 0 var(--tabbar-h); } /* the menu it belongs to stays lit */
+.tools-menu .route { align-content: start; } /* titles line up when one card's note is longer */
 .tools-menu h2 { font-size: 1.6rem; margin: 0 0 var(--s3); }
 @media (min-width: 900px) {
   .tools-menu:popover-open { inset: var(--header-h) 0 auto; border-top: 0; border-bottom: 2px solid var(--rule); padding: var(--s8) 0; }
