@@ -1,230 +1,382 @@
 ---
 import Base from '../layouts/Base.astro';
 import BondChart from '../components/BondChart';
-import { bondsData, bondTitle, issuerName, liquidity, typeOf, KIND_LABEL, type Bond } from '../lib/bonds';
+import BondList, { TradeMeter } from '../components/BondList';
+import { BigNumber, Certificate, CouponStrip, Notice, Table, type CouponProps } from '../components/ui';
+import Section from '../components/ui/Section.astro';
+import { priceText as price, timeLeft } from '../lib/bondRows';
+import { bondsData, bondTitle, govYield, issuerName, liquidity, oddYield, payout, priceAge, toRow, typeOf, yieldOf, KIND_LABEL, type Bond, type NoPayout } from '../lib/bonds';
 import { FD_RATE } from '../lib/bondTypes';
 import { date, rupees } from '../lib/format';
 import { href, type Lang } from '../lib/i18n';
 
-// One bond's page: what it is, how it has traded, what it would earn and how to buy it.
+// One bond's page, drawn as its own certificate: what it earns, what ₹10,000 would pay, how it trades, what can go wrong.
 const { lang, bond: b } = Astro.props as { lang: Lang; bond: Bond };
 const hi = lang === 'hi';
 const to = (p: string) => href(lang, p);
 const name = bondTitle(b, lang);
 const issuer = issuerName(b, lang);
 const type = typeOf(b);
-const days = bondsData.days_of_history;
-const liq = liquidity(b, days);
-const price = (x: number) => `₹${x.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
-const matures = b.maturity_exact ? date(b.maturity, lang) : hi ? `${b.maturity.slice(0, 4)} में` : `in ${b.maturity.slice(0, 4)}`;
-const yearsLeft = b.years < 1 ? (hi ? `${Math.max(1, Math.round(b.years * 12))} महीने` : `${Math.max(1, Math.round(b.years * 12))} months`) : hi ? `लगभग ${Math.round(b.years)} साल` : `about ${Math.round(b.years)} year${Math.round(b.years) === 1 ? '' : 's'}`;
+const liq = liquidity(b, bondsData.days_of_history);
+const year = b.maturity.slice(0, 4);
 const gov = b.kind === 'gsec' || b.kind === 'sdl' || b.kind === 'tbill';
-const unitNote = b.kind === 'sgb' ? (hi ? 'प्रति ग्राम' : 'per gram') : b.face ? (hi ? `प्रति ${rupees(b.face)} फ़ेस वैल्यू` : `per ${rupees(b.face)} of face value`) : '';
+const matures = b.maturity_exact ? date(b.maturity, lang) : year;
+const over = b.maturity_exact && b.maturity <= bondsData.asof;
+const left = over ? '' : timeLeft(b.years, b.maturity_exact, lang);
+const odd = oddYield(b);
+const ytm = yieldOf(b);
+const yieldOk = ytm != null && !odd;
+const p = payout(b);
+const market = govYield(b.years);
+const age = priceAge(b);
+const signed = (x: number) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(x).toFixed(2)}%`;
+const days = (n: number) => (hi ? `${n} दिन` : `${n} day${n === 1 ? '' : 's'}`);
+const interest = b.coupon == null ? (hi ? 'NSE ने नहीं बताया' : 'Not given by NSE') : b.coupon === 0 ? (hi ? 'बीच में कुछ नहीं' : 'None along the way') : `${b.coupon}% ${hi ? 'सालाना' : 'a year'}`;
 
-// "Similar bonds": the same kind and risk (same state; PSU with PSU), same issuer first, then nearest in maturity
+// The price check, with what we know filled in. It needs an interest rate, so not for T-bills, gold or zero-coupon bonds.
+const checkLink = b.coupon && b.kind !== 'sgb' && !over
+  ? `${to('/india/check-quote')}?${new URLSearchParams({ issuer: b.kind === 'gsec' ? 'central' : b.kind === 'sdl' ? 'state' : 'company', rate: String(b.coupon), ...(b.maturity_exact ? { ends: b.maturity } : {}) })}`
+  : null;
+
+// Similar bonds: the same kind and risk (same state; PSU with PSU), same issuer first, then nearest in maturity
 const gap = (o: Bond) => Math.abs(Date.parse(o.maturity) - Date.parse(b.maturity));
+const sameIssuer = (o: Bond) => Number(o.isin.slice(0, 7) === b.isin.slice(0, 7));
 const similar = bondsData.bonds
   .filter((o) => o.isin !== b.isin && o.kind === b.kind && (b.kind !== 'sdl' || o.state === b.state) && typeOf(o).id === type.id)
-  .sort((x, y) => Number(y.isin.slice(0, 7) === b.isin.slice(0, 7)) - Number(x.isin.slice(0, 7) === b.isin.slice(0, 7)) || gap(x) - gap(y))
-  .slice(0, 6);
+  .sort((x, y) => sameIssuer(y) - sameIssuer(x) || gap(x) - gap(y))
+  .slice(0, 5);
 
 const lede = (() => {
   if (hi) {
-    if (b.kind === 'tbill') return `भारत सरकार को ${yearsLeft} का छोटा कर्ज़। आप कम कीमत पर ख़रीदते हैं और ${matures} पूरे ₹100 वापस मिलते हैं; यही फ़र्क आपकी कमाई है।`;
-    if (b.kind === 'sgb') return `सोने से जुड़ा सरकारी बॉन्ड। इसकी कीमत सोने के भाव के साथ चलती है, और ऊपर से इश्यू प्राइस पर 2.5% सालाना ब्याज मिलता है। मैच्योरिटी ${matures}।`;
-    return `${issuer} को दिया गया कर्ज़${b.coupon ? `, जो फ़ेस वैल्यू पर हर साल ${b.coupon}% ब्याज देता है` : ''} और ${matures} आपका पैसा लौटाता है।`;
+    const when = b.maturity_exact ? `${matures} को` : `${year} में`;
+    if (b.kind === 'tbill') return `भारत सरकार को छोटी अवधि का कर्ज़। आप ₹100 से कम देते हैं और ${when} पूरे ₹100 वापस पाते हैं। यही फ़र्क आपकी कमाई है।`;
+    if (b.kind === 'sgb') return `सोने से जुड़ा सरकारी बॉन्ड। कीमत सोने के भाव के साथ चलती है, और इश्यू प्राइस पर 2.5% सालाना ब्याज भी मिलता है। यह ${when} मैच्योर होता है।`;
+    return `${issuer} को दिया गया कर्ज़।${b.coupon ? ` यह फ़ेस वैल्यू पर हर साल ${b.coupon}% ब्याज देता है और` : ' यह'} ${when} आपका पैसा लौटाता है।`;
   }
-  if (b.kind === 'tbill') return `A short loan to the Government of India, for ${yearsLeft}. You buy it below ₹100 and get the full ₹100 back on ${matures}; the difference is what you earn.`;
-  if (b.kind === 'sgb') return `A government bond tied to gold. Its price moves with the price of gold, and it also pays 2.5% a year interest on the issue price. It matures ${matures}.`;
-  return `A loan to ${issuer.startsWith('Government') ? 'the ' : ''}${issuer}${b.coupon ? ` that pays ${b.coupon}% a year on its face value` : b.coupon === 0 ? ' that pays no interest along the way: you earn by buying below what it repays' : ''} and returns your money ${b.maturity_exact ? `on ${matures}` : matures}.`;
+  const when = b.maturity_exact ? `on ${matures}` : `in ${year}`;
+  if (b.kind === 'tbill') return `A short loan to the Government of India. You pay less than ₹100 and get the full ₹100 back ${when}. The difference is what you earn.`;
+  if (b.kind === 'sgb') return `A government bond tied to gold. Its price moves with gold, and it also pays 2.5% a year on the issue price. It matures ${when}.`;
+  return `A loan to ${issuer.startsWith('Government') ? 'the ' : ''}${issuer}. It ${b.coupon ? `pays ${b.coupon}% a year on its face value and ` : ''}returns your money ${when}.`;
 })();
+
+// The one big number, or a plain reason there isn't one
+const noYield = p === 'stale' && odd
+  ? hi ? 'टी-बिल की कीमत रोज़ थोड़ी बढ़ती है, और इसकी आख़िरी कीमत पुरानी है। उससे निकली यील्ड ग़लत होगी।' : 'A T-bill’s price climbs a little every day, and this one is old. A yield worked out from it would be wrong.'
+  : odd
+  ? hi
+    ? `आख़िरी कीमत से ${ytm!.toFixed(2)}% सालाना निकलता है, जबकि इतनी ही अवधि के भारत सरकार के बॉन्ड लगभग ${market.toFixed(1)}% देते हैं। इतना सुरक्षित उधार लेने वाला इतना ज़्यादा नहीं देता, इसलिए कीमत पुरानी है या फ़ेस वैल्यू ग़लत पढ़ी गई है। इस पर भरोसा न करें।`
+    : `The last price works out to ${ytm!.toFixed(2)}% a year, while Government of India bonds of this length pay about ${market.toFixed(1)}%. A borrower this safe doesn’t pay that much, so the price is old or its face value was misread. Don’t rely on it.`
+  : over
+    ? hi ? 'यह अपनी आख़िरी तारीख़ तक पहुँच चुका है, इसलिए अब इसे ख़रीदने पर कोई कमाई नहीं है।' : 'It has reached its final date, so there is nothing left to earn by buying it.'
+    : b.coupon == null
+      ? hi ? 'NSE की फ़ाइल में इसकी ब्याज दर नहीं है, इसलिए यील्ड नहीं निकाल सकते।' : 'NSE’s file doesn’t give its interest rate, so we can’t work out a yield.'
+      : b.face == null
+        ? hi ? 'इसकी फ़ेस वैल्यू साफ़ नहीं है, इसलिए यील्ड नहीं निकाल सकते।' : 'Its face value isn’t clear from the price, so we can’t work out a yield.'
+        : b.kind === 'tbill'
+          ? hi ? 'मैच्योरिटी इतनी पास है कि कीमत में ज़रा सा फ़र्क भी यील्ड को बहुत बदल देता है।' : 'It ends so soon that a tiny change in price would swing the yield wildly.'
+          : b.years < 2 && !b.maturity_exact
+            ? hi ? `NSE सिर्फ़ साल (${year}) बताता है, तारीख़ नहीं। इतनी कम अवधि में उससे यील्ड निकालना अंदाज़ा भर होगा।` : `NSE gives only the year (${year}), not the date. With so little time left, any yield would be a guess.`
+            : hi ? 'आख़िरी कीमत से कोई भरोसेमंद यील्ड नहीं निकलती।' : 'The last price doesn’t give a believable yield.';
+
+// What ₹10,000 would pay
+const pay = typeof p === 'string' ? null : p;
+const near = (x: number) => (hi ? `लगभग ${rupees(Math.round(x / 10) * 10)}` : `about ${rupees(Math.round(x / 10) * 10)}`);
+const bondsWord = (n: number) => (hi ? `${n.toLocaleString('en-IN')} बॉन्ड` : `${n.toLocaleString('en-IN')} bond${n === 1 ? '' : 's'}`);
+const coupons: CouponProps[] = pay
+  ? [
+      {
+        name: hi ? 'आज आप देते हैं' : 'You pay today',
+        note: `${bondsWord(pay.units)} × ${price(b.price)}`,
+        value: rupees(pay.cost),
+      },
+      ...(b.kind === 'tbill' ? [] : [{
+        name: hi ? 'आपको ब्याज मिलता है' : 'You’re paid interest',
+        note: pay.each
+          ? hi ? `यानी ${rupees(pay.yearly)} सालाना` : `${rupees(pay.yearly)} a year`
+          : hi ? 'मासिक, सालाना या अंत में: बॉन्ड की शर्तें देखें' : 'Monthly, yearly or at the end: check its terms',
+        value: rupees(pay.each ?? pay.yearly),
+        unit: pay.each ? (hi ? 'हर 6 महीने' : 'every 6 months') : hi ? 'सालाना' : 'a year',
+      }]),
+      {
+        name: hi ? 'अंत में वापस' : 'You get back at the end',
+        note: b.maturity_exact ? matures : hi ? `${year} में` : `In ${year}`,
+        value: rupees(pay.back),
+      },
+    ]
+  : [];
+const profit = pay && pay.interest != null ? pay.interest + pay.back - pay.cost : null;
+const short = pay ? pay.cost - pay.back : 0;
+const promise = gov ? '' : hi ? `, अगर ${b.kind === 'sgb' ? 'सरकार' : 'उधार लेने वाला'} वादे के मुताबिक़ भुगतान करे` : ', if the borrower pays as promised';
+const NO_PAY: Record<NoPayout, string> = hi
+  ? {
+      due: over ? 'यह बॉन्ड अपनी आख़िरी तारीख़ तक पहुँच चुका है।' : `यह ${year} में ही ख़त्म हो रहा है और NSE तारीख़ नहीं बताता। शायद ज़्यादा से ज़्यादा एक ब्याज भुगतान बाकी है, इसलिए हिसाब नहीं दिखा रहे।`,
+      stale: `टी-बिल की कीमत रोज़ थोड़ी बढ़ती है और अंत में ₹100 हो जाती है। यह आख़िरी बार ${days(age)} पहले बिका था, इसलिए आज इतने में नहीं मिलेगा।`,
+      odd: 'आख़िरी कीमत भरोसे लायक नहीं है (ऊपर देखें), इसलिए उससे निकला कोई भी आँकड़ा ग़लत होगा।',
+      overpriced: b.kind === 'tbill' ? `आख़िरी कीमत (${price(b.price)}) ₹100 या उससे ज़्यादा है, जबकि अंत में ₹100 ही मिलते हैं। इस कीमत पर कोई कमाई नहीं।` : `आख़िरी कीमत (${price(b.price)}) बॉन्ड के सभी बचे भुगतानों के जोड़ से ज़्यादा है। या तो कीमत पुरानी है, या बॉन्ड पुराना ब्याज भी अंत में एक साथ देता है। शर्तें जाँचे बिना न ख़रीदें।`,
+      face: 'इसकी फ़ेस वैल्यू साफ़ नहीं है। हो सकता है कुछ पैसा पहले ही लौटाया जा चुका हो। ब्याज और वापसी दोनों फ़ेस वैल्यू पर टिके हैं, इसलिए हम अंदाज़ा नहीं लगाते।',
+      coupon: 'NSE की फ़ाइल में इसकी ब्याज दर नहीं है, और उसके बिना हम नहीं बता सकते कि यह क्या देगा।',
+      zero: 'यह बीच में ब्याज नहीं देता; सब कुछ अंत में एक साथ मिलता है। वह रक़म NSE की फ़ाइल में नहीं है, इसलिए हम अंदाज़ा नहीं लगाते।',
+      gold: '',
+    }
+  : {
+      due: over ? 'This bond has reached its final date.' : `It ends in ${year}, and NSE doesn’t give the date. At most one interest payment is probably left, so we don’t show a sum.`,
+      stale: `A T-bill’s price climbs a little every day until it reaches ₹100. This one last traded ${days(age)} before our latest data, so you couldn’t buy it at that price now.`,
+      odd: 'The last price isn’t believable (see above), so any figure worked out from it would be wrong.',
+      overpriced: b.kind === 'tbill' ? `The last price (${price(b.price)}) is ₹100 or more, but it pays back only ₹100. At that price there’s nothing to earn.` : `The last price (${price(b.price)}) is more than everything the bond has left to pay. Either the price is old, or the bond also hands over past interest in one lump at the end. Don’t buy without checking its terms.`,
+      face: 'Its face value isn’t clear from the price; some of it may already have been repaid. Interest and repayment both depend on it, so we don’t guess.',
+      coupon: 'NSE’s file doesn’t give its interest rate, and without it we can’t say what it would pay.',
+      zero: 'It pays no interest along the way; everything comes in one lump at the end. That sum isn’t in NSE’s file, so we don’t guess.',
+      gold: '',
+    };
+
+// Price history in one sentence
+const closes = b.history.map(([, v]) => v);
+const [lo, hiPrice] = [Math.min(...closes), Math.max(...closes)];
+const traded = b.history.length;
 
 const facts: [string, string][] = [
   [hi ? 'जारीकर्ता' : 'Issuer', issuer],
-  [hi ? 'कूपन (ब्याज)' : 'Coupon (interest)', b.coupon == null ? '–' : b.coupon === 0 ? (hi ? 'ज़ीरो कूपन' : 'Zero coupon') : `${b.coupon}% ${hi ? 'सालाना' : 'a year'}`],
-  [hi ? 'मैच्योरिटी' : 'Matures', b.maturity_exact ? matures : `${b.maturity.slice(0, 4)}${hi ? ' (सिर्फ़ साल पता है)' : ' (year only)'}`],
-  [hi ? 'आख़िरी कीमत' : 'Last price', `${price(b.price)} ${unitNote}`.trim()],
-  [hi ? 'आख़िरी ट्रेड' : 'Last traded', date(b.last_traded, lang)],
-  ...(b.face && b.kind !== 'sgb' ? ([[hi ? 'फ़ेस वैल्यू' : 'Face value', rupees(b.face)]] as [string, string][]) : []),
+  [hi ? 'ब्याज (कूपन)' : 'Interest (coupon)', interest],
+  [hi ? 'मैच्योरिटी' : 'Matures', b.maturity_exact ? matures : `${year}${hi ? ' (सिर्फ़ साल पता है)' : ' (year only)'}`],
+  ...(b.kind === 'sgb' ? [] : [[hi ? 'फ़ेस वैल्यू' : 'Face value', b.face ? `${rupees(b.face)}${gov ? '' : hi ? ' (कीमत से अनुमान)' : ' (judged from the price)'}` : hi ? 'साफ़ नहीं' : 'Not clear'] as [string, string]]),
+  [hi ? 'आख़िरी बार बिका' : 'Last traded', date(b.last_traded, lang)],
   ['ISIN', b.isin],
-  [hi ? 'NSE सिंबल' : 'NSE symbol', `${b.symbol}`],
+  [hi ? 'NSE सिंबल' : 'NSE symbol', b.symbol],
+  [hi ? 'NSE पर नाम' : 'Name on NSE', b.nse_name],
 ];
 ---
 
 <Base
   title={name}
   description={hi
-    ? `${name}: आज की कीमत ${price(b.price)}${b.ytm ? `, यील्ड ${b.ytm}%` : ''}। जारीकर्ता, कूपन, मैच्योरिटी, कीमत का चार्ट और इसे कैसे ख़रीदें।`
-    : `${name}: last price ${price(b.price)}${b.ytm ? `, yield ${b.ytm}%` : ''}. Issuer, coupon, maturity, price chart and how to buy it.`}
+    ? `${name}: आख़िरी कीमत ${price(b.price)}${yieldOk ? `, यील्ड ${ytm}%` : ''}। ₹10,000 पर क्या मिलेगा, जोखिम, कीमत का इतिहास और कैसे ख़रीदें।`
+    : `${name}: last price ${price(b.price)}${yieldOk ? `, yield ${ytm}%` : ''}. What ₹10,000 would pay, the risks, price history and how to buy it.`}
 >
-  <div class="hero-band" data-motif="lattice">
-    <section class="hero wrap">
-      <p class="bd-crumbs small">
-        <a href={to('/india/bonds')}>{hi ? 'सभी बॉन्ड' : 'All bonds'}</a> › {KIND_LABEL[b.kind][lang]}
-      </p>
-      <h1>{name}</h1>
-      <p class="lede">{lede}</p>
-    </section>
-  </div>
-
-  <div class="wrap bd-top">
-    <div class="card bd-numbers">
-      <div>
-        <span class="muted small">{hi ? 'आख़िरी कीमत' : 'Last price'}</span>
-        <strong class="bd-big">{price(b.price)}</strong>
-        <span class="muted small">{unitNote} · {date(b.last_traded, lang)}</span>
-      </div>
-      {b.ytm != null && (
-        <div>
-          <span class="muted small">{hi ? 'मैच्योरिटी तक यील्ड' : 'Yield to maturity'}</span>
-          <strong class="bd-big">{b.ytm.toFixed(2)}%</strong>
-          <span class="muted small">{b.maturity_exact ? (hi ? 'सालाना, टैक्स से पहले' : 'a year, before tax') : hi ? 'अनुमान, टैक्स से पहले' : 'approximate, before tax'}</span>
+  <div class="wrap one-top">
+    <a class="one-back" href={to('/india/bonds')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" /></svg>{hi ? 'सभी बॉन्ड' : 'All bonds'}</a>
+    <Certificate title={KIND_LABEL[b.kind][lang]} foot={`ISIN ${b.isin}`}>
+      <div class="one-face">
+        <div class="one-who">
+          <h1>{name}</h1>
+          <p>{lede}</p>
         </div>
-      )}
-      {b.kind === 'sgb' && b.premium_pct != null && b.gold_per_gram && (
-        <div>
-          <span class="muted small">{hi ? 'सोने के भाव की तुलना में' : 'Compared with gold'}</span>
-          <strong class="bd-big">{b.premium_pct > 0 ? '+' : ''}{b.premium_pct.toFixed(1)}%</strong>
-          <span class="muted small">{hi ? `सोना ${rupees(b.gold_per_gram)}/ग्राम` : `gold ${rupees(b.gold_per_gram)}/gram`}</span>
+        <div class="one-number">
+          {b.kind === 'sgb' ? (
+            <BigNumber gold label={hi ? 'आख़िरी कीमत' : 'Last price'} value={rupees(b.price)} unit={hi ? 'प्रति ग्राम' : 'per gram'}
+              note={b.premium_pct != null && b.gold_per_gram
+                ? hi
+                  ? `सोना ${rupees(b.gold_per_gram)} प्रति ग्राम है, यानी यह उससे ${Math.abs(b.premium_pct).toFixed(1)}% ${b.premium_pct >= 0 ? 'महँगा' : 'सस्ता'} है।`
+                  : `Gold is ${rupees(b.gold_per_gram)} a gram, so this is ${Math.abs(b.premium_pct).toFixed(1)}% ${b.premium_pct >= 0 ? 'above' : 'below'} the gold price.`
+                : undefined} />
+          ) : yieldOk ? (
+            <BigNumber label={hi ? 'अंत तक रखें तो कमाई' : 'What it earns, held to the end'} value={`${b.maturity_exact ? '' : '~'}${ytm!.toFixed(2)}%`} unit={hi ? 'सालाना' : 'a year'}
+              note={hi
+                ? `${b.maturity_exact ? '' : 'अनुमान। '}${b.kind === 'taxfree' ? 'ब्याज पर टैक्स नहीं' : 'टैक्स से पहले'}। इसे यील्ड कहते हैं।`
+                : `${b.maturity_exact ? '' : 'An estimate. '}${b.kind === 'taxfree' ? 'The interest is tax-free.' : 'Before tax.'} This is called the yield.`} />
+          ) : (
+            <BigNumber label={hi ? 'आख़िरी कीमत' : 'Last price'} value={price(b.price)} note={`${hi ? 'यील्ड नहीं दिखा रहे।' : 'No yield shown.'} ${noYield}`} />
+          )}
         </div>
-      )}
-      {b.change_1m_pct != null && (
-        <div>
-          <span class="muted small">{hi ? 'पिछले एक महीने में' : 'Over the last month'}</span>
-          <strong class={`bd-big ${b.change_1m_pct > 0 ? 'up' : b.change_1m_pct < 0 ? 'down' : ''}`}>{b.change_1m_pct > 0 ? '+' : ''}{b.change_1m_pct.toFixed(2)}%</strong>
-          <span class="muted small">{hi ? 'कीमत में बदलाव' : 'change in price'}</span>
-        </div>
-      )}
-    </div>
-  </div>
-
-  <section class="wrap section" aria-labelledby="perf-h">
-    <div class="section-head">
-      <h2 id="perf-h">{hi ? 'यह कैसे चल रहा है' : 'How it has been doing'}</h2>
-      <p class="muted small">{hi ? `NSE पर ${b.history.length} दिन की बंद कीमत` : `NSE closing price on the ${b.history.length} day${b.history.length === 1 ? '' : 's'} it traded`}</p>
-    </div>
-    <div class="grid grid-2">
-      <div class="card">
-        {b.history.length > 1 ? (
-          <BondChart client:visible history={b.history} lang={lang} name={name} />
-        ) : (
-          <p class="muted">{hi ? 'अभी एक ही दिन की कीमत है; जैसे-जैसे यह ट्रेड होगा, चार्ट बनेगा।' : 'Only one day of prices so far; the chart builds as it trades.'}</p>
-        )}
       </div>
-      <div class="card bd-explain">
-        <ul>
-          {b.ytm != null && (
-            <li>
-              {hi
-                ? <>आज {price(b.price)} पर ख़रीदकर मैच्योरिटी तक रखें, तो सालाना लगभग <strong>{b.ytm.toFixed(2)}%</strong> कमाई होगी, टैक्स से पहले। बड़े बैंकों की 1–2 साल की FD लगभग {FD_RATE}% देती है।</>
-                : <>Buy at {price(b.price)} today and hold it to maturity, and you'd earn about <strong>{b.ytm.toFixed(2)}% a year</strong> before tax. Big banks' 1–2 year FDs pay about {FD_RATE}%.</>}
-            </li>
-          )}
-          {b.duration != null && b.kind !== 'tbill' && b.duration >= 0.5 && (
-            <li>
-              {hi
-                ? <>अगर ब्याज दरें 1% बढ़ें, तो इसकी कीमत लगभग <strong>{b.duration.toFixed(1)}%</strong> गिरेगी; दरें घटें तो उतनी ही बढ़ेगी। मैच्योरिटी तक रखें तो इससे फ़र्क नहीं पड़ता।</>
-                : <>If interest rates rise by 1%, its price would fall about <strong>{b.duration.toFixed(1)}%</strong>, and rise as much if they fall. If you hold to maturity, that doesn't matter.</>}
-            </li>
-          )}
-          {b.kind === 'sgb' && b.premium_pct != null && (
-            <li>
-              {hi
-                ? <>यह सोने के भाव से {Math.abs(b.premium_pct).toFixed(1)}% {b.premium_pct >= 0 ? 'ऊपर' : 'नीचे'} बिक रहा है। मैच्योरिटी पर आरबीआई उस समय के सोने के भाव से भुगतान करता है, इसलिए नीचे ख़रीदना फ़ायदेमंद है।</>
-                : <>It's trading {Math.abs(b.premium_pct).toFixed(1)}% {b.premium_pct >= 0 ? 'above' : 'below'} the price of gold. At maturity RBI pays the gold price of the day, so buying below it is a bonus.</>}
-            </li>
-          )}
-          <li>
-            {liq === 'high'
-              ? hi ? `पिछले ~3 महीनों में ${b.days_traded_3m} दिन ट्रेड हुआ: बेचना आसान होना चाहिए।` : `Traded on ${b.days_traded_3m} days in the last ~3 months: it should be easy to sell.`
-              : liq === 'some'
-                ? hi ? `पिछले ~3 महीनों में ${b.days_traded_3m} दिन ट्रेड हुआ: बेच सकते हैं, पर ख़रीदार मिलने में समय लग सकता है।` : `Traded on ${b.days_traded_3m} days in the last ~3 months: you can sell, but finding a buyer may take a while.`
-                : hi ? `पिछले ~3 महीनों में सिर्फ़ ${b.days_traded_3m} दिन ट्रेड हुआ: बेचना मुश्किल हो सकता है, और कीमत पुरानी हो सकती है। मैच्योरिटी तक रखने की सोचें।` : `Traded on only ${b.days_traded_3m} day${b.days_traded_3m === 1 ? '' : 's'} in the last ~3 months: it may be hard to sell, and the price may be stale. Plan to hold it to maturity.`}
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap section" aria-labelledby="facts-h">
-    <h2 id="facts-h">{hi ? 'मुख्य बातें' : 'Key facts'}</h2>
-    <div class="card">
-      <dl class="bd-facts">
-        {facts.map(([k, v]) => (
-          <div><dt>{k}</dt><dd>{v}</dd></div>
-        ))}
+      <dl class="one-lines">
+        {yieldOk && <div><dt>{hi ? 'आख़िरी कीमत' : 'Last price'}</dt><dd>{price(b.price)}</dd></div>}
+        <div><dt>{hi ? 'ब्याज' : 'Interest'}</dt><dd>{interest}</dd></div>
+        <div><dt>{hi ? 'मैच्योरिटी' : 'Matures'}</dt><dd>{matures}{left && <small>{left}</small>}</dd></div>
+        <div><dt>{hi ? 'बेचना कितना आसान' : 'How easily it sells'}</dt><dd><TradeMeter level={liq} lang={lang} /></dd></div>
+        {yieldOk && b.years >= 0.2 && <div><dt>{hi ? 'भारत सरकार, इतनी ही अवधि' : 'Govt of India, same length'}</dt><dd>~{market.toFixed(1)}%</dd></div>}
       </dl>
-    </div>
-  </section>
+    </Certificate>
+    {age > 7 && !over && (
+      <div class="one-stale"><Notice tone="warn" title={hi ? 'पुरानी कीमत:' : 'Old price:'}>
+        {hi ? `यह आख़िरी बार ${date(b.last_traded, lang)} को बिका था, ${days(age)} पहले। आज की कीमत अलग हो सकती है।` : `it last changed hands on ${date(b.last_traded, lang)}, ${days(age)} before our latest data. Today’s price may differ.`}
+      </Notice></div>
+    )}
+  </div>
 
-  <section class="wrap section" aria-labelledby="type-h">
-    <h2 id="type-h">{hi ? `इस तरह के बॉन्ड: ${type.name.hi}` : `About this kind of bond: ${type.name.en}`}</h2>
-    <div class="grid grid-2">
-      <div class="card">
-        <h3>{hi ? 'टैक्स' : 'Tax'}</h3>
-        <p>{type.tax[lang]}</p>
-        <h3>{hi ? 'कैसे ख़रीदें' : 'How to buy'}</h3>
-        <p>
-          {type.buy[lang]}{' '}
-          {hi
-            ? `किसी भी डीमैट ब्रोकर पर NSE सिंबल ${b.symbol} या ISIN ${b.isin} से खोजें।`
-            : `On any demat broker, search NSE for ${b.symbol} or ISIN ${b.isin}.`}
-        </p>
-      </div>
-      <div class="card">
-        <h3>{hi ? 'बेचना' : 'Selling early'}</h3>
-        <p>{type.sellNote[lang]}</p>
-        <h3>{hi ? 'ध्यान रखें' : 'Watch out for'}</h3>
-        <p>{type.watch[lang]}</p>
-        <p class="small"><a href={to(`/india/bond-types#${type.id}`)}>{hi ? `${type.name.hi} के बारे में और पढ़ें, और दूसरों से तुलना करें` : `More on ${type.name.en.toLowerCase()}, compared with the others`}</a></p>
-      </div>
-    </div>
-    {!gov && b.kind !== 'sgb' && (
-      <p class="callout warn small" style="margin-top:14px">
+  <Section id="pays" title={pay?.single ? (hi ? 'एक बॉन्ड क्या देगा' : 'What one bond would pay') : hi ? '₹10,000 पर क्या मिलेगा' : 'What ₹10,000 would pay'}>
+    {b.kind === 'sgb' ? (
+      <p>
         {hi
-          ? 'ख़रीदने से पहले इस बॉन्ड की क्रेडिट रेटिंग (CRISIL, ICRA, CARE या India Ratings पर) देखें। बहुत ऊँची यील्ड का मतलब अक्सर ज़्यादा जोखिम होता है; कंपनी डूबी तो पैसा वापस नहीं मिल सकता।'
-          : 'Before buying, look up this bond’s credit rating (at CRISIL, ICRA, CARE or India Ratings). A yield far above government bonds usually means more risk: if the company fails, you may not get your money back.'}{' '}
-        <a href={to('/india/check-quote')}>{hi ? 'कोई कीमत मिली? जाँचें कि वह सही है या नहीं।' : 'Been quoted a price? Check it’s fair.'}</a>
+          ? <>एक यूनिट 1 ग्राम सोने के बराबर है और उसकी कीमत {rupees(b.price)} है{b.price > 10_000 ? ', यानी ₹10,000 से ज़्यादा' : ''}। अंत में आपको उस समय का सोने का भाव मिलता है, जो आज कोई नहीं बता सकता। 2.5% ब्याज मूल इश्यू प्राइस पर मिलता है, जो NSE की फ़ाइल में नहीं है। <a href={to('/india/gold-bond')}>गोल्ड बॉन्ड टूल में अपनी सीरीज़ का हिसाब लगाएँ</a>।</>
+          : <>One unit is 1 gram of gold and costs {rupees(b.price)}{b.price > 10_000 ? ', more than ₹10,000' : ''}. At the end you’re paid the gold price of that day, which nobody can know now. The 2.5% interest is on the original issue price, which NSE’s file doesn’t give. <a href={to('/india/gold-bond')}>Work out your own series in the gold bond tool</a>.</>}
+      </p>
+    ) : !pay ? (
+      <Notice title={hi ? 'यहाँ हम आँकड़ा नहीं दिखा सकते।' : 'We can’t show a figure here.'}>{NO_PAY[p as NoPayout]}</Notice>
+    ) : (
+      <>
+        {pay.single && <p>{hi ? `एक बॉन्ड की कीमत ${price(b.price)} है, जो ₹10,000 से ज़्यादा है। इसलिए ये आँकड़े एक बॉन्ड के हैं।` : `One bond costs ${price(b.price)}, more than ₹10,000, so these figures are for one bond.`}</p>}
+        <CouponStrip items={coupons} label={hi ? 'आप क्या देते हैं और क्या पाते हैं' : 'What you pay and what you get'} />
+        <p class="one-sum">
+          {profit != null ? (
+            hi
+              ? <>कुल मिलाकर <strong>{pay.approx ? near(profit) : rupees(profit)}</strong> की कमाई{left && `, ${left} में`}, टैक्स से पहले{promise}।</>
+              : <>In all, you’d come out <strong>{pay.approx ? near(profit) : rupees(profit)}</strong> ahead over {left}, before tax{promise}.</>
+          ) : hi
+            ? <>कुल कमाई नहीं बता सकते: NSE सिर्फ़ साल ({year}) बताता है, इसलिए पता नहीं कि ब्याज के कितने भुगतान बाकी हैं।</>
+            : <>We can’t add up the total: NSE gives only the year ({year}), so we don’t know how many interest payments are left.</>}
+          {short > pay.cost * 0.005 && (hi
+            ? ` अंत में मूल रक़म ${rupees(short)} कम लौटेगी, क्योंकि कीमत फ़ेस वैल्यू से ऊपर है; ब्याज को इसकी भरपाई करनी होगी।`
+            : ` You get back ${rupees(short)} less than you pay, because the price is above face value. The interest has to make up for that.`)}
+        </p>
+        <details class="more">
+          <summary>{hi ? 'यह हिसाब किन बातों पर टिका है' : 'What this assumes'}</summary>
+          <ul>
+            <li>{hi ? `आप ${date(b.last_traded, lang)} की NSE कीमत पर ख़रीदते हैं और अंत तक रखते हैं। आज की कीमत अलग हो सकती है।` : `You buy at NSE’s closing price from ${date(b.last_traded, lang)} and hold to the end. Today’s price may differ.`}</li>
+            <li>{hi ? 'पूरे-पूरे बॉन्ड ख़रीदे जाते हैं; बचे हुए पैसे हिसाब में नहीं हैं।' : 'You buy whole bonds; any change left over isn’t counted.'}</li>
+            <li>{hi ? 'ब्रोकर की फ़ीस, टैक्स और पिछले भुगतान के बाद जमा हुआ ब्याज (जो बेचने वाला अलग से माँग सकता है) शामिल नहीं हैं।' : 'Broker charges, tax and any interest built up since the last payment (which a seller may charge for) are left out.'}</li>
+            {!gov && <li>{hi ? `एक बॉन्ड की फ़ेस वैल्यू ${rupees(b.face!)} मानी है। यह कीमत से अनुमान है; ख़रीदने से पहले जाँच लें।` : `Each bond has a face value of ${rupees(b.face!)}. That’s judged from its price, so check it before you buy.`}</li>}
+            {pay.approx && pay.interest != null && <li>{hi ? `ब्याज ${b.years.toFixed(1)} साल के लिए जोड़ा है${b.maturity_exact ? '' : `, यानी मैच्योरिटी ${year} के बीच में मानकर; असल में आधे साल तक का फ़र्क हो सकता है`}। मिला हुआ ब्याज दोबारा निवेश नहीं माना है।` : `Interest is counted for ${b.years.toFixed(1)} years${b.maturity_exact ? '' : `, taking maturity as the middle of ${year}; it could be up to half a year out`}. Interest you receive isn’t reinvested.`}</li>}
+          </ul>
+        </details>
+      </>
+    )}
+    {yieldOk && b.kind !== 'tbill' && <p class="muted small">{hi ? `तुलना के लिए: बड़े बैंकों की 1–2 साल की FD लगभग ${FD_RATE}% देती है।` : `For comparison: big banks’ 1–2 year FDs pay about ${FD_RATE}%.`}</p>}
+  </Section>
+
+  <Section id="risks" title={hi ? 'क्या ग़लत हो सकता है' : 'What can go wrong'}>
+    <dl class="one-risks">
+      <div>
+        <dt>{hi ? 'क्या पैसा डूब सकता है?' : 'Could you not be repaid?'}</dt>
+        <dd>
+          {gov || b.kind === 'sgb'
+            ? b.kind === 'sdl'
+              ? hi ? 'संभावना बहुत कम है: राज्य सरकार उधार लेती है और आरबीआई इन बॉन्ड का प्रबंधन करता है।' : 'Very unlikely: a state government is the borrower, and RBI manages these bonds.'
+              : hi ? 'संभावना बहुत कम है: भारत सरकार उधार लेने वाली है।' : 'Very unlikely: the Government of India is the borrower.'
+            : hi
+              ? <>हाँ, अगर {issuer} भुगतान न कर पाए। क्रेडिट रेटिंग हमारे डेटा में नहीं है: ख़रीदने से पहले CRISIL, ICRA, CARE या India Ratings पर देखें।{yieldOk && ytm! > market + 2 ? ` यह भारत सरकार से ${(ytm! - market).toFixed(1)}% ज़्यादा दे रहा है, जो अक्सर ज़्यादा जोखिम का संकेत है।` : ''}</>
+              : <>Yes, if {issuer} can’t pay. We don’t have its credit rating: look it up at CRISIL, ICRA, CARE or India Ratings before buying.{yieldOk && ytm! > market + 2 ? ` It pays ${(ytm! - market).toFixed(1)}% more a year than the Government of India, which usually means more risk.` : ''}</>}
+        </dd>
+      </div>
+      <div>
+        <dt>{hi ? 'क्या जल्दी बेच पाएँगे?' : 'Could you sell early?'}</dt>
+        <dd>
+          {hi ? `पिछले तीन महीनों में यह ${days(b.days_traded_3m)} बिका। ` : `It traded on ${days(b.days_traded_3m)} in the last three months. `}
+          {liq === 'high'
+            ? hi ? 'बेचना आसान होना चाहिए, पर कीमत उस दिन के बाज़ार की मिलेगी।' : 'Selling should be easy, at whatever the price is that day.'
+            : liq === 'some'
+              ? hi ? 'बेच सकते हैं, पर ख़रीदार मिलने में समय लग सकता है।' : 'You can sell, but finding a buyer may take a while.'
+              : hi ? 'बेचना मुश्किल हो सकता है। अंत तक रखने की सोचकर ही ख़रीदें।' : 'It may be hard to sell. Buy only if you can hold it to the end.'}
+        </dd>
+      </div>
+      {b.kind === 'sgb' ? (
+        <div>
+          <dt>{hi ? 'क्या कीमत गिर सकती है?' : 'Could its price fall?'}</dt>
+          <dd>{hi ? 'हाँ। सोना सस्ता हुआ तो यह भी सस्ता होगा, और अंत में मिलने वाली रक़म भी कम होगी।' : 'Yes. If gold falls, so does this, and so does what you’re paid at the end.'}</dd>
+        </div>
+      ) : yieldOk && b.duration != null && b.kind !== 'tbill' && b.duration >= 0.5 ? (
+        <div>
+          <dt>{hi ? 'क्या कीमत गिर सकती है?' : 'Could its price fall?'}</dt>
+          <dd>
+            {hi
+              ? <>हाँ। ब्याज दरें 1% बढ़ें तो इसकी कीमत लगभग <strong>{b.duration.toFixed(1)}%</strong> गिरेगी, और दरें घटें तो लगभग उतनी ही बढ़ेगी। अंत तक रखें तो इससे फ़र्क नहीं पड़ता।</>
+              : <>Yes. If interest rates rise by 1%, it would fall by about <strong>{b.duration.toFixed(1)}%</strong>, and rise by about as much if they drop. If you hold to the end, that doesn’t matter.</>}
+          </dd>
+        </div>
+      ) : null}
+      <div>
+        <dt>{hi ? 'यह भी ध्यान रखें' : 'Also watch out for'}</dt>
+        <dd>{type.watch[lang]}</dd>
+      </div>
+    </dl>
+    {checkLink && (
+      <p>
+        <a href={checkLink}>{hi ? 'किसी ऐप ने कीमत बताई है? जाँचें कि वह सही है या नहीं' : 'Been quoted a price by an app? Check that it’s fair'}</a>{' '}
+        <span class="muted small">{b.maturity_exact ? (hi ? 'इस बॉन्ड की जानकारी भरी हुई मिलेगी।' : 'This bond’s details are already filled in.') : hi ? 'ब्याज दर भरी हुई मिलेगी; मैच्योरिटी की पूरी तारीख़ ऐप में देखें।' : 'The interest rate is filled in; you’ll need the full end date from the app.'}</span>
       </p>
     )}
-  </section>
+  </Section>
+
+  <Section id="history" title={hi ? 'कीमत कैसे चली है' : 'How its price has moved'} aside={hi ? `NSE की बंद कीमत, ${date(b.last_traded, lang)} तक` : `NSE closing prices, to ${date(b.last_traded, lang)}`}>
+    {traded === 1 ? (
+      <p>{hi ? `हमारे रिकॉर्ड में यह सिर्फ़ एक दिन बिका: ${date(b.last_traded, lang)} को ${price(b.price)} पर। एक कीमत से कोई रुझान नहीं दिखता।` : `It has traded on only one day in our records: ${date(b.last_traded, lang)}, at ${price(b.price)}. One price can’t show a trend.`}</p>
+    ) : (
+      <>
+        <p class="one-take">
+          {lo === hiPrice
+            ? hi ? `जिन ${days(traded)} यह बिका, कीमत ${price(lo)} ही रही।` : `It traded on ${days(traded)}, always at ${price(lo)}.`
+            : hi ? `जिन ${days(traded)} यह बिका, कीमत ${price(lo)} और ${price(hiPrice)} के बीच रही।` : `On the ${days(traded)} it traded, it closed between ${price(lo)} and ${price(hiPrice)}.`}
+          {b.change_1m_pct != null && traded >= 5 && (hi ? ` पिछले एक महीने में बदलाव: ${signed(b.change_1m_pct)}।` : ` Change over the last month: ${signed(b.change_1m_pct)}.`)}
+        </p>
+        {traded < 5 ? (
+          <>
+            <Table caption={hi ? 'जिन दिनों यह बिका' : 'The days it traded'} columns={[hi ? 'तारीख़' : 'Date', hi ? 'बंद कीमत' : 'Closing price']} rows={b.history.map(([d, v]) => [date(d, lang), price(v)])} />
+            <p class="muted small">{hi ? 'चार्ट के लिए सौदे बहुत कम हैं।' : 'Too few trades to draw a chart.'}</p>
+          </>
+        ) : (
+          <div class="card"><BondChart client:visible history={b.history} lang={lang} name={name} /></div>
+        )}
+      </>
+    )}
+  </Section>
+
+  <Section id="buy" title={hi ? 'कैसे ख़रीदें, और टैक्स' : 'How to buy it, and tax'}>
+    <dl class="one-risks">
+      <div>
+        <dt>{hi ? 'कैसे ख़रीदें' : 'Buying'}</dt>
+        <dd>{type.buy[lang]} {hi ? `किसी भी डीमैट ब्रोकर पर NSE सिंबल ${b.symbol} या ISIN ${b.isin} से खोजें।` : `On any demat broker, search NSE for ${b.symbol} or ISIN ${b.isin}.`}</dd>
+      </div>
+      <div><dt>{hi ? 'टैक्स' : 'Tax'}</dt><dd>{type.tax[lang]}</dd></div>
+    </dl>
+    <p><a href={to(`/india/bond-types#${type.id}`)}>{hi ? `${type.name.hi}: और जानें, दूसरों से तुलना करें` : `More on ${type.name.en.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}, compared with the others`}</a></p>
+    <details class="more">
+      <summary>{hi ? 'सभी ब्योरे' : 'All the details'}</summary>
+      <dl class="one-facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </details>
+  </Section>
 
   {similar.length > 0 && (
-    <section class="wrap section" aria-labelledby="sim-h">
-      <h2 id="sim-h">{hi ? 'मिलते-जुलते बॉन्ड' : 'Similar bonds'}</h2>
-      <ul class="bd-similar">
-        {similar.map((o) => (
-          <li>
-            <a href={to(`/india/bonds/${o.isin}`)}>{bondTitle(o, lang)}</a>
-            <span class="muted small">{price(o.price)}{o.ytm != null ? ` · ${o.ytm.toFixed(2)}%` : ''}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <Section id="similar" title={hi ? 'मिलते-जुलते बॉन्ड' : 'Similar bonds'}>
+      <BondList rows={similar.map((o) => toRow(o, lang))} lang={lang} label={hi ? 'मिलते-जुलते बॉन्ड' : 'Similar bonds'} />
+    </Section>
   )}
 
-  <section class="wrap section">
+  <div class="wrap one-source">
     <p class="muted small">
       {hi
-        ? `कीमतें: NSE की रोज़ की bhavcopy, ${date(bondsData.asof, lang)} तक। NSE पर नाम: "${b.nse_name}"। यह सीखने का टूल है, निवेश सलाह नहीं।`
-        : `Prices: NSE's daily bhavcopy, up to ${date(bondsData.asof, lang)}. Name on NSE: "${b.nse_name}". A learning tool, not investment advice.`}
+        ? `कीमतें: NSE की रोज़ की bhavcopy, ${date(bondsData.asof, lang)} तक। यह सीखने का टूल है, निवेश सलाह नहीं।`
+        : `Prices: NSE’s daily bhavcopy, up to ${date(bondsData.asof, lang)}. A learning tool, not investment advice.`}
     </p>
-  </section>
+  </div>
 </Base>
 
-<style is:global>
-  .bd-crumbs { margin: 0 0 6px; color: var(--text-2); }
-  .bd-crumbs a { color: inherit; }
-  .bd-top { margin-top: -8px; }
-  .bd-numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px; }
-  .bd-numbers > div { display: flex; flex-direction: column; gap: 2px; }
-  .bd-big { font-size: 1.7rem; font-family: var(--font-display, inherit); font-variant-numeric: tabular-nums; }
-  .bd-big.up { color: var(--good); }
-  .bd-big.down { color: var(--bad); }
-  .bd-explain ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 10px; }
-  .bd-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 24px; margin: 0; }
-  .bd-facts dt { color: var(--text-2); font-size: 0.82rem; }
-  .bd-facts dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
-  .bd-similar { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 20px; }
-  .bd-similar li { display: flex; flex-direction: column; }
+<script>
+  // "All bonds" goes back to the reader's own filtered list when they came from it.
+  const back = document.querySelector<HTMLAnchorElement>('.one-back');
+  if (back && document.referrer.split(/[?#]/)[0].replace(/\/$/, '') === back.href.replace(/\/$/, '')) back.href = document.referrer;
+</script>
+
+<style>
+  .one-top { padding-top: var(--s2); }
+  .one-back { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; font-weight: 600; text-decoration: none; }
+  .one-back:hover { text-decoration: underline; }
+  .one-face { display: grid; gap: var(--s6); }
+  .one-who h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.15; overflow-wrap: anywhere; }
+  :lang(hi) .one-who h1 { line-height: 1.35; }
+  .one-who p { margin: 0; }
+  .one-lines { margin: var(--s6) 0 0; border-bottom: 1px solid var(--rule); }
+  .one-lines > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); padding: var(--s2); border-top: 1px solid var(--rule); background: var(--band-bg); }
+  .one-lines dt { font-size: var(--size-small); color: var(--text-2); }
+  .one-lines dd { margin: 0; font-weight: 600; text-align: right; }
+  .one-lines small { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text-2); }
+  .one-stale { margin-top: var(--s4); }
+  .one-sum { margin: var(--s4) 0 0; font-size: 1.1rem; }
+  .one-risks { margin: 0 0 var(--s4); display: grid; }
+  .one-risks > div { display: grid; gap: var(--s1); padding-block: var(--s4); border-top: 1px dashed var(--axis); }
+  .one-risks > div:first-child { border-top: 0; padding-top: 0; }
+  .one-risks dt { font-weight: 600; }
+  .one-risks dd { margin: 0; }
+  .one-facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--s4) var(--s6); }
+  .one-facts dt { color: var(--text-2); font-size: var(--size-small); }
+  .one-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+  .one-source { margin-top: var(--s8); }
+  .one-source p { margin: 0; }
+  @media (min-width: 900px) {
+    .one-face { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s12); align-items: center; padding-block: var(--s4); }
+    .one-number { --size-face: 4.8rem; border-left: 1px dashed var(--rule); padding-left: var(--s12); }
+    .one-lines { display: flex; border-top: 1px solid var(--rule); }
+    .one-lines > div { flex: 1 1 0; display: block; border-top: 0; padding: var(--s3); }
+    .one-lines > div + div { border-left: 1px solid var(--rule); }
+    .one-lines dd { text-align: left; }
+    .one-risks > div { grid-template-columns: 260px minmax(0, 1fr); gap: var(--s6); }
+  }
 </style>
