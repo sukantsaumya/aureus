@@ -1,0 +1,56 @@
+---
+// The shared sheet for the privacy and terms pages: the short answer on a certificate, then one plain section per subject.
+import Base from '../layouts/Base.astro';
+import { Certificate } from './ui';
+import { date } from '../lib/format';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  heading: string;
+  lead: string;
+  facts: [string, string][];
+  updated: string;
+}
+const { lang, title, description, heading, lead, facts, updated } = Astro.props;
+---
+
+<Base {title} {description}>
+  <div class="wrap legal-top">
+    <Certificate title={title}>
+      <h1>{heading}</h1>
+      <p class="lede">{lead}</p>
+      <dl class="legal-facts">
+        {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+      <p class="muted small legal-date">{lang === 'hi' ? 'आख़िरी बदलाव:' : 'Last updated:'} <time datetime={updated}>{date(updated, lang)}</time></p>
+    </Certificate>
+  </div>
+  <div class="wrap legal-body"><slot /></div>
+</Base>
+
+<style>
+  .legal-top { margin-top: clamp(16px, 3vw, 32px); }
+  .legal-top h1 { margin-top: var(--s3); }
+  .legal-top .lede { max-width: 56ch; }
+  .legal-facts { margin: var(--s6) 0 var(--s4); border-top: 1px solid var(--rule); }
+  .legal-facts div { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+  .legal-facts dt { font-weight: 600; }
+  .legal-facts dd { margin: 0; text-align: right; }
+  .legal-date { margin: 0; }
+  .legal-body { margin-top: var(--s8); }
+  .legal-body :global(section) { padding: var(--s8) 0; }
+  .legal-body :global(section + section) { border-top: 1px solid var(--rule); }
+  .legal-body :global(h2) { font-size: 1.5rem; }
+  .legal-body :global(section > :last-child) { margin-bottom: 0; }
+  .legal-body :global(ul) { margin: 0 0 1em; padding-left: 1.2em; }
+  .legal-body :global(li + li) { margin-top: var(--s1); }
+  @media (min-width: 900px) {
+    .legal-facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s12); }
+    .legal-body :global(section) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--s12); }
+    .legal-body :global(section > *) { grid-column: 2; }
+    .legal-body :global(section > h2) { grid-column: 1; grid-row: 1 / span 20; }
+  }
+</style>

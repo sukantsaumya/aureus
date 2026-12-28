@@ -16,6 +16,8 @@ export const HI_LINKS: Record<string, string> = {
   'Bond news, explained': 'बॉन्ड की ख़बरें, आसान भाषा में',
   'RBI Retail Direct ↗': 'आरबीआई रिटेल डायरेक्ट ↗',
   'Gold in rupees': 'रुपये में सोना',
+  'Where to park money, after tax': 'पैसा कहाँ रखें, टैक्स के बाद',
+  'Find a bond': 'बॉन्ड खोजें',
   'Types of bonds, compared': 'बॉन्ड के प्रकार, तुलना के साथ',
 };
 
