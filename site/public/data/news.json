@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T00:31+05:30",
+ "generated_at": "2026-12-28T13:26+05:30",
  "model": "gemini-3.5-flash",
  "ask_model": "gemini-3.5-flash-lite",
  "ai_enabled": true,
@@ -14,6 +14,73 @@
  },
  "errors": [],
  "items": [
+  {
+   "kind": "news",
+   "feed": "brecorder",
+   "title": "India bonds to start last week of 2026 with quest for fresh directional moves",
+   "url": "https://www.brecorder.com/news/40455621/india-bonds-to-start-last-week-of-2026-with-quest-for-fresh-directional-moves",
+   "publisher": "Business Recorder (Reuters)",
+   "published": "2026-12-28T13:06+05:30",
+   "summary": "MUMBAI: Indian government bonds are likely to struggle for direction on Monday , amid thin trading volumes heading into the last week of the calendar year and with oil prices and local liquidity conditions in focus. The benchmark 6.94% 2036 bond yield is expected to move in a 7.24% to 7.29% range on Monday, after ending at 7.2706% on Thursday, according to a trader with a private bank. Indian markets were shut on Friday. Bond yields move inversely to prices. “The trading range will shrink further this week, as there is little incentive to go heavy on either side,” the trader said. Bonds came under pressure on Thursday after a liquidity deficit in the banking system hit a fresh record in abso",
+   "id": "400cf52c7399",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "Indian government bond trading is expected to remain quiet in a narrow yield range of 7.24% to 7.29% for the 6.94% 2036 bond due to low year-end trading volumes. Bond prices previously faced pressure after banking liquidity hit a deficit.",
+    "why_it_matters": "Light trading activity near the end of 2026 means bond yields and prices are expected to remain mostly steady in the short term.",
+    "bond_effect": "unclear",
+    "affected": [
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "Year-end lull, oil risks curb India bond moves",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWFFYc1hDUG53eGVEME81V1dVUVFFLXNIb056ZWtTbm1rVDFwajRlSlRlU1hpdEZKVl9Fd0R2cGJPa1puOWE5TlplOGlkeDBpVlMxZFVENU44UUdYSHc3QU5Rb2ZURFRjcmwtZlVVUjFYNmpjTHhjQkNpSE5xcjFjWDVlaDZNRUZrUVplMzh4RFZvMjZ6clpaQlZyYzFjQ3VBYXV4QjdwZkhTV1lqeUlHOWZ4NNIBuAFBVV95cUxOcF9tOG9KRUZoWFFMeVllaWZ2MzJOSlBaTENVYVJXNWZTWUgwbnA4SXM4YlNMTl9MN01IYTNEV1diV2JRbFl5SWtnRVlSOXozVUhrQml0TlgzdE04LXJodXV6WXBQVkE2NlVHclFhdEhJbl9RZWhUd2pZdC1DaHQ0VmFJb2p3R3JXb20tNGVHd3ozOEFRZ0ppc0dFTDAySXhCT1U5bXNkbWVCM3lEcU40UW9jdzRKS3k4?oc=5",
+   "publisher": "The Economic Times",
+   "published": "2026-12-28T11:22+05:30",
+   "summary": "",
+   "id": "6ed2f2fd4b1d",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "Year-end low trading activity and oil price concerns are keeping Indian government bond price movements muted.",
+    "why_it_matters": "A quiet market means minimal fluctuations in the values of government bonds held by investors.",
+    "bond_effect": "unclear",
+    "affected": [],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "RBI’s 4 big moves in 2026: From repo rate hikes to faster credit reporting, what changed for you?",
+   "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPbVpHX0Y3ZmZtbUhtYXREem9MRTVnSjUxV0dYV3N2dW1OUVo1c3cxUzJiRHhwSEdjbkllZFg4bUk1TEhhR3RPVUFqcWhJTXAyNXBsRWFYdktXNzlnVGNwQnBycVByNExJTjROaC1BRFFfWktaa1dRa3NLb0dSUDBNTmh3VzFwQ3JoLXdYY3k3UWFLZTM0bWNfMDN0YTRPZ29EdkNTUVJ0VFNiYXViN0hmTW9oWEd2dGxIdDFVQWdMOVExc2ZJY3c0d2N3d1AxSlJOdkhKZWctQjU2aHhaVUhPSDEyOTdHbE9kREZ0OWljY21mMGPSAfgBQVVfeXFMTzk1RE5rSWxSQVFORlNHWE02Ump1V1JpMjloS2pEdFlXUFBFOWFYVGt2WnlpYU9sWl9FYWVQVEpCbV9DYUlCWkxpMWxaT281ZFB6dmpfemFLTU03TnAzQkVUMXhNMGdmMUR6UGs4RVVhNVh5bTlPaHZJSVljdVNMMlJNdVpJcjZabjZQa194NXpocm9NZk9PZTh6M3J2RXhtV2tIUEVIaWxVTEhGemFYbHNVTnpyU3lNV0NIc29Pd3Nud1BxTXpOSlY2c0lidjQxVWJ6Z3Q4YnVuektTMXg3REx2RU9MSlZyUW8yNXlWc3ZHbU1BcXd6WFk?oc=5",
+   "publisher": "The Economic Times",
+   "published": "2026-12-28T06:30+05:30",
+   "summary": "",
+   "id": "e2bc62a4e19f",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "A summary highlights 4 major regulatory changes by the Reserve Bank of India in 2026, including decisions on the repo rate.",
+    "why_it_matters": "Changes to the central bank's repo rate affect interest rates paid on bank fixed deposits and loans.",
+    "bond_effect": "unclear",
+    "affected": [
+     "fd_savers"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
   {
    "kind": "news",
    "feed": "gnews",
@@ -56,6 +123,29 @@
     "affected": [
      "fd_savers",
      "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "INDIA BONDS-India bonds hemmed in by debt supply, oil-led caution",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNdXlna1Q1X1VEN1k2VGp1Ym13MG5BN2lvU2cxckx1OHpuR1JVaXVPek5tczFyNFpYWVFTNHdLUWNaMTg5enRkb0o2YWE4YnA1OWFGZGttZmo1TTV6MTExc2lOUTJpT2dBSUtIOW5haTlUZEMzMEZjYlRnajg1Q0o2ZjdDMnRWSnQ2aHlBbEFqTWhhZmVZQ0NrXzA0TXdPVFprOF9CcDZlRWI5N0dDLWMxOVhKaTdFaEZhNlNxOUloRC1ZYTDSAcgBQVVfeXFMTk5xWVRRUnlSRVBjNGVMeVVUeFVlb2ExYzh6V2tUQ1RucnhIdnp2bV9GLWxWWnAxRXRNWV85TzduNHMxZWxERXFNTUQyMkVlUnRkYUtiLVEyU2xwTTRVS1BDWDZqZ2VONFE0QUZIVGk3QXZqZWdkdk5lLUhsT3RXUGlkLWpDZk5XbGhJX0M0Rnc2aGttbjhTZXF2OW05c2taQ1NFM1Q5YXFhenR5RFdFeXNKUHF2YkZDMmtqUHpHWUhGaWpGR3pYSk4?oc=5",
+   "publisher": "bfsi.economictimes.indiatimes.com",
+   "published": "2026-12-25T13:30+05:30",
+   "summary": "",
+   "id": "a098569d01ef",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "Indian government bond yields are constrained by the supply of new government debt and rising oil prices.",
+    "why_it_matters": "Large amounts of new government bond auctions can keep bond prices from rising.",
+    "bond_effect": "unclear",
+    "affected": [
      "long_bonds"
     ],
     "misreading": ""
@@ -859,121 +949,6 @@
    },
    "claim": null,
    "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "India’s 10-year bond yield up 63 bps in a year, below US and major EM peers: FinMin",
-   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPSzduOTNMN1N6TVN2em9fQ3c2UTNjSzRPbEsxQWwyaG9UeDZtRkJGeHdkUVYwT0V2SVpfWGVKbl9hcDFuWDZlSWtoLWttaDBUbEI3TDVnQTYwVEYxUy1qMlNLSElCXzF5YUZ5dHBYb1l1QkRSSUZoZ3ZiLVJnNmtuMzJKc1U0aWhYOFNWOWhhanNhTlBuVXdPMDRmYVlXckQ0QWl0Y013SFhqWnF4b3R4RUxDNjJKT2c3Qy1sdkZ0V21rWXZtTXJKWXVic0k5empNWDh1a0diMGpkeVdyRC1J0gHkAUFVX3lxTE1PNlhwelN0THlCU1BjbzdJYWJpaXc1aXhNNzQwYmlGT3dsNXhtd1RRMnZPazdGSEZZQTFBdjdEMEpHSlM4YnlmOTFiVGdwMTlWZFVzVjFySW1jcFdkNDhWX3g3MHlRM3Z4eTRJcmFxVW1OYTBaNFdocGRkU2Zud3ZrUzFtOV9SQjBjbk5ZYXRhVWllcjhSbkI1aWdQeWlDV2FXTUpVcFJ2UzhVbzRRbDlhTWR2MXdzMTdXejdGR1hLWHFBamd1MXBUSm1kTmtxN0lLNnV1ZFVTV21LZ1QySFJHZmN3OA?oc=5",
-   "publisher": "Moneycontrol.com",
-   "published": "2026-12-22T15:43+05:30",
-   "summary": "",
-   "id": "411ba10d24b7",
-   "ai": {
-    "category": "market_moves",
-    "what_happened": "The Finance Ministry reported that India's 10-year government bond yield rose by 63 bps over a year, less than in the US and major peer countries.",
-    "why_it_matters": "A rise in yields over the year means the market value of existing 10-year government bonds declined during that period.",
-    "bond_effect": "prices_down",
-    "affected": [
-     "long_bonds"
-    ],
-    "misreading": "Higher yields sound good, but for existing bondholders, a rising yield means their bond's market price fell."
-   },
-   "claim": {
-    "subject": "yields",
-    "yields": "up",
-    "forecast": false
-   },
-   "check": {
-    "date": "2026-12-22",
-    "prev_date": "2026-12-21",
-    "change_bp": 4.7,
-    "verdict": "matches",
-    "text": "At the close on 2026-12-22, the 10-year yield was 5 bp higher than on 2026-12-21 (CCIL)."
-   },
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "brecorder",
-   "title": "India bonds find footing after supply fears trigger selloff",
-   "url": "https://www.brecorder.com/news/40454775/india-bonds-find-footing-after-supply-fears-trigger-selloff",
-   "publisher": "Business Recorder (Reuters)",
-   "published": "2026-12-22T12:06+05:30",
-   "summary": "MUMBAI: Indian government bonds steadied on Tuesday after fiscal concerns led to a selloff in the previous session, but sentiment remained fragile on fears of additional supply. New Delhi has sought parliament’s approval for 1.1 trillion rupees ($11.9 billion) in additional net spending in the fiscal year ending March, stoking fears it may need to borrow more even as the central bank’s tightening cycle leaves demand-supply dynamics unfavourable. Year-end risk aversion, elevated oil prices and rising US yields have also eroded demand, traders said. “The 10-year yield could gradually move toward 7.30%,” a private-bank trader said. The benchmark 6.94% 2036 bond yielded 7.2605% at 10:30 a.m. IST",
-   "id": "f9bd7ff6e658",
-   "ai": {
-    "category": "market_moves",
-    "what_happened": "Indian government bonds stabilized after a recent selloff, though worries about the government needing to borrow more money kept the market nervous.",
-    "why_it_matters": "When market sentiment is fragile and yields fluctuate, the day-to-day market value of your existing bonds can go up and down.",
-    "bond_effect": "prices_down",
-    "affected": [
-     "long_bonds",
-     "short_bonds"
-    ],
-    "misreading": "A selloff means bond prices fell, which is painful for people who want to sell before maturity."
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "Result of the 28-day Variable Rate Repo (VRR) auction held on December 22, 2026",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64235",
-   "publisher": "RBI press releases",
-   "published": "2026-12-22T10:20+05:30",
-   "summary": "Tenor 28-day Notified Amount (in ₹ crore) 1,25,000 Total amount of bids received (in ₹ crore) 51,335 Amount allotted (in ₹ crore) 51,335 Cut off Rate (%) 6.01 Weighted Average Rate (%) 6.01 Partial Allotment Percentage of bids received at cut off rate (%) NA Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1757",
-   "id": "c81afa6c5849",
-   "ai": {
-    "category": "rates_policy",
-    "what_happened": "The Reserve Bank of India held a 28-day variable rate repo auction, allotting 81,949 crore rupees at a weighted average rate of 6.01%.",
-    "why_it_matters": "This auction manages the flow of cash in the banking system, which indirectly influences short-term interest rates and money markets.",
-    "bond_effect": "unclear",
-    "affected": [
-     "t_bills",
-     "short_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "India bonds tread water; oil rally keeps traders wary",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQdm5mcEhvbUh4LWQ5bDY5U2dYVlVTcW9sMlVfVW05c0QtbE1STjNWRDZkaVV5cW03eEpKeFR4c2I4MTZMejY3Q2xBOGxySlJVcVdwOHdpN2JMd0xlQmtZZmMxZkRLcEk5blZRN3ZBbUVnT2Z1S3NxcUEwMnBHUTNGYm9kNUN3elgwS2Zjd2FQLWJMOFRZYi1EeDNpcFJxTWRHSzBRT21TVXNyT3VoRVIwRGl2d9IBuAFBVV95cUxONU1YZDQ0SUg2NnBqN1dZR2p3Y0NaZXB6UmF0WVVPTTR6a0Z3dmdhaWNpVHpObi1pM3d6VXQ3WnkxaWZSak9Vc2FRYUlkY0VDME1jUUZkbWl1TFl6ZTBuMkJCcklaRmw5SFE0SmJGMjlqRHFaVll1UWt6RWo4a1VuRC0xOW15anRpODVTQ2ttUnFrS1hfOURVckMwQTRBVlgzaGZTc1p5cmt0amJFYzc1Vk1FcmRXVVVW?oc=5",
-   "publisher": "bfsi.economictimes.indiatimes.com",
-   "published": "2026-12-22T02:17+05:30",
-   "summary": "",
-   "id": "ccb327328232",
-   "ai": {
-    "category": "market_moves",
-    "what_happened": "India bond prices stayed mostly flat while traders remained cautious due to rising oil prices.",
-    "why_it_matters": "For ordinary savers holding bonds or fixed deposits, market stability means no major sudden changes in your current holding values today.",
-    "bond_effect": "none",
-    "affected": [
-     "long_bonds",
-     "short_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": {
-    "subject": "prices",
-    "yields": "flat",
-    "forecast": false
-   },
-   "check": {
-    "date": "2026-12-22",
-    "prev_date": "2026-12-21",
-    "change_bp": 4.7,
-    "verdict": "small",
-    "text": "At the close on 2026-12-22, the 10-year yield was 5 bp higher than on 2026-12-21 (CCIL)."
-   },
    "flag": null
   }
  ]
