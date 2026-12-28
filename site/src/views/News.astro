@@ -42,7 +42,7 @@ const model = news.model ?? 'Gemini';
     {hi ? (<>
       <h2>यह पेज कैसे बनता है</h2>
       <p>
-        अपडेट: {date(news.generated_at, lang)}। सुर्ख़ियाँ और लिंक आरबीआई की प्रेस विज्ञप्तियों, Business Recorder (Reuters) और Google News (सिर्फ़
+        हम लगभग हर 3 घंटे में नई ख़बरें देखते हैं; पेज तभी बदलता है जब कुछ नया मिले। पिछला बदलाव: {date(news.generated_at, lang)}। सुर्ख़ियाँ और लिंक आरबीआई की प्रेस विज्ञप्तियों, Business Recorder (Reuters) और Google News (सिर्फ़
         स्थापित प्रकाशक) से आते हैं; हम लेख कॉपी नहीं करते। क्लोज़िंग यील्ड CCIL से आती है।
       </p>
       <p>
@@ -52,7 +52,7 @@ const model = news.model ?? 'Gemini';
     </>) : (<>
       <h2>How this page is made</h2>
       <p>
-        Updated {date(news.generated_at)}. Headlines and links come from RBI press releases, Business Recorder (Reuters) and Google News
+        We look for new stories about every 3 hours, and the page changes only when there is something new. Last change: {date(news.generated_at)}. Headlines and links come from RBI press releases, Business Recorder (Reuters) and Google News
         (established publishers only); we never copy articles. Closing yields come from CCIL.
       </p>
       <p>

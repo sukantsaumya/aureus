@@ -6,7 +6,7 @@
 
 **Indian bonds, T-bills, fixed deposits and gold bonds, explained in plain language on live market data.**
 
-English and हिन्दी · light and dark · refreshed every evening
+English and हिन्दी · light and dark · rates refreshed every evening, news every 3 hours
 
 [**Open the live site →**](https://aureus.amplify.app/)
 
@@ -101,7 +101,7 @@ Every page is also available in Hindi, in light and dark modes, and works on pho
 
 ```mermaid
 flowchart LR
-    subgraph Daily["GitHub Actions · 20:00 IST daily"]
+    subgraph Daily["GitHub Actions · 20:00 IST daily, news also every 3 hours"]
         A["pipeline/build.py<br/>CCIL · IBJA · OECD · Treasury · Yahoo"] --> B["Fit yield curves"]
         B --> C["site/public/data/india.json"]
         D["pipeline/news.py<br/>RSS · RBI"] --> E["Claim checks"] --> F["Gemini"] --> G["site/public/data/news.json"]
@@ -118,6 +118,10 @@ and the history grows over time. If a source is down, the previous day's section
 flagged as stale, so the site never goes blank. There is no database and no server beyond the one
 API route.
 
+News is checked every 3 hours by its own job (`.github/workflows/news.yml`), which commits only when a
+story, explanation or check has changed, so quiet hours don't trigger a rebuild. The date on the news
+page is the last change, not the last look. GitHub can start scheduled jobs late, sometimes by hours.
+
 ## Tech stack
 
 | Layer | Tools |
@@ -126,7 +130,7 @@ API route.
 | Website | Astro 7, React 19, TypeScript, static output |
 | API | One Node.js route on Amplify compute, per-visitor rate limit |
 | AI | Google Gemini (news explanations and question fallback), with checks on every number it outputs |
-| Hosting and CI | AWS Amplify Gen 3 (deploys on push), GitHub Actions (daily data) |
+| Hosting and CI | AWS Amplify Gen 3 (deploys on push), GitHub Actions (daily data, news every 3 hours) |
 | Tests | pytest, ruff, Vitest |
 
 ## Methods
@@ -206,7 +210,7 @@ the FAQ matcher and the question API.
 ## Project layout
 
 ```
-pipeline/            daily data and news jobs
+pipeline/            daily data job and 3-hourly news job
 src/                 shared Python: CCIL/IBJA/OECD/Treasury parsers, curve models, SGB model
 history/             CCIL, IBJA and NSE bond price history, appended daily
 site/                the website (Astro + React; API in site/aws/server.ts)
