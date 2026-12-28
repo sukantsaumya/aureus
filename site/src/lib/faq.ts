@@ -37,6 +37,8 @@ const CHECK = { href: '/india/check-quote', label: 'Check a bond price' };
 const GOLD = { href: '/india/gold-bond', label: 'Gold bond calculator' };
 const NEWS = { href: '/india/news', label: 'Bond news, explained' };
 const TYPES = { href: '/india/bond-types', label: 'Types of bonds, compared' };
+const PARK = { href: '/india/park-money', label: 'Where to park money, after tax' };
+const FIND = { href: '/india/bonds', label: 'Find a bond' };
 const RDG = { href: 'https://www.rbiretaildirect.org.in/', label: 'RBI Retail Direct ↗' };
 
 export const FAQS: Faq[] = [
@@ -56,7 +58,7 @@ export const FAQS: Faq[] = [
     weak: ['tbill'],
     answer: (f) =>
       `A Treasury bill (T-bill) is a short loan to the central government for 91, 182 or 364 days. There are no interest payments: you pay less than the face value and get the full amount back at the end.\n\nToday (CCIL, ${f.asOf}) a 3-month T-bill yields ${f.bill3m} a year and a 1-year one ${f.bill1y}. The minimum is ₹10,000.`,
-    links: [START, RATES],
+    links: [PARK, RATES, START],
   },
   {
     id: 'gsec',
@@ -65,7 +67,7 @@ export const FAQS: Faq[] = [
     weak: ['gsec'],
     answer: (f) =>
       `Government bonds (G-secs) are loans to the Government of India for 2 to 40 years. They pay interest every six months. A 10-year one pays about ${f.bond10y} a year today (CCIL, ${f.asOf}).\n\nA name like "7.10% GS 2034" means it pays 7.10% a year until 2034.`,
-    links: [RATES, START],
+    links: [FIND, RATES, START],
   },
   {
     id: 'sdl',
@@ -74,7 +76,7 @@ export const FAQS: Faq[] = [
     weak: ['sdl', 'state'],
     answer: () =>
       'State Development Loans (SDLs) are bonds issued by a state government, with the RBI managing payments. They pay a little more than central government bonds and are still considered very safe, though they can be less easy to sell.',
-    links: [RATES],
+    links: [FIND, RATES],
   },
   {
     id: 'ncd',
@@ -117,7 +119,7 @@ export const FAQS: Faq[] = [
     keys: ['tax free bond', 'what tax free bond', 'taxfree bond', 'tax exempt bond', 'nhai bond', 'irfc bond'],
     answer: () =>
       'Bonds from government-owned companies like NHAI, IRFC and REC whose interest is completely tax-free. None have been issued since 2016, so you can only buy them second-hand on NSE or BSE.\n\nThey often trade above face value, so look at the yield (about 4.5–6.5%, tax-free), not the coupon. For someone in the 30% slab that can beat a taxable bond. Trading is thin, so selling can take time.',
-    links: [TYPES],
+    links: [FIND, TYPES],
   },
   {
     id: 'at1',
@@ -141,7 +143,7 @@ export const FAQS: Faq[] = [
     keys: ['psu bond', 'what psu bond', 'psu', 'aaa bond', 'aaa rated', 'aaa', 'online bond platform', 'bond platform', 'obpp'],
     answer: () =>
       'Bonds from government-owned companies (like NABARD, REC, PFC) and the highest-rated private companies. They usually pay a little more than government bonds of the same length, about 0.6–0.8% more for 5 years, for a little more risk.\n\nYou buy them on SEBI-registered online bond platforms or through your broker, often from ₹10,000. Check the rating (AAA is the top) and the yield after the platform\'s price.',
-    links: [TYPES, CHECK],
+    links: [TYPES, CHECK, FIND],
   },
   {
     id: 'demat',
@@ -157,7 +159,7 @@ export const FAQS: Faq[] = [
     keys: ['tds', 'tds deducted', 'tax deducted', 'tds bond', 'declare interest', 'itr'],
     answer: () =>
       'Not on government bonds, T-bills or gold bonds: no TDS is cut, so you must add the interest to your income in your tax return yourself. RBI Floating Rate Savings Bonds and bank FDs do have TDS.\n\nEither way the interest is taxed at your slab rate; TDS is just tax collected in advance.',
-    links: [START],
+    links: [PARK, START],
   },
   {
     id: 'default',
@@ -173,7 +175,7 @@ export const FAQS: Faq[] = [
     keys: ['inflation', 'bond inflation', 'beat inflation', 'real return', 'price rise', 'mehngai'],
     answer: (f) =>
       `It depends on the year. Your real return is the yield minus inflation and minus tax. Today the 10-year government bond yields ${f.bond10y}; after tax at a 20% slab that is about ${(parseFloat(f.bond10y) * 0.792).toFixed(1)}%.\n\nIf inflation runs below that, you come out ahead in what your money can buy. The RBI aims to keep inflation around 4%.`,
-    links: [RATES],
+    links: [PARK, RATES],
   },
   {
     id: 'fd',
@@ -181,7 +183,7 @@ export const FAQS: Faq[] = [
     keys: ['fd', 'fd tbill', 'fd gsec', 'fd bond', 'fd difference', 'fd compare', 'fd better', 'bank deposit'],
     answer: (f) =>
       `A bank FD is a loan to your bank, insured up to ₹5 lakh per bank. A government bond or T-bill is a loan to the Government of India, the safest borrower in India.\n\nIf you need money early, you break an FD and pay a small penalty; a bond you sell, and the price may be a bit higher or lower. Interest on all of them is added to your income and taxed at your rate.\n\nToday a 1-year T-bill pays ${f.bill1y}, against big-bank FDs of about 6.5–6.75% for 1–2 years.`,
-    links: [TYPES, RATES],
+    links: [PARK, TYPES, RATES],
   },
   {
     id: 'safe',
@@ -237,7 +239,7 @@ export const FAQS: Faq[] = [
     keys: ['sell', 'early', 'before maturity', 'need money', 'liquidity', 'exit', 'withdraw', 'break'],
     answer: () =>
       'Yes: you sell it on the market, and the price may be a bit higher or lower than you paid, depending on where rates have moved. T-bills barely move.\n\nOn RBI Retail Direct, selling before maturity can be slow, so plan to hold to the end. Gold bonds have their own exit rules: see the gold bond page.',
-    links: [START, GOLD],
+    links: [FIND, GOLD, START],
   },
   {
     id: 'tax',
@@ -245,7 +247,7 @@ export const FAQS: Faq[] = [
     keys: ['tax', 'taxable', 'tds', 'slab'],
     answer: () =>
       'Interest from bonds, T-bills and FDs is treated the same way: it\'s added to your income and taxed at your slab rate.\n\nGold bonds have special rules for the gain at the end; ask "How are gold bonds taxed?" This is how the rules work, not tax advice.',
-    links: [START, GOLD],
+    links: [PARK, GOLD, START],
   },
   {
     id: 'sgb',
@@ -286,7 +288,7 @@ export const FAQS: Faq[] = [
     keys: ['coupon'],
     answer: () =>
       'The coupon is the fixed interest a bond pays each year, as a % of face value. It\'s the % in a bond\'s name: "7.10% GS 2034" pays 7.10% a year. Government bonds pay it every six months.',
-    links: [START],
+    links: [START, FIND],
   },
   {
     id: 'face-value',
@@ -332,7 +334,7 @@ export const FAQS: Faq[] = [
     keys: ['rating', 'aaa'],
     answer: () =>
       'A credit rating is a grade for how likely a company is to repay its bonds. AAA is the safest; below A gets risky.',
-    links: [START],
+    links: [TYPES, START],
   },
   {
     id: 'rates-today',
@@ -340,7 +342,7 @@ export const FAQS: Faq[] = [
     keys: ['today rate', 'current rate', 'rate today', 'interest rate', 'how much interest', 'how much earn', 'what pay', 'latest rate', 'rate'],
     answer: (f) =>
       `CCIL closing yields for ${f.asOf}: a 3-month T-bill pays ${f.bill3m} a year, a 1-year T-bill ${f.bill1y}, and a 10-year government bond ${f.bond10y}. The RBI's repo rate is ${f.repo}.`,
-    links: [RATES],
+    links: [RATES, PARK],
   },
   {
     id: 'gold-price',
@@ -390,13 +392,18 @@ export const STARTERS = ['what-is-bond', 'how-to-buy', 'fd', 'safe', 'sgb-tax'];
 /** Starter questions that fit the page the reader is on (English path, without /hi). */
 const PAGE_STARTERS: Record<string, string[]> = {
   '/india': ['yield', 'rates-prices', 'repo', 'fd', 'sdl'],
+  '/india/bonds': ['gsec', 'sdl', 'yield', 'demat', 'sell-early'],
+  '/india/park-money': ['fd', 'tax', 'tbill', 'safe', 'minimum'],
   '/india/bond-types': ['bond-types', 'frsb', 'cg-bond', 'taxfree-bond', 'safe'],
   '/india/check-quote': ['accrued', 'yield', 'fees', 'sell-early', 'psu-bond'],
   '/india/gold-bond': ['sgb-worth', 'sgb-tax', 'sgb', 'tds', 'gold-price'],
   '/india/news': ['rates-prices', 'repo', 'news', 'bp', 'inflation'],
   '/start': ['what-is-bond', 'how-to-buy', 'demat', 'fd', 'default'],
 };
-export const startersFor = (path: string) => (PAGE_STARTERS[path.replace(/\/$/, '') || '/'] ?? STARTERS).filter((id) => byId(id));
+export const startersFor = (path: string) => {
+  const p = path.replace(/\/$/, '') || '/';
+  return (PAGE_STARTERS[p] ?? (p.startsWith('/india/bonds/') ? PAGE_STARTERS['/india/bonds'] : STARTERS)).filter((id) => byId(id));
+};
 
 // Ordered phrase rewrites, applied to the lower-cased, punctuation-free question.
 // Romanised Hindi ("Hinglish"), as people often type it: "t-bill kaise kharide", "sone ka bond".
