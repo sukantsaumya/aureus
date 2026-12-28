@@ -23,20 +23,20 @@ const t = hi
         ['मैच्योरिटी', year, 'जब कर्ज़ ख़त्म होता है और पैसा वापस मिलता है।'],
         ['कूपन', `${half} का एक`, 'पहले लोग हर छह महीने एक कूपन फाड़कर ब्याज लेते थे। अब ब्याज सीधे बैंक खाते में आता है।'],
       ],
-      caption: `यह असली बॉन्ड ${name} पर आधारित चित्र है, ${rupees(face)} की फेस वैल्यू के लिए। आजकल बॉन्ड काग़ज़ पर नहीं, इलेक्ट्रॉनिक होते हैं।`,
+      caption: `यह चित्र असली बॉन्ड ${name} पर आधारित है। आजकल बॉन्ड काग़ज़ पर नहीं, इलेक्ट्रॉनिक होते हैं।`,
     }
   : {
       gov: 'Government of India', face: 'Face value', yearly: 'interest a year', back: 'money back', strip: '6 months’ interest',
       open: 'Take the bond apart', next: 'Next', close: 'Put it back together', of: (n: number) => `Part ${n} of 5`, whole: 'The bond is whole again',
       alt: `Drawing of a certificate for the bond ${name}, in five parts. Each part is explained in the list that follows.`,
       parts: [
-        ['Issuer', 'Government of India', 'Who borrows your money and has to pay it back.'],
+        ['Issuer', 'Government of India', 'Who borrows, and has to pay you back.'],
         ['Face value', rupees(face), 'The amount you get back at the end.'],
-        ['Coupon rate', rate, 'The interest it pays each year, as a % of the face value.'],
-        ['Maturity date', year, 'When the loan ends and you get your money back.'],
-        ['Coupon strips', `${half} each`, 'People once tore one off every six months to collect interest. Now it goes straight to your bank account.'],
+        ['Coupon rate', rate, 'Yearly interest, as a % of face value.'],
+        ['Maturity date', year, 'The loan ends and you’re repaid.'],
+        ['Coupon strips', `${half} each`, 'Interest every six months. Once torn off a paper bond, now paid to your bank account.'],
       ],
-      caption: `A drawing based on a real bond, ${name}, for a face value of ${rupees(face)}. Bonds today are electronic, not paper.`,
+      caption: `Drawn from a real bond, ${name}. Bonds today are electronic, not paper.`,
     };
 ---
 
@@ -111,7 +111,7 @@ const t = hi
 
 <style>
   .xb { margin: 0; display: grid; gap: var(--s4); --k: 1; }
-  .xb-stage { padding: 48px 16px 40px; }
+  .xb-stage { padding: 40px 16px 32px; }
   .xb-sheet { position: relative; max-width: 420px; margin-inline: auto; }
   /* the outer rule stays put, so you can see where each part belongs */
   .xb-frame { position: absolute; inset: -6px; border: 2px solid var(--rule); }
