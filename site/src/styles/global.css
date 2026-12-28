@@ -22,7 +22,7 @@
   --page: light-dark(#f6f1e4, #0e1a14);
   --surface: light-dark(#faf7ee, #14241c);
   --surface-2: light-dark(#ebe3cf, #20362b);
-  --band-bg: light-dark(#f1ebda, #1a2e24); /* the engraved bands and ledger lines */
+  --band-bg: light-dark(#f1ebda, #1a2e24); /* title strips and ledger lines */
   /* ink */
   --text: light-dark(#143628, #e6ecdf);
   --text-2: light-dark(#2c4d3e, #b4c8bc);
@@ -85,7 +85,6 @@
   --tabbar-h: 0px; /* phone tab bar; 0 on wide screens */
 
   /* line patterns (scripts/guilloche.py) */
-  --band: url('/motifs/band.svg');
   --rosette: url('/motifs/rosette.svg');
 }
 :root[data-theme='light'] { color-scheme: light; }
@@ -139,7 +138,6 @@ td p { max-width: none; }
 .skip { position: absolute; left: -999px; top: 8px; z-index: 40; background: var(--surface); color: var(--accent); padding: 12px 16px; font-weight: 600; }
 .skip:focus { left: 16px; }
 
-.band { height: 12px; background: var(--engrave); -webkit-mask: var(--band) 0 50% / 80px 12px round no-repeat; mask: var(--band) 0 50% / 80px 12px round no-repeat; }
 
 /* ---------- header ----------
    One system for the header, the second row and the phone tab bar, taken from the certificate's own picker (.segmented):
@@ -238,7 +236,6 @@ body:has(#tools-menu:popover-open) .nav-more { transform: rotate(180deg); }
 
 /* ---------- footer: the inverse of the paper ---------- */
 .site-footer { color-scheme: dark; margin-top: var(--section); background: var(--footer); color: #d9e6dc; font-size: 0.92rem; padding-bottom: var(--tabbar-h); --focus: #f6f1e4; }
-.site-footer > .band { background: #8fb3a0; height: 16px; background-clip: content-box; }
 .site-footer .wrap { padding: var(--s12) 0; display: grid; gap: var(--s8) var(--s12); }
 .site-footer a { color: #f6f1e4; }
 .site-footer p { margin: 0 0 var(--s3); }
@@ -259,14 +256,13 @@ body:has(#tools-menu:popover-open) .nav-more { transform: rotate(180deg); }
   .footer-notes, .footer-legal { grid-column: 1 / -1; }
 }
 
-/* ---------- certificate: a double rule, with an engraved band across the top ---------- */
+/* ---------- certificate: a double rule, with a title strip across the top ---------- */
 .certificate, .hero-band .hero { position: relative; isolation: isolate; background: var(--surface); border: 2px solid var(--rule); padding: 4px; }
 .cert-sheet { border: 1px solid var(--rule); height: 100%; display: flex; flex-direction: column; }
 .cert-body { padding: var(--s4) clamp(14px, 3vw, 32px); flex: 1; }
-.cert-band { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 32px; padding: 4px var(--s3); background: var(--band-bg); }
+.cert-band { display: flex; align-items: center; justify-content: center; gap: var(--s3); min-height: 32px; padding: 4px var(--s3); background: var(--band-bg); }
 .cert-band:first-child { border-bottom: 1px solid var(--rule); }
 .cert-band:last-child { border-top: 1px solid var(--rule); }
-.cert-band .band { flex: 1; min-width: 40px; max-width: 120px; }
 .cert-band p { margin: 0; }
 .band-title { color: var(--text); text-align: center; }
 /* a ruled line inside a certificate: words on the left, a figure on the right */
@@ -276,16 +272,6 @@ body:has(#tools-menu:popover-open) .nav-more { transform: rotate(180deg); }
 .hero-band .hero { padding: calc(clamp(24px, 4vw, 48px) + 32px) clamp(18px, 4vw, 56px) clamp(24px, 4vw, 48px); outline: 1px solid var(--rule); outline-offset: -7px; }
 .hero-band .hero::after {
   content: ''; position: absolute; z-index: -2; inset: 5px 5px auto; height: 32px; border-bottom: 1px solid var(--rule); background: var(--band-bg);
-}
-.hero-band .hero::before {
-  content: ''; position: absolute; inset: 5px 5px auto; height: 32px; background: var(--engrave); pointer-events: none;
-  -webkit-mask: var(--band) 50% 50% / 80px 12px repeat-x content-box; mask: var(--band) 50% 50% / 80px 12px repeat-x content-box; padding: 0 12px;
-}
-@media (min-width: 900px) {
-  .hero-band .hero::before {
-    inset: 5px; height: auto; background: linear-gradient(var(--engrave) 0 32px, color-mix(in srgb, var(--engrave) 20%, transparent) 0);
-    -webkit-mask: var(--band) 50% 10px / 80px 12px repeat-x, var(--rosette) right -60px top 60px / 440px no-repeat; mask: var(--band) 50% 10px / 80px 12px repeat-x, var(--rosette) right -60px top 60px / 440px no-repeat; padding: 0; z-index: -1;
-  }
 }
 .hero { padding: clamp(32px, 7vw, 72px) 0 var(--s6); }
 .hero-band { padding-top: clamp(16px, 3vw, 32px); margin-bottom: var(--s8); }
