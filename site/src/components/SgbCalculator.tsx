@@ -508,7 +508,7 @@ export default function SgbCalculator({ today, goldToday, daily, weekly, past, l
         <details className="more">
           <summary>{t.asTable}</summary>
           <Table
-            caption={t.bestTime}
+            caption={t.asTable}
             hideCaption
             columns={t.cols}
             rows={rows.map(({ x, r, src }) => [

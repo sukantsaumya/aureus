@@ -288,7 +288,7 @@ export default function BondTypes({ live, lang = 'en' }: { live: Live; lang?: La
           <button type="button" className="kt-text" onClick={() => { slabRef.current?.focus({ preventScroll: true }); slabRef.current?.scrollIntoView({ block: 'center' }); }}>{t.changeSlab}</button>
         </p>
         {chosen.length === 0 ? <p>{t.empty}</p> : (
-          <div className="table-wrap kt-wrap" role="region" aria-label={t.cmpTitle} tabIndex={0}>
+          <div className="table-wrap kt-wrap" role="region" aria-label={chosen.map((b) => b.name[lang]).join(', ')} tabIndex={0}>
             <table className="kt-table" style={{ '--cols': chosen.length } as React.CSSProperties}>
               <thead>
                 <tr>
