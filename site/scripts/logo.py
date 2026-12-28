@@ -89,9 +89,9 @@ def cut(path, away):
 def svg(path):
     """Outline and box, with the corner moved to 0,0 and y pointing down as SVG wants."""
     x0, y0, x1, y1 = path.bounds
-    pen = SVGPathPen(None, ntos=lambda v: f"{v:.1f}".rstrip("0").rstrip("."))
+    pen = SVGPathPen(None, ntos=lambda v: str(round(v)))
     path.draw(TransformPen(pen, (1, 0, 0, -1, -x0, y1)))
-    return {"w": round(x1 - x0, 1), "h": round(y1 - y0, 1), "d": pen.getCommands()}
+    return {"w": round(x1 - x0), "h": round(y1 - y0), "d": pen.getCommands()}
 
 
 arc = curve((-80, 40), ((110, 300), (420, 440), (850, 430)), ((440, 370), (150, 220), (-80, 40)))
