@@ -518,9 +518,7 @@ fieldset.field + .grid { margin-top: var(--s4); }
 @media (max-width: 899.98px) {
   .ask-launcher span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .ask-launcher::after { content: 'Ask' / ''; }
-  .ask-launcher[aria-expanded='true']::after { content: 'Close' / ''; }
   :lang(hi) .ask-launcher::after { content: 'पूछें' / ''; }
-  :lang(hi) .ask-launcher[aria-expanded='true']::after { content: 'बंद' / ''; }
 }
 .ask-panel {
   position: fixed; inset: auto 0 var(--tabbar-h); z-index: 24; height: min(76dvh, 600px);
