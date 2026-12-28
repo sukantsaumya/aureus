@@ -1,0 +1,52 @@
+/* The question helper's panel (Assistant.tsx). Its button and the panel's position are in styles/global.css. */
+.helper-head { display: flex; align-items: flex-start; gap: var(--s3); padding: var(--s3) var(--s3) var(--s3) var(--s4); background: var(--accent); color: var(--accent-ink); }
+.helper-head > div { flex: 1; }
+.helper-head h2 { font-size: 1.4rem; margin: 0; }
+.helper-head p { margin: 2px 0 0; font-size: 0.9rem; line-height: 1.45; }
+.helper-close { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid currentColor; border-radius: 2px; background: none; color: inherit; cursor: pointer; }
+.helper-head :focus-visible { outline-color: var(--accent-ink); }
+
+.helper-log { overflow-y: auto; overscroll-behavior: contain; padding: var(--s4); display: flex; flex-direction: column; gap: var(--s4); background: var(--page); }
+.helper-log:focus-visible { outline-offset: -4px; }
+.helper-log p { margin: 0 0 0.6em; max-width: none; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+.helper-log > * { flex: none; }
+.helper-you { align-self: flex-end; max-width: 88%; padding: var(--s2) var(--s3); background: var(--accent); color: var(--accent-ink); }
+.helper-log .helper-you { margin: 0; }
+.helper-answer { padding: var(--s3) var(--s4); background: var(--surface); border: 1px solid var(--rule); }
+.helper-answer > :last-child { margin-bottom: 0; }
+.helper-answer.ai { border-style: dashed; }
+.helper-tag { display: block; margin-bottom: var(--s2); font-size: var(--size-small); line-height: 1.4; font-weight: 600; color: var(--text-2); }
+.helper-label { margin: var(--s4) 0 var(--s2); font-weight: 600; font-size: 0.95rem; }
+
+.helper-list { list-style: none; margin: var(--s3) 0 0; padding: 0; display: grid; border: 1px solid var(--rule); background: var(--surface); }
+.helper-list li { max-width: none; display: grid; }
+.helper-list li + li { border-top: 1px solid var(--line); }
+.helper-list :is(a, button) {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 44px; padding: var(--s2) var(--s3); border: 0; background: none; color: var(--accent); text-align: left; text-decoration: none; cursor: pointer;
+  font-family: var(--font); font-weight: 600; font-size: 0.95rem; line-height: 1.35;
+}
+.helper-list button { font-weight: 500; }
+.helper-list :is(a, button):hover { background: var(--accent); color: var(--accent-ink); }
+.helper-list :focus-visible { outline-offset: -3px; }
+
+.helper-wait { padding: var(--s3) var(--s4); border: 1px dashed var(--rule); background: var(--surface); animation: helper-in 0.1s 0.1s both; }
+.helper-wait p { margin: 0 0 var(--s3); }
+.helper-lines { display: grid; gap: var(--s2); margin-bottom: var(--s2); }
+.helper-lines i { height: 10px; background: var(--surface-2); animation: helper-pulse 1.4s ease-in-out infinite alternate; }
+.helper-lines i:last-child { width: 60%; }
+@keyframes helper-in { from { opacity: 0; } }
+@keyframes helper-pulse { to { opacity: 0.45; } }
+
+.helper-fail { padding: var(--s3) var(--s4); background: var(--warn-bg); border-block: 1px solid var(--warn-line); }
+.helper-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.helper-btn { min-height: 44px; padding: var(--s2) var(--s4); border: 1px solid var(--rule); border-radius: 2px; background: var(--surface); color: var(--accent); font-family: var(--font); font-weight: 600; font-size: 0.95rem; line-height: 1.25; cursor: pointer; }
+.helper-btn:hover { background: var(--accent); color: var(--accent-ink); }
+
+.helper-form { padding: var(--s3) var(--s4); border-top: 1px solid var(--rule); background: var(--surface); }
+.helper-form label { display: flex; justify-content: space-between; font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+.helper-form label span { font-weight: 500; color: var(--text-2); }
+.helper-row { display: flex; gap: var(--s2); }
+.helper-row input { flex: 1; min-width: 0; }
+.helper-row .btn { min-height: 48px; padding: 0 18px; }
+.helper-note { margin: var(--s2) 0 0; font-size: 0.8rem; line-height: 1.45; color: var(--text-2); }
+.helper-form .helper-note { max-width: none; }
