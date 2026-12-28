@@ -1,97 +1,95 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import type { Lang } from '../lib/i18n';
+import { lend, MAX_LEND, MIN_LEND, type Term } from '../lib/lend';
+import Rosette from './Rosette';
+import { Certificate, Field, MoneyInput, Segmented } from './ui';
 
-export interface Term {
-  label: string; // "1 year"
-  years: number; // nominal length shown to the reader
-  ytm: number; // today's yield, % a year
-  bill: boolean; // T-bill (paid at the end) or bond (interest every six months)
-}
+export type { Term };
 
 const inr = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
 const rs = (x: number) => `₹${inr.format(Math.round(x))}`;
-const PRESETS = [10000, 50000, 100000];
 
 const T = {
   en: {
-    title: 'Try it: lend to the Government of India',
-    lend: 'If I lend',
-    for: 'for',
-    howLong: 'How long',
-    back: (x: string) => <>I get back <strong>{x}</strong></>,
-    billNote: (i: string, y: string) => `That's ${i} of interest, at ${y}% a year, paid when the loan ends.`,
-    every: (x: string) => <>I get <strong>{x}</strong> every six months</>,
-    bondNote: (i: string, term: string, y: string, a: string) => `${i} of interest over ${term} at ${y}% a year, and my ${a} back at the end.`,
+    title: 'Lend to the government',
+    amount: 'Amount you put in',
+    unit: 'INR',
+    hint: 'From ₹10,000. Government-backed.',
+    howLong: 'Time period',
+    rate: "Today's rate",
+    perYear: 'a year',
+    back: 'What you get back',
+    note: (a: string, i: string) => `Your ${a} plus ${i} interest`,
+    every: (x: string, n: number) => <><strong>{x}</strong> every six months, {n} times</>,
+    once: 'Paid once, when the loan ends',
+    petals: (n: number) => (n === 1 ? 'One ring: interest is paid once' : `${n} petals: one for each interest payment`),
+    last: (x: string) => `+ ${x} back`,
     min: 'Enter an amount of ₹1,000 or more.',
+    max: 'Enter an amount of ₹100 crore or less.',
     foot: (d: string) => `Today's government rates (CCIL, ${d}), before tax. Bonds assumed bought near face value.`,
   },
   hi: {
-    title: 'आज़माएँ: भारत सरकार को उधार दें',
-    lend: 'अगर मैं उधार दूँ',
-    for: 'कितने समय के लिए',
+    title: 'सरकार को उधार दें',
+    amount: 'आप कितना लगाएँगे',
+    unit: 'रुपये',
+    hint: '₹10,000 से शुरू करें। भारत सरकार की गारंटी।',
     howLong: 'कितने समय के लिए',
-    back: (x: string) => <>मुझे वापस मिलेंगे <strong>{x}</strong></>,
-    billNote: (i: string, y: string) => `यानी ${i} ब्याज, ${y}% सालाना की दर से, कर्ज़ ख़त्म होने पर मिलेगा।`,
-    every: (x: string) => <>मुझे हर छह महीने <strong>{x}</strong> मिलेंगे</>,
-    bondNote: (i: string, term: string, y: string, a: string) => `${term} में कुल ${i} ब्याज, ${y}% सालाना की दर से, और अंत में मेरे ${a} वापस।`,
+    rate: 'आज की दर',
+    perYear: 'सालाना',
+    back: 'आपको कुल मिलेगा',
+    note: (a: string, i: string) => `आपके ${a} और ${i} ब्याज`,
+    every: (x: string, n: number) => <>हर छह महीने <strong>{x}</strong>, कुल {n} बार</>,
+    once: 'एक ही बार, कर्ज़ ख़त्म होने पर',
+    petals: (n: number) => (n === 1 ? 'एक घेरा: ब्याज एक ही बार मिलता है' : `${n} पंखुड़ियाँ: हर ब्याज भुगतान के लिए एक`),
+    last: (x: string) => `+ ${x} वापस`,
     min: '₹1,000 या उससे ज़्यादा रक़म डालें।',
+    max: '₹100 करोड़ या उससे कम रक़म डालें।',
     foot: (d: string) => `आज की सरकारी दरें (CCIL, ${d}), टैक्स से पहले। माना गया है कि बॉन्ड फेस वैल्यू के आसपास ख़रीदे गए।`,
   },
 };
 
-/** "If I lend ₹X to the government for Y, what do I get?" at today's yields, before tax. */
+/** The certificate a visitor fills in: "If I lend ₹X to the government for Y, what do I get?" at today's yields, before tax. */
 export default function LendCalc({ terms, asOf, lang = 'en' }: { terms: Term[]; asOf: string; lang?: Lang }) {
   const t = T[lang];
-  const [amount, setAmount] = useState(10000);
-  const [i, setI] = useState(1);
+  const [amount, setAmount] = useState(100000);
+  const [valid, setValid] = useState(amount); // the drawing keeps the last amount that made sense
+  const [i, setI] = useState(2);
   const term = terms[i];
-  const ok = amount >= 1000 && amount <= 1e9;
-  const interest = amount * (term.ytm / 100) * term.years; // simple interest; T-bills pay it at the end, bonds every six months
-  const perHalf = (amount * term.ytm) / 200;
+  const ok = amount >= MIN_LEND && amount <= MAX_LEND;
+  const { interest, total, perHalf, payments } = lend(amount, term);
+  const face = ok ? rs(total) : '–';
+  const change = (v: number) => {
+    setAmount(v);
+    if (v >= MIN_LEND && v <= MAX_LEND) setValid(v);
+  };
 
   return (
-    <div className="lend" aria-labelledby="lend-h">
-      <h2 id="lend-h" className="lend-title">{t.title}</h2>
-      <div className="field">
-        <label htmlFor="lend-amt">{t.lend}</label>
-        <div className="lend-amount">
-          <span aria-hidden="true">₹</span>
-          <input id="lend-amt" type="number" inputMode="numeric" min={1000} step={1000} value={amount} aria-invalid={!ok} aria-describedby="lend-out" onChange={(e) => setAmount(Number(e.target.value))} />
+    <Certificate title={t.title}>
+      <div className="lc">
+        <div className="lc-form">
+          <Field label={t.amount} aside={t.unit} prefix="₹" hint={t.hint} error={ok ? undefined : amount > MAX_LEND ? t.max : t.min}>
+            <MoneyInput value={amount} onChange={change} />
+          </Field>
+          <Segmented label={t.howLong} options={terms.map((x, k) => ({ value: k, label: x.label }))} value={i} onChange={setI} />
+          <p className="ledger-line"><span>{t.rate}</span><span>{term.ytm.toFixed(2)}% {t.perYear}</span></p>
         </div>
-        <div className="lend-presets">
-          {PRESETS.map((v) => (
-            <button key={v} type="button" aria-pressed={amount === v} onClick={() => setAmount(v)}>{rs(v)}</button>
-          ))}
+        <div className="lc-result" aria-live="polite" aria-atomic="true">
+          <p className="label lc-label">{t.back}</p>
+          <p className="lc-face" style={{ '--chars': Math.max(face.length, 9) } as CSSProperties}>{face}</p>
+          <p className="lc-note">{ok ? t.note(rs(amount), rs(interest)) : ' '}</p>
+          <p className="lc-pay">{ok ? (term.bill ? t.once : t.every(rs(perHalf), payments)) : ' '}</p>
+        </div>
+        <div className="lc-rosette" aria-hidden="true">
+          <Rosette amount={valid} years={term.years} rate={term.ytm} payments={payments} />
+          <p>{t.petals(payments)}</p>
+        </div>
+        {/* the coupons this loan would pay: one stub each, then the money itself */}
+        <div className="lc-stubs" aria-hidden="true">
+          {Array.from({ length: payments }, (_, k) => <span key={k}>{k + 1}</span>)}
+          <span className="lc-last">{t.last(ok ? rs(amount) : '₹–')}</span>
         </div>
       </div>
-      <fieldset className="field" style={{ marginTop: 14 }}>
-        <legend>{t.for}</legend>
-        <div className="segmented lend-terms" role="group" aria-label={t.howLong}>
-          {terms.map((x, k) => (
-            <button key={x.label} type="button" aria-pressed={k === i} onClick={() => setI(k)}>{x.label}</button>
-          ))}
-        </div>
-      </fieldset>
-      <div className="lend-out" id="lend-out" aria-live="polite">
-        {ok ? (
-          term.bill ? (
-            <>
-              <p className="lend-big">{t.back(rs(amount + interest))}</p>
-              <p className="lend-note">{t.billNote(rs(interest), term.ytm.toFixed(2))}</p>
-            </>
-          ) : (
-            <>
-              <p className="lend-big">{t.every(rs(perHalf))}</p>
-              <p className="lend-note">
-                {t.bondNote(rs(interest), term.label, term.ytm.toFixed(2), rs(amount))}
-              </p>
-            </>
-          )
-        ) : (
-          <p className="lend-note error">{t.min}</p>
-        )}
-      </div>
-      <p className="lend-foot">{t.foot(asOf)}</p>
-    </div>
+      <p className="lc-foot">{t.foot(asOf)}</p>
+    </Certificate>
   );
 }

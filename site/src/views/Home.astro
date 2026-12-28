@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import LendCalc, { type Term } from '../components/LendCalc';
+import { CouponStrip, Routes } from '../components/ui';
 import { india, byBucket } from '../lib/data';
-import { rupees, fracPct, date } from '../lib/format';
+import { rupees, pct, fracPct, date } from '../lib/format';
 import { href, type Lang } from '../lib/i18n';
 import newsRaw from '../../public/data/news.json';
 
@@ -14,12 +15,43 @@ const to = (p: string) => href(lang, p);
 const newsCount = (newsRaw as { items: unknown[] }).items.length;
 const gold = india.gold;
 const yearChange = gold.cagr['1'] ?? 0;
+const y = (bucket: string) => byBucket(bucket)!.ytm;
+const day = date(india.curve.date, lang);
+const perYear = hi ? 'सालाना' : 'a year';
 const terms: Term[] = [
-  { label: hi ? '3 महीने' : '3 months', years: 0.25, ytm: byBucket('91D')!.ytm, bill: true },
-  { label: hi ? '1 साल' : '1 year', years: 1, ytm: byBucket('364D')!.ytm, bill: true },
-  { label: hi ? '5 साल' : '5 years', years: 5, ytm: byBucket('4Y')!.ytm, bill: false },
-  { label: hi ? '10 साल' : '10 years', years: 10, ytm: byBucket('9Y')!.ytm, bill: false },
+  { label: hi ? '3 महीने' : '3 months', years: 0.25, ytm: y('91D'), bill: true },
+  { label: hi ? '1 साल' : '1 year', years: 1, ytm: y('364D'), bill: true },
+  { label: hi ? '5 साल' : '5 years', years: 5, ytm: y('4Y'), bill: false },
+  { label: hi ? '10 साल' : '10 years', years: 10, ytm: y('9Y'), bill: false },
 ];
+const coupons = [
+  { serial: hi ? 'कूपन 01' : 'CPN 01', name: hi ? '3 महीने का टी-बिल' : '3-month T-bill', note: hi ? 'कम में ख़रीदें, पूरा वापस पाएँ' : 'Pay less now, get the full amount', value: pct(y('91D')), unit: perYear },
+  { serial: hi ? 'कूपन 02' : 'CPN 02', name: hi ? '10 साल का बॉन्ड' : '10-year bond', note: hi ? 'हर छह महीने ब्याज' : 'Interest every six months', value: pct(y('9Y')), unit: perYear },
+  {
+    serial: hi ? 'कूपन 03' : 'CPN 03', name: hi ? 'सोना' : 'Gold', value: rupees(gold.latest.per_gram), unit: hi ? 'प्रति ग्राम' : 'per gram', gold: true,
+    note: hi
+      ? `एक साल में ${fracPct(Math.abs(yearChange))} ${yearChange >= 0 ? 'ऊपर' : 'नीचे'}`
+      : `${yearChange >= 0 ? 'Up' : 'Down'} ${fracPct(Math.abs(yearChange))} in a year`,
+  },
+];
+const routes = [
+  { title: hi ? 'मैं नया हूँ' : "I'm new", note: hi ? 'बॉन्ड क्या है, और पहला कैसे ख़रीदें' : 'What a bond is, and how to buy your first', href: to('/start') },
+  { title: hi ? 'मेरे पास लगाने को पैसा है' : 'I have money to park', note: hi ? 'FD, टी-बिल या फ़ंड: टैक्स के बाद क्या बचेगा' : "FD, T-bill or fund: see what's left after tax", href: to('/india/park-money') },
+  { title: hi ? 'मेरे पास पहले से बॉन्ड है' : 'I already own a bond', note: hi ? 'उसे खोजें और उसकी कीमत देखें' : 'Find it and see its price', href: to('/india/bonds') },
+];
+const more = hi
+  ? [
+      ['/india/check-quote', 'बॉन्ड का दाम जाँचें', 'कहीं ऐप ने अपनी फ़ीस दाम में तो नहीं छिपाई?'],
+      ['/india/gold-bond', 'मेरा गोल्ड बॉन्ड कितने का है?', 'टैक्स के बाद की रक़म, और निकलने की सबसे अच्छी तारीख़।'],
+      ['/india/bond-types', 'बॉन्ड के प्रकारों की तुलना', 'आमने-सामने, जोखिम के साथ।'],
+      ['/india/news', 'ख़बरों को समझें', `${newsCount} हालिया सुर्ख़ियाँ, हर एक आसान शब्दों में।`],
+    ]
+  : [
+      ['/india/check-quote', 'Check a bond price', 'See if an app has hidden its fee in the price.'],
+      ['/india/gold-bond', 'What is my gold bond worth?', 'What you keep after tax, and the best date to cash out.'],
+      ['/india/bond-types', 'Compare types of bond', 'Side by side, with the risks.'],
+      ['/india/news', 'Make sense of the news', `${newsCount} recent headlines, each in plain words.`],
+    ];
 ---
 
 <Base
@@ -28,191 +60,121 @@ const terms: Term[] = [
     ? 'भारत में बॉन्ड और सोना, शुरुआती लोगों के लिए आज के असली आँकड़ों के साथ समझाया गया: शुरुआती गाइड, आज की दरें, बॉन्ड प्राइस चेकर और गोल्ड बॉन्ड कैलकुलेटर।'
     : "Bonds and gold in India, explained for beginners with today's real numbers: a starter guide, today's rates, a bond price checker and a gold bond calculator."}
 >
-  <section class="home-hero">
-    <div class="wrap home-hero-grid">
-      <div>
+  <div class="wrap">
+    <header class="hm-intro">
+      <h1>{hi ? 'सरकारी बॉन्ड, आसान भाषा में' : 'Government bonds, made simple'}</h1>
+      <p>{hi
+        ? 'सरकार को उधार दें और तय दर से ब्याज पाएँ। अपनी रक़म डालकर देखें कि आज क्या मिलेगा।'
+        : 'Lend to the government and earn a fixed rate. Enter an amount to see what it pays today.'}</p>
+    </header>
+
+    <LendCalc client:load terms={terms} asOf={day} lang={lang} />
+
+    <section class="hm-block" aria-labelledby="rates-h">
+      <div class="section-head compact"><h2 id="rates-h">{hi ? 'आज की मुख्य दरें' : "Today's key rates"}</h2><p>{day}</p></div>
+      <CouponStrip items={coupons} />
+      <p class="hm-all"><a href={to('/india')}>{hi ? 'आज की सभी दरें देखें' : "See all of today's rates"}</a></p>
+    </section>
+
+    <section class="hm-block" aria-labelledby="go-h">
+      <div class="section-head compact"><h2 id="go-h">{hi ? 'कहाँ से शुरू करें?' : 'Where would you like to start?'}</h2></div>
+      <Routes layout="row" items={routes} />
+    </section>
+
+    <div class="hm-end">
+      <section aria-labelledby="more-h">
+        <h2 id="more-h">{hi ? 'और क्या कर सकते हैं' : 'More you can do here'}</h2>
+        <ul class="hm-index" role="list">
+          {more.map(([path, title, note]) => <li><a href={to(path)}>{title}</a><span>{note}</span></li>)}
+        </ul>
+      </section>
+      <section aria-labelledby="trust-h">
+        <h2 id="trust-h">{hi ? 'आँकड़े कहाँ से आते हैं' : 'Where the numbers come from'}</h2>
         {hi ? (
           <>
-            <h1>सरकार को उधार देकर अपनी बचत बढ़ाएँ।</h1>
-            <p class="lede">
-              सरकारी बॉन्ड और ट्रेज़री बिल तय दर से ब्याज देते हैं, इनके पीछे भारत सरकार की गारंटी होती है, और आप ₹10,000 से शुरू कर
-              सकते हैं। हम आसान शब्दों में, आज की असली दरों के साथ समझाते हैं कि ये कैसे काम करते हैं।
+            <p>
+              बॉन्ड की दरें <strong>CCIL</strong> की क्लोज़िंग यील्ड हैं; CCIL भारत के सरकारी बॉन्ड सौदों का निपटान करता है। सोने के भाव{' '}
+              <strong>IBJA</strong> के हैं, वही दर जो आरबीआई ख़ुद गोल्ड बॉन्ड के लिए इस्तेमाल करता है। दोनों हर शाम लाए जाते हैं, और हर
+              आँकड़े के साथ उसकी तारीख़ दिखती है।
             </p>
+            <p>हमारे पास बेचने को कुछ नहीं है: न विज्ञापन, न साइन-अप, न कोई प्रोडक्ट। जहाँ कोई नियम साफ़ नहीं है, वहाँ हम यह बता देते हैं।</p>
           </>
         ) : (
           <>
-            <h1>Grow your savings by lending to the government.</h1>
-            <p class="lede">
-              Government bonds and Treasury bills pay a fixed rate, are backed by the Government of India, and you can start with
-              ₹10,000. We explain how they work in plain words, with today's real rates.
+            <p>
+              Bond rates are the closing yields published by <strong>CCIL</strong>, which settles India's government bond trades. Gold
+              prices are <strong>IBJA</strong>'s, the rate the RBI itself uses for gold bonds. Both are fetched every evening, and each
+              figure shows the date it's from.
             </p>
+            <p>We have nothing to sell: no ads, no sign-up, no products. Where a rule is unclear, we say so.</p>
           </>
         )}
-        <div class="btn-row">
-          <a class="btn btn-light" href={to('/start')}>{hi ? 'बॉन्ड में नए हैं? यहाँ से शुरू करें' : 'New to bonds? Start here'}</a>
-          <a class="btn btn-outline" href={to('/india')}>{hi ? 'आज की दरें देखें' : "See today's rates"}</a>
-        </div>
-      </div>
-      <div class="card lend-card">
-        <LendCalc client:load terms={terms} asOf={date(india.curve.date, lang)} lang={lang} />
-      </div>
+      </section>
     </div>
-  </section>
-
-  <section class="wrap section home-split" aria-labelledby="do-h">
-    <h2 id="do-h">{hi ? 'आप क्या करना चाहेंगे?' : 'What would you like to do?'}</h2>
-    <ul class="tasks">
-      <li>
-        <a href={to('/start')}>
-          <span class="task-title">{hi ? 'बॉन्ड को शुरू से समझें' : 'Understand bonds from scratch'}</span>
-          <span class="task-desc">{hi
-            ? 'बॉन्ड क्या है, एफडी से कैसे अलग है, और अपना पहला टी-बिल कैसे ख़रीदें। पाँच मिनट, बिना मुश्किल शब्दों के।'
-            : 'What a bond is, how it compares with an FD, and how to buy your first T-bill. Five minutes, no jargon.'}</span>
-          <span class="task-go" aria-hidden="true">→</span>
-        </a>
-      </li>
-      <li>
-        <a href={to('/india/park-money')}>
-          <span class="task-title">{hi ? 'तय करें कि पैसा कहाँ रखें' : 'Decide where to park money'}</span>
-          <span class="task-desc">{hi
-            ? 'बचत खाता, FD, टी-बिल या फ़ंड? अपनी रक़म, समय और टैक्स स्लैब डालें और देखें कि टैक्स के बाद किसमें सबसे ज़्यादा बचता है।'
-            : 'Savings account, FD, T-bills or a fund? Enter your amount, how long and your tax slab, and see which leaves you the most after tax.'}</span>
-          <span class="task-go" aria-hidden="true">→</span>
-        </a>
-      </li>
-      <li>
-        <a href={to('/india/check-quote')}>
-          <span class="task-title">{hi ? 'जाँचें कि बॉन्ड की कीमत सही है या नहीं' : 'Check if a bond price is fair'}</span>
-          <span class="task-desc">{hi
-            ? 'बॉन्ड ऐप अक्सर अपनी फ़ीस कीमत में छिपा देते हैं। ऐप में दिख रही कीमत डालें और देखें कि कहीं आप ज़्यादा तो नहीं दे रहे।'
-            : "Bond apps often hide their fee in the price. Type in what the app shows and see if you're overpaying."}</span>
-          <span class="task-go" aria-hidden="true">→</span>
-        </a>
-      </li>
-      <li>
-        <a href={to('/india/gold-bond')}>
-          <span class="task-title">{hi ? 'जानें कि मेरा गोल्ड बॉन्ड कितने का है' : 'Find out what my gold bond is worth'}</span>
-          <span class="task-desc">
-            {hi ? (
-              <>
-                आपका सॉवरेन गोल्ड बॉन्ड टैक्स के बाद कितना लौटाएगा, और निकलने की सबसे अच्छी तारीख़ कौन सी है। आज सोना {rupees(gold.latest.per_gram)} प्रति
-                ग्राम है, एक साल पहले से {fracPct(Math.abs(yearChange))} {yearChange >= 0 ? 'ज़्यादा' : 'कम'}।
-              </>
-            ) : (
-              <>
-                How much your Sovereign Gold Bond pays back after tax, and the best date to cash out. Gold is {rupees(gold.latest.per_gram)} a gram
-                today, {yearChange >= 0 ? 'up' : 'down'} {fracPct(Math.abs(yearChange))} on a year ago.
-              </>
-            )}
-          </span>
-          <span class="task-go" aria-hidden="true">→</span>
-        </a>
-      </li>
-      <li>
-        <a href={to('/india/news')}>
-          <span class="task-title">{hi ? 'ख़बरों को समझें' : 'Make sense of the news'}</span>
-          <span class="task-desc">{hi
-            ? `बॉन्ड और आरबीआई से जुड़ी ${newsCount} हालिया सुर्ख़ियाँ, हर एक एक-दो वाक्यों में समझाई गई।`
-            : `${newsCount} recent headlines about bonds and the RBI, each explained in a sentence or two.`}</span>
-          <span class="task-go" aria-hidden="true">→</span>
-        </a>
-      </li>
-    </ul>
-  </section>
-
-  <section class="wrap section home-split trust" aria-labelledby="trust-h">
-    <h2 id="trust-h">{hi ? 'आँकड़े कहाँ से आते हैं' : 'Where the numbers come from'}</h2>
-    {hi ? (
-      <p>
-        बॉन्ड की दरें <strong>CCIL</strong> की क्लोज़िंग यील्ड हैं; CCIL भारत के सरकारी बॉन्ड सौदों का निपटान करता है। सोने के भाव{' '}
-        <strong>IBJA</strong> के हैं, वही दर जो आरबीआई ख़ुद गोल्ड बॉन्ड के लिए इस्तेमाल करता है। दोनों हर शाम लाए जाते हैं, और हर आँकड़े
-        के साथ उसकी तारीख़ दिखती है। हमारे पास बेचने को कुछ नहीं है: न विज्ञापन, न साइन-अप, न कोई प्रोडक्ट। जहाँ कोई नियम साफ़ नहीं है,
-        वहाँ हम यह बता देते हैं।
-      </p>
-    ) : (
-      <p>
-        Bond rates are the closing yields published by <strong>CCIL</strong>, which settles India's government bond trades. Gold prices
-        are <strong>IBJA</strong>'s, the rate the RBI itself uses for gold bonds. Both are fetched every evening, and each figure shows the
-        date it's from. We have nothing to sell: no ads, no sign-up, no products. Where a rule is unclear, we say so.
-      </p>
-    )}
-  </section>
+  </div>
 </Base>
 
 <style>
-  .home-hero { background: var(--brand-deep); color: #eef6f3; padding: clamp(32px, 7vw, 96px) 0 clamp(36px, 7vw, 96px); }
-  .home-hero h1 { color: #ffffff; font-size: clamp(2.2rem, 5.2vw, 3.5rem); line-height: 1.06; letter-spacing: -0.025em; max-width: 15ch; margin-bottom: 0.45em; }
-  .home-hero .lede { color: #c5dbd4; font-size: clamp(1.05rem, 1.7vw, 1.2rem); line-height: 1.6; max-width: 46ch; margin-bottom: 0; }
-  /* an engraved Roman temple front (scripts/roman.py) standing behind the calculator, fading into the green */
-  .home-hero { position: relative; overflow: hidden; isolation: isolate; }
-  .home-hero::before {
-    content: ''; position: absolute; z-index: -1; pointer-events: none;
-    width: clamp(560px, 68vw, 1000px); aspect-ratio: 14 / 9; right: -6vw; bottom: -2%;
-    background: #bfe6d8; opacity: 0.16;
-    -webkit-mask: url('/motifs/temple.svg') center / contain no-repeat, linear-gradient(90deg, transparent, #000 30%);
-    -webkit-mask-composite: source-in;
-    mask: url('/motifs/temple.svg') center / contain no-repeat intersect, linear-gradient(90deg, transparent, #000 30%);
-  }
-  /* a gold aureus coin, half off the banner's top-left edge */
-  .home-hero::after {
-    content: ''; position: absolute; z-index: -2; pointer-events: none;
-    width: clamp(320px, 34vw, 520px); aspect-ratio: 1; left: -10vw; top: -22%;
-    background: #bfe6d8; opacity: 0.1;
-    -webkit-mask: url('/motifs/aureus.svg') center / contain no-repeat;
-    mask: url('/motifs/aureus.svg') center / contain no-repeat;
-  }
-  @media (max-width: 899px) {
-    .home-hero::after { width: 300px; left: -120px; top: -80px; opacity: 0.08; }
-    .home-hero::before { width: 620px; right: -260px; bottom: auto; top: 0; opacity: 0.1; }
-  }
-  .home-hero-grid { display: grid; gap: clamp(32px, 5vw, 64px); grid-template-columns: minmax(0, 1fr); align-items: center; }
-  @media (min-width: 900px) { .home-hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
-
-  /* one clear primary: the white button is the brightest object in the hero */
-  .home-hero .btn-row { margin-top: clamp(24px, 3vw, 32px); gap: 12px; }
-  .home-hero .btn { font-size: 1.05rem; padding: 14px 24px; min-height: 54px; justify-content: center; }
-  .btn-light { background: #ffffff; color: var(--brand-deep); box-shadow: 0 10px 28px -12px rgb(0 0 0 / 0.55); }
-  .btn-light:hover { background: #e4f3ee; transform: translateY(-1px); }
-  .btn-outline { color: #d9ebe5; font-weight: 600; border-color: rgb(255 255 255 / 0.3); }
-  .btn-outline:hover { color: #ffffff; border-color: rgb(255 255 255 / 0.7); }
-  @media (max-width: 560px) { .home-hero .btn { flex: 1 1 100%; } }
-
-  /* the calculator supports the pitch: tinted off-white, so it no longer outshines the primary button */
-  .lend-card { color: var(--text); background: color-mix(in srgb, var(--surface) 93%, var(--accent)); border: 0; box-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.6); }
-  @media (max-width: 899px) { .lend-card { padding: 20px; } }
-
-  /* sections: label column + content column on wide screens */
-  .home-split { display: grid; gap: 18px; }
-  .home-split > h2 { margin: 0; }
+  .hm-intro { margin: var(--s3) 0 var(--s2); }
+  .hm-intro h1 { font-size: 1.22rem; line-height: 1.3; margin: 0; }
+  .hm-intro p { display: none; margin: 0; } /* on a phone the calculator says the same thing */
+  .hm-block { margin-top: var(--s6); }
+  .hm-all { margin: var(--s1) 0 0; }
+  .hm-all a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+  .hm-end { display: grid; gap: var(--s12); margin-top: var(--s12); }
+  .hm-end p { max-width: 60ch; }
+  .hm-index { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .hm-index li { position: relative; max-width: none; display: grid; gap: 2px; padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
+  .hm-index a { font-weight: 600; font-size: 1.1rem; }
+  .hm-index a::after { content: ''; position: absolute; inset: 0; } /* the whole row is the link */
+  .hm-index li:hover { background: var(--accent-soft); }
+  .hm-index span { color: var(--text-2); font-size: 0.95rem; }
   @media (min-width: 900px) {
-    .home-split { grid-template-columns: minmax(0, 0.85fr) minmax(0, 2fr); gap: 48px; align-items: start; }
-    .home-split > h2 { padding-top: 22px; max-width: 11ch; }
+    .hm-intro { display: grid; grid-template-columns: auto minmax(0, 40ch); justify-content: space-between; align-items: end; gap: var(--s8); margin: var(--s8) 0 var(--s6); }
+    .hm-intro h1 { font-size: clamp(2.1rem, 3.7vw, 2.9rem); line-height: 1.1; }
+    .hm-intro p { display: block; }
+    .hm-block { margin-top: var(--s12); }
+    .hm-end { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s16); margin-top: var(--section); }
   }
-  .section.home-split { margin-top: clamp(48px, 8vw, 88px); }
-  @media (min-width: 900px) { .trust.home-split > h2 { padding-top: 2px; } }
-  .trust p { font-size: clamp(1.05rem, 1.6vw, 1.15rem); line-height: 1.65; color: var(--text); max-width: 58ch; margin: 0; }
 </style>
 
 <style is:global>
-  .lend-title { font-size: 1.05rem; font-weight: 650; color: var(--text-2); margin-bottom: 16px; letter-spacing: 0; }
-  .lend .field label, .lend .field legend { font-size: 0.85rem; color: var(--text-2); font-weight: 600; }
-  .lend-amount { display: flex; align-items: center; gap: 6px; border: 1px solid var(--axis); border-radius: var(--radius-sm); padding: 0 14px; background: var(--surface); }
-  .lend-amount:has(input[aria-invalid='true']) { border-color: var(--bad); }
-  .lend-amount:focus-within { outline: 2px solid var(--accent); border-color: transparent; }
-  .lend-amount span { font-size: 1.4rem; font-weight: 600; color: var(--text-2); }
-  .lend-amount input { border: 0; padding: 8px 0; font-size: 1.4rem; font-weight: 650; min-height: 52px; outline: none !important; background: transparent; font-variant-numeric: tabular-nums; }
-  .lend-presets { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-  .lend-presets button { font: inherit; font-size: 0.9rem; font-variant-numeric: tabular-nums; border: 1px solid var(--line); background: var(--surface); color: var(--text-2); border-radius: 99px; padding: 6px 14px; min-height: 36px; cursor: pointer; }
-  .lend-presets button:hover { border-color: var(--axis); color: var(--text); }
-  @media (pointer: coarse) { .lend-presets button { min-height: 44px; } }
-  .lend-presets button[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-  .lend-terms { display: flex; width: 100%; }
-  .lend-terms { background: color-mix(in srgb, var(--surface-2) 80%, var(--accent) 6%); }
-  .lend-terms button { flex: 1; padding: 8px 4px; font-size: 0.95rem; min-height: 40px; white-space: nowrap; }
-  .lend-out { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); min-height: 6.5em; }
-  .lend-big { font-family: var(--font-display); font-size: clamp(1.35rem, 3vw, 1.65rem); font-weight: 500; margin: 0 0 6px; line-height: 1.2; letter-spacing: -0.01em; }
-  .lend-big strong { color: var(--accent); font-weight: 750; font-size: 1.15em; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
-  .lend-out .error { color: var(--bad); font-weight: 600; }
-  .lend-note { color: var(--text-2); margin: 0; }
-  .lend-foot { color: var(--text-2); font-size: 0.82rem; line-height: 1.5; margin: 14px 0 0; }
+  /* the certificate a visitor fills in (LendCalc.tsx) */
+  .lc { --bleed: clamp(14px, 3vw, 32px); display: grid; grid-template-columns: minmax(0, 1fr); }
+  .lc-form { display: grid; gap: var(--s3); }
+  .lc-form .ledger-line { margin: 0; }
+  .lc-result { container-type: inline-size; text-align: center; margin-top: var(--s3); }
+  .lc-result p { margin: 0; max-width: none; }
+  /* as large as fits on one line, whatever the amount */
+  .lc-face { font-family: var(--font-display); font-weight: 700; font-size: min(5.4rem, 100cqi / (var(--chars) * 0.56)); line-height: 1.15; letter-spacing: -0.015em; white-space: nowrap; }
+  .lc-result { --face-h: 3.4rem; }
+  .lc-face { display: grid; align-items: center; min-height: var(--face-h); }
+  .lc-note { font-size: 0.97rem; }
+  .lc-pay { font-size: 0.95rem; color: var(--text-2); }
+  .lc-pay strong { color: var(--text); font-weight: 700; }
+  .rosette { display: block; width: 100%; aspect-ratio: 1; overflow: visible; fill: none; stroke: var(--engrave); stroke-width: 0.32; }
+  /* phone: the top of the medallion rises from the coupons */
+  .lc-rosette { height: 64px; margin: var(--s2) calc(-1 * var(--bleed)) 0; overflow: hidden; }
+  .lc-rosette p { display: none; }
+  .lc-stubs { display: flex; margin: 0 calc(-1 * var(--bleed)); background: var(--band-bg); border-block: 1px solid var(--rule); font-family: var(--font-label); font-weight: 600; font-size: var(--size-label); line-height: 1; }
+  .lc-stubs span { flex: 1 1 0; min-width: 0; display: grid; place-items: center; min-height: 34px; }
+  .lc-stubs span + span { border-left: 1px dashed var(--rule); }
+  .lc-stubs .lc-last { flex: 0 0 auto; padding: 0 var(--s2); background: var(--accent); color: var(--accent-ink); white-space: nowrap; }
+  .lc-foot { font-size: 0.8rem; line-height: 1.5; color: var(--text-2); margin: var(--s3) 0 0; max-width: none; }
+  :lang(hi) .lc-stubs { font-family: var(--font); }
+  @media (max-width: 899.98px) { .lc-stubs span:not(.lc-last) { font-size: 0; } }
+  @media (min-width: 900px) {
+    .lc { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1.12fr) minmax(0, 0.86fr); column-gap: var(--s6); align-items: center; }
+    .lc-form { gap: var(--s6); align-self: stretch; align-content: center; padding-right: var(--s6); border-right: 1px dashed var(--rule); }
+    .lc-form .segmented label { padding-inline: 4px; }
+    .lc-result { text-align: left; margin: 0; --face-h: 6.4rem; }
+    .lc-note { font-size: 1.1rem; }
+    .lc-pay { font-size: 1.1rem; margin-top: var(--s1) !important; }
+    .lc-rosette { height: auto; margin: 0; overflow: visible; }
+    .lc-rosette p { display: block; margin: var(--s2) 0 0; text-align: center; font-size: 0.85rem; line-height: 1.4; color: var(--text-2); }
+    .rosette { stroke-width: 0.26; }
+    .lc-stubs { grid-column: 1 / -1; margin-top: var(--s4); }
+    .lc-stubs span { min-height: 44px; }
+    .lc-stubs .lc-last { padding: 0 var(--s6); }
+  }
 </style>
