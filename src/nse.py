@@ -135,6 +135,12 @@ KNOWN_ISSUERS = {
 }
 
 
+# Issuers whose bonds have a face value the price can't give away: 5,000 looks like a cheap 10,000.
+ISSUER_FACE = {
+    "INE557F": 5_000.0
+}  # National Housing Bank, tax-free issues of 2014 (prospectus on sebi.gov.in)
+
+
 def bhav_url(day: dt.date) -> str:
     return BHAV_URL.format(d=day)
 
@@ -269,12 +275,15 @@ def state(name: str) -> str | None:
     return STATES.get(m.group(1), m.group(1)) if m else None
 
 
-def face_value(price: float, kind_: str) -> float | None:
-    """Face value guessed from the price: bonds trade near 100, 1,000, 10,000 or 1,00,000."""
+def face_value(price: float, kind_: str, isin: str = "") -> float | None:
+    """Face value: known for some issuers, else guessed from the price (100, 1,000, 10,000...)."""
     if kind_ in ("gsec", "sdl", "tbill"):
         return 100.0
     if kind_ == "sgb" or not price or math.isnan(price):
         return None
+    known = ISSUER_FACE.get(isin[:7])
+    if known and 0.6 <= price / known <= 1.8:
+        return known
     for fv in (100.0, 1_000.0, 10_000.0, 100_000.0, 1_000_000.0):
         if 0.6 <= price / fv <= 1.8:
             return fv
