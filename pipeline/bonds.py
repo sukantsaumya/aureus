@@ -171,7 +171,7 @@ def bond_entry(
     coupon = nse.coupon(last["name"], last["symbol"])
     price = float(last["close"])
     years = max((maturity - asof).days / 365.25, 0.0)
-    face = nse.face_value(price, k)
+    face = nse.face_value(price, k, last["isin"])
     issuer = {
         "gsec": "Government of India",
         "tbill": "Government of India",
@@ -186,9 +186,12 @@ def bond_entry(
         code = None if issuer else nse.issuer_code(last["name"], last["symbol"])
 
     y = dur = None
-    if k == "tbill" and exact and (maturity - asof).days >= 30:  # nearer, a tick swings it wildly
-        y = nse.tbill_yield(price, maturity, asof)
-    elif k != "sgb" and coupon is not None and face and (exact or years >= 2):
+    if k == "tbill":
+        # Counted from the day of that price: an old price with today's date would overstate the yield.
+        traded = dt.date.fromisoformat(str(last["date"]))
+        if exact and (maturity - asof).days >= 30:  # nearer, a tick swings it wildly
+            y = nse.tbill_yield(price, maturity, traded)
+    elif k != "sgb" and coupon is not None and face and years >= (0.5 if exact else 2):
         freq = 2 if k in ("gsec", "sdl") else 1  # government bonds pay half-yearly, most yearly
         y = nse.ytm(price / face * 100, coupon, years, freq=freq)
     if y is not None and not 1 <= y <= 25:

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { checkQuote, type Issuer, type QuoteInput, type QuoteResult, type Verdict } from '../lib/quoteCheck';
+import { checkQuote, isPlainPricey, type Issuer, type QuoteInput, type QuoteResult, type Verdict } from '../lib/quoteCheck';
 import type { CurvePoint } from '../lib/data';
 import { date, rupees } from '../lib/format';
 import { href, type Lang } from '../lib/i18n';
@@ -157,6 +157,7 @@ const T = {
     exampleTitle: 'Example:',
     foot: (d: string) => `Closing rates, ${d}`,
     verdicts: { 'too-expensive': 'Too expensive', pricey: 'A little pricey', fair: 'A fair price', good: 'A good price', 'too-good': 'Looks too good. Check it again' },
+    pricey: 'Pricey',
     meter: ['Costs more', 'Costs less'],
     hidden: 'Hidden cost, about',
     hiddenNote: (face: string) => `This is how much more than the market price you’d pay for ${face} of this bond.`,
@@ -265,6 +266,7 @@ const T = {
     exampleTitle: 'उदाहरण:',
     foot: (d: string) => `क्लोज़िंग दरें, ${d}`,
     verdicts: { 'too-expensive': 'बहुत महँगा', pricey: 'थोड़ा महँगा', fair: 'सही कीमत', good: 'अच्छी कीमत', 'too-good': 'ज़रूरत से ज़्यादा अच्छा, दोबारा जाँचें' },
+    pricey: 'महँगा',
     meter: ['महँगा', 'सस्ता'],
     hidden: 'छिपा हुआ ख़र्च, लगभग',
     hiddenNote: (face: string) => `इस बॉन्ड के ${face} पर आप बाज़ार की कीमत से इतना ज़्यादा देंगे।`,
@@ -611,7 +613,7 @@ function VerdictFace({ r, a, t, d, curveDate, heading }: FaceProps) {
     <>
       <div className={`pc-verdict ${tone}`}>
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d={MARK[tone as keyof typeof MARK]} /></svg>
-        <h2 ref={heading} tabIndex={-1}>{v ? t.verdicts[v] : t.corpTitle}</h2>
+        <h2 ref={heading} tabIndex={-1}>{isPlainPricey(r) ? t.pricey : v ? t.verdicts[v] : t.corpTitle}</h2>
       </div>
       {v && (
         <div className="pc-meter" aria-hidden="true">
