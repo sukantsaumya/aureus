@@ -2,6 +2,7 @@
 // Everything a page tells search engines and link previews. Used once, by layouts/Base.astro.
 // The props are fixed: build on them here without changing callers.
 import { href, type Lang } from '../lib/i18n';
+import { cardFor, parents } from '../lib/seo';
 
 interface Props {
   /** The full title, site name included. */
@@ -13,14 +14,54 @@ interface Props {
   /** Keep the page out of search results. */
   noindex?: boolean;
   type?: 'website' | 'article';
-  /** Path of a sharing image under public/. */
+  /** Path of a sharing image under public/, 1200 by 630. Each page has a suitable one without it. */
   image?: string;
 }
-const { title, description, path, noindex = false } = Astro.props;
+const { title, description, lang, path, noindex = false, type = 'website', image } = Astro.props;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const url = abs(href(lang, path));
+const card = cardFor(path, lang);
+const code = { en: 'en-IN', hi: 'hi-IN' };
+
+// Only what the page itself shows: which site it belongs to, what it is called and where it sits.
+const site = { '@type': 'WebSite', '@id': `${abs('/')}#website`, name: 'Aureus', url: abs('/'), inLanguage: Object.values(code) };
+const trail = [...parents(path, lang), { name: title.replace(/ · Aureus$/, ''), path }];
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    site,
+    { '@type': 'WebPage', '@id': url, url, name: title, description, inLanguage: code[lang], isPartOf: { '@id': site['@id'] } },
+    ...(trail.length > 1
+      ? [{ '@type': 'BreadcrumbList', itemListElement: trail.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, item: abs(href(lang, p.path)) })) }]
+      : []),
+  ],
+};
 ---
 
 <title>{title}</title>
 <meta name="description" content={description} />
-{noindex && <meta name="robots" content="noindex" />}
-<link rel="alternate" hreflang="en-IN" href={href('en', path)} />
-<link rel="alternate" hreflang="hi-IN" href={href('hi', path)} />
+{noindex ? <meta name="robots" content="noindex" /> : (
+  <>
+    <link rel="canonical" href={url} />
+    <link rel="alternate" hreflang="en-IN" href={abs(href('en', path))} />
+    <link rel="alternate" hreflang="hi-IN" href={abs(href('hi', path))} />
+    <link rel="alternate" hreflang="x-default" href={abs(href('en', path))} />
+    <meta property="og:url" content={url} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
+  </>
+)}
+<meta property="og:site_name" content="Aureus" />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:locale" content={code[lang].replace('-', '_')} />
+<meta property="og:locale:alternate" content={code[lang === 'hi' ? 'en' : 'hi'].replace('-', '_')} />
+<meta property="og:image" content={abs(image ?? card.image)} />
+{!image && (
+  <>
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={card.alt} />
+  </>
+)}
+<meta name="twitter:card" content="summary_large_image" />
