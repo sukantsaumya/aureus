@@ -11,6 +11,8 @@ interface Props {
   goldToday: number; // IBJA 999, ₹ per gram
   daily: Point[]; // IBJA daily closes (recent)
   weekly: Point[]; // long history (ETF-scaled before IBJA starts)
+  /** Gold's yearly return over the last 10 years, and over the last 1, as fractions. */
+  past?: [number, number];
   lang?: Lang;
   /** Shown between the certificate and the timeline: where to find the figures it asks for. */
   children?: ReactNode;
@@ -75,7 +77,8 @@ const T = {
     assumptions: (slab: number, own: boolean) => `Assumptions: ${slab}% income tax, ${own ? 'your' : 'our'} gold price`,
     growth: 'Suppose the gold price changes by',
     growthValue: (g: number) => `${g > 0 ? '+' : g < 0 ? '−' : ''}${Math.abs(g)}% a year`,
-    growthHint: (p: S, dt: S) => `From today's ${p}/g (IBJA, ${dt}). Nobody knows this: try a few values. Gold has averaged about 15% a year over 10 years, and fell this year.`,
+    growthHint: (p: S, dt: S) => `From today's ${p}/g (IBJA, ${dt}). Nobody knows this: try a few values.`,
+    growthPast: (ten: number, one: number) => ` Gold ${ten < 0 ? 'fell' : 'rose'} about ${Math.abs(ten).toFixed(0)}% a year over the past 10 years, and ${one < 0 ? 'fell' : 'rose'} ${Math.abs(one).toFixed(0)}% in the past year.`,
     redPrice: 'Redemption price (₹ per gram)',
     src: {
       ibja: 'Average of IBJA closing prices over the 3 business days before, which is how the RBI sets it. ',
@@ -159,7 +162,8 @@ const T = {
     assumptions: (slab: number, own: boolean) => `हमने माना है: ${slab}% इनकम टैक्स, सोने का भाव ${own ? 'आपका' : 'हमारा'}`,
     growth: 'मान लें कि सोने का भाव बदले',
     growthValue: (g: number) => `${g > 0 ? '+' : g < 0 ? '−' : ''}${Math.abs(g)}% सालाना`,
-    growthHint: (p: S, dt: S) => `आज के ${p}/ग्राम से (IBJA, ${dt})। यह कोई नहीं जानता: कुछ अलग-अलग मान आज़माएँ। पिछले 10 साल में सोना औसतन लगभग 15% सालाना बढ़ा है, और इस साल गिरा है।`,
+    growthHint: (p: S, dt: S) => `आज के ${p}/ग्राम से (IBJA, ${dt})। यह कोई नहीं जानता: कुछ अलग-अलग मान आज़माएँ।`,
+    growthPast: (ten: number, one: number) => ` पिछले 10 साल में सोना औसतन लगभग ${Math.abs(ten).toFixed(0)}% सालाना ${ten < 0 ? 'गिरा' : 'बढ़ा'} है, और पिछले एक साल में ${Math.abs(one).toFixed(0)}% ${one < 0 ? 'गिरा' : 'बढ़ा'} है।`,
     redPrice: 'रिडेम्पशन कीमत (₹ प्रति ग्राम)',
     src: {
       ibja: 'पिछले 3 कामकाजी दिनों की IBJA क्लोज़िंग कीमतों का औसत, आरबीआई इसी तरह तय करता है। ',
@@ -270,7 +274,7 @@ function fromUrl(): Partial<State> {
   return out as Partial<State>;
 }
 
-export default function SgbCalculator({ today, goldToday, daily, weekly, lang = 'en', children }: Props) {
+export default function SgbCalculator({ today, goldToday, daily, weekly, past, lang = 'en', children }: Props) {
   const t = T[lang];
   const d = (iso: string) => dfmt[lang].format(new Date(`${iso}T00:00:00Z`));
   const [s, setS] = useState<State>(DEFAULTS);
@@ -479,7 +483,7 @@ export default function SgbCalculator({ today, goldToday, daily, weekly, lang = 
               <output htmlFor="gb-growth">{t.growthValue(s.growth)}</output>
             </label>
             <input id="gb-growth" type="range" min={-10} max={15} step={1} value={s.growth} aria-valuetext={t.growthValue(s.growth)} aria-describedby="gb-growth-note" onChange={(e) => set('growth', Number(e.target.value))} />
-            <p id="gb-growth-note" className="small muted">{t.growthHint(rs(goldToday), d(today))}</p>
+            <p id="gb-growth-note" className="small muted">{t.growthHint(rs(goldToday), d(today))}{past && t.growthPast(past[0] * 100, past[1] * 100)}</p>
           </div>
         </div>
 

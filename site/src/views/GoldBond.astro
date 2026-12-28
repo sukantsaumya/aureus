@@ -28,7 +28,7 @@ const g = india.gold;
 </header>
 
 <div class="wrap">
-  <SgbCalculator client:load today={g.latest.date} goldToday={g.latest.per_gram} daily={g.ibja_daily} weekly={g.weekly} lang={lang}>
+  <SgbCalculator client:load today={g.latest.date} goldToday={g.latest.per_gram} daily={g.ibja_daily} weekly={g.weekly} past={g.cagr['10'] !== null && g.cagr['1'] !== null ? [g.cagr['10'], g.cagr['1']] : undefined} lang={lang}>
     <SgbWhere lang={lang} />
   </SgbCalculator>
 </div>
