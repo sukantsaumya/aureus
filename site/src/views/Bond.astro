@@ -106,6 +106,8 @@ const coupons: CouponProps[] = pay
   : [];
 const profit = pay && pay.interest != null ? pay.interest + pay.back - pay.cost : null;
 const short = pay ? pay.cost - pay.back : 0;
+/** Interest comes while you hold it, so NSE's price carries whatever has built up since the last payment. */
+const paysAlong = !!b.coupon && b.kind !== 'sgb';
 const promise = gov ? '' : hi ? `, अगर ${b.kind === 'sgb' ? 'सरकार' : 'उधार लेने वाला'} वादे के मुताबिक़ भुगतान करे` : ', if the borrower pays as promised';
 const NO_PAY: Record<NoPayout, string> = hi
   ? {
@@ -223,7 +225,8 @@ const facts: [string, string][] = [
           <ul>
             <li>{hi ? `आप ${date(b.last_traded, lang)} की NSE कीमत पर ख़रीदते हैं और अंत तक रखते हैं। आज की कीमत अलग हो सकती है।` : `You buy at NSE’s closing price from ${date(b.last_traded, lang)} and hold to the end. Today’s price may differ.`}</li>
             <li>{hi ? 'पूरे-पूरे बॉन्ड ख़रीदे जाते हैं; बचे हुए पैसे हिसाब में नहीं हैं।' : 'You buy whole bonds; any change left over isn’t counted.'}</li>
-            <li>{hi ? 'ब्रोकर की फ़ीस, टैक्स और पिछले भुगतान के बाद जमा हुआ ब्याज (जो बेचने वाला अलग से माँग सकता है) शामिल नहीं हैं।' : 'Broker charges, tax and any interest built up since the last payment (which a seller may charge for) are left out.'}</li>
+            <li>{hi ? 'ब्रोकर की फ़ीस और टैक्स शामिल नहीं हैं।' : 'Broker charges and tax are left out.'}</li>
+            {paysAlong && <li>{hi ? 'NSE की कीमत में पिछले भुगतान के बाद जमा हुआ ब्याज भी शामिल होता है। यील्ड का हिसाब इसे अलग नहीं करता, इसलिए यील्ड असल से थोड़ी कम दिख सकती है।' : 'NSE’s price includes the interest built up since the last payment. The yield doesn’t separate that out, so it can read a little low.'}</li>}
             {!gov && <li>{hi ? `एक बॉन्ड की फ़ेस वैल्यू ${rupees(b.face!)} मानी है। यह कीमत से अनुमान है; ख़रीदने से पहले जाँच लें।` : `Each bond has a face value of ${rupees(b.face!)}. That’s judged from its price, so check it before you buy.`}</li>}
             {pay.approx && pay.interest != null && <li>{hi ? `ब्याज ${b.years.toFixed(1)} साल के लिए जोड़ा है${b.maturity_exact ? '' : `, यानी मैच्योरिटी ${year} के बीच में मानकर; असल में आधे साल तक का फ़र्क हो सकता है`}। मिला हुआ ब्याज दोबारा निवेश नहीं माना है।` : `Interest is counted for ${b.years.toFixed(1)} years${b.maturity_exact ? '' : `, taking maturity as the middle of ${year}; it could be up to half a year out`}. Interest you receive isn’t reinvested.`}</li>}
           </ul>
@@ -305,6 +308,7 @@ const facts: [string, string][] = [
         ) : (
           <div class="card"><BondChart client:visible history={b.history} lang={lang} name={name} /></div>
         )}
+        {paysAlong && traded >= 5 && <p class="muted small one-drop">{hi ? 'अचानक गिरावट ब्याज के भुगतान की वजह से हो सकती है: NSE की कीमत में जमा हुआ ब्याज शामिल होता है, और भुगतान के समय कीमत उतनी घट जाती है।' : 'A sudden drop can simply be interest being paid out: NSE’s price includes the interest built up so far, and falls by that much around each payment.'}</p>}
       </>
     )}
   </Section>
@@ -358,6 +362,7 @@ const facts: [string, string][] = [
   .one-lines dt { font-size: var(--size-small); color: var(--text-2); }
   .one-lines dd { margin: 0; font-weight: 600; text-align: right; }
   .one-lines small { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text-2); }
+  .one-drop { margin: var(--s3) 0 0; }
   .one-stale { margin-top: var(--s4); }
   .one-sum { margin: var(--s4) 0 0; font-size: 1.1rem; }
   .one-risks { margin: 0 0 var(--s4); display: grid; }
