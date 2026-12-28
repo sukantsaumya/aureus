@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import BondTypes from '../components/BondTypes';
+import { Routes } from '../components/ui';
+import Section from '../components/ui/Section.astro';
+import { bondsData } from '../lib/bonds';
 import { india, byBucket, states } from '../lib/data';
 import { date } from '../lib/format';
 import { href, type Lang } from '../lib/i18n';
@@ -25,7 +28,6 @@ const live: Live = {
   sdlName: sdl ? sdl.security.replace(/\*+$/, '').trim() : 'State Development Loan',
   asOf: date(c.date, lang),
 };
-import { bondsData } from '../lib/bonds';
 const bondCount = bondsData.bonds.length.toLocaleString('en-IN');
 ---
 
@@ -35,114 +37,116 @@ const bondCount = bondsData.bonds.length.toLocaleString('en-IN');
     ? 'भारत में हर तरह का बॉन्ड, एक जगह: टी-बिल, सरकारी और राज्य बॉन्ड, आरबीआई फ्लोटिंग रेट बॉन्ड, गोल्ड बॉन्ड, 54EC, टैक्स-फ़्री और कंपनी बॉन्ड। सुरक्षा, यील्ड, टैक्स और न्यूनतम राशि की आमने-सामने तुलना।'
     : 'Every kind of bond in India in one place: T-bills, central and state bonds, RBI floating rate bonds, gold bonds, 54EC, tax-free and company bonds. Compare safety, yield, tax and minimums side by side.'}
 >
-  <div class="hero-band" data-motif="lattice">
-    <section class="hero wrap">
-      {hi ? (
-        <>
-          <h1>भारत में बॉन्ड के प्रकार</h1>
-          <p class="lede">
-            बॉन्ड कई तरह के होते हैं, बिल्कुल सुरक्षित सरकारी टी-बिल से लेकर ऊँचे ब्याज वाले कंपनी बॉन्ड तक। हर एक को एक ही तरह से देखें, जो आपके
-            मक़सद में फ़िट हो उसे चुनें, और आमने-सामने तुलना करें। एफडी भी साथ में है, तुलना के लिए।
-          </p>
-          <p class="muted small" style="max-width:40rem">नए हैं? पहले <a href={to('/start')}>बुनियादी बातें</a> पढ़ें। किसी ख़ास बॉन्ड की कीमत जाँचनी है? <a href={to('/india/check-quote')}>कीमत जाँचें</a>।</p>
-          <p><a class="btn btn-primary" href={to('/india/bonds')}>NSE पर ट्रेड होने वाले सभी {bondCount} बॉन्ड देखें →</a></p>
-        </>
-      ) : (
-        <>
-          <h1>Types of bonds in India</h1>
-          <p class="lede">
-            Bonds come in many kinds, from rock-solid government T-bills to high-interest company bonds. See each one described the same
-            way, pick what fits what you want, and compare them side by side. A fixed deposit is included, as the yardstick.
-          </p>
-          <p class="muted small" style="max-width:40rem">New to this? Read <a href={to('/start')}>the basics</a> first. Checking a price you were quoted? <a href={to('/india/check-quote')}>Check a price</a>.</p>
-          <p><a class="btn btn-primary" href={to('/india/bonds')}>Browse all {bondCount} bonds that trade on NSE →</a></p>
-        </>
-      )}
-    </section>
+  <div class="wrap kt-top">
+    <h1>{hi ? 'किस काम के लिए कौन सा बॉन्ड?' : 'Which kind of bond fits?'}</h1>
+    <p>
+      {hi
+        ? 'बताएँ कि पैसा किस काम का है। हम 12 प्रकारों में से वे दिखाएँगे जो मेल खाते हैं, वजह के साथ, और उन्हें आमने-सामने रखेंगे।'
+        : 'Say what the money is for. We’ll narrow 12 types to the ones that fit, say why, and put them side by side.'}
+    </p>
   </div>
 
   <div class="wrap">
     <BondTypes client:load live={live} lang={lang} />
-    <p class="muted small" style="margin-top:28px">
+    <p class="muted small kt-source">
       {hi
         ? `सरकारी बॉन्ड और टी-बिल की यील्ड CCIL से (${live.asOf})। बाक़ी दरें आरबीआई की घोषणाओं और कई बॉन्ड प्लेटफ़ॉर्म से, दिसंबर 2026 में जाँची गईं; निवेश से पहले मौजूदा दर ज़रूर देखें। सुरक्षा के अंक हमारा अपना आसान पैमाना हैं, आधिकारिक रेटिंग नहीं। यह सीखने का साधन है, निवेश सलाह नहीं।`
-        : `Government bond and T-bill yields from CCIL (${live.asOf}). Other rates from RBI announcements and several bond platforms, checked in December 2026; always check the current rate before investing. The safety dots are our own plain-language scale, not an official rating. A learning tool, not investment advice.`}
+        : `Government bond and T-bill yields from CCIL (${live.asOf}). Other rates from RBI announcements and several bond platforms, checked in December 2026; always check the current rate before investing. The safety marks are our own plain-language scale, not an official rating. A learning tool, not investment advice.`}
     </p>
   </div>
+
+  <Section id="next" title={hi ? 'अब आगे' : 'Where next'}>
+    <Routes
+      layout="row"
+      items={[
+        { title: hi ? 'बॉन्ड खोजें' : 'Find a bond', note: hi ? `NSE पर ट्रेड होने वाले सभी ${bondCount} बॉन्ड` : `All ${bondCount} bonds that trade on NSE`, href: to('/india/bonds') },
+        { title: hi ? 'दाम जाँचें' : 'Check a price', note: hi ? 'किसी ऐप ने कीमत बताई है? देखें कि सही है या नहीं' : 'Been quoted one? See if it’s fair', href: to('/india/check-quote') },
+        { title: hi ? 'बॉन्ड, शुरू से' : 'Bonds from scratch', note: hi ? 'नए हैं? पहले बुनियादी बातें समझें' : 'New to this? Start with the basics', href: to('/start') },
+      ]}
+    />
+  </Section>
 </Base>
 
 <style is:global>
-  .bt-goals { margin-bottom: 18px; }
-  .bt-goals-label { display: block; font-weight: 650; margin-bottom: 8px; }
+  .kt-top { padding-top: clamp(20px, 4vw, 48px); margin-bottom: var(--s6); }
+  .kt-top h1 { font-size: clamp(1.9rem, 5vw, 3.2rem); }
+  .kt-top p { margin: 0; max-width: 58ch; }
+  .kt-source { margin-top: var(--s8); }
+  .kt-text { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; font-size: var(--size-small); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
-  .bt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
-  .bt-dim { margin-top: 14px; }
-  .bt-dim .bt-card { opacity: 0.8; }
-  .bt-others { margin-top: 14px; }
-  /* One ink per family of bond, all at the same lightness (OKLCH L 0.46 light, 0.80 dark) so no family shouts:
-     stone for the FD yardstick, the brand green for the government, gold, steel blue for companies, brick for the risky ones, violet for funds. */
-  .tone-base { --tone: light-dark(#5c5751, #c2bdb7); }
-  .tone-gov { --tone: light-dark(#16674f, #8fcdb5); }
-  .tone-gold { --tone: light-dark(#764f00, #dcb77f); }
-  .tone-psu { --tone: light-dark(#325a86, #9cc1ec); }
-  .tone-risk { --tone: light-dark(#8f3830, #f9a499); }
-  .tone-fund { --tone: light-dark(#5f4c80, #c4b4e6); }
-  body:has(.hero-band[data-motif]) main .bt-card {
-    position: relative; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 90px;
-    background: color-mix(in srgb, var(--tone) 5%, var(--surface));
-    border-color: color-mix(in srgb, var(--tone) 24%, var(--line));
-  }
-  .bt-card h3 { color: color-mix(in srgb, var(--tone) 55%, var(--text)); }
-  .bt-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
-  .bt-head h3 { margin: 0; font-size: 1.12rem; }
-  .bt-pick { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); cursor: pointer; color: var(--text-2); }
-  .bt-pick input { accent-color: var(--accent); margin: 0; }
-  .bt-pick.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-  .bt-flag { align-self: flex-start; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; color: var(--tone); background: color-mix(in srgb, var(--tone) 12%, transparent); margin-top: -4px; }
-  .bt-what { margin: 0; color: var(--text-2); line-height: 1.55; }
-  .bt-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin: 0; }
-  .bt-stats dt, .bt-table th[scope='row'] { font-size: 0.78rem; font-weight: 650; letter-spacing: 0.02em; color: var(--text-2); text-transform: uppercase; }
-  :lang(hi) .bt-stats dt, :lang(hi) .bt-table th[scope='row'] { text-transform: none; letter-spacing: 0; font-size: 0.85rem; }
-  .bt-stats dd { margin: 3px 0 0; display: grid; gap: 2px; font-size: 0.93rem; }
-  .bt-yield { font-family: var(--font-display); font-size: 1.35rem; letter-spacing: -0.02em; color: var(--tone); }
-  .dots { display: inline-flex; gap: 4px; padding: 4px 0; }
-  .dots span { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--text) 14%, transparent); }
-  .dots span.on { background: light-dark(#16674f, #8fcdb5); }
-  .dots[data-level='3'] span.on { background: light-dark(#a87a1c, #dcb77f); }
-  .dots[data-level='2'] span.on, .dots[data-level='1'] span.on { background: light-dark(#8f3830, #f9a499); }
-  .bt-examples ul { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .bt-examples li { font-size: 0.8rem; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--tone) 26%, var(--line)); font-variant-numeric: tabular-nums; }
-  .bt-card details.more { margin-top: auto; }
-  .bt-more { margin: 8px 0 0; display: grid; gap: 4px; font-size: 0.92rem; line-height: 1.5; }
-  .bt-more dt { font-weight: 650; margin-top: 6px; }
-  .bt-more dd { margin: 0; color: var(--text-2); }
+  p .kt-text { min-height: 0; padding-block: 11px; margin-block: -11px; } /* in a sentence: a tall touch area without a tall line */
 
-  .bt-compare { scroll-margin-top: 80px; }
-  .bt-compare .section-head { align-items: flex-end; flex-wrap: wrap; gap: 12px; }
-  .bt-slab { min-width: 9rem; }
-  .bt-table { min-width: 640px; table-layout: fixed; }
-  .bt-table th, .bt-table td { text-align: left; vertical-align: top; font-size: 0.92rem; line-height: 1.45; }
-  .bt-table td { display: table-cell; }
-  .bt-table td > * { display: block; }
-  .bt-table td .dots { display: inline-flex; }
-  .bt-table thead th { position: relative; padding-top: 14px; padding-right: 28px; font-family: var(--font-display); font-size: 0.98rem; color: color-mix(in srgb, var(--tone) 70%, var(--text)); background: color-mix(in srgb, var(--tone) 8%, var(--surface)); border-bottom: 2px solid color-mix(in srgb, var(--tone) 55%, transparent); }
-  .bt-table th[scope='row'] { width: 150px; position: sticky; left: 0; z-index: 1; background: color-mix(in srgb, var(--hue, var(--accent)) 5%, var(--surface)); }
-  .bt-compare .table-wrap { padding-left: 0; }
-  .bt-table th[scope='row'], .bt-table thead td { padding-left: 18px; }
-  .bt-table thead td { position: sticky; left: 0; z-index: 2; background: color-mix(in srgb, var(--hue, var(--accent)) 5%, var(--surface)); }
-  .bt-key th[scope='row'] { background: color-mix(in srgb, var(--accent-soft) 100%, var(--surface)); }
-  @media (max-width: 640px) {
-    .bt-table { min-width: 560px; }
-    .bt-table th[scope='row'] { width: 108px; box-shadow: 6px 0 10px -8px rgb(0 0 0 / 0.35); }
+  .kt-ask { display: grid; gap: var(--s6); padding-block: var(--s2); }
+  .kt .kt-ask .kt-q { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.2; letter-spacing: 0; text-transform: none; color: var(--text); margin-bottom: var(--s4); }
+  :lang(hi) .kt .kt-ask .kt-q { font-family: var(--font-display); font-size: clamp(1.4rem, 3.2vw, 1.9rem); line-height: 1.4; }
+  .kt-goals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--rule); background: var(--rule); gap: 1px; }
+  .kt-goals label { position: relative; display: flex; align-items: center; min-height: 54px; padding: var(--s2) var(--s3); background: var(--surface); color: var(--accent); line-height: 1.3; cursor: pointer; }
+  .kt-goals label:last-child { grid-column: span 2; } /* seven goals fill a grid of eight */
+  .kt-goals input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .kt-goals label:hover { background: var(--accent-soft); }
+  .kt-goals label:has(:checked) { background: var(--accent); color: var(--accent-ink); }
+  .kt-goals label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; z-index: 1; }
+  .kt-more { display: grid; gap: var(--s6); align-items: start; }
+  .kt-prompt { margin: 0; }
+  @media (min-width: 900px) {
+    .kt-goals { grid-template-columns: repeat(4, 1fr); }
+    .kt-more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  .bt-x { position: absolute; top: 8px; right: 4px; border: 0; background: none; color: var(--text-2); font-size: 1.2rem; line-height: 1; cursor: pointer; padding: 4px 6px; border-radius: 6px; }
-  .bt-x:hover { color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); }
-  .bt-key td { background: var(--accent-soft); }
-  .bt-key strong { font-family: var(--font-display); font-size: 1.15rem; }
-  .bt-bar {
-    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 20;
-    background: var(--text); color: var(--page); padding: 10px 18px; border-radius: 99px; font-weight: 650; font-size: 0.92rem;
-    text-decoration: none; box-shadow: 0 10px 28px -10px rgb(0 0 0 / 0.5);
+
+  .kt-matches { margin-top: var(--s12); }
+  .kt-matches h2 { margin-bottom: var(--s2); }
+  .kt-slips { list-style: none; margin: var(--s6) 0; padding: 0; display: grid; border: 1px solid var(--rule); background: var(--surface); }
+  .kt-slips > li { max-width: none; padding: var(--s6) clamp(16px, 2.4vw, 28px); }
+  .kt-slips > li + li { border-top: 1px dashed var(--rule); }
+  .kt-slips h3 { margin: 0; }
+  .kt-slips h4 { margin: var(--s4) 0 var(--s1); font-size: 1rem; font-weight: 700; }
+  .kt-slips p { margin: 0; }
+  .kt-slips li ul { margin: 0; padding-left: 1.1rem; }
+  .kt-slips .kt-rate { margin: var(--s2) 0 var(--s3); }
+  .kt-rate strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: var(--size-figure); line-height: 1.25; }
+  .kt-rate span { color: var(--text-2); font-size: var(--size-small); }
+  .kt-also { margin: var(--s2) 0 0; max-width: 80ch; }
+  @media (min-width: 900px) {
+    .kt-slips { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+    .kt-slips > li + li { border-top: 0; border-left: 1px dashed var(--rule); }
+    .kt-slips > li:only-child { max-width: 62ch; }
   }
-  @media (max-width: 640px) { .bt-bar { left: 16px; transform: none; bottom: 16px; } }
+
+  /* each fact is a band across the table with the types' answers under it, so a phone wastes no width on row labels */
+  .kt-wrap { border: 1px solid var(--rule); background: var(--surface); }
+  .kt-table { border: 0; table-layout: fixed; min-width: calc(var(--cols) * 150px); font-family: var(--font); }
+  .kt-table :is(th, td) { text-align: left; vertical-align: top; padding: var(--s3); border: 0; line-height: 1.45; }
+  .kt-table :is(td, thead th) + :is(td, th) { border-left: 1px solid var(--line); }
+  .kt-table thead th { color: var(--text); font-size: 1rem; }
+  .kt-table thead span { display: block; }
+  .kt-table td > * { display: block; }
+  .kt-table .kt-row th { padding: var(--s1) var(--s3); background: var(--band-bg); border-block: 1px solid var(--rule); font-size: var(--size-small); font-weight: 600; color: var(--text-2); }
+  .kt-row span { position: sticky; left: var(--s3); }
+  .kt-table tbody tr:hover > td { background: none; }
+  .kt-big { font-family: var(--font-display); font-size: 1.45rem; line-height: 1.25; }
+  .kt-mid { font-size: 1.1rem; }
+  .kt-table .kt-ticks { display: flex; gap: 3px; margin: 5px 0; }
+  .kt-ticks i { width: 14px; height: 10px; border: 1px solid var(--rule); }
+  .kt-ticks .on { background: var(--accent); }
+  .kt em { display: block; width: fit-content; margin-top: 2px; font-style: normal; font-weight: 600; font-size: var(--size-small); color: var(--bad); }
+  .kt-add { max-width: 26rem; margin: var(--s4) 0; }
+  .kt-add p { margin: 0; }
+  @media (min-width: 900px) { .kt-table :is(th, td) { padding: var(--s3) var(--s4); } .kt-row span { left: var(--s4); } }
+
+  .kt-all { border: 1px solid var(--rule); background: var(--surface); }
+  .kt-all details { scroll-margin-top: calc(var(--header-h) + 16px); }
+  .kt-all details + details { border-top: 1px dashed var(--rule); }
+  .kt-all summary { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 60px; padding: var(--s2) var(--s4); list-style: none; }
+  .kt-all summary::-webkit-details-marker { display: none; }
+  .kt-all summary::before { content: '+'; flex: none; width: 1ch; font-weight: 600; font-size: 1.3rem; }
+  .kt-all [open] > summary::before { content: '−'; }
+  .kt-all summary:hover, .kt-all [open] > summary { background: var(--accent-soft); }
+  .kt-name { flex: 1; font-weight: 600; font-size: 1.05rem; line-height: 1.35; }
+  .kt-sum-rate { max-width: 42%; text-align: right; font-weight: 600; }
+  .kt-detail { padding: var(--s4) clamp(16px, 3vw, 40px) var(--s6); }
+  .kt-detail > p:last-child { margin: var(--s3) 0 0; }
+  .kt-detail dl { margin: 0; display: grid; gap: 0 var(--s8); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .kt-detail dl div { padding: var(--s2) 0; border-top: 1px solid var(--line); }
+  .kt-detail dt { font-size: var(--size-small); color: var(--text-2); }
+  .kt-detail dd { margin: 0; }
 </style>
