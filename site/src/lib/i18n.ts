@@ -16,3 +16,61 @@ export function href(lang: Lang, path: string): string {
 
 /** The same page in the other language. */
 export const otherLang = (lang: Lang): Lang => (lang === 'en' ? 'hi' : 'en');
+
+/* ---------- the menu: four items, with the other pages one level below ---------- */
+
+export interface NavPage {
+  path: string; // the English path
+  label: Record<Lang, string>;
+  note: Record<Lang, string>;
+}
+export interface NavSection {
+  id: 'learn' | 'rates' | 'bonds' | 'tools';
+  label: Record<Lang, string>;
+  /** Where the menu item goes. Tools has no page of its own: it opens a menu of its pages. */
+  path?: string;
+  pages: NavPage[];
+}
+
+export const NAV: NavSection[] = [
+  {
+    id: 'learn',
+    label: { en: 'Learn', hi: 'सीखें' },
+    path: '/start',
+    pages: [{ path: '/start', label: { en: 'Bonds from scratch', hi: 'बॉन्ड, शुरू से' }, note: { en: 'Five minutes, no jargon', hi: 'पाँच मिनट, आसान शब्दों में' } }],
+  },
+  {
+    id: 'rates',
+    label: { en: 'Rates', hi: 'दरें' },
+    path: '/india',
+    pages: [
+      { path: '/india', label: { en: "Today's rates", hi: 'आज की दरें' }, note: { en: 'Bonds, gold, India and the US', hi: 'बॉन्ड, सोना, भारत और अमेरिका' } },
+      { path: '/india/news', label: { en: 'News', hi: 'ख़बरें' }, note: { en: 'What the headlines mean for bonds', hi: 'सुर्ख़ियों का बॉन्ड पर असर' } },
+    ],
+  },
+  {
+    id: 'bonds',
+    label: { en: 'Bonds', hi: 'बॉन्ड' },
+    path: '/india/bonds',
+    pages: [
+      { path: '/india/bonds', label: { en: 'Find a bond', hi: 'बॉन्ड खोजें' }, note: { en: 'Every bond that trades on NSE', hi: 'NSE पर बिकने वाले सभी बॉन्ड' } },
+      { path: '/india/bond-types', label: { en: 'Compare types', hi: 'प्रकारों की तुलना' }, note: { en: 'Side by side, with the risks', hi: 'आमने-सामने, जोखिम के साथ' } },
+    ],
+  },
+  {
+    id: 'tools',
+    label: { en: 'Tools', hi: 'टूल' },
+    pages: [
+      { path: '/india/park-money', label: { en: 'Park money', hi: 'पैसा कहाँ रखें' }, note: { en: "See what's left after tax", hi: 'देखें, टैक्स के बाद क्या बचेगा' } },
+      { path: '/india/check-quote', label: { en: 'Check a price', hi: 'दाम जाँचें' }, note: { en: 'Is that bond app overcharging?', hi: 'कहीं ऐप ज़्यादा तो नहीं ले रहा?' } },
+      { path: '/india/gold-bond', label: { en: 'Gold bond', hi: 'गोल्ड बॉन्ड' }, note: { en: 'What yours is worth, and when to sell', hi: 'आपका बॉन्ड कितने का है, कब बेचें' } },
+    ],
+  },
+];
+
+/** Which menu item a page sits under, from its English path. A single bond's page sits under Bonds. */
+export const sectionOf = (path: string): NavSection | undefined =>
+  NAV.find((s) => s.pages.some((p) => p.path === path)) ?? (path.startsWith('/india/bonds/') ? NAV.find((s) => s.id === 'bonds') : undefined);
+
+/** Contact address for the footer. The link stays hidden while this is empty. */
+export const CONTACT_EMAIL = '';

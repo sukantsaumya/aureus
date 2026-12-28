@@ -1,0 +1,82 @@
+---
+// Every shared piece, with real site data. Opened at /preview and /hi/preview in dev only.
+import Base from '../../../layouts/Base.astro';
+import Section from '../Section.astro';
+import { BigNumber, Button, Certificate, CouponStrip, Explain, Notice, Table } from '..';
+import DemoForm from './DemoForm';
+import { india, byBucket, centre } from '../../../lib/data';
+import { date, pct, rupees, tenor } from '../../../lib/format';
+import { href, type Lang } from '../../../lib/i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+const asOf = `CCIL, ${date(india.curve.date, lang)}`;
+const bills = [
+  { bucket: '91D', label: hi ? '3 महीने' : '3 months' },
+  { bucket: '364D', label: hi ? '1 साल' : '1 year' },
+  { bucket: '9Y', label: hi ? '10 साल' : '10 years' },
+].map((b) => ({ value: b.bucket, label: b.label, rate: pct(byBucket(b.bucket)!.ytm) }));
+const yieldMeaning = hi
+  ? 'आज ख़रीदकर मैच्योरिटी तक रखने पर सालाना रिटर्न।'
+  : 'The yearly return if you buy today and hold to maturity.';
+---
+
+<Base title={hi ? 'कंपोनेंट' : 'Components'} description="Shared components, for development only." noindex>
+  <div class="wrap" style="margin-top: var(--s8)">
+    <Certificate>
+      <h1 style="font-size: var(--size-h2)">{hi ? 'सरकार को 1 साल के लिए उधार दें' : 'Lend to the government for a year'}</h1>
+      <BigNumber
+        label={hi ? 'आज की दर' : "Today's rate"}
+        value={pct(byBucket('364D')!.ytm)}
+        unit={hi ? 'सालाना' : 'a year'}
+        note={hi ? 'भारत सरकार की गारंटी, टैक्स से पहले।' : 'Backed by the Government of India, before tax.'}
+      />
+      <div class="btn-row">
+        <Button href={href(lang, '/start')}>{hi ? 'शुरू से सीखें' : 'Learn from scratch'}</Button>
+        <Button href={href(lang, '/india')} variant="ghost">{hi ? 'सभी दरें देखें' : 'See every rate'}</Button>
+      </div>
+    </Certificate>
+  </div>
+
+  <Section id="coupons" title={hi ? 'कूपन' : 'Coupons'} aside={asOf}>
+    <CouponStrip
+      label={hi ? 'आज की दरें' : "Today's rates"}
+      items={[
+        ...bills.map((b) => ({ label: b.label, value: b.rate, note: hi ? 'सालाना' : 'a year' })),
+        { label: hi ? 'सोना, प्रति ग्राम' : 'Gold, per gram', value: rupees(india.gold.latest.per_gram), note: `IBJA, ${date(india.gold.latest.date, lang)}`, gold: true },
+      ]}
+    />
+    <h3 style="margin-top: var(--s8)">{hi ? 'अगला क़दम, लिंक के रूप में' : 'Next steps, as links'}</h3>
+    <CouponStrip
+      layout="stack"
+      items={[
+        { value: hi ? 'पैसा कहाँ रखें' : 'Park money', note: hi ? 'देखें, टैक्स के बाद क्या बचेगा' : "See what's left after tax", href: href(lang, '/india/park-money'), words: true },
+        { value: hi ? 'दाम जाँचें' : 'Check a price', note: hi ? 'कहीं ऐप ज़्यादा तो नहीं ले रहा?' : 'Is that bond app overcharging?', href: href(lang, '/india/check-quote'), words: true },
+      ]}
+    />
+  </Section>
+
+  <Section id="form" title={hi ? 'फ़ॉर्म और नतीजा' : 'Form and result'}>
+    <DemoForm client:load lang={lang} terms={bills} />
+  </Section>
+
+  <Section id="words" title={hi ? 'समझाना और सावधान करना' : 'Explaining and warning'}>
+    <p>
+      {hi ? 'इस बॉन्ड की ' : 'This bond has a '}<Explain meaning={yieldMeaning}>{hi ? 'यील्ड' : 'yield'}</Explain>{hi ? ` ${pct(byBucket('9Y')!.ytm)} है।` : ` of ${pct(byBucket('9Y')!.ytm)}.`}
+    </p>
+    <div class="grid grid-2">
+      <Notice title={hi ? 'ख़ुद ख़रीदना:' : 'Buying it yourself:'}>{hi ? 'आरबीआई रिटेल डायरेक्ट पर ₹10,000 से शुरू कर सकते हैं।' : 'RBI Retail Direct lets you start with ₹10,000.'}</Notice>
+      <Notice tone="warn" title={hi ? 'ध्यान दें:' : 'Heads up:'}>{hi ? 'मैच्योरिटी से पहले बेचना धीमा हो सकता है।' : 'Selling before maturity can be slow.'}</Notice>
+    </div>
+  </Section>
+
+  <Section id="table" title={hi ? 'तालिका' : 'Table'} aside={asOf}>
+    <div class="card">
+      <Table
+        caption={hi ? 'केंद्र सरकार के बॉन्ड' : 'Central government bonds'}
+        columns={hi ? ['बॉन्ड', 'मैच्योरिटी में', 'यील्ड'] : ['Bond', 'Matures in', 'Yield']}
+        rows={centre().slice(0, 6).map((p) => [p.security, tenor(p.years, lang), pct(p.ytm)])}
+      />
+    </div>
+  </Section>
+</Base>

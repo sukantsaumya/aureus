@@ -1,0 +1,26 @@
+---
+// Everything a page tells search engines and link previews. Used once, by layouts/Base.astro.
+// The props are fixed: build on them here without changing callers.
+import { href, type Lang } from '../lib/i18n';
+
+interface Props {
+  /** The full title, site name included. */
+  title: string;
+  description: string;
+  lang: Lang;
+  /** The page's English path, e.g. /india/bonds. */
+  path: string;
+  /** Keep the page out of search results. */
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  /** Path of a sharing image under public/. */
+  image?: string;
+}
+const { title, description, path, noindex = false } = Astro.props;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex" />}
+<link rel="alternate" hreflang="en-IN" href={href('en', path)} />
+<link rel="alternate" hreflang="hi-IN" href={href('hi', path)} />
