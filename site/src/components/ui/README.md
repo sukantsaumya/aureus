@@ -134,8 +134,7 @@ hover-only `.term`. Don't use it inside a link or a button.
 
 ### Plain classes
 
-`.wrap` (page width), `.card` (paper sheet), `.grid` with `.grid-2`, `.grid-3` or `.grid-4`, `.muted`, `.small`, `.num`, `.label`, `.ledger-line`, `.band` (a line of
-engraved waves), `details.more` (a disclosure), `.steps`, `.glossary`, `.calc-grid` with `.calc-result` (form beside a sticky
+`.wrap` (page width), `.card` (paper sheet), `.grid` with `.grid-2`, `.grid-3` or `.grid-4`, `.muted`, `.small`, `.num`, `.label`, `.ledger-line`, `details.more` (a disclosure), `.steps`, `.glossary`, `.calc-grid` with `.calc-result` (form beside a sticky
 result), `.result-hero`, `.breakdown`, `.legend`, `.link-button`.
 
 ## Tokens
@@ -151,7 +150,7 @@ result), `.result-hero`, `.breakdown`, `.legend`, `.link-button`.
 | Type | `--font`, `--font-display`, `--font-label`, `--font-figures`; `--size-face`, `--size-h1`, `--size-h2`, `--size-h3`, `--size-figure`, `--size-small`, `--size-label` |
 | Space | `--s1` 4px, `--s2` 8, `--s3` 12, `--s4` 16, `--s6` 24, `--s8` 32, `--s12` 48, `--s16` 64, `--s24` 96; `--section` between sections; `--gutter`; `--max` |
 | Fixed bars | `--header-h` (sticky header, wide screens), `--tabbar-h` (phone tab bar, 0 on wide screens) |
-| Patterns | `--band`, `--rosette`, both CSS masks |
+| Pattern | `--rosette`, a CSS mask |
 
 Weights are 500 (text), 600 (labels, names) and 700 (headings, figures). Body text is 17px; nothing goes below 12px.
 
