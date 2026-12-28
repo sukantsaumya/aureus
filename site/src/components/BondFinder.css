@@ -1,0 +1,41 @@
+.finder { display: grid; gap: var(--s8); grid-template-columns: minmax(0, 1fr); }
+.finder .cert-body { display: flex; flex-direction: column; gap: var(--s6); }
+.finder-chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.finder-chips button {
+  font-family: var(--font); font-size: 0.95rem; font-weight: 600; line-height: 1.2; min-height: 44px; padding: 6px 12px; border-radius: 0;
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer; border: 1px solid var(--rule); background: var(--surface); color: var(--accent);
+}
+.finder-chips small { font-family: var(--font-label); font-size: 0.75rem; font-weight: 500; color: var(--text-2); }
+.finder-chips button[data-empty] { border-style: dashed; color: var(--text-2); }
+.finder-chips button:hover { background: var(--accent-soft); }
+.finder-chips button[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); border-style: solid; }
+.finder-chips button[aria-pressed='true'] small { color: inherit; }
+.finder-more { margin-top: 0; }
+.finder-more[open] { padding-bottom: var(--s2); }
+.finder-check { display: flex; gap: var(--s3); align-items: flex-start; min-height: 44px; margin-top: var(--s4); cursor: pointer; font-weight: 600; }
+.finder-check input { margin-top: 5px; }
+.finder-check small { display: block; font-size: var(--size-small); font-weight: 500; color: var(--text-2); }
+.finder-go .btn { width: 100%; justify-content: center; }
+
+.finder-results { min-width: 0; scroll-margin-top: var(--s4); }
+.finder-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--s3) var(--s6); margin-bottom: var(--s4); }
+.finder-head h2 { margin: 0; }
+.finder-head p { margin: 0; }
+.finder-head p button { min-height: 44px; margin-left: var(--s2); }
+.finder-results .callout { margin-bottom: var(--s4); }
+.finder-none { border: 1px dashed var(--rule); padding: var(--s6) var(--s4); }
+.finder-none p { margin: 0; }
+
+@media (max-width: 899.98px) {
+  /* the live count stays in view while choosing */
+  .finder-go { position: sticky; z-index: 2; bottom: calc(var(--tabbar-h) + 8px); }
+  .finder-head .field { flex-direction: row; align-items: center; gap: var(--s3); width: 100%; }
+  .finder-head select { flex: 1; min-width: 0; }
+}
+@media (min-width: 900px) {
+  .finder { grid-template-columns: 372px minmax(0, 1fr); align-items: start; gap: var(--s12); }
+  .finder-form { position: sticky; top: calc(var(--header-h) + 16px); max-height: calc(100dvh - var(--header-h) - 32px); overflow-y: auto; overscroll-behavior: contain; }
+  .finder .cert-body { gap: var(--s4); }
+  .finder-chips button { padding: 4px 10px; font-size: 0.9rem; min-height: 40px; }
+  .finder-go { display: none; }
+}

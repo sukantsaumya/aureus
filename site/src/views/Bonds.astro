@@ -1,7 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import BondFinder from '../components/BondFinder';
-import { bondsData, rows } from '../lib/bonds';
+import Section from '../components/ui/Section.astro';
+import { TradeMeter } from '../components/BondList';
+import { packRows } from '../lib/bondRows';
+import { bondsData, stateName, toRow } from '../lib/bonds';
 import { date } from '../lib/format';
 import { href, type Lang } from '../lib/i18n';
 
@@ -9,87 +12,92 @@ import { href, type Lang } from '../lib/i18n';
 const { lang } = Astro.props as { lang: Lang };
 const hi = lang === 'hi';
 const to = (p: string) => href(lang, p);
-const all = rows();
-const total = all.length.toLocaleString('en-IN');
+const bonds = bondsData.bonds;
+const data = packRows(bonds.map((b) => toRow(b, lang)));
+const states = [...new Set(bonds.flatMap((b) => b.state ?? []))]
+  .map((s): [string, string] => [s, stateName(s, lang)])
+  .sort((a, b) => a[1].localeCompare(b[1], lang));
+const total = bonds.length.toLocaleString('en-IN');
 const asOf = date(bondsData.asof, lang);
-const since = date(bondsData.bonds.reduce((m, b) => (b.history[0]?.[0] < m ? b.history[0][0] : m), bondsData.asof), lang);
+const since = date(bonds.reduce((m, b) => (b.history[0]?.[0] < m ? b.history[0][0] : m), bondsData.asof), lang);
 ---
 
 <Base
   title={hi ? 'भारत के सभी बॉन्ड' : 'Every bond in India you can buy'}
   description={hi
-    ? `NSE पर ट्रेड होने वाले ${total} बॉन्ड: केंद्र और राज्य सरकार के बॉन्ड, टी-बिल, गोल्ड बॉन्ड, टैक्स-फ़्री और कंपनी बॉन्ड, आज की कीमत और यील्ड के साथ।`
-    : `All ${total} bonds that trade on NSE: central and state government bonds, T-bills, gold bonds, tax-free and company bonds, with today's price and yield.`}
+    ? `NSE पर ट्रेड होने वाले ${total} बॉन्ड: केंद्र और राज्य सरकार के बॉन्ड, टी-बिल, गोल्ड बॉन्ड, टैक्स-फ़्री और कंपनी बॉन्ड, ताज़ा कीमत और यील्ड के साथ।`
+    : `All ${total} bonds that trade on NSE: central and state government bonds, T-bills, gold bonds, tax-free and company bonds, with the latest price and yield.`}
 >
-  <div class="hero-band" data-motif="lattice">
-    <section class="hero wrap">
-      {hi ? (
-        <>
-          <h1>भारत के सभी बॉन्ड</h1>
-          <p class="lede">
-            NSE पर ट्रेड होने वाला हर बॉन्ड, एक जगह: {total} बॉन्ड, आज की कीमत और यील्ड के साथ। किसी पर क्लिक करें और देखें कि वह कैसे चल रहा है,
-            कितना कमा सकते हैं और कैसे ख़रीदें।
-          </p>
-        </>
-      ) : (
-        <>
-          <h1>Every bond you can buy</h1>
-          <p class="lede">
-            Every bond that trades on NSE, in one place: {total} of them, with today's price and yield. Open any one to see how it's
-            been doing, what it would earn you and how to buy it.
-          </p>
-        </>
-      )}
-    </section>
+  <div class="wrap dir-top">
+    <h1>{hi ? 'अपना बॉन्ड चुनें' : 'Pick a bond'}</h1>
+    <p>
+      {hi
+        ? `NSE पर बिकने वाले ${total} बॉन्ड। पैसा किसे देना है, और कितने समय के लिए?`
+        : `${total} bonds trade on NSE. Who would you lend to, and for how long?`}
+    </p>
   </div>
 
   <div class="wrap">
-    <BondFinder client:load rows={all} lang={lang} days={bondsData.days_of_history} />
+    <BondFinder client:load data={data} states={states} lang={lang} />
+    <noscript><p class="callout info">{hi ? 'सभी बॉन्ड देखने और छाँटने के लिए जावास्क्रिप्ट चालू करें। ऊपर सबसे ज़्यादा बिकने वाले 20 बॉन्ड हैं।' : 'Turn on JavaScript to filter and see every bond. Above are the 20 most traded.'}</p></noscript>
   </div>
 
-  <section class="wrap section">
-    <div class="callout info small">
+  <Section id="reading" title={hi ? 'सूची कैसे पढ़ें' : 'How to read the list'} aside={hi ? `NSE की कीमतें, ${asOf} तक` : `NSE prices, up to ${asOf}`}>
+    <dl class="dir-key">
+      <div>
+        <dt>{hi ? 'बड़ा प्रतिशत: यील्ड' : 'The big percentage: yield'}</dt>
+        <dd>
+          {hi
+            ? 'आख़िरी कीमत पर ख़रीदकर अंत तक रखें, तो हर साल लगभग इतनी कमाई, टैक्स से पहले। जहाँ सिर्फ़ मैच्योरिटी का साल पता है, वहाँ यह अनुमान है।'
+            : 'Roughly what you’d earn each year, before tax, if you bought at the last price and kept the bond to the end. Where only the maturity year is published, it’s an estimate.'}
+        </dd>
+      </div>
+      <div>
+        <dt>{hi ? 'मैच्योरिटी' : 'Matures'}</dt>
+        <dd>{hi ? 'जब उधार ख़त्म होता है और आपका पैसा वापस मिलता है।' : 'When the loan ends and you get your money back.'}</dd>
+      </div>
+      <div>
+        <dt class="dir-meters"><TradeMeter level="high" lang={lang} /><TradeMeter level="some" lang={lang} /><TradeMeter level="low" lang={lang} /></dt>
+        <dd>
+          {hi
+            ? 'पिछले तीन महीनों में बॉन्ड कितने दिन बिका: 60% या ज़्यादा दिन, 20–60% दिन, या उससे कम। कम बिकने वाले को बीच में बेचना मुश्किल है, और उसकी कीमत पुरानी हो सकती है।'
+            : 'How often it changed hands over the last three months: on 60% of days or more, on 20–60%, or on fewer. One that rarely trades is hard to sell early, and its price may be old.'}
+        </dd>
+      </div>
+      <div>
+        <dt>{hi ? '“यील्ड साफ़ नहीं”' : '“Yield unclear”'}</dt>
+        <dd>
+          {hi
+            ? 'आख़िरी कीमत पुरानी है, या उससे निकली यील्ड इतनी ज़्यादा है जितनी यह उधार लेने वाला कभी न दे। ऐसे में हम आँकड़ा नहीं दिखाते।'
+            : 'The last price is old, or gives a yield this borrower would never pay. We leave the figure out instead of showing a wrong one.'}
+        </dd>
+      </div>
+    </dl>
+    <p class="small muted">
       {hi ? (
-        <p>
-          <strong>ये कीमतें कहाँ से हैं:</strong> NSE की रोज़ की बंद कीमत (bhavcopy), {asOf} तक। हर बॉन्ड रोज़ ट्रेड नहीं होता, इसलिए "आख़िरी कीमत" उस दिन की
-          है जब वह आख़िरी बार बिका। यील्ड इसी कीमत से निकाली है; जहाँ सिर्फ़ मैच्योरिटी का साल पता है, वहाँ यह अनुमान है। सरकारी बॉन्ड की असली
-          नीलामी दरें <a href={to('/india')}>आज की दरें</a> पर हैं। हमने {since} से रिकॉर्ड करना शुरू किया, इसलिए चार्ट रोज़ लंबे होंगे।
-        </p>
+        <>
+          <strong>कीमतें कहाँ से हैं:</strong> NSE की रोज़ की बंद कीमत (bhavcopy)। हर बॉन्ड रोज़ नहीं बिकता, इसलिए “आख़िरी कीमत” उस दिन की है जब वह आख़िरी बार
+          बिका। सरकारी बॉन्ड के मुख्य बाज़ार की यील्ड <a href={to('/india')}>आज की दरें</a> पर है। हमारा रिकॉर्ड {since} से शुरू होता है। यह सीखने का टूल है,
+          निवेश सलाह नहीं। कम रेटिंग वाले कंपनी बॉन्ड में पूरा पैसा डूब सकता है।
+        </>
       ) : (
-        <p>
-          <strong>Where these prices come from:</strong> NSE's daily closing prices (the bhavcopy), up to {asOf}. Not every bond
-          trades every day, so "last price" is from the last day it changed hands. Yields are worked out from that price; where only
-          the maturity year is published, they're approximate. Government bond yields from the main market are on
-          <a href={to('/india')}>Rates today</a>. We started recording on {since}, so the price charts grow every day.
-        </p>
+        <>
+          <strong>Where the prices come from:</strong> NSE’s daily closing prices (the bhavcopy). Not every bond trades every day, so
+          “last price” is from the last day it changed hands. Government bond yields from the main market are on <a href={to('/india')}>Today’s rates</a>.
+          Our record starts on {since}. A learning tool, not investment advice. With lower-rated company bonds you can lose everything you put in.
+        </>
       )}
-      <p style="margin-top:8px">
-        {hi
-          ? 'यह सीखने का टूल है, निवेश सलाह नहीं। कम रेटिंग वाले कंपनी बॉन्ड में पूरा पैसा डूब सकता है।'
-          : 'A learning tool, not investment advice. With lower-rated company bonds you can lose everything you put in.'}
-      </p>
-    </div>
-  </section>
+    </p>
+  </Section>
 </Base>
 
-<style is:global>
-  .bf-controls { display: grid; grid-template-columns: 1fr minmax(180px, 240px); gap: 14px; margin-bottom: 14px; }
-  @media (max-width: 640px) { .bf-controls { grid-template-columns: 1fr; } }
-  .bf-search input { font-size: 1rem; }
-  .bf-kinds { margin-bottom: 12px; }
-  .bf-n { opacity: 0.7; font-size: 0.82em; margin-left: 2px; font-variant-numeric: tabular-nums; }
-  .bf-state { max-width: 260px; margin-bottom: 12px; }
-  .bf-table th[scope='row'] a { font-weight: 600; text-decoration: none; }
-  .bf-table th[scope='row'] a:hover { text-decoration: underline; }
-  .bf-sub { display: block; color: var(--text-2); font-size: 0.8rem; font-weight: 400; }
-  .bf-table td { white-space: nowrap; }
-  .bf-liq { font-size: 0.78rem; padding: 2px 8px; border-radius: 99px; }
-  .bf-liq-high { background: color-mix(in srgb, var(--good) 16%, transparent); }
-  .bf-liq-some { background: color-mix(in srgb, var(--accent) 12%, transparent); }
-  .bf-liq-low { background: color-mix(in srgb, var(--warn-line) 22%, transparent); }
-  .bf-more { margin-top: 14px; }
-  @media (max-width: 640px) {
-    .bf-table :is(th, td):is(:nth-child(2), :nth-child(6)) { display: none; }
-    .bf-table td { white-space: normal; }
-  }
+<style>
+  .dir-top { padding-block: var(--s6) var(--s4); }
+  .dir-top h1 { margin-bottom: var(--s1); }
+  .dir-top p { margin: 0; }
+  :lang(hi) .dir-top h1 { line-height: 1.35; }
+  .dir-key { margin: 0 0 var(--s6); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--s6) var(--s12); }
+  .dir-key dt { font-weight: 600; margin-bottom: var(--s1); }
+  .dir-key dd { margin: 0; color: var(--text-2); }
+  .dir-meters { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); }
 </style>
