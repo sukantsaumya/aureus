@@ -25,6 +25,7 @@
 .bond-list a:is(:hover, :active) { background: var(--accent); color: var(--accent-ink); }
 .bond-list a:is(:hover, :active) :is(.bond-meta, small, .bond-fig b) { color: inherit; }
 .bond-list a:focus-visible { outline-offset: -3px; }
+.bond-list a:hover:focus-visible { outline-color: light-dark(var(--focus), var(--accent-ink)); } /* at night the row turns cream, which hides a white ring */
 
 @media (min-width: 900px) {
   .bond-list a { padding: var(--s4) var(--s6); }

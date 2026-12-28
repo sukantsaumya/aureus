@@ -14,49 +14,52 @@
 
 /* The bond certificate look. Usage notes and examples: src/components/ui/README.md */
 
-/* ---------- tokens ---------- */
+/* ---------- tokens ----------
+   Dark is the same certificate at night: a green sheet with cream ink, on a warm near-black desk. The page is never
+   green and a sheet always is; whatever is chosen turns the colour of daytime paper. */
 :root {
   color-scheme: light dark;
 
   /* paper */
-  --page: light-dark(#f6f1e4, #0e1a14);
-  --surface: light-dark(#faf7ee, #14241c);
-  --surface-2: light-dark(#ebe3cf, #20362b);
-  --band-bg: light-dark(#f1ebda, #1a2e24); /* the engraved bands and ledger lines */
+  --page: light-dark(#f6f1e4, #14120d);
+  --surface: light-dark(#faf7ee, #17332a);
+  --surface-2: light-dark(#ebe3cf, #2c5645);
+  --band-bg: light-dark(#f1ebda, #1f4436); /* the engraved bands and ledger lines */
+  --field: light-dark(#faf7ee, #10261e); /* where you type: the sheet itself by day, pressed into it at night */
   /* ink */
-  --text: light-dark(#143628, #e6ecdf);
-  --text-2: light-dark(#2c4d3e, #b4c8bc);
-  --accent: light-dark(#143628, #d3e6d9);
-  --accent-ink: light-dark(#f6f1e4, #10231a);
-  --accent-soft: light-dark(#e5efe8, #213a2e);
+  --text: light-dark(#143628, #f1e9d6);
+  --text-2: light-dark(#2c4d3e, #c3ceba);
+  --accent: light-dark(#143628, #eadfc3);
+  --accent-ink: light-dark(#f6f1e4, #143628);
+  --accent-soft: light-dark(#e5efe8, #26503f);
   --brand: var(--accent);
   --brand-soft: var(--accent-soft);
-  --brand-deep: light-dark(#143628, #0a1f16);
-  --footer: #143628; /* the same in both themes */
+  --brand-deep: light-dark(#143628, #0d2219);
+  --footer: #143628; /* dark value below: the footer is always color-scheme dark, so light-dark() can't be used */
   /* lines */
-  --engrave: light-dark(#143628, #8fb3a0);
-  --rule: light-dark(#143628, #7f9f8e); /* frames, coupons, boxes */
-  --line: light-dark(#b8c7be, #33503f); /* hairlines inside them */
-  --axis: light-dark(#5c7e6d, #7f9f8e);
-  --focus: light-dark(#2c4d3e, #f6f1e4);
+  --engrave: light-dark(#143628, #b9c2a2);
+  --rule: light-dark(#143628, #a3ab8d); /* frames, coupons, boxes */
+  --line: light-dark(#b8c7be, #456452); /* hairlines inside them */
+  --axis: light-dark(#5c7e6d, #a3ab8d);
+  --focus: light-dark(#2c4d3e, #ffffff);
   /* gold: the logo and gold prices only */
   --logo: light-dark(#8a640a, #e0b457);
   --logo-hi: light-dark(#cda04e, #f4dea2);
   --logo-mid: light-dark(#b8891e, #cb9c4a);
   --logo-lo: light-dark(#7a570a, #926726);
-  --gold: light-dark(#8a640a, #e0b457);
+  --gold: light-dark(#8a640a, #e6bb5c);
   --gold-soft: light-dark(#ebe3cf, #33290f);
   /* meaning */
-  --good: light-dark(#17692c, #7fd08a);
-  --bad: light-dark(#ba1a1a, #ffb4ab);
+  --good: light-dark(#17692c, #8fdc98);
+  --bad: light-dark(#ba1a1a, #ffb09c);
   --info-bg: var(--accent-soft);
   --info-line: var(--rule);
-  --warn-bg: light-dark(#ffdad6, #4a1a17);
-  --warn-line: light-dark(#93000a, #ffb4ab);
+  --warn-bg: light-dark(#ffdad6, #542519);
+  --warn-line: light-dark(#93000a, #f0a188);
   /* charts */
-  --series-1: light-dark(#257de0, #4a9af2);
-  --series-2: light-dark(#cf5515, #e76624);
-  --series-3: light-dark(#008a6e, #00a888);
+  --series-1: light-dark(#257de0, #7db6f2);
+  --series-2: light-dark(#cf5515, #f0935a);
+  --series-3: light-dark(#008a6e, #4cc9a4);
 
   /* type */
   --font: 'Raleway Variable', 'Noto Sans Devanagari Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -89,7 +92,8 @@
   --rosette: url('/motifs/rosette.svg');
 }
 :root[data-theme='light'] { color-scheme: light; }
-:root[data-theme='dark'] { color-scheme: dark; }
+:root[data-theme='dark'] { color-scheme: dark; --footer: #0d2219; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --footer: #0d2219; } }
 @media (max-width: 899.98px) { :root { --tabbar-h: calc(60px + env(safe-area-inset-bottom, 0px)); } }
 
 /* ---------- base ---------- */
@@ -469,7 +473,7 @@ legend { padding: 0; margin-bottom: 6px; }
 .field-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); }
 .field .hint { color: var(--text-2); font-size: var(--size-small); }
 input[type='number'], input[type='date'], input[type='search'], input[type='text'], input[type='email'], select {
-  font: inherit; font-family: var(--font-figures); color: var(--text); background: var(--surface); border: 1px solid var(--rule); border-radius: 2px;
+  font: inherit; font-family: var(--font-figures); color: var(--text); background: var(--field); border: 1px solid var(--rule); border-radius: 2px;
   padding: 10px 12px; width: 100%; min-height: 48px;
 }
 input:focus-visible, select:focus-visible { outline-offset: 0; }
@@ -480,7 +484,7 @@ input:is([type='radio'], [type='checkbox']) { accent-color: var(--accent); width
 fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 fieldset.field + .grid { margin-top: var(--s4); }
 /* an input with ₹ or % printed beside it */
-.input-affix { display: flex; align-items: center; gap: var(--s2); background: var(--surface); border: 1px solid var(--rule); padding: 0 14px; border-radius: 2px; font-family: var(--font-label); font-size: 1.25rem; font-weight: 600; color: var(--text-2); }
+.input-affix { display: flex; align-items: center; gap: var(--s2); background: var(--field); border: 1px solid var(--rule); padding: 0 14px; border-radius: 2px; font-family: var(--font-label); font-size: 1.25rem; font-weight: 600; color: var(--text-2); }
 .input-affix input { border: 0; padding: 6px 0; min-height: 50px; background: none; outline: none; font: inherit; color: var(--text); }
 .input-affix:focus-within { outline: 3px solid var(--focus); outline-offset: 0; }
 .input-affix:has([aria-invalid='true']) { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
@@ -605,7 +609,7 @@ html:lang(hi) { line-height: 1.7; --size-h1: clamp(1.75rem, 5.4vw, 3.4rem); --si
 #main #gold .stat:is(:nth-child(1), :nth-child(3)) .stat-value { color: var(--gold); }
 
 /* ParkMoney.astro sets its own page colour */
-:root:root:root:root body:has(.hero-band[data-motif='temple']) { --hue: var(--engrave); --accent: light-dark(#143628, #d3e6d9); --accent-ink: light-dark(#f6f1e4, #10231a); }
+:root:root:root:root body:has(.hero-band[data-motif='temple']) { --hue: var(--engrave); --accent: light-dark(#143628, #eadfc3); --accent-ink: light-dark(#f6f1e4, #143628); }
 
 /* Bond.astro, Start.astro, BondName.astro, NewsFeed.tsx, BondTypes.tsx */
 #main .bd-big { font-weight: 700; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.2; }

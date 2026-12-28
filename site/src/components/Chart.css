@@ -2,7 +2,7 @@
    --chart-bg is the paper behind the chart; set it where a chart sits on something other than a sheet. */
 .ch {
   --ch-ink: var(--text);
-  --ch-ink-2: light-dark(#3a78b5, #4a90d6);
+  --ch-ink-2: light-dark(#3a78b5, #7db6f2);
   --ch-bg: var(--chart-bg, var(--surface));
   /* older callers still name their colours this way */
   --series-1: var(--ch-ink);
