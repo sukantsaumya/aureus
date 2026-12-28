@@ -136,9 +136,8 @@ KNOWN_ISSUERS = {
 
 
 # Issuers whose bonds have a face value the price can't give away: 5,000 looks like a cheap 10,000.
-ISSUER_FACE = {
-    "INE557F": 5_000.0
-}  # National Housing Bank, tax-free issues of 2014 (prospectus on sebi.gov.in)
+# National Housing Bank: tax-free issues of 2014 (prospectus on sebi.gov.in).
+ISSUER_FACE = {"INE557F": 5_000.0}
 
 
 def bhav_url(day: dt.date) -> str:

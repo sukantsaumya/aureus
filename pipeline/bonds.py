@@ -187,7 +187,7 @@ def bond_entry(
 
     y = dur = None
     if k == "tbill":
-        # Counted from the day of that price: an old price with today's date would overstate the yield.
+        # Counted from the day of that price: with today's date, an old price overstates the yield.
         traded = dt.date.fromisoformat(str(last["date"]))
         if exact and (maturity - asof).days >= 30:  # nearer, a tick swings it wildly
             y = nse.tbill_yield(price, maturity, traded)
