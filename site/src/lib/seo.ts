@@ -15,6 +15,7 @@ export const CARDS: Record<string, { file: string; en: string; hi: string }> = {
   '/india/park-money': { file: 'park-money', en: 'Where to park money, after tax', hi: 'पैसा कहाँ रखें, टैक्स के बाद' },
   '/india/check-quote': { file: 'check-quote', en: 'Is that bond price fair?', hi: 'क्या बॉन्ड का यह दाम सही है?' },
   '/india/gold-bond': { file: 'gold-bond', en: 'What is your gold bond worth?', hi: 'आपका गोल्ड बॉन्ड कितने का है?' },
+  '/india/etfs': { file: 'etfs', en: 'Gold and bond ETFs, after fees and tax', hi: 'गोल्ड और बॉन्ड ईटीएफ़, फ़ीस और टैक्स के बाद' },
 };
 
 /** The sharing image for a page: its own, the directory's for a single bond, otherwise the home page's. */

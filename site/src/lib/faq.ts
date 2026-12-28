@@ -35,6 +35,7 @@ const START = { href: '/start', label: 'Start here guide' };
 const RATES = { href: '/india', label: "Today's rates" };
 const CHECK = { href: '/india/check-quote', label: 'Check a bond price' };
 const GOLD = { href: '/india/gold-bond', label: 'Gold bond calculator' };
+const ETFS = { href: '/india/etfs', label: 'ETFs, explained' };
 const NEWS = { href: '/india/news', label: 'Bond news, explained' };
 const TYPES = { href: '/india/bond-types', label: 'Types of bonds, compared' };
 const PARK = { href: '/india/park-money', label: 'Where to park money, after tax' };
@@ -136,6 +137,22 @@ export const FAQS: Faq[] = [
     answer: () =>
       'Funds hold many bonds for you: gilt funds hold government bonds, and Bharat Bond ETFs hold AAA PSU bonds until a set year. They are the easiest way in, from a few hundred rupees, and you can sell any working day.\n\nThe trade-off: there is no fixed amount at the end, the value moves with interest rates, and gains on funds bought since April 2023 are taxed at your slab rate however long you hold.',
     links: [TYPES],
+  },
+  {
+    id: 'etf',
+    q: 'What is an ETF?',
+    keys: ['etf', 'what etf', 'etf mean', 'etf work', 'expense ratio', 'inav', 'tracking difference', 'liquid etf', 'overnight etf'],
+    answer: () =>
+      "An ETF (exchange-traded fund) is a small slice of a fund that holds gold or bonds, bought and sold on the stock exchange like a share. You need a demat account.\n\nThe cost people miss is the yearly fee, called the expense ratio: it is taken out of the fund a little every day, so you never get a bill. The price can fall, and no ETF guarantees a return. The ETF page shows what's left after the fee, trading costs and tax.",
+    links: [ETFS],
+  },
+  {
+    id: 'gold-etf',
+    q: 'How do gold ETFs work, and how are they taxed?',
+    keys: ['gold etf', 'what gold etf', 'gold etf work', 'gold etf tax', 'gold etf sgb', 'gold fund', 'gold mutual fund', 'digital gold'],
+    answer: () =>
+      'A gold ETF is a fund that keeps gold in a vault. Its price follows gold, minus a yearly fee, and it pays no interest. A Sovereign Gold Bond pays 2.5% a year on top, but no new ones have been issued since February 2024.\n\nTax on the gain: 12.5% if you held the ETF for more than 12 months, else your slab rate, plus 4% cess. The ₹1.25 lakh allowance for shares does not apply. A learning tool, not tax advice.',
+    links: [ETFS, GOLD],
   },
   {
     id: 'psu-bond',
@@ -397,6 +414,7 @@ const PAGE_STARTERS: Record<string, string[]> = {
   '/india/bond-types': ['bond-types', 'frsb', 'cg-bond', 'taxfree-bond', 'safe'],
   '/india/check-quote': ['accrued', 'yield', 'fees', 'sell-early', 'psu-bond'],
   '/india/gold-bond': ['sgb-worth', 'sgb-tax', 'sgb', 'tds', 'gold-price'],
+  '/india/etfs': ['etf', 'gold-etf', 'bond-fund', 'demat', 'sgb-tax'],
   '/india/news': ['rates-prices', 'repo', 'news', 'bp', 'inflation'],
   '/start': ['what-is-bond', 'how-to-buy', 'demat', 'fd', 'default'],
 };
@@ -457,7 +475,7 @@ const HINDI_WORDS: [string, string][] = [
   ['शुरू करें', 'get started'], ['शुरुआत', 'get started'], ['पैसा डूब*', 'lose money'], ['पैसे डूब*', 'lose money'],
   ['मैच्योरिटी से पहले', 'before maturity'], ['जल्दी निकल*', 'exit early'], ['कीमत गिर*', 'price fall'], ['दाम गिर*', 'price fall'],
   ['दरें बढ़*', 'rate rise'], ['दर बढ़*', 'rate rise'], ['यील्ड बढ़*', 'yield rise'], ['आज की दर', 'today rate'], ['सोने का भाव', 'gold price'], ['सोने की कीमत', 'gold price'],
-  ['बॉन्ड*', 'bond'], ['बांड*', 'bond'], ['बोंड*', 'bond'], ['सोना', 'gold'], ['सोने', 'gold'],
+  ['बॉन्ड*', 'bond'], ['बांड*', 'bond'], ['बोंड*', 'bond'], ['सोना', 'gold'], ['सोने', 'gold'], ['गोल्ड', 'gold'],
   ['क्या', 'what'], ['कैसे', 'how'], ['कितना', 'how much'], ['कितने', 'how much'], ['कितनी', 'how much'], ['चाहिए', 'need should'],
   ['मतलब', 'mean'], ['समझाओ', 'explain'], ['समझाएँ', 'explain'], ['सुरक्षित', 'safe'], ['जोखिम', 'risk'], ['रिस्क', 'risk'], ['गारंटी', 'guarantee'],
   ['ख़रीदें', 'buy'], ['खरीदें', 'buy'], ['ख़रीदना', 'buy'], ['खरीदना', 'buy'], ['ख़रीद*', 'buy'], ['खरीद*', 'buy'], ['निवेश', 'invest'],
