@@ -159,7 +159,7 @@ const facts: [string, string][] = [
     <Certificate title={KIND_LABEL[b.kind][lang]} foot={`ISIN ${b.isin}`}>
       <div class="one-face">
         <div class="one-who">
-          <h1>{name}</h1>
+          <h1>{name.split(/(T-bill|टी-बिल)/).map((s, i) => (i % 2 ? <span style="white-space: nowrap">{s}</span> : s))}</h1>
           <p>{lede}</p>
         </div>
         <div class="one-number">
