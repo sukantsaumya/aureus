@@ -72,5 +72,7 @@ export const NAV: NavSection[] = [
 export const sectionOf = (path: string): NavSection | undefined =>
   NAV.find((s) => s.pages.some((p) => p.path === path)) ?? (path.startsWith('/india/bonds/') ? NAV.find((s) => s.id === 'bonds') : undefined);
 
-/** Contact address for the footer. The link stays hidden while this is empty. */
-export const CONTACT_EMAIL = '';
+/** Where the footer's contact link goes: the owner's GitHub profile. */
+export const CONTACT_URL = 'https://github.com/sukantsaumya';
+/** The site's code, also linked in the footer. */
+export const SOURCE_URL = 'https://github.com/sukantsaumya/aureus';

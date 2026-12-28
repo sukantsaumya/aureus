@@ -1,18 +1,15 @@
 """Draw the guilloche line patterns in public/motifs/ (the fine engraved lines of a bond certificate).
 
-  band.svg         a braided ribbon that tiles sideways: header edge, footer edge, dividers. Used as a CSS mask.
-  field.svg        wide, quiet waves that tile both ways: the underprint on coupons. Used as a CSS mask.
-  rosette.svg      the round engraved medallion behind a certificate. Used as a CSS mask.
-  frame-light.svg  the certificate border, for border-image. A border image can't be tinted by CSS, so it is
-  frame-dark.svg   drawn once per theme: keep INK in step with --engrave in global.css.
+  band.svg     a chain of crossing waves that tiles sideways: certificate bands and the footer edge
+  rosette.svg  the round engraved medallion behind a page heading on wide screens
 
+Both are used as CSS masks, so the page gives them their colour.
 Run: python3 scripts/guilloche.py
 """
 import math
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "public" / "motifs"
-INK = {"light": "#1d5a45", "dark": "#7fb79b"}
 
 
 def path(points, close=False):
@@ -48,28 +45,9 @@ def svg(w, h, body, stroke="#000", width=0.7):
             f'<g fill="none" stroke="{stroke}" stroke-width="{width}">{body}</g></svg>\n')
 
 
-def frame(ink):
-    corner, tile = 40, 96
-    size = corner * 2 + tile
-    edge = f'<path d="{braid(tile, 0, 9, 48, 6, 3)}"/><path d="{braid(tile, 0, 4, 24, 2, 2)}"/>'
-    rules = "".join(f'<rect x="{i}" y="{i}" width="{size - 2 * i}" height="{size - 2 * i}" stroke-width="{w}"/>'
-                    for i, w in ((2, 2.6), (6.5, 0.9), (33.5, 0.9), (37.5, 1.6)))
-    sides = f'<g id="e" transform="translate({corner} 20)">{edge}</g>' + "".join(
-        f'<use href="#e" transform="{t}"/>' for t in
-        (f"translate(0 {size - 40})", "translate(40 0) rotate(90)", f"translate({size} 0) rotate(90)"))
-    medal = rosette(12.5, 8, 3, 0.22, 12) + rosette(6.5, 6, 2, 0.3, 10)
-    corners = f'<g id="c"><g transform="translate(20 20)"><rect x="-13.5" y="-13.5" width="27" height="27"/>{medal}</g></g>' + "".join(
-        f'<use href="#c" x="{x}" y="{y}"/>' for x, y in ((size - 40, 0), (0, size - 40), (size - 40, size - 40)))
-    return svg(size, size, rules + sides + corners, ink, 0.9)
-
-
 OUT.mkdir(parents=True, exist_ok=True)
-(OUT / "band.svg").write_text(svg(96, 12, f'<path d="{braid(96, 6, 4.6, 48, 6, 2)}"/><path d="{braid(96, 6, 2, 24, 2, 2)}"/>', width=0.8))
-(OUT / "field.svg").write_text(svg(160, 40, "".join(
-    f'<path d="{braid(160, y, 7, 160, 1, 5)}"/>' for y in range(-10, 51, 5)), width=0.6))
+(OUT / "band.svg").write_text(svg(80, 12, f'<path d="{braid(80, 6, 4.8, 40, 2, 2)}"/><path d="{braid(80, 6, 2.2, 40, 2, 2)}"/>', width=0.9))
 (OUT / "rosette.svg").write_text(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -200 400 400"><g fill="none" stroke="#000" stroke-width="0.8">'
     + rosette(198, 24, 5, 0.09, 24) + rosette(160, 12, 9, 0.24, 36) + rosette(82, 8, 7, 0.34, 32) + rosette(26, 6, 4, 0.4, 20)
     + "</g></svg>\n")
-for theme, ink in INK.items():
-    (OUT / f"frame-{theme}.svg").write_text(frame(ink))

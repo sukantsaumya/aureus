@@ -1,21 +1,21 @@
-import { cloneElement, useId, type InputHTMLAttributes, type ReactElement, type ReactNode, type SelectHTMLAttributes } from 'react';
-
-type Control = InputHTMLAttributes<HTMLInputElement> & SelectHTMLAttributes<HTMLSelectElement>;
+import { cloneElement, useId, type ReactElement, type ReactNode } from 'react';
 
 interface Props {
   label: ReactNode;
+  /** Small text at the other end of the label's line, e.g. a unit. */
+  aside?: ReactNode;
   hint?: ReactNode;
   /** Replaces the hint. Say what to do, e.g. "Enter ₹1,000 or more." */
   error?: ReactNode;
   /** Printed inside the box, e.g. "₹" before or "%" after. */
   prefix?: string;
   suffix?: string;
-  /** One <input> or <select>. It gets its id and error wiring from here. */
-  children: ReactElement<Control>;
+  /** One <input>, <select> or MoneyInput. It gets its id and error wiring from here. */
+  children: ReactElement<any>;
 }
 
 /** A labelled input. Use it inside React components; in an .astro file write the same classes by hand. */
-export default function Field({ label, hint, error, prefix, suffix, children }: Props) {
+export default function Field({ label, aside, hint, error, prefix, suffix, children }: Props) {
   const auto = useId();
   const id = children.props.id ?? auto;
   const note = error ?? hint;
@@ -26,7 +26,10 @@ export default function Field({ label, hint, error, prefix, suffix, children }: 
   });
   return (
     <div className="field">
-      <label htmlFor={id}>{label}</label>
+      <div className="field-top">
+        <label className="field-label" htmlFor={id}>{label}</label>
+        {aside && <span className="label">{aside}</span>}
+      </div>
       {prefix || suffix ? (
         <div className="input-affix">
           {prefix && <span aria-hidden="true">{prefix}</span>}

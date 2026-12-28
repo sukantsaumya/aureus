@@ -10,13 +10,15 @@ interface Props {
   note?: ReactNode;
   /** 'page': the one answer a page opens with. 'section': a smaller answer further down. */
   size?: 'page' | 'section';
+  /** Centred, as on a certificate face. */
+  center?: boolean;
   /** Gold prices only. */
   gold?: boolean;
 }
 
-export default function BigNumber({ label, value, unit, note, size = 'page', gold = false }: Props) {
+export default function BigNumber({ label, value, unit, note, size = 'page', center = false, gold = false }: Props) {
   return (
-    <p className={`bignum${size === 'section' ? ' section-size' : ''}${gold ? ' gold' : ''}`}>
+    <p className={`bignum${size === 'section' ? ' section-size' : ''}${center ? ' center' : ''}${gold ? ' gold' : ''}`}>
       <span className="bignum-label">{label}</span>
       <span className="bignum-value">{value}{unit && <small>{unit}</small>}</span>
       {note && <span className="bignum-note">{note}</span>}

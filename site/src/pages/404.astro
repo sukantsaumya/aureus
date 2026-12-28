@@ -1,32 +1,32 @@
 ---
 import Base from '../layouts/Base.astro';
-import { BigNumber, Button, Certificate, CouponStrip } from '../components/ui';
+import { BigNumber, Button, Certificate, Routes } from '../components/ui';
 import { NAV, href, type Lang } from '../lib/i18n';
 
 // One file serves every unknown address, so it speaks both languages. Under /hi the Hindi half comes first.
 const go = (lang: Lang) =>
   ['/start', '/india', '/india/bonds'].map((path) => {
     const p = NAV.flatMap((s) => s.pages).find((x) => x.path === path)!;
-    return { value: p.label[lang], note: p.note[lang], href: href(lang, path), words: true };
+    return { title: p.label[lang], note: p.note[lang], href: href(lang, path) };
   });
 ---
 
 <Base title="Page not found" description="This page doesn't exist." noindex>
   <div class="wrap lost">
-    <Certificate>
+    <Certificate title="Page not found">
       <h1 class="visually-hidden">Page not found <span lang="hi">पेज नहीं मिला</span></h1>
-      <BigNumber label="Page number" value="404" />
+      <BigNumber label="Error" value="404" />
       <div class="halves">
         <section class="half-en" aria-labelledby="lost-en">
           <h2 id="lost-en">Nothing was issued at this address</h2>
           <p>The link may be old or mistyped. Here is where most people want to go.</p>
-          <CouponStrip items={go('en')} layout="stack" label="Popular pages" />
+          <Routes items={go('en')} label="Popular pages" />
           <p class="home"><Button href="/">Go to the home page</Button></p>
         </section>
         <section class="half-hi" lang="hi" aria-labelledby="lost-hi">
           <h2 id="lost-hi">इस पते पर कोई पेज नहीं है</h2>
           <p>लिंक पुराना या ग़लत हो सकता है। ज़्यादातर लोग इनमें से किसी पेज पर जाना चाहते हैं।</p>
-          <CouponStrip items={go('hi')} layout="stack" label="ज़रूरी पेज" />
+          <Routes items={go('hi')} label="ज़रूरी पेज" />
           <p class="home"><Button href="/hi" variant="ghost">होम पेज पर जाएँ</Button></p>
         </section>
       </div>
@@ -40,8 +40,8 @@ const go = (lang: Lang) =>
 <style>
   .lost { margin-top: clamp(16px, 3vw, 32px); }
   .halves { display: grid; gap: var(--s12); margin-top: var(--s8); }
-  .halves h2 { font-size: 1.9rem; }
-  .halves .half-hi h2 { font-size: 1.6rem; }
+  .halves h2 { font-size: 1.6rem; }
+  .halves .half-hi h2 { font-size: 1.45rem; }
   .home { margin: var(--s6) 0 0; }
   .hi-first .half-hi { order: -1; }
   @media (min-width: 900px) { .halves { grid-template-columns: 1fr 1fr; } }
