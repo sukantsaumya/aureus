@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import ParkMoney, { type ParkLive } from '../components/ParkMoney';
+import Section from '../components/ui/Section.astro';
+import { Routes } from '../components/ui';
 import { india, byBucket, centre } from '../lib/data';
 import { date } from '../lib/format';
 import { href, type Lang } from '../lib/i18n';
@@ -27,132 +29,119 @@ const live: ParkLive = {
     ? 'कुछ महीनों या सालों के लिए पैसा कहाँ रखें? बचत खाता, FD, टी-बिल, सरकारी बॉन्ड, लिक्विड और आर्बिट्राज फ़ंड की टैक्स के बाद तुलना, आपके स्लैब और आज की दरों पर।'
     : 'Where should you keep money for a few months or years? Savings account, FD, T-bills, government bonds, liquid and arbitrage funds compared after tax, at your slab and today’s rates.'}
 >
-  <div class="hero-band" data-motif="temple">
-    <section class="hero wrap">
-      {hi ? (
-        <>
-          <h1>पैसा कहाँ रखें?</h1>
-          <p class="lede">
-            कुछ पैसा है जिसकी ज़रूरत कुछ महीनों या सालों बाद पड़ेगी? देखें कि हर जगह टैक्स के बाद आपके पास कितना बचेगा। रक़म, समय और अपना टैक्स
-            स्लैब चुनें; हम आज की सरकारी दरों पर हिसाब लगाते हैं।
-          </p>
-        </>
-      ) : (
-        <>
-          <h1>Where should I park this money?</h1>
-          <p class="lede">
-            Have money you'll need in a few months or years? See what you'd actually keep in each place, after tax. Pick the amount, how
-            long, and your tax slab; we work it out on today's government rates.
-          </p>
-        </>
-      )}
-    </section>
-  </div>
+  <header class="wrap tl-head">
+    <h1>{hi ? 'पैसा कहाँ रखें?' : 'Where should I park this money?'}</h1>
+    <p>
+      {hi
+        ? 'कुछ महीनों या सालों बाद चाहिए? देखें कि हर जगह टैक्स के बाद कितना बचेगा, आज की सरकारी दरों पर।'
+        : "Need it in a few months or years? See what you'd keep in each place after tax, on today's government rates."}
+    </p>
+  </header>
 
   <div class="wrap">
     <ParkMoney client:load live={live} lang={lang} />
   </div>
 
-  <section class="wrap section" aria-labelledby="why-h">
-    {hi ? (
-      <div class="grid grid-2">
-        <div class="card">
-          <h2 id="why-h" style="font-size:1.15rem">टैक्स कब लगता है, यह क्यों मायने रखता है</h2>
-          <ul class="muted" style="margin:0;padding-left:1.1rem">
-            <li><strong>बचत, FD और बॉन्ड:</strong> ब्याज पर हर साल आपके स्लैब से टैक्स। सिर्फ़ टैक्स के बाद बची रक़म आगे बढ़ती है।</li>
-            <li><strong>टी-बिल:</strong> मैच्योरिटी पर मिली छूट (डिस्काउंट) पर स्लैब से टैक्स।</li>
-            <li><strong>लिक्विड फ़ंड:</strong> स्लैब से ही टैक्स, पर सिर्फ़ बेचने पर। तब तक पूरी रक़म बढ़ती है, इसलिए कुछ सालों में यह FD से आगे निकल सकता है।</li>
-            <li><strong>आर्बिट्राज फ़ंड:</strong> शेयरों की तरह टैक्स: एक साल तक 20%, उसके बाद 12.5%, और हर साल ₹1.25 लाख तक का लंबी अवधि का मुनाफ़ा टैक्स-फ़्री। ऊँचे स्लैब वालों के लिए यह बड़ा फ़र्क़ है।</li>
-          </ul>
-          <p class="muted small" style="margin:12px 0 0">सभी पर 4% सेस जोड़ा गया है; सरचार्ज नहीं।</p>
-        </div>
-        <div class="card">
-          <h2 style="font-size:1.15rem">सिर्फ़ रिटर्न नहीं</h2>
-          <ul class="muted" style="margin:0;padding-left:1.1rem">
-            <li>जो पैसा कभी भी चाहिए हो सकता है (इमरजेंसी फ़ंड), उसे वहाँ रखें जहाँ से तुरंत निकले, भले थोड़ा कम मिले।</li>
-            <li>फ़ंड की कोई गारंटी नहीं: हम आज की टी-बिल दर से अंदाज़ा लगाते हैं (लिक्विड फ़ंड: 3 महीने का टी-बिल घटा {FUND_FEE}% फ़ीस; आर्बिट्राज: उससे {ARB_GAP}% कम)। असली रिटर्न बदलेगा।</li>
-            <li>FD और बचत की दरें आपके बैंक पर निर्भर हैं; अपनी दर डालें। बचत खाते की डिफ़ॉल्ट दर {SAVINGS_RATE}% है, बड़े बैंकों जैसी।</li>
-            <li>7 साल के लिए पैसा बंद कर सकते हैं? आरबीआई फ्लोटिंग रेट सेविंग्स बॉन्ड अभी {FRSB_RATE}% देते हैं: <a href={to('/india/bond-types')}>बॉन्ड के प्रकार</a> देखें।</li>
-          </ul>
-        </div>
-      </div>
-    ) : (
-      <div class="grid grid-2">
-        <div class="card">
-          <h2 id="why-h" style="font-size:1.15rem">Why it matters when tax is paid</h2>
-          <ul class="muted" style="margin:0;padding-left:1.1rem">
-            <li><strong>Savings, FDs and bonds:</strong> interest is taxed every year at your slab. Only what's left after tax keeps growing.</li>
-            <li><strong>T-bills:</strong> the discount you earn is taxed at your slab when the bill matures.</li>
-            <li><strong>Liquid funds:</strong> also taxed at your slab, but only when you sell. Until then the whole amount grows, so over a few years they can pull ahead of an FD.</li>
-            <li><strong>Arbitrage funds:</strong> taxed like shares: 20% within a year, 12.5% after, with ₹1.25 lakh of long-term gains a year tax-free. For high slabs that's a big difference.</li>
-          </ul>
-          <p class="muted small" style="margin:12px 0 0">All figures include the 4% cess; surcharge is ignored.</p>
-        </div>
-        <div class="card">
-          <h2 style="font-size:1.15rem">It's not only about the return</h2>
-          <ul class="muted" style="margin:0;padding-left:1.1rem">
-            <li>Money you might need at any moment (an emergency fund) belongs somewhere you can get it out at once, even if it earns a little less.</li>
-            <li>Funds aren't guaranteed: we estimate them from today's T-bill rate (liquid funds: the 3-month T-bill minus a {FUND_FEE}% fee; arbitrage funds: {ARB_GAP}% less than that). Real returns will differ.</li>
-            <li>FD and savings rates depend on your bank: type yours in. The savings default is {SAVINGS_RATE}%, as at the big banks.</li>
-            <li>Can you lock money away for 7 years? RBI Floating Rate Savings Bonds pay {FRSB_RATE}% now: see <a href={to('/india/bond-types')}>bond types</a>.</li>
-          </ul>
-        </div>
-      </div>
-    )}
-    <p class="muted small" style="margin-top:28px">
+  <Section id="why" title={hi ? 'टैक्स कब लगता है, यह क्यों मायने रखता है' : 'Why it matters when tax is paid'}>
+    <dl class="pk-when">
+      {hi ? (<>
+        <div><dt>बचत, FD और बॉन्ड<span>हर साल</span></dt><dd>ब्याज पर हर साल आपके स्लैब से टैक्स। सिर्फ़ टैक्स के बाद बची रक़म आगे बढ़ती है।</dd></div>
+        <div><dt>टी-बिल<span>मैच्योरिटी पर</span></dt><dd>मिली छूट (डिस्काउंट) पर मैच्योरिटी के समय स्लैब से टैक्स।</dd></div>
+        <div><dt>लिक्विड फ़ंड<span>बेचने पर</span></dt><dd>स्लैब से ही टैक्स, पर सिर्फ़ बेचने पर। तब तक पूरी रक़म बढ़ती है, इसलिए कुछ सालों में यह FD से आगे निकल सकता है।</dd></div>
+        <div><dt>आर्बिट्राज फ़ंड<span>बेचने पर, शेयरों की तरह</span></dt><dd>एक साल तक 20%, उसके बाद 12.5%, और हर साल ₹1.25 लाख तक का लंबी अवधि का मुनाफ़ा टैक्स-फ़्री। ऊँचे स्लैब वालों के लिए यह बड़ा फ़र्क़ है।</dd></div>
+      </>) : (<>
+        <div><dt>Savings, FDs and bonds<span>Every year</span></dt><dd>Interest is taxed every year at your slab. Only what's left after tax keeps growing.</dd></div>
+        <div><dt>T-bills<span>When the bill matures</span></dt><dd>The discount you earn is taxed at your slab when the bill matures.</dd></div>
+        <div><dt>Liquid funds<span>When you sell</span></dt><dd>Also taxed at your slab, but only when you sell. Until then the whole amount grows, so over a few years they can pull ahead of an FD.</dd></div>
+        <div><dt>Arbitrage funds<span>When you sell, like shares</span></dt><dd>20% within a year, 12.5% after, with ₹1.25 lakh of long-term gains a year tax-free. For high slabs that's a big difference.</dd></div>
+      </>)}
+    </dl>
+    <p class="muted small pk-note">{hi ? 'सभी पर 4% सेस (टैक्स पर लगने वाला अतिरिक्त टैक्स) जोड़ा गया है; सरचार्ज नहीं।' : 'All figures include the 4% cess (an extra tax charged on the tax itself); surcharge is ignored.'}</p>
+  </Section>
+
+  <Section id="before" title={hi ? 'सिर्फ़ रिटर्न नहीं' : "It's not only about the return"}>
+    <ul class="pk-before">
+      {hi ? (<>
+        <li><strong>इमरजेंसी का पैसा।</strong> जो पैसा कभी भी चाहिए हो सकता है, उसे वहाँ रखें जहाँ से तुरंत निकले, भले थोड़ा कम मिले।</li>
+        <li><strong>फ़ंड की कोई गारंटी नहीं।</strong> हम आज की टी-बिल दर से अंदाज़ा लगाते हैं (लिक्विड फ़ंड: 3 महीने का टी-बिल घटा {FUND_FEE}% फ़ीस; आर्बिट्राज: उससे {ARB_GAP}% कम)। असली रिटर्न बदलेगा।</li>
+        <li><strong>आपके बैंक की दर।</strong> FD और बचत की दरें आपके बैंक पर निर्भर हैं; अपनी दर डालें। बचत खाते की डिफ़ॉल्ट दर {SAVINGS_RATE}% है, बड़े बैंकों जैसी।</li>
+        <li><strong>7 साल के लिए पैसा बंद कर सकते हैं?</strong> आरबीआई फ्लोटिंग रेट सेविंग्स बॉन्ड अभी {FRSB_RATE}% देते हैं: <a href={to('/india/bond-types')}>बॉन्ड के प्रकार</a> देखें।</li>
+      </>) : (<>
+        <li><strong>Emergency money.</strong> Money you might need at any moment belongs somewhere you can get it out at once, even if it earns a little less.</li>
+        <li><strong>Funds aren't guaranteed.</strong> We estimate them from today's T-bill rate (liquid funds: the 3-month T-bill minus a {FUND_FEE}% fee; arbitrage funds: {ARB_GAP}% less than that). Real returns will differ.</li>
+        <li><strong>Your bank's rates.</strong> FD and savings rates depend on your bank: type yours in. The savings default is {SAVINGS_RATE}%, as at the big banks.</li>
+        <li><strong>Can you lock money away for 7 years?</strong> RBI Floating Rate Savings Bonds pay {FRSB_RATE}% now: see <a href={to('/india/bond-types')}>bond types</a>.</li>
+      </>)}
+    </ul>
+    <p class="muted small pk-note">
       {hi
         ? `टी-बिल और सरकारी बॉन्ड की यील्ड CCIL से (${asOf})। टैक्स नियम दिसंबर 2026 में जाँचे गए। यह सीखने का साधन है, निवेश या टैक्स सलाह नहीं।`
         : `T-bill and government bond yields from CCIL (${asOf}). Tax rules checked in December 2026. A learning tool, not investment or tax advice.`}
     </p>
-  </section>
+  </Section>
+
+  <Section id="next" title={hi ? 'आगे कहाँ जाएँ' : 'Where next'} compact>
+    <Routes layout="row" items={[
+      { title: hi ? 'सरकारी बॉन्ड खोजें' : 'Find a government bond', note: hi ? 'NSE पर बिकने वाले सभी बॉन्ड' : 'Every bond that trades on NSE', href: to('/india/bonds') },
+      { title: hi ? 'पहला टी-बिल कैसे ख़रीदें' : 'Buy your first T-bill', note: hi ? 'शुरू से, आसान शब्दों में' : 'From scratch, no jargon', href: to('/start') },
+    ]} />
+  </Section>
 </Base>
 
 <style is:global>
-  body:has(.hero-band[data-motif='temple']) { --hue: #6b7d2a; --accent: #566b14; }
-  @media (prefers-color-scheme: dark) {
-    :root:where(:not([data-theme='light'])) body:has(.hero-band[data-motif='temple']) { --accent: #b9cf6e; --accent-ink: #1d2306; }
-  }
-  :root[data-theme='dark'] body:has(.hero-band[data-motif='temple']) { --accent: #b9cf6e; --accent-ink: #1d2306; }
-  .hero-band[data-motif='temple'] { --motif: url('/motifs/temple.svg'); }
+  .pk-winner { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1.3; text-align: center; margin-top: var(--s1); }
+  .pk-risk { text-align: center; font-size: 0.97rem; max-width: 44ch; margin: var(--s2) auto 0; text-wrap: balance; }
+  .pk-answer .tl-lines { margin-bottom: var(--s3); }
+  .pk-estimate { margin: 0 auto; text-align: center; }
+  .pk-presets { margin-top: var(--s2); flex-wrap: nowrap; }
+  .pk-presets button { flex: 1; padding-inline: 4px; font-family: var(--font-figures); }
 
-  .park { display: grid; gap: 20px; }
-  .park-inputs { display: grid; gap: 16px; }
-  .park-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 14px; }
-  .park-amount { display: flex; align-items: center; gap: 6px; border: 1px solid var(--axis); border-radius: var(--radius-sm); padding: 0 14px; background: var(--surface); max-width: 22rem; }
-  .park-amount:has(input[aria-invalid='true']) { border-color: var(--bad); }
-  .park-amount:focus-within { outline: 2px solid var(--accent); border-color: transparent; }
-  .park-amount span { font-size: 1.3rem; font-weight: 600; color: var(--text-2); }
-  .park-amount input { border: 0; padding: 8px 0; font-size: 1.3rem; font-weight: 650; min-height: 48px; width: 100%; outline: none !important; background: transparent; color: var(--text); font-variant-numeric: tabular-nums; }
-  .park-presets { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-  .park-presets button { font: inherit; font-size: 0.9rem; font-variant-numeric: tabular-nums; border: 1px solid var(--line); background: var(--surface); color: var(--text-2); border-radius: 99px; padding: 6px 14px; min-height: 36px; cursor: pointer; }
-  .park-presets button:hover { border-color: var(--axis); color: var(--text); }
-  .park-presets button[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-  @media (pointer: coarse) { .park-presets button { min-height: 44px; } }
-  .park-terms { display: flex; flex-wrap: wrap; max-width: 36rem; }
-  .park-terms button { flex: 1; padding: 8px 6px; font-size: 0.95rem; min-height: 40px; white-space: nowrap; }
-  @media (max-width: 480px) { .park-terms { flex-wrap: nowrap; } .park-terms button { padding: 8px 2px; font-size: 0.82rem; } }
-  .park-rate { display: flex; align-items: center; gap: 6px; }
-  .park-rate input { width: 6.5rem; font-variant-numeric: tabular-nums; }
-
-  .park-list > li { max-width: none; }
-  .park-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .park-item {
-    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px 20px; align-items: start;
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px;
+  /* the ranking. Every row is as tall as the tallest, so a change of order never moves the page. */
+  .pk-list { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 1fr; background: var(--surface); border: 1px solid var(--rule); }
+  .pk-list > li { max-width: none; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--s2) var(--s3); align-content: start; padding: var(--s4); }
+  .pk-list > li + li { border-top: 1px dashed var(--rule); }
+  .pk-rank { font-family: var(--font-display); font-weight: 700; font-size: 2.2rem; line-height: 1; }
+  .pk-name h3 { margin: 0; font-family: var(--font); font-size: 1.1rem; line-height: 1.35; }
+  .pk-name h3 .jargon { text-align: left; }
+  .pk-name > span { display: block; }
+  .pk-figs, .pk-facts { grid-column: 2; }
+  .pk-figs { display: grid; gap: 2px; align-content: start; }
+  .pk-end { container-type: inline-size; font-family: var(--font-display); font-size: 1.9rem; line-height: 1.2; }
+  .pk-list[data-stale] .pk-figs > .small { visibility: hidden; } /* keeps its space while a field is half typed */
+  .pk-bar { height: 6px; background: var(--surface-2); margin: 2px 0 4px; }
+  .pk-bar span { display: block; height: 100%; background: var(--accent); }
+  .pk-facts { margin: 0; display: grid; gap: var(--s2); align-content: start; }
+  .pk-facts dt { font-weight: 600; color: var(--text-2); }
+  .pk-facts dd { margin: 0; }
+  @media (max-width: 899.98px) {
+    /* name and amount share the first line; the rest runs full width below */
+    .pk-list > li { grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1fr); gap: var(--s1) var(--s2); }
+    .pk-figs { display: contents; }
+    .pk-end { grid-column: 3; grid-row: 1; font-size: 1.5rem; }
+    .pk-end .tl-fit { justify-content: flex-end; }
+    .pk-list .pk-figs > :not(.pk-end, .visually-hidden), .pk-facts { grid-column: 1 / -1; }
+    .pk-name { display: contents; }
+    .pk-name > span { grid-column: 1 / -1; grid-row: 2; }
+    .pk-facts { gap: 2px; margin-top: var(--s2); }
+    .pk-facts :is(dt, dd) { display: inline; }
+    .pk-facts dt::after { content: ': '; }
   }
-  .park-top { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-  .park-head { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
-  .park-head > div { display: flex; flex-direction: column; }
-  .park-rank { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); font-weight: 650; font-size: 0.9rem; }
-  .park-top .park-rank { background: var(--accent); color: var(--accent-ink); }
-  .park-name { margin: 0; font-size: 1.02rem; line-height: 1.3; }
-  .park-badge { font-size: 0.75rem; font-weight: 650; color: var(--accent); background: var(--accent-soft); border-radius: 99px; padding: 2px 10px; }
-  .park-figs .small { max-width: none; }
-  .park-figs { display: flex; flex-direction: column; gap: 3px; }
-  .park-end { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.2; }
-  .park-bar { display: block; height: 6px; border-radius: 3px; background: var(--surface-2); margin: 4px 0 2px; overflow: hidden; }
-  .park-bar span { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
-  .park-facts { margin: 0; padding-left: 1rem; color: var(--text-2); }
-  .park-facts li + li { margin-top: 4px; }
-  @media (max-width: 760px) { .park-item { grid-template-columns: 1fr; } }
+  @media (min-width: 900px) {
+    .pk-list > li { grid-template-columns: 44px minmax(0, 0.9fr) minmax(0, 1.25fr) minmax(0, 1.6fr); gap: var(--s6); padding: var(--s4) var(--s6); }
+    .pk-figs, .pk-facts { grid-column: auto; }
+    .pk-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6); }
+  }
+
+  .pk-when { margin: 0; }
+  .pk-when > div { display: grid; gap: var(--s1) var(--s8); padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
+  .pk-when dt { font-weight: 700; }
+  .pk-when dt span { display: block; font-weight: 500; font-size: var(--size-small); color: var(--text-2); }
+  .pk-when dd { margin: 0; }
+  .pk-note { margin: var(--s4) 0 0; }
+  .pk-before { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4) var(--s12); }
+  .pk-before strong { display: block; }
+  @media (min-width: 900px) {
+    .pk-when > div { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+    .pk-before { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 </style>

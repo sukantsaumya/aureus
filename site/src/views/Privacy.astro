@@ -1,0 +1,117 @@
+---
+// What the site really does with visitor data. Keep it in step with worker/index.ts and aws/server.ts (the question
+// helper), the visit counter in layouts/Base.astro and anything that writes to the browser's storage or the page address.
+import Legal from '../components/Legal.astro';
+import { CONTACT_URL, SOURCE_URL, type Lang } from '../lib/i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+const GOOGLE_TERMS = 'https://ai.google.dev/gemini-api/terms';
+const GOOGLE_KEEPS = 'https://ai.google.dev/gemini-api/docs/usage-policies';
+const COUNTER = 'https://developers.cloudflare.com/speed/observatory/rum-beacon/';
+const HOST = 'https://aws.amazon.com/privacy/';
+---
+
+<Legal
+  {lang}
+  updated="2026-12-29"
+  title={hi ? 'निजता' : 'Privacy'}
+  description={hi
+    ? 'Aureus आपके बारे में क्या जानकारी लेता है और क्या नहीं: खाता, विज्ञापन और कुकी नहीं; सवालों के जवाब Google का AI देता है और विज़िट Cloudflare गिनता है।'
+    : 'What Aureus does with your data: no accounts, ads or cookies, AI answers from Google and visit counts from Cloudflare, in plain words.'}
+  heading={hi ? 'आपकी निजता' : 'Your privacy'}
+  lead={hi
+    ? 'पढ़ने या हिसाब लगाने के लिए आपको अपने बारे में कुछ बताना नहीं पड़ता। बस एक बात याद रखें: आप जो सवाल टाइप करते हैं, वह Google के AI के पास जा सकता है।'
+    : "You can read and use everything here without telling us who you are. One thing to remember: a question you type may be sent to Google's AI."}
+  facts={hi
+    ? [['खाता', 'नहीं चाहिए'], ['विज्ञापन', 'नहीं'], ['कुकी', 'नहीं'], ['विज़िट की गिनती', 'Cloudflare'], ['AI के जवाब', 'Google'], ['साइट की होस्टिंग', 'Amazon']]
+    : [['Account', 'Not needed'], ['Ads', 'None'], ['Cookies', 'None'], ['Visit counts', 'Cloudflare'], ['AI answers', 'Google'], ['Hosting', 'Amazon']]}
+>
+  {hi ? (
+    <>
+      <section aria-labelledby="ask">
+        <h2 id="ask">आप जो सवाल पूछते हैं</h2>
+        <p>अगर जवाब हमारी गाइड में न हो, तो आपका सवाल हमारे सर्वर से होकर Google के Gemini AI को जाता है और जवाब वही लिखता है। उसे ये चीज़ें मिलती हैं:</p>
+        <ul>
+          <li>आपका सवाल, ज़्यादा से ज़्यादा 500 अक्षर</li>
+          <li>उसी बातचीत के पिछले 4 तक संदेश, ताकि वह आगे का सवाल समझ सके</li>
+          <li>आपकी भाषा और उस पेज का पता जिस पर आप हैं</li>
+        </ul>
+        <p>हम Google को आपका आईपी एड्रेस नहीं भेजते, और हमारा सर्वर आपके सवाल या जवाब सेव नहीं करता।</p>
+        <p>Google इन्हें कुछ समय रखता है। उसके मुताबिक़ ग़लत इस्तेमाल पकड़ने के लिए वह सवाल और जवाब <a href={GOOGLE_KEEPS}>55 दिन</a> रखता है। उसकी मुफ़्त सेवा की <a href={GOOGLE_TERMS}>शर्तों</a> में वह इनसे अपने प्रोडक्ट भी बेहतर कर सकता है, और उसके लोग इन्हें पढ़ सकते हैं।</p>
+        <p><strong>इसलिए सवाल में अपना नाम, पैन, आधार, खाता नंबर या कोई भी निजी बात न लिखें।</strong></p>
+      </section>
+      <section aria-labelledby="limit">
+        <h2 id="limit">सवालों की सीमा</h2>
+        <p>AI से हर विज़िटर एक मिनट में 10 तक सवाल पूछ सकता है। इन्हें गिनने के लिए सर्वर आपका आईपी एड्रेस (इंटरनेट पर आपके कनेक्शन का पता) थोड़ी देर अपनी मेमरी में रखता है। वह इसे किसी फ़ाइल या डेटाबेस में नहीं लिखता।</p>
+      </section>
+      <section aria-labelledby="visits">
+        <h2 id="visits">विज़िट की गिनती</h2>
+        <p>कौन-से पेज काम आ रहे हैं, यह जानने के लिए हम Cloudflare Web Analytics इस्तेमाल करते हैं। वह दर्ज करता है कि कौन-सा पेज खुला, आप किस पेज से आए, आपका देश, डिवाइस, ब्राउज़र और ऑपरेटिंग सिस्टम कौन-सा है, और पेज कितनी जल्दी खुला।</p>
+        <p><a href={COUNTER}>Cloudflare के मुताबिक़</a> उसकी स्क्रिप्ट कुकी नहीं लगाती और आपके ब्राउज़र में कुछ सेव नहीं करती। पेज की जानकारी के साथ आपका आईपी एड्रेस उस तक पहुँचता है, पर वह उसे हटा देता है और सेव नहीं करता।</p>
+      </section>
+      <section aria-labelledby="tools">
+        <h2 id="tools">कैलकुलेटर में भरी जानकारी</h2>
+        <p>सारा हिसाब आपके ब्राउज़र में ही होता है। आपकी भरी रकम गिनती के लिए कहीं नहीं भेजी जाती।</p>
+        <p>कुछ पेज, जैसे गोल्ड बॉन्ड कैलकुलेटर, आपकी भरी जानकारी पेज के लिंक में जोड़ देते हैं, ताकि आप उसे सेव या शेयर कर सकें। वह लिंक जिसे भी भेजेंगे, वह यह जानकारी देख सकेगा। लिंक खोलने या पेज दोबारा लोड करने पर वह हमारे होस्ट तक भी पहुँचती है।</p>
+      </section>
+      <section aria-labelledby="saved">
+        <h2 id="saved">आपके ब्राउज़र में क्या सेव होता है</h2>
+        <p>सिर्फ़ एक चीज़: अगर आप लाइट या डार्क मोड बदलते हैं, तो आपकी पसंद। यह आपके डिवाइस पर ही रहती है। ब्राउज़र की सेटिंग में इस साइट का डेटा मिटाने से यह भी मिट जाती है।</p>
+      </section>
+      <section aria-labelledby="host">
+        <h2 id="host">साइट कहाँ चलती है</h2>
+        <p>यह साइट Amazon Web Services पर चलती है। किसी भी वेब होस्ट की तरह, हर पेज के साथ उसे आपका आईपी एड्रेस, ब्राउज़र की जानकारी और पेज का पता मिलता है। इस पर <a href={HOST}>Amazon की निजता नीति</a> लागू होती है।</p>
+        <p>Amazon, Cloudflare और Google यह जानकारी भारत के बाहर भी प्रोसेस कर सकते हैं।</p>
+      </section>
+      <section aria-labelledby="contact">
+        <h2 id="contact">संपर्क और बदलाव</h2>
+        <p>निजता से जुड़ा सवाल हो तो <a href={CONTACT_URL}>GitHub पर संपर्क करें</a>। GitHub पर लिखी पोस्ट सबको दिख सकती है, इसलिए उसमें निजी जानकारी न डालें।</p>
+        <p>साइट का काम करने का तरीका बदलेगा तो यह पेज भी बदलेगा। <a href={SOURCE_URL}>सोर्स कोड</a> सबके लिए खुला है, तो आप ये बातें ख़ुद जाँच सकते हैं।</p>
+      </section>
+    </>
+  ) : (
+    <>
+      <section aria-labelledby="ask">
+        <h2 id="ask">Questions you ask</h2>
+        <p>If our own guides can't answer your question, it goes through our server to Google's Gemini AI, which writes the answer. Gemini receives:</p>
+        <ul>
+          <li>your question, up to 500 characters</li>
+          <li>up to 4 recent messages from the same chat, so it can follow the conversation</li>
+          <li>your language and the address of the page you are on</li>
+        </ul>
+        <p>We don't send Google your IP address, and our server doesn't save your questions or the answers.</p>
+        <p>Google does keep them for a while. It says it stores questions and answers for <a href={GOOGLE_KEEPS}>55 days</a> to catch misuse. Under the <a href={GOOGLE_TERMS}>terms of its free service</a>, it may also use them to improve its products, and its reviewers may read them.</p>
+        <p><strong>So please don't type your name, PAN, Aadhaar, account number or anything else private.</strong></p>
+      </section>
+      <section aria-labelledby="limit">
+        <h2 id="limit">The limit on questions</h2>
+        <p>The AI takes up to 10 questions a minute from each visitor. To count them, the server holds your IP address (the address of your internet connection) in its memory for a short time. It doesn't write it to a file or database.</p>
+      </section>
+      <section aria-labelledby="visits">
+        <h2 id="visits">Counting visits</h2>
+        <p>We use Cloudflare Web Analytics to see which pages are useful. It records which page was opened, the page you came from, your country, your type of device, browser and operating system, and how fast the page loaded.</p>
+        <p><a href={COUNTER}>Cloudflare says</a> its script sets no cookies and saves nothing in your browser. Your IP address reaches Cloudflare along with this information, but Cloudflare says it discards the address and doesn't store it.</p>
+      </section>
+      <section aria-labelledby="tools">
+        <h2 id="tools">What you enter in the calculators</h2>
+        <p>The sums are done in your own browser. The amounts you enter aren't sent anywhere to be worked out.</p>
+        <p>Some pages, such as the gold bond calculator, add what you entered to the page's link so you can save or share it. Anyone you send that link to can see those entries. They also reach our host when the link is opened or the page is reloaded.</p>
+      </section>
+      <section aria-labelledby="saved">
+        <h2 id="saved">What is saved in your browser</h2>
+        <p>One thing: your choice of light or dark mode, if you change it. It stays on your device. Clearing this site's data in your browser settings removes it.</p>
+      </section>
+      <section aria-labelledby="host">
+        <h2 id="host">Where the site runs</h2>
+        <p>The site runs on Amazon Web Services. Like any web host, it receives your IP address, browser details and the page address with every page you open. <a href={HOST}>Amazon's privacy notice</a> covers this.</p>
+        <p>Amazon, Cloudflare and Google may process this information outside India.</p>
+      </section>
+      <section aria-labelledby="contact">
+        <h2 id="contact">Contact and changes</h2>
+        <p>For a question about privacy, <a href={CONTACT_URL}>get in touch on GitHub</a>. Posts on GitHub can be public, so leave out personal details.</p>
+        <p>If the way the site works changes, this page will change too. The <a href={SOURCE_URL}>source code</a> is public, so you can check all this for yourself.</p>
+      </section>
+    </>
+  )}
+</Legal>

@@ -170,4 +170,5 @@ Weights are 500 (text), 600 (labels, names) and 700 (headings, figures). Body te
 The end of `global.css` has a "bridge" block that dresses pages not rebuilt yet, using `#main` selectors that beat scoped
 styles. Use new class names in a rebuilt page so those rules don't touch it, and report which bridge rules can go.
 
-The patterns come from `python3 scripts/guilloche.py`.
+The patterns come from `python3 scripts/guilloche.py`. The small font files in `fonts/` come from `python3 scripts/fonts.py`;
+the font list at the top of `global.css` covers English, Hindi and ₹. Other alphabets and rare symbols fall back to a system font.

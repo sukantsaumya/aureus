@@ -1,0 +1,92 @@
+---
+// Plain terms: what the figures, calculators and AI answers are, and are not, good for.
+import Legal from '../components/Legal.astro';
+import { bondsData } from '../lib/bonds';
+import { india } from '../lib/data';
+import { CONTACT_URL, SOURCE_URL, href, type Lang } from '../lib/i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+const sources = [...Object.values(india.sources), bondsData.source];
+const LICENCE = `${SOURCE_URL}/blob/main/LICENSE`;
+---
+
+<Legal
+  {lang}
+  updated="2026-12-29"
+  title={hi ? 'शर्तें' : 'Terms'}
+  description={hi
+    ? 'Aureus इस्तेमाल करने की शर्तें, आसान शब्दों में: यह सीखने के लिए है, सलाह नहीं; आँकड़े देर से आ सकते हैं और AI के जवाब ग़लत हो सकते हैं।'
+    : 'The terms for using Aureus, in plain words: it is for learning, not advice, its figures can be late and its AI answers can be wrong.'}
+  heading={hi ? 'साइट इस्तेमाल करने की शर्तें' : 'Terms of use'}
+  lead={hi
+    ? 'Aureus सीखने और तुलना करने के लिए है। यह सलाह नहीं देता, इसलिए पैसा लगाने से पहले हर आँकड़ा अपने बैंक या ब्रोकर से जाँच लें।'
+    : 'Aureus is for learning and comparing. It does not give advice, so check every figure with your bank or broker before you invest.'}
+  facts={hi
+    ? [['कीमत', 'मुफ़्त'], ['खाता', 'नहीं चाहिए'], ['बॉन्ड बेचता है', 'नहीं'], ['निवेश की सलाह देता है', 'नहीं']]
+    : [['Price', 'Free'], ['Account', 'Not needed'], ['Sells bonds', 'No'], ['Gives investment advice', 'No']]}
+>
+  {hi ? (
+    <>
+      <section aria-labelledby="advice">
+        <h2 id="advice">यह सलाह नहीं है</h2>
+        <p>यहाँ लिखी कोई बात निवेश या टैक्स की सलाह नहीं है। साइट आपकी आमदनी, ज़रूरतें या जोखिम उठाने की क्षमता नहीं जानती। अपने पैसे पर सलाह के लिए सेबी-रजिस्टर्ड निवेश सलाहकार या टैक्स सलाहकार से बात करें।</p>
+        <p>Aureus बॉन्ड नहीं बेचता और आपका पैसा नहीं संभालता। ख़रीद-बिक्री आप किसी बैंक, ब्रोकर या RBI रिटेल डायरेक्ट पर, उनकी शर्तों पर करते हैं।</p>
+      </section>
+      <section aria-labelledby="figures">
+        <h2 id="figures">दरें और दाम</h2>
+        <p>आँकड़े सार्वजनिक स्रोतों से आते हैं और आम तौर पर दिन में एक बार अपडेट होते हैं। वे देर से आ सकते हैं, अधूरे या ग़लत हो सकते हैं। कोई स्रोत काम न करे तो साइट पुराने आँकड़े दिखाती रहती है, इसलिए साथ लिखी तारीख़ ज़रूर देखें।</p>
+        <p>स्रोत:</p>
+        <ul>{sources.map((s) => <li><a href={s.url} lang="en">{s.name}</a></li>)}</ul>
+      </section>
+      <section aria-labelledby="calc">
+        <h2 id="calc">कैलकुलेटर</h2>
+        <p>नतीजे अनुमान हैं। वे आपकी भरी जानकारी, पेज पर लिखी मान्यताओं और बजट 2026 के टैक्स नियमों पर टिके हैं। आपको असल में मिलने वाली रकम अलग हो सकती है।</p>
+      </section>
+      <section aria-labelledby="ai">
+        <h2 id="ai">AI का लिखा हिस्सा</h2>
+        <p>सवालों के कुछ जवाब और <a href={href(lang, '/india/news')}>ख़बरों</a> की व्याख्या Google का AI, Gemini, लिखता है। अगर ख़बर की व्याख्या में ऐसा आँकड़ा मिले जो न ख़बर में हो, न हमारे डेटा में, तो वह अपने-आप हटा दी जाती है। फिर भी दूसरी ग़लतियाँ रह सकती हैं। किसी AI जवाब के भरोसे पैसा न लगाएँ।</p>
+        <p>आपके सवाल का क्या होता है, यह <a href={href(lang, '/privacy')}>निजता पेज</a> पर लिखा है।</p>
+      </section>
+      <section aria-labelledby="reuse">
+        <h2 id="reuse">यहाँ की चीज़ें इस्तेमाल करना</h2>
+        <p>साइट का <a href={SOURCE_URL}>कोड</a> <a href={LICENCE}>MIT लाइसेंस</a> के तहत सबके लिए खुला है। आँकड़े और ख़बरों की सुर्ख़ियाँ दूसरी संस्थाओं से आती हैं; उन्हें कहीं और इस्तेमाल करने से पहले उन संस्थाओं के नियम देखें।</p>
+      </section>
+      <section aria-labelledby="changes">
+        <h2 id="changes">बदलाव और संपर्क</h2>
+        <p>साइट या ये शर्तें बदल सकती हैं, और साइट कभी-कभी बंद भी हो सकती है। कोई ग़लती दिखे या सवाल हो तो <a href={CONTACT_URL}>GitHub पर संपर्क करें</a>।</p>
+      </section>
+    </>
+  ) : (
+    <>
+      <section aria-labelledby="advice">
+        <h2 id="advice">Not advice</h2>
+        <p>Nothing here is investment or tax advice. The site doesn't know your income, your needs or how much risk you can take. For advice about your own money, speak to a SEBI-registered investment adviser or a tax adviser.</p>
+        <p>Aureus doesn't sell bonds or handle your money. You buy and sell through a bank, a broker or RBI Retail Direct, on their terms.</p>
+      </section>
+      <section aria-labelledby="figures">
+        <h2 id="figures">Rates and prices</h2>
+        <p>Figures come from public sources and are normally updated once a day. They can be late, incomplete or wrong. If a source stops working, the site keeps showing its older figures, so look at the date beside them.</p>
+        <p>The sources are:</p>
+        <ul>{sources.map((s) => <li><a href={s.url}>{s.name}</a></li>)}</ul>
+      </section>
+      <section aria-labelledby="calc">
+        <h2 id="calc">Calculators</h2>
+        <p>Results are estimates. They depend on what you enter, the assumptions shown on the page and the tax rules of Budget 2026. What you actually receive can be different.</p>
+      </section>
+      <section aria-labelledby="ai">
+        <h2 id="ai">What AI writes</h2>
+        <p>Google's AI, Gemini, writes some of the answers to questions and the explanations of the <a href="/india/news">news</a>. A news explanation is left out if an automatic check finds a number in it that isn't in the story or our data, but other mistakes can get through. Don't invest on the strength of an AI answer.</p>
+        <p>The <a href="/privacy">privacy page</a> says what happens to your question.</p>
+      </section>
+      <section aria-labelledby="reuse">
+        <h2 id="reuse">Using what is here</h2>
+        <p>The site's <a href={SOURCE_URL}>code</a> is open to everyone under the <a href={LICENCE}>MIT licence</a>. The figures and news headlines come from other organisations; check their rules before you reuse them elsewhere.</p>
+      </section>
+      <section aria-labelledby="changes">
+        <h2 id="changes">Changes and contact</h2>
+        <p>The site and these terms may change, and the site may sometimes be unavailable. If you spot a mistake or have a question, <a href={CONTACT_URL}>get in touch on GitHub</a>.</p>
+      </section>
+    </>
+  )}
+</Legal>

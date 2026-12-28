@@ -7,16 +7,17 @@ import type { Lang } from '../lib/i18n';
 import raw from '../../public/data/news.json';
 
 // Bond news, in English (/india/news) or Hindi (/hi/india/news). Headlines and AI explanations stay in English.
+// Which stories lead is decided by the rule in lib/news.ts.
 const { lang } = Astro.props as { lang: Lang };
 const hi = lang === 'hi';
 
 const news = raw as unknown as {
   generated_at: string;
   model: string | null;
-  ai_enabled: boolean;
   policy: { repo_rate: number; repo_rate_since: string; source: string };
   items: NewsItem[];
 };
+const model = news.model ?? 'Gemini';
 ---
 
 <Base
@@ -25,87 +26,119 @@ const news = raw as unknown as {
     ? 'भारतीय बॉन्ड और आरबीआई की इस हफ़्ते की ख़बरें सरल भाषा में, बाज़ार के क्लोज़िंग डेटा से जाँची गईं, और हर चाल का आपके बॉन्ड पर असर।'
     : "This week's Indian bond and RBI news in plain language, checked against closing market data, with what each move means for a bond like yours."}
 >
-{hi ? (<>
-  <div class="hero-band" data-motif="wave">
-  <section class="hero wrap">
+  <header class="wrap nw-top">
+    {hi ? (<>
       <h1>बॉन्ड की ख़बरें, आसान भाषा में</h1>
-      <p class="lede">
-        भारतीय बॉन्ड और आरबीआई से जुड़ी इस हफ़्ते की सुर्ख़ियाँ, सरल भाषा में। हम हर सुर्ख़ी के दावे को उस दिन की क्लोज़िंग यील्ड से
-        मिलाकर जाँचते हैं, और दिखाते हैं कि उस चाल का आपके जैसे बॉन्ड पर क्या असर हुआ।
-      </p>
-      <div class="callout info small" style="max-width:38rem">
-        <p>
-          <strong>पहले यह पढ़ें:</strong> जब <em>यील्ड</em> बढ़ती है, तो आपके पास पहले से मौजूद बॉन्ड की <em>कीमत</em> घटती है, और उल्टा भी।
-          सुर्ख़ियों में दोनों शब्द आते हैं, इसलिए "bonds fall" और "yields rise" का मतलब एक ही है। आरबीआई की रेपो दर{' '}
-          <strong>{news.policy.repo_rate.toFixed(2)}%</strong> है ({date(news.policy.repo_rate_since, lang)} से)।
-        </p>
-      </div>
-      <p class="muted small" style="max-width:38rem">सुर्ख़ियाँ और उनकी व्याख्याएँ रोज़ अपने-आप आती हैं और फ़िलहाल अंग्रेज़ी में ही हैं।</p>
-    </section>
-  </div>
-
-  <div class="wrap">
-    <NewsFeed client:load items={news.items} bonds={india.curve.points} aiModel={news.model} lang={lang} />
-    <p class="muted small" style="margin-top:24px">
-      अपडेट: {date(news.generated_at, lang)}। सुर्ख़ियाँ और लिंक आरबीआई की प्रेस विज्ञप्तियों, Business Recorder (Reuters) और Google News (सिर्फ़
-      स्थापित प्रकाशक) से आते हैं; हम लेख कॉपी नहीं करते। क्लोज़िंग यील्ड CCIL से आती है। व्याख्याएँ AI लिखता है और कोड उन्हें जाँचता है: जिस
-      व्याख्या में कोई ऐसी संख्या हो जो सुर्ख़ी या हमारे डेटा में नहीं है, या जो सलाह जैसी लगे, उसे हटा दिया जाता है। यह पेज ख़बरें समझाता है;
-      यह कुछ भी ख़रीदने या बेचने की सलाह नहीं है।
-    </p>
-  </div>
-</>) : (<>
-  <div class="hero-band" data-motif="wave">
-  <section class="hero wrap">
+      <p>यील्ड बढ़ती है तो आपके पास पहले से मौजूद बॉन्ड की कीमत घटती है, और यील्ड घटती है तो कीमत बढ़ती है। इसलिए "bonds fall" और "yields rise" का मतलब एक ही है।</p>
+    </>) : (<>
       <h1>Bond news, explained</h1>
-      <p class="lede">
-        This week's headlines about Indian bonds and the RBI, in plain language. We check what each headline claims against the day's
-        closing yields, and show what the move meant for a bond like yours.
-      </p>
-      <div class="callout info small" style="max-width:38rem">
-        <p>
-          <strong>Read this first:</strong> when <em>yields</em> go up, the <em>price</em> of bonds you already own goes down, and the other
-          way round. Headlines use both words, so "bonds fall" and "yields rise" mean the same thing. The RBI's repo rate is{' '}
-          <strong>{news.policy.repo_rate.toFixed(2)}%</strong> (since {date(news.policy.repo_rate_since)}).
-        </p>
-      </div>
-    </section>
-  </div>
+      <p>When yields go up, the price of bonds you already own goes down, and the other way round. So "bonds fall" and "yields rise" mean the same thing.</p>
+    </>)}
+  </header>
 
-  <div class="wrap">
-    <NewsFeed client:load items={news.items} bonds={india.curve.points} aiModel={news.model} lang={lang} />
-    <p class="muted small" style="margin-top:24px">
-      Updated {date(news.generated_at)}. Headlines and links come from RBI press releases, Business Recorder (Reuters) and Google News
-      (established publishers only); we never copy articles. Closing yields come from CCIL. Explanations are written by AI and checked
-      by code: any explanation with a number not found in the headline or our data, or anything resembling advice, is thrown out. This
-      page explains news; it isn't advice to buy or sell anything.
-    </p>
-  </div>
-</>)}
+  <NewsFeed client:load items={news.items} bonds={india.curve.points} history={india.curve.ten_year_history} policy={news.policy} lang={lang} />
+
+  <section class="wrap section nw-about">
+    {hi ? (<>
+      <h2>यह पेज कैसे बनता है</h2>
+      <p>
+        अपडेट: {date(news.generated_at, lang)}। सुर्ख़ियाँ और लिंक आरबीआई की प्रेस विज्ञप्तियों, Business Recorder (Reuters) और Google News (सिर्फ़
+        स्थापित प्रकाशक) से आते हैं; हम लेख कॉपी नहीं करते। क्लोज़िंग यील्ड CCIL से आती है।
+      </p>
+      <p>
+        व्याख्याएँ AI ({model}) लिखता है और कोड उन्हें जाँचता है: जिस व्याख्या में कोई ऐसी संख्या हो जो सुर्ख़ी या हमारे डेटा में नहीं है, या जो
+        सलाह जैसी लगे, उसे हटा दिया जाता है। सुर्ख़ियाँ और व्याख्याएँ फ़िलहाल अंग्रेज़ी में ही हैं। यह पेज ख़बरें समझाता है; यह कुछ भी ख़रीदने या बेचने की सलाह नहीं है।
+      </p>
+    </>) : (<>
+      <h2>How this page is made</h2>
+      <p>
+        Updated {date(news.generated_at)}. Headlines and links come from RBI press releases, Business Recorder (Reuters) and Google News
+        (established publishers only); we never copy articles. Closing yields come from CCIL.
+      </p>
+      <p>
+        Explanations are written by AI ({model}) and checked by code: any explanation with a number not found in the headline or our data, or
+        anything resembling advice, is thrown out. This page explains news; it isn't advice to buy or sell anything.
+      </p>
+    </>)}
+  </section>
 </Base>
 
 <style is:global>
-  .news-layout { display: grid; gap: 18px; grid-template-columns: 1fr; align-items: start; }
-  @media (min-width: 900px) { .news-layout { grid-template-columns: 300px 1fr; } .your-bond { position: sticky; top: 76px; } }
-  .stories { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-  .story { display: grid; gap: 10px; }
-  .story-meta { display: flex; gap: 8px; align-items: center; color: var(--text-2); flex-wrap: wrap; }
-  .badge { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; background: var(--surface-2); color: var(--text-2); }
-  .badge-official { background: var(--info-bg); color: var(--text); border: 1px solid var(--info-line); }
-  .story-title { margin: 0; font-size: 1.05rem; line-height: 1.35; }
-  .story-title a { color: var(--text); text-decoration: none; }
-  .story-title a:hover { text-decoration: underline; }
-  .explain p { margin: 0 0 6px; }
-  .claim { background: var(--surface-2); border-radius: var(--radius-sm); padding: 8px 10px; }
-  .claim-label { font-weight: 600; color: var(--text-2); margin-right: 4px; }
-  .check { margin-top: 6px; display: block; }
-  .verdict { display: inline-block; font-weight: 700; font-size: 0.75rem; padding: 1px 7px; border-radius: 6px; margin-right: 6px; border: 1px solid; }
-  .verdict.ok { border-color: var(--good); color: var(--good); }
-  .verdict.meh { border-color: var(--axis); color: var(--text-2); }
-  .verdict.warn { border-color: var(--warn-line); background: var(--warn-bg); color: var(--text); }
-  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; }
-  .chips li { font-size: 0.78rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--text-2); }
-  .ai-note { margin: 0; font-size: 0.75rem; color: var(--text-2); }
-  .what-if th { font-weight: 500; }
-  .pos { color: var(--good); }
-  .neg { color: var(--bad); }
+  .nw-top { margin-block: clamp(24px, 4vw, 48px) var(--s6); }
+  .nw-top h1 { margin-bottom: var(--s2); }
+  .nw-top p { margin: 0; max-width: 62ch; }
+
+  .nw-face { display: grid; gap: var(--s6); padding-block: var(--s2); }
+  .nw-face .bignum-value small { white-space: normal; }
+  .nw-hold { margin: var(--s3) 0 0; font-weight: 600; max-width: 52ch; }
+  .nw-form { display: grid; gap: var(--s4); align-content: start; }
+  .nw-form .nw-repo { margin: 0; }
+  .nw-whatif { margin-top: 0; }
+  .nw-whatif p { margin: var(--s3) 0 var(--s2); }
+
+  .nw-leads { list-style: none; margin: 0; padding: 0; display: grid; }
+  .nw-leads > li { max-width: none; min-width: 0; padding-block: var(--s6); }
+  .nw-leads > li:first-child { padding-top: 0; }
+  .nw-leads > li + li { border-top: 1px dashed var(--rule); }
+  .nw-leads h3 { font-size: clamp(1.35rem, 2.2vw, 1.6rem); margin-bottom: var(--s2); }
+  .nw-leads > li:first-child h3 { font-size: clamp(1.75rem, 3.6vw, 2.7rem); line-height: 1.15; }
+  .nw-leads .nw-detail { margin-top: var(--s3); }
+  :is(.nw-leads, .nw-list, .nw-similar) a { color: var(--text); text-decoration-color: var(--axis); }
+  :is(.nw-leads, .nw-list, .nw-similar) a:hover { text-decoration-color: currentColor; }
+
+  .nw-effect { display: flex; align-items: center; gap: var(--s2); margin: 0 0 var(--s2); font-weight: 600; font-size: 0.95rem; line-height: 1.4; }
+  .nw-effect span { display: grid; place-items: center; flex: none; width: 24px; height: 24px; font-weight: 700; line-height: 1; color: var(--accent-ink); background: var(--accent); }
+  .nw-effect.none { color: var(--text-2); }
+  .nw-effect.none span { background: var(--surface-2); color: var(--text-2); }
+  .nw-meta { margin: 0; font-size: var(--size-small); color: var(--text-2); }
+  .nw-detail p { margin: 0 0 var(--s2); }
+  .nw-check { padding: var(--s2) var(--s3); margin-block: var(--s3); background: var(--band-bg); border-block: 1px solid var(--line); font-size: 0.95rem; max-width: 68ch; }
+  .nw-detail .nw-foot { display: flex; flex-wrap: wrap; gap: 0 var(--s4); margin: var(--s2) 0 0; font-size: var(--size-small); color: var(--text-2); }
+
+  .nw-more > summary { display: inline-flex; align-items: center; font-weight: 600; font-size: 0.95rem; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; list-style: none; }
+  .nw-more > summary::-webkit-details-marker { display: none; }
+  .nw-more > summary::after { content: '+'; margin-left: 6px; display: inline-block; }
+  .nw-more[open] > summary::after { content: '−'; }
+  .nw-similar { list-style: none; margin: 0; padding: 0 0 0 var(--s4); border-left: 1px solid var(--rule); display: grid; gap: var(--s3); }
+  .nw-rule p { margin-bottom: var(--s2); }
+
+  .nw-groups { border: 1px solid var(--rule); background: var(--surface); }
+  .nw-groups > details + details { border-top: 1px dashed var(--rule); }
+  .nw-groups > details > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto 24px; gap: 0 var(--s4); align-items: center; padding: var(--s2) var(--s4); min-height: 64px; list-style: none; }
+  .nw-groups > details > summary::-webkit-details-marker { display: none; }
+  .nw-groups > details > summary::after { content: '+'; grid-column: 3; grid-row: 1 / span 2; display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid currentColor; font-weight: 600; line-height: 1; }
+  .nw-groups > details[open] > summary::after { content: '−'; }
+  .nw-groups > details > summary:hover { background: var(--accent-soft); }
+  .nw-groups > details[open] > summary { border-bottom: 1px solid var(--rule); }
+  .nw-groups > details > summary:focus-visible { outline-offset: -4px; }
+  .nw-groups h3 { font-family: var(--font); font-size: 1.1rem; margin: 0; }
+  .nw-count { font-size: var(--size-small); color: var(--text-2); }
+  .nw-latest { grid-column: 1 / 3; font-size: 0.95rem; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nw-groups > details[open] .nw-latest { display: none; }
+  .nw-list { list-style: none; margin: 0; padding: 0 var(--s4); }
+  .nw-list > li { max-width: none; padding-block: var(--s4); }
+  .nw-list > li + li { border-top: 1px solid var(--line); }
+  .nw-list h4 { margin: 0 0 4px; font-weight: 600; font-size: 1.05rem; line-height: 1.4; max-width: 68ch; }
+  .nw-list .nw-effect { margin: var(--s2) 0 0; }
+  .nw-list .nw-more + .nw-more { margin-top: 0; }
+  .nw-list .callout { margin-top: var(--s2); max-width: 68ch; }
+  .nw-official { margin: 4px 0 0; font-size: var(--size-small); color: var(--text-2); }
+
+  .nw-sec.section { margin-top: clamp(40px, 5vw, 60px); }
+  .nw-sec .section-head { margin-bottom: var(--s4); }
+  .nw-about.section { margin-top: var(--s12); }
+  .nw-about h2 { font-size: var(--size-h3); }
+  .nw-about.section > h2:first-child { margin-bottom: var(--s3); }
+  .nw-about p { font-size: 0.95rem; color: var(--text-2); }
+
+  @media (min-width: 900px) {
+    .nw-face { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--s12); }
+    /* the first story across the page, the other two side by side below it */
+    .nw-leads { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s12); }
+    .nw-leads > li:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+    .nw-leads > li:first-child .nw-detail { margin-top: 0; }
+    .nw-leads > li:nth-child(2):last-child { grid-column: 1 / -1; }
+    .nw-about { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s12); }
+    .nw-about h2 { grid-column: 1 / -1; }
+  }
 </style>

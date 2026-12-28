@@ -1,13 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import QuoteChecker from '../components/QuoteChecker';
+import { Routes } from '../components/ui';
+import Section from '../components/ui/Section.astro';
 import { india } from '../lib/data';
-import { date } from '../lib/format';
-import type { Lang } from '../lib/i18n';
+import { href, type Lang } from '../lib/i18n';
 
 // Check a price, in English (/india/check-quote) or Hindi (/hi/india/check-quote).
 const { lang } = Astro.props as { lang: Lang };
 const hi = lang === 'hi';
+const to = (p: string) => href(lang, p);
 ---
 
 <Base
@@ -16,101 +18,123 @@ const hi = lang === 'hi';
     ? 'क्या बॉन्ड ऐप की बताई कीमत सही है? इसकी तुलना आज की आधिकारिक सरकारी बॉन्ड यील्ड से करें और रुपये में मार्कअप देखें।'
     : "Is the price a bond app quotes you fair? Compare it with today's official government bond yields and see any markup in rupees."}
 >
-{hi ? (<>
-  <div class="hero-band" data-motif="seal">
-  <section class="hero wrap">
-      <h1>क्या यह बॉन्ड की कीमत सही है?</h1>
-      <p class="lede">
-        बॉन्ड ऐप अक्सर "ज़ीरो फ़ीस" कहते हैं, पर अपना हिस्सा कीमत में जोड़ देते हैं। ऐप में जो दिख रहा है वह डालें, हम उसकी तुलना
-        {date(india.curve.date, lang)} को मिलते-जुलते बॉन्ड के असली सौदों से करेंगे, और बताएँगे कि कहीं आप ज़्यादा तो नहीं दे रहे।
-      </p>
-    </section>
+  <div class="wrap pc-top">
+    <h1>{hi ? 'क्या यह दाम सही है?' : 'Is this bond price fair?'}</h1>
+    <p>
+      {hi
+        ? `ऐप अक्सर अपनी कमाई कीमत में छिपा देते हैं। देखें कि कहीं आप ज़्यादा तो नहीं दे रहे।`
+        : `Bond apps often hide their cut in the price. See if you’d be overpaying.`}
+    </p>
   </div>
 
   <div class="wrap">
     <QuoteChecker client:load points={india.curve.points} curveDate={india.curve.date} lang={lang} />
   </div>
 
-  <section class="wrap section" aria-labelledby="how-h">
-    <div class="grid grid-2">
-      <div class="card">
-        <h2 id="how-h" style="font-size:1.15rem">मार्कअप कीमत में कैसे छिपता है</h2>
-        <p class="muted">
-          कोई प्लेटफ़ॉर्म बाज़ार से बॉन्ड ख़रीदकर आपको थोड़ा महँगा बेच सकता है। आपको कोई फ़ीस नहीं दिखती, पर आप ज़्यादा पैसे देते हैं और
-          इसलिए कम यील्ड कमाते हैं। बॉन्ड की कीमत और यील्ड उल्टी दिशा में चलती हैं, इसलिए थोड़ी ज़्यादा कीमत का मतलब थोड़ी कम यील्ड है।
-        </p>
-        <p class="muted" style="margin:0">
-          दो ऑफ़र की तुलना का सही तरीका है <em>एक ही</em> बॉन्ड की, <em>एक ही</em> सेटलमेंट तारीख़ पर, यील्ड टू मैच्योरिटी देखना। यह पेज
-          यही निकालता है, बाज़ार के तरीके से: सरकारी बॉन्ड में हर छह महीने ब्याज, 30/360 दिन गिनती, और क्लीन प्राइस के साथ उपार्जित ब्याज।
-        </p>
-      </div>
-      <div class="card">
-        <h2 style="font-size:1.15rem">यह क्या बता सकता है और क्या नहीं</h2>
-        <ul class="muted" style="margin:0;padding-left:1.1rem">
-          <li>हमारा पैमाना पिछले दिन की क्लोज़िंग है। दिन में कीमतें बदलती हैं, इसलिए बहुत छोटे अंतर (प्रतिशत के कुछ सौवें हिस्से) का कोई मतलब नहीं।</li>
-          <li>CCIL कुछ ही सरकारी बॉन्ड की सूची देता है, इसलिए उनके बीच हम एक सीधी रेखा खींचते हैं; हम बताते हैं कि किन बॉन्ड का इस्तेमाल हुआ।</li>
-          <li>राज्य बॉन्ड हर राज्य के अलग होते हैं; हम आज की राज्य यील्ड की रेंज इस्तेमाल करते हैं।</li>
-          <li>कंपनी बॉन्ड में हम सरकारी बॉन्ड से ज़्यादा यील्ड दिखाते हैं, पर उसे परख नहीं सकते: यह ज़्यादातर क्रेडिट जोखिम की क़ीमत है।</li>
-          <li>
-            सरकारी बॉन्ड और टी-बिल आरबीआई नीलामी में{' '}
-            <a href="https://rbiretaildirect.org.in/">आरबीआई रिटेल डायरेक्ट</a> से बिना फ़ीस भी ख़रीदे जा सकते हैं। वहाँ मैच्योरिटी से पहले बेचना धीमा हो सकता है।
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</>) : (<>
-  <div class="hero-band" data-motif="seal">
-  <section class="hero wrap">
-      <h1>Is this bond price fair?</h1>
-      <p class="lede">
-        Bond apps often say "zero fees" but add their cut to the price. Type in what the app shows, and we'll compare it with what
-        similar bonds really traded at on {date(india.curve.date)}, and tell you if you're overpaying.
+  <Section id="how" title={hi ? 'मार्कअप कीमत में कैसे छिपता है' : 'How a markup hides in the price'}>
+    <ol class="steps pc-how">
+      {(hi
+        ? [
+            ['ऐप सस्ता ख़रीदता है, आपको महँगा बेचता है', 'प्लेटफ़ॉर्म बाज़ार से बॉन्ड ख़रीदकर आपको थोड़ी ज़्यादा कीमत पर बेच सकता है। आपको कोई फ़ीस नहीं दिखती।'],
+            ['ज़्यादा कीमत का मतलब कम कमाई', 'बॉन्ड की कीमत और यील्ड उल्टी दिशा में चलती हैं। आप थोड़ा ज़्यादा देते हैं, इसलिए हर साल थोड़ा कम कमाते हैं।'],
+            ['इसलिए यील्ड मिलाकर देखें', 'दो ऑफ़र की सही तुलना है एक ही बॉन्ड की, एक ही सेटलमेंट तारीख़ पर, यील्ड टू मैच्योरिटी। यह पेज वही निकालता है।'],
+          ]
+        : [
+            ['The app buys low and sells to you higher', 'A platform can buy a bond from the market and sell it to you for a little more. You see no fee.'],
+            ['A higher price means you earn less', 'Bond prices and yields move opposite ways. You pay a little more, so you earn a little less every year.'],
+            ['So compare the yield', 'The fair way to compare two offers is the yield to maturity of the same bond on the same settlement date. That’s what this page works out.'],
+          ]
+      ).map(([title, text]) => <li><div><h3>{title}</h3><p>{text}</p></div></li>)}
+    </ol>
+    <details class="more">
+      <summary>{hi ? 'हिसाब कैसे लगता है' : 'How the sums are done'}</summary>
+      <p>
+        {hi
+          ? 'बाज़ार के तरीके से: सरकारी बॉन्ड में हर छह महीने ब्याज, 30/360 दिन की गिनती, और क्लीन प्राइस के साथ पिछले भुगतान के बाद जुड़ा ब्याज।'
+          : 'By the market’s convention: interest every six months for government bonds, a 30/360 day count, and the clean price plus the interest built up since the last payment.'}
       </p>
-    </section>
-  </div>
+    </details>
+  </Section>
 
-  <div class="wrap">
-    <QuoteChecker client:load points={india.curve.points} curveDate={india.curve.date} lang={lang} />
-  </div>
-
-  <section class="wrap section" aria-labelledby="how-h">
-    <div class="grid grid-2">
-      <div class="card">
-        <h2 id="how-h" style="font-size:1.15rem">How a markup hides in the price</h2>
-        <p class="muted">
-          A platform can buy a bond from the market and sell it to you a little higher. You see no fee, but you pay more and so earn a
-          lower yield. Because bond prices and yields move opposite ways, a slightly higher price is the same as a lower yield.
-        </p>
-        <p class="muted" style="margin:0">
-          The fair way to compare two offers is the yield to maturity of the <em>same</em> bond on the <em>same</em> settlement date.
-          That's what this page calculates, using the market's convention: interest every six months for government bonds, 30/360 day
-          count, clean price plus accrued interest.
-        </p>
-      </div>
-      <div class="card">
-        <h2 style="font-size:1.15rem">What this can and can't tell you</h2>
-        <ul class="muted" style="margin:0;padding-left:1.1rem">
-          <li>Our benchmark is the previous day's close. Prices move during the day, so tiny differences (a few hundredths of a percent) mean nothing.</li>
-          <li>CCIL lists only a handful of government bonds, so between them we draw a straight line; we say which bonds we used.</li>
-          <li>State bonds differ by state; we use the range of today's state yields.</li>
-          <li>For company bonds we show the extra yield over government bonds but can't judge it: it's mostly pay for credit risk.</li>
-          <li>
-            Government bonds and T-bills can also be bought at RBI auctions through{' '}
-            <a href="https://rbiretaildirect.org.in/">RBI Retail Direct</a>, with no fees. Selling before maturity there can be slow.
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</>)}
+  <Section id="next" title={hi ? 'अब आगे' : 'Where next'}>
+    <Routes
+      layout="row"
+      items={[
+        { title: hi ? 'आरबीआई से सीधे ख़रीदें' : 'Buy from the RBI, with no fees', note: hi ? 'आरबीआई रिटेल डायरेक्ट पर नीलामी में, बिना फ़ीस। समय से पहले बेचना वहाँ धीमा हो सकता है।' : 'At auction, on RBI Retail Direct. Selling early there can be slow.', href: 'https://rbiretaildirect.org.in/' },
+        { title: hi ? 'बॉन्ड खोजें' : 'Find a bond', note: hi ? 'NSE पर बिकने वाले बॉन्ड और उनकी पिछली कीमत' : 'Bonds that trade on NSE, with their last price', href: to('/india/bonds') },
+        { title: hi ? 'बॉन्ड के प्रकार देखें' : 'Compare types of bonds', note: hi ? 'सुरक्षा, दर और टैक्स, आमने-सामने' : 'Safety, rate and tax, side by side', href: to('/india/bond-types') },
+      ]}
+    />
+  </Section>
 </Base>
 
 <style is:global>
-  .verdict-box { border-radius: 4px; padding: 14px 16px; background: var(--accent-soft); }
-  .verdict-box p { margin: 6px 0 0; }
-  .verdict-box.meh, .verdict-box.bad { background: var(--warn-bg); }
-  .verdict-label { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; }
-  .verdict-box.ok .verdict-label { color: var(--accent); }
-  .verdict-box.bad .verdict-label { color: var(--bad); }
+  .pc-top { padding-top: clamp(20px, 4vw, 48px); margin-bottom: var(--s6); }
+  .pc-top h1 { font-size: clamp(1.9rem, 5vw, 3.2rem); }
+  .pc-top p { margin: 0; max-width: 58ch; }
+
+  .pc { display: grid; gap: var(--s8) var(--s12); grid-template-columns: minmax(0, 1fr); align-items: start; scroll-margin-top: calc(var(--header-h) + 16px); }
+  @media (min-width: 900px) {
+    .pc { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); grid-template-rows: auto 1fr; }
+    .pc-main, .pc-answers { grid-column: 1; }
+    .pc-limits { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: calc(var(--header-h) + 16px); }
+  }
+  .pc-main .cert-body { padding-block: var(--s4); }
+  @media (min-width: 900px) { .pc-main .cert-body { padding-block: var(--s6); } }
+  .pc :is(h2, h2:focus) { outline: none; }
+
+  .pc-progress { display: flex; gap: var(--s1); margin-bottom: var(--s4); }
+  .pc-progress span { flex: 1; height: 6px; border: 1px solid var(--rule); }
+  .pc-progress .on { background: var(--accent); }
+  .pc-question { font-size: clamp(1.5rem, 3.4vw, 2.1rem); margin-bottom: var(--s4); }
+  .pc-choice { grid-template-columns: minmax(0, 1fr); }
+  .pc-choice label { min-height: 52px; padding-block: var(--s2); align-items: center; background: var(--surface); }
+  .pc-choice label:hover { background: var(--accent-soft); }
+  .pc-choice input { margin: 0; }
+  .pc-choice small { font-size: var(--size-small); font-weight: 500; line-height: 1.4; }
+  .pc-aside { margin: var(--s2) 0 0; }
+  .pc-aside a { display: inline-flex; align-items: center; min-height: 44px; }
+  .pc-more { margin-top: 0; }
+  .pc-check { display: flex; gap: 10px; align-items: center; min-height: 44px; cursor: pointer; }
+  .pc .callout { margin-top: var(--s6); }
+
+  /* the verdict: a mark, words and a place on the scale, so colour is never the only sign */
+  .pc-verdict { display: flex; align-items: center; justify-content: center; gap: var(--s3); padding: var(--s3) var(--s4); border: 2px solid currentColor; }
+  .pc-verdict svg { flex: none; }
+  .pc-verdict h2 { margin: 0; font-size: clamp(1.4rem, 4vw, 2rem); color: inherit; }
+  .pc-verdict.ok { color: var(--good); }
+  .pc-verdict.bad { color: var(--bad); background: var(--warn-bg); }
+  .pc-verdict.careful { background: var(--surface-2); }
+  .pc-meter { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s1); margin: var(--s3) 0 var(--s6); }
+  .pc-meter span { height: 10px; border: 1px solid var(--rule); }
+  .pc-meter .on { background: var(--text); }
+  .pc-meter small { grid-column: 1 / span 2; font-size: var(--size-small); color: var(--text-2); }
+  .pc-meter small + small { grid-column: 4 / span 2; text-align: right; }
+  .pc-verdict.none + .bignum { margin-top: var(--s6); }
+  .pc-text { margin: var(--s4) auto 0; }
+  .pc-ledger { margin: var(--s6) 0 0; border-top: 1px solid var(--rule); }
+  .pc-ledger div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); padding: var(--s2); background: var(--band-bg); border-bottom: 1px solid var(--rule); }
+  .pc-ledger dd { margin: 0; font-weight: 700; white-space: nowrap; }
+  .pc-numbers th { font-weight: 500; }
+  .pc-numbers td { font-weight: 600; white-space: nowrap; }
+  .pc-numbers + p { margin: var(--s3) 0 0; }
+
+  .pc-answers ul, .pc-limits ul { list-style: none; margin: 0; padding: 0; }
+  .pc-answers h2 { margin: 0 0 var(--s2); }
+  .pc-answers ul { border: 1px solid var(--rule); background: var(--surface); }
+  .pc-answers li { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) auto; gap: var(--s3); align-items: center; max-width: none; padding: var(--s1) var(--s4); }
+  .pc-answers li + li { border-top: 1px dashed var(--rule); }
+  .pc-name { color: var(--text-2); font-size: var(--size-small); }
+  .pc-value { font-weight: 600; }
+  .pc-value small { display: block; font-weight: 500; font-size: var(--size-small); color: var(--text-2); }
+  .pc-answers button { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; font-size: var(--size-small); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+  .pc-limits { border-top: 2px solid var(--rule); padding-top: var(--s4); }
+  .pc-limits h2 { font-size: 1.35rem; }
+  .pc-limits li { padding: var(--s3) 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
+  .pc-limits li strong { display: block; }
+  .pc-limits p { margin: var(--s2) 0 0; color: var(--text-2); }
+
+  .pc-how h3 { margin-bottom: 0; }
+  @media (min-width: 900px) { .pc-how { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s8); } }
 </style>

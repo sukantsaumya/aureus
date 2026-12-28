@@ -1,17 +1,16 @@
-@import '@fontsource-variable/playfair-display';
-@import '@fontsource-variable/raleway';
-@import '@fontsource-variable/source-code-pro';
-@import '@fontsource-variable/noto-sans-devanagari';
-
+/* Fonts: only the alphabets the site shows. The rupee sign and the word on the language button are cut into files of
+   about 1 KB by scripts/fonts.py. Weights are the only axis. */
+@font-face { font-family: 'Playfair Display Variable'; font-weight: 400 900; font-display: swap; src: url('@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+20-7E, U+A0-FF, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2122, U+2212; }
+@font-face { font-family: 'Playfair Display Variable'; font-weight: 400 900; font-display: swap; src: url('../components/ui/fonts/rupee-playfair.woff2') format('woff2-variations'); unicode-range: U+20B9; }
+@font-face { font-family: 'Raleway Variable'; font-weight: 100 900; font-display: swap; src: url('@fontsource-variable/raleway/files/raleway-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+20-7E, U+A0-FF, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2122, U+2212; }
+@font-face { font-family: 'Raleway Variable'; font-weight: 100 900; font-display: swap; src: url('../components/ui/fonts/rupee-raleway.woff2') format('woff2-variations'); unicode-range: U+20B9; }
+@font-face { font-family: 'Source Code Pro Variable'; font-weight: 200 900; font-display: swap; src: url('@fontsource-variable/source-code-pro/files/source-code-pro-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+20-7E, U+A0-FF, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2122, U+2212; }
+@font-face { font-family: 'Source Code Pro Variable'; font-weight: 200 900; font-display: swap; src: url('../components/ui/fonts/rupee-source-code.woff2') format('woff2-variations'); unicode-range: U+20B9; }
+@font-face { font-family: 'Noto Sans Devanagari Variable'; font-weight: 100 900; font-display: swap; src: url('@fontsource-variable/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-wght-normal.woff2') format('woff2-variations'); unicode-range: U+900-97F, U+200C-200D; }
+@font-face { font-family: 'Hindi Switch'; font-weight: 100 900; font-display: swap; src: url('../components/ui/fonts/hindi-switch.woff2') format('woff2-variations'); unicode-range: U+900-97F; }
 /* Raleway and Playfair have no equal-width digits. This family is only the ten digits of Source Code Pro, so columns
    of numbers line up while the words around them stay in Raleway. */
-@font-face {
-  font-family: 'Ledger Digits';
-  font-weight: 200 900;
-  font-display: swap;
-  src: url('@fontsource-variable/source-code-pro/files/source-code-pro-latin-wght-normal.woff2') format('woff2-variations');
-  unicode-range: U+30-39;
-}
+@font-face { font-family: 'Ledger Digits'; font-weight: 200 900; font-display: swap; src: url('@fontsource-variable/source-code-pro/files/source-code-pro-latin-wght-normal.woff2') format('woff2-variations'); unicode-range: U+30-39; }
 
 /* The bond certificate look. Usage notes and examples: src/components/ui/README.md */
 
@@ -65,8 +64,8 @@
   --font-label: 'Source Code Pro Variable', 'Noto Sans Devanagari Variable', ui-monospace, monospace;
   --font-figures: 'Ledger Digits', var(--font); /* equal-width digits: tables and inputs */
   --size-face: clamp(3rem, 13vw, 6.5rem); /* the one big number on a page */
-  --size-h1: clamp(2.25rem, 6vw, 3.9rem);
-  --size-h2: clamp(1.65rem, 3.4vw, 2.2rem);
+  --size-h1: clamp(1.9rem, 6vw, 3.9rem);
+  --size-h2: clamp(1.5rem, 3.4vw, 2.2rem);
   --size-h3: 1.25rem;
   --size-figure: clamp(1.7rem, 2.8vw, 2.2rem); /* a number on a coupon */
   --size-small: 0.9rem;
@@ -322,6 +321,7 @@ p.lede { font-size: clamp(1.05rem, 1.8vw, 1.25rem); line-height: 1.5; max-width:
   .coupon-strip.row > li::after, .grid > .card.stat::after { top: auto; bottom: -1px; border-bottom: 0; border-radius: var(--notch) var(--notch) 0 0; box-shadow: 0 1px var(--notch-bg); }
   .coupon-strip.row > li:first-child::before, .coupon-strip.row > li:first-child::after, .grid > .card.stat:first-child::before, .grid > .card.stat:first-child::after { content: none; }
 }
+:is(.delta-up, .delta-down, .delta-flat) { font-family: var(--font-figures); }
 .delta-up { color: var(--bad); }
 .delta-down { color: var(--good); }
 .delta-flat { color: var(--text-2); }
@@ -551,7 +551,7 @@ fieldset.field + .grid { margin-top: var(--s4); }
 .ask-form button:disabled { background: var(--surface-2); color: var(--text-2); cursor: default; }
 
 /* ---------- Hindi: Devanagari needs more room between lines, no tracking and no capitals ---------- */
-html:lang(hi) { line-height: 1.7; --size-h1: clamp(2rem, 5.4vw, 3.4rem); --size-h2: clamp(1.5rem, 3.2vw, 2rem); --size-h3: 1.2rem; }
+html:lang(hi) { line-height: 1.7; --size-h1: clamp(1.75rem, 5.4vw, 3.4rem); --size-h2: clamp(1.4rem, 3.2vw, 2rem); --size-h3: 1.2rem; }
 :lang(hi):is(h1, h2, h3), :lang(hi) :is(h1, h2, h3) { line-height: 1.35; letter-spacing: 0; }
 :lang(hi) :is(.coupon-value, .stat-value, .bignum-value, .result-hero, .btn) { letter-spacing: 0; line-height: 1.35; }
 :lang(hi) :is(.label, .bignum-label, .coupon-serial, .stat-label, .field > label, .field > legend, .field .field-label, .band-title, .ledger-line, .section-head.compact h2, .section-head.compact p) {
@@ -584,6 +584,15 @@ html:lang(hi) { line-height: 1.7; --size-h1: clamp(2rem, 5.4vw, 3.4rem); --size-
 #main :is(.lend-terms, .park-terms) button { font-size: 0.8rem; padding-inline: 2px; min-width: 0; white-space: normal; }
 @media (max-width: 359.98px) { #main :is(.lend-terms, .park-terms) button { font-family: var(--font); flex: 1 1 auto; } }
 @media (min-width: 900px) { #main :is(.lend-terms, .park-terms) button { font-size: 0.9rem; } }
+@media (max-width: 899.98px) { /* bring the calculator up the phone screen */
+  #main .home-hero { padding-top: var(--s4); }
+  #main .home-hero h1 { max-width: none; margin-bottom: var(--s2); font-size: 1.65rem; line-height: 1.15; }
+  #main .home-hero .lede { font-size: 1rem; line-height: 1.5; }
+  #main .home-hero-grid { gap: var(--s6); }
+  #main .home-hero .btn-row { margin-top: var(--s3); gap: var(--s2); flex-wrap: nowrap; }
+  #main .home-hero .btn { flex: 1 1 auto; min-height: 48px; padding: 6px 10px; font-size: 0.92rem; line-height: 1.25; text-align: center; }
+  #main .lend-card { padding: var(--s4); }
+}
 :lang(hi) #main .home-hero h1 { line-height: 1.35; max-width: none; letter-spacing: 0; }
 #main :is(.lend-presets, .park-presets) button { border-radius: 2px; min-height: 44px; border-color: var(--rule); font-family: var(--font-label); }
 .tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
