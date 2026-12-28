@@ -1,0 +1,42 @@
+/* Charts drawn like the rest of the certificate: ink lines on paper, named where they end.
+   --chart-bg is the paper behind the chart; set it where a chart sits on something other than a sheet. */
+.ch {
+  --ch-ink: var(--text);
+  --ch-ink-2: light-dark(#3a78b5, #4a90d6);
+  --ch-bg: var(--chart-bg, var(--surface));
+  /* older callers still name their colours this way */
+  --series-1: var(--ch-ink);
+  --series-2: var(--ch-ink-2);
+  --series-3: var(--ch-ink);
+  position: relative; min-width: 0;
+}
+.ch-names { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 0; margin: 0 0 var(--s2); font-size: var(--size-small); }
+.ch-names li { display: flex; align-items: center; gap: 7px; max-width: none; }
+.ch-key { flex: none; display: block; }
+
+/* the readout: what the chart says at the point being touched, or at the latest date */
+.ch-read { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; min-height: 3.3rem; align-content: start; margin: 0 0 var(--s2); padding: 6px 0; border-bottom: 1px solid var(--rule); font-size: var(--size-small); }
+.ch-when { flex: 1 0 100%; color: var(--text-2); }
+.ch-val { display: inline-flex; align-items: center; gap: 6px; }
+.ch-val strong { font-family: var(--font-figures); font-size: 1.05rem; font-weight: 700; }
+
+.ch-plot svg { display: block; overflow: visible; touch-action: pan-y; cursor: crosshair; }
+.ch-plot svg:focus-visible { outline-offset: 4px; }
+.ch-plot svg:focus:not(:focus-visible) { outline: none; } /* browsers ring a tapped SVG by default */
+.ch-plot text { font-family: var(--font-figures); font-size: 13px; fill: var(--text-2); }
+.ch-grid { stroke: var(--line); stroke-width: 1; }
+.ch-axis { stroke: var(--rule); stroke-width: 1.5; }
+.ch-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ch-line.dashed { stroke-dasharray: 6 4; stroke-linecap: butt; }
+.ch-hatch line { stroke: var(--text-2); stroke-width: 1; opacity: 0.32; }
+.ch-cross { stroke: var(--text); stroke-width: 1; }
+.ch-ring { stroke: var(--ch-bg); stroke-width: 2; }
+.ch-pick { fill: none; stroke: var(--text); stroke-width: 1.5; }
+.ch-plot text.ch-end, .ch-plot text.ch-tag { fill: var(--text); font-weight: 700; paint-order: stroke; stroke: var(--ch-bg); stroke-width: 4px; stroke-linejoin: round; }
+.ch-plot text .ch-sub { font-weight: 500; }
+
+.ch-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s4); margin-top: 4px; }
+.ch-foot p { margin: 0; font-size: var(--size-small); color: var(--text-2); }
+.ch-foot button { background: none; border: 0; padding: 4px 0; min-height: 44px; color: var(--accent); font: inherit; font-weight: 600; font-size: var(--size-small); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ch-table { overflow: auto; }
+.ch-table thead th { position: sticky; top: 0; background: var(--ch-bg); }
