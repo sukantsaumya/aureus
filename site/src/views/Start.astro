@@ -373,6 +373,7 @@ const stepLabel = (n: number) => (hi ? `5 में से चरण ${n}` : `St
   // Fires whenever a step's edge crosses the reading line, so nothing runs on every scroll frame.
   const watch = new IntersectionObserver(mark, { rootMargin: '-40% 0px -60% 0px' });
   sections.forEach((s) => watch.observe(s));
+  addEventListener('scrollend', mark); // a jump (Home key, link to the top) can pass every edge unseen
   mark();
 </script>
 
