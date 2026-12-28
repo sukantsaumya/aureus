@@ -19,10 +19,10 @@ ${font('Playfair', 'playfair-display', 'playfair-display-latin')}
 ${font('Raleway', 'raleway', 'raleway-latin')}
 ${font('Deva', 'noto-sans-devanagari', 'noto-sans-devanagari-devanagari')}
 *{box-sizing:border-box;margin:0}
-body{width:1200px;height:630px;padding:36px;background:#f6f1e4;color:#143628;overflow:hidden}
-.out{height:100%;border:4px solid #143628;padding:7px;background:#faf7ee}
+body{width:1200px;height:630px;padding:36px;background:radial-gradient(900px 520px at 85% 0,#f6e4b4,transparent 75%),#fcf9f0;color:#143628;overflow:hidden}
+.out{height:100%;border:4px solid #143628;padding:7px;background:#fffdf8}
 .in{height:100%;border:2px solid #143628;position:relative;overflow:hidden}
-.band{height:52px;background:#f1ebda;border-bottom:2px solid #143628;padding:14px 24px}
+.band{height:52px;background:#f9f1dd;border-bottom:2px solid #143628;padding:14px 24px}
 .rose{position:absolute;right:-150px;top:60px;width:600px;height:600px;background:#143628;opacity:.24;-webkit-mask:url('${file('public/motifs/rosette.svg')}') center/contain no-repeat}
 .body{position:absolute;inset:52px 64px 0;display:flex;flex-direction:column;justify-content:space-between;padding:44px 0 40px}
 .logo{display:flex;align-items:center;gap:20px}.logo svg{height:34px;fill:#8a640a}.logo svg:first-child{height:64px}
