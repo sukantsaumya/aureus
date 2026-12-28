@@ -381,7 +381,7 @@ details.card > summary { display: list-item; padding-block: var(--s2); }
 details.more { border-top: 1px dashed var(--axis); margin-top: var(--s4); }
 details.more > summary { list-style: none; font-weight: 600; color: var(--accent); padding: 10px 0; display: flex; align-items: center; gap: var(--s2); }
 details.more > summary::-webkit-details-marker { display: none; }
-details.more > summary::before { content: '+'; display: inline-grid; place-items: center; width: 24px; height: 24px; line-height: 1; border: 1px solid var(--accent); font-weight: 600; }
+details.more > summary::before { content: '+'; flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; line-height: 1; border: 1px solid var(--accent); font-weight: 600; }
 details.more[open] > summary::before { content: '−'; }
 .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s4); counter-reset: step; }
 .steps li { counter-increment: step; display: grid; grid-template-columns: 40px 1fr; gap: var(--s4); align-items: start; }
