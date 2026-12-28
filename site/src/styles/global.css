@@ -176,6 +176,7 @@ td p { max-width: none; }
     display: flex; align-items: center; padding: 0 22px; border: 0; border-left: 1px solid var(--line); background: none; cursor: pointer;
     font: inherit; font-size: 1.05rem; font-weight: 600; line-height: 1; color: var(--accent); text-decoration: none; transition: background-color 0.1s ease-out, color 0.1s ease-out;
   }
+  @media (max-width: 999.98px) { .nav :is(a, button) { padding: 0 15px; } }
   .nav > :last-child { border-right: 1px solid var(--line); }
   .nav :is(a, button):hover { background: var(--accent-soft); }
   .nav [aria-current], .nav [aria-current]:hover { background: var(--accent); color: var(--accent-ink); }
@@ -526,7 +527,7 @@ fieldset.field + .grid { margin-top: var(--s4); }
   display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--surface); color: var(--text); border-top: 2px solid var(--rule);
 }
 @media (min-width: 900px) {
-  .ask-launcher { flex-direction: row; gap: var(--s2); align-self: center; height: 44px; padding: 0 16px; margin-left: 8px; font-weight: 600; font-size: 0.95rem; line-height: 1.2; font-family: var(--font); }
+  .ask-launcher { flex-direction: row; gap: var(--s2); align-self: center; height: 44px; padding: 0 16px; margin-left: 8px; font-weight: 600; font-size: 0.95rem; line-height: 1.2; font-family: var(--font); white-space: nowrap; }
   .ask-panel { inset: var(--header-h) max(var(--gutter), (100% - var(--max)) / 2) auto auto; width: 420px; height: min(620px, 100dvh - var(--header-h) - 24px); border: 2px solid var(--accent); }
 }
 .ask-head { padding: var(--s4) 18px var(--s3); background: var(--accent); color: var(--accent-ink); }
