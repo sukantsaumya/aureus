@@ -6,7 +6,8 @@
  * - savings, FDs and bonds: interest taxed every year at the slab rate, so only the after-tax part compounds;
  * - T-bills: the discount is taxed at the slab rate when the bill matures;
  * - liquid funds: taxed at the slab rate only when you sell, so the tax compounds in your favour meanwhile;
- * - arbitrage funds: taxed as equity, 20% if held up to 12 months, 12.5% after that on gains above ₹1.25 lakh.
+ * - arbitrage funds: taxed as equity, 20% if held for 12 months or less (so "1 year" too),
+ *   12.5% after that on gains above ₹1.25 lakh.
  * Cess of 4% applies to all of it; surcharge is ignored. Figures checked in December 2026.
  */
 import type { Lang } from './i18n';
@@ -120,7 +121,7 @@ export function park(amount: number, years: number, slab: number, r: Rates): Out
     'arbitrage',
     arb,
     taxedAtEnd(amount, arb, years, (g) =>
-      years < 1
+      years <= 1
         ? g * (EQUITY_SHORT / 100) * (1 + CESS)
         : Math.max(0, g - EQUITY_EXEMPT) * (EQUITY_LONG / 100) * (1 + CESS),
     ),

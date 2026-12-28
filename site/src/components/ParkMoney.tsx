@@ -19,7 +19,7 @@ const rs = (x: number) => `₹${inr.format(Math.round(x))}`;
 const PRESETS = [50000, 200000, 1000000];
 const SLABS = [0, 5, 10, 15, 20, 25, 30];
 
-type Access = 'any' | 'penalty' | 'days' | 'market';
+type Access = 'any' | 'penalty' | 'days' | 'fee' | 'market';
 type Backing = 'insured' | 'govt' | 'none';
 
 const PLACES: Record<PlaceId, { name: Record<Lang, string>; access: Access; backing: Backing; safe: Record<Lang, string>; what?: Record<Lang, string> }> = {
@@ -58,7 +58,7 @@ const PLACES: Record<PlaceId, { name: Record<Lang, string>; access: Access; back
   },
   arbitrage: {
     name: { en: 'Arbitrage fund', hi: 'आर्बिट्राज फ़ंड' },
-    access: 'days',
+    access: 'fee',
     backing: 'none',
     safe: { en: 'Low risk, but returns vary month to month', hi: 'कम जोखिम, पर रिटर्न हर महीने बदलता है' },
     what: { en: 'A mutual fund that buys shares and sells them for a later date at the same time, keeping the small difference in price.', hi: 'ऐसा म्यूचुअल फ़ंड जो शेयर ख़रीदता है और साथ ही आगे की तारीख़ के लिए बेच देता है। दोनों कीमतों का छोटा अंतर उसकी कमाई है।' },
@@ -104,12 +104,14 @@ const T = {
       any: 'Withdraw any time',
       penalty: 'Break early, lose about 0.5–1% of interest',
       days: 'Sell any working day, money in 1–2 days',
+      fee: 'Sell any working day, money in 1–3 days. Many charge about 0.25–0.5% if you leave in the first few weeks',
       market: 'Can sell early, but the price may have moved',
     } as Record<Access, string>,
     bill: (n: string) => `${n} bill${n === '364-day' ? 's, rolled over each year' : ''}`,
     bond: (n: string) => `${n} bond at today’s yield`,
     resultsLabel: 'Ranked by what you have at the end, after tax',
-    shortSlab: 'Arbitrage funds are taxed like shares (20% within a year, 12.5% after), not at your slab: that is why they can come out on top for high slabs. The 1-year figure uses the lower, long-term tax, so it applies if you hold for just over 12 months.',
+    shortSlab: 'Arbitrage funds are taxed like shares (20% up to 12 months, 12.5% after), not at your slab, so they help high slabs most when held for more than 12 months. Exactly 1 year still counts as short: wait a few days past 12 months and the tax drops to 12.5%, only on gains above ₹1.25 lakh a year.',
+    rebate: 'Is your total income ₹12 lakh or less? In the new tax regime, a rebate usually cancels the tax on interest, T-bills and liquid funds: choose the 0% slab to see that. It usually does not cancel the tax on arbitrage funds.',
   },
   hi: {
     amount: 'रक़म',
@@ -149,13 +151,15 @@ const T = {
       any: 'कभी भी निकालें',
       penalty: 'जल्दी तोड़ें तो ब्याज में लगभग 0.5–1% की कटौती',
       days: 'किसी भी कामकाजी दिन बेचें, 1–2 दिन में पैसा',
+      fee: 'किसी भी कामकाजी दिन बेचें, 1–3 दिन में पैसा। पहले कुछ हफ़्तों में निकलने पर कई फ़ंड लगभग 0.25–0.5% काटते हैं',
       market: 'जल्दी बेच सकते हैं, पर तब तक क़ीमत बदल चुकी हो सकती है',
     } as Record<Access, string>,
     bill: (n: string) =>
       ({ '91-day': '91 दिन का बिल', '182-day': '182 दिन का बिल', '364-day': '364 दिन के बिल, हर साल दोबारा' })[n] ?? n,
     bond: (n: string) => `${n.replace('-year', ' साल')} का बॉन्ड, आज की यील्ड पर`,
     resultsLabel: 'आख़िर में टैक्स के बाद मिलने वाली रक़म के क्रम में',
-    shortSlab: 'आर्बिट्राज फ़ंड पर शेयरों की तरह टैक्स लगता है (एक साल के अंदर 20%, उसके बाद 12.5%), आपके स्लैब से नहीं: इसलिए ऊँचे स्लैब में ये सबसे ऊपर आ सकते हैं। 1 साल वाले आँकड़े में लंबी अवधि का कम टैक्स लिया है, यानी यह तब सही है जब आप 12 महीने से थोड़ा ज़्यादा रखें।',
+    shortSlab: 'आर्बिट्राज फ़ंड पर शेयरों की तरह टैक्स लगता है (12 महीने तक 20%, उसके बाद 12.5%), आपके स्लैब से नहीं। इसलिए ऊँचे स्लैब वालों को इनका फ़ायदा ज़्यादातर 12 महीने से ज़्यादा रखने पर मिलता है। ठीक 1 साल भी छोटी अवधि ही है: 12 महीने से कुछ दिन ज़्यादा रुकें तो टैक्स घटकर 12.5% हो जाता है, वह भी सिर्फ़ साल के ₹1.25 लाख से ऊपर के मुनाफ़े पर।',
+    rebate: 'आपकी कुल आय ₹12 लाख या कम है? नई टैक्स व्यवस्था में मिलने वाली छूट (रिबेट) आम तौर पर ब्याज, टी-बिल और लिक्विड फ़ंड का टैक्स ख़त्म कर देती है: इसे देखने के लिए 0% स्लैब चुनें। आर्बिट्राज फ़ंड का टैक्स आम तौर पर इससे ख़त्म नहीं होता।',
   },
 };
 
@@ -288,7 +292,7 @@ export default function ParkMoney({ live, lang = 'en' }: { live: ParkLive; lang?
             );
           })}
         </ol>
-        <div style={{ marginTop: 16 }}><Notice>{t.shortSlab}</Notice></div>
+        <div style={{ marginTop: 16, display: 'grid', gap: 12 }}><Notice>{t.rebate}</Notice><Notice>{t.shortSlab}</Notice></div>
       </section>
     </>
   );
