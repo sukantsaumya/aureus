@@ -1,0 +1,270 @@
+---
+import Base from '../layouts/Base.astro';
+import EtfCalc from '../components/EtfCalc';
+import Section from '../components/ui/Section.astro';
+import { Notice, Routes } from '../components/ui';
+import { BASE_FEE_CAP, GOLD_GST, GOLD_GST_SOURCE, GUIDES, LONG_AFTER, LONG_RATE } from '../lib/etf';
+import { href, type Lang } from '../lib/i18n';
+
+// Gold and bond ETFs, explained. English (/india/etfs) or Hindi (/hi/india/etfs).
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+const to = (p: string) => href(lang, p);
+
+// Fees and tracking figures come from these pages; each is dated where it is quoted.
+const FEE_PAGES = {
+  dsp: 'https://www.dspim.com/invest/mutual-fund-schemes/exchange-traded-funds/gold-etf/dsgle-direct-growth',
+  kotak: 'https://www.kotakmf.com/mutual-funds/passive-funds/kotak-gold-etf',
+  hdfc: 'https://files.hdfcfund.com/s3fs-public/SID/2026-11/SID_HDFC%20Gold%20ETF%20Fund%20of%20Fund%20dated%20November%2025,%202026.pdf?VersionId=Ik9MGYmX5l0BLboKj4IM3G88GVkVEI8x',
+};
+const QUANTUM = 'https://www.quantumamc.com/FileCDN/ImportantDocuments/Scheme-Information-Document/SID_QGF-2026.pdf';
+const AMFI_FEES = 'https://www.amfiindia.com/ter-of-mf-schemes';
+const TARGET_DOC = 'https://portal.amfiindia.com/spages/13246.pdf';
+const LAW = { period: 'https://wm.incometaxindia.gov.in/w/section-2-1', debt: 'https://wm.incometaxindia.gov.in/w/section-76-106', rate: 'https://wm.incometaxindia.gov.in/w/section-197-78' };
+
+const gstOnLakh = `₹${(100000 * GOLD_GST / 100).toLocaleString('en-IN')}`;
+const listed = LONG_AFTER.goldEtf;
+const unlisted = LONG_AFTER.goldFund;
+
+type Slip = { name: string; facts: string[] };
+const goldLabels = hi ? ['आपके पास क्या है', 'हर साल', 'कैसे बेचें', 'मुख्य जोखिम'] : ['What you own', 'Each year', 'How you sell', 'Main risk'];
+const goldWays: Slip[] = hi
+  ? [
+      { name: 'गोल्ड ईटीएफ़', facts: ['ऐसे फ़ंड की यूनिट जो तिजोरी में सोना रखता है। डीमैट खाता ज़रूरी।', 'फ़ीस कटती है। ब्याज नहीं मिलता।', 'बाज़ार खुला हो तो शेयर की तरह, अपने ब्रोकर से।', 'सोना गिरे तो यह भी गिरेगा। ख़रीदार कम हों तो सोने की असली क़ीमत से कम मिल सकता है।'] },
+      { name: 'सॉवरेन गोल्ड बॉन्ड', facts: ['सरकार का वादा, जो सोने के भाव से जुड़ा है। फ़रवरी 2024 के बाद नई सीरीज़ नहीं आई, इसलिए अब सिर्फ़ एक्सचेंज से।', 'इश्यू कीमत पर 2.5% ब्याज मिलता है। कोई फ़ीस नहीं।', 'एक्सचेंज पर, या 5वें साल से आरबीआई को तय तारीख़ों पर।', 'सोना गिर सकता है, और एक्सचेंज पर ख़रीदार कम मिल सकते हैं।'] },
+      { name: 'गोल्ड फ़ंड (फ़ंड ऑफ़ फ़ंड)', facts: ['ऐसे म्यूचुअल फ़ंड की यूनिट जो गोल्ड ईटीएफ़ ख़रीदता है। डीमैट ज़रूरी नहीं।', 'अपनी फ़ीस, और उसके अंदर के ईटीएफ़ की फ़ीस भी।', 'फ़ंड को ही, उस दिन की NAV (एक यूनिट की असली क़ीमत) पर।', 'सोना गिरे तो यह भी गिरेगा, और फ़ीस दो परतों में है।'] },
+      { name: 'सिक्के या गहने', facts: ['ख़ुद सोना, आपके हाथ में।', `कोई सालाना फ़ीस नहीं, पर लॉकर का ख़र्च हो सकता है। ख़रीदते समय ${GOLD_GST}% GST: ₹1 लाख पर ${gstOnLakh}।`, 'सुनार को, उसके बताए दाम पर।', 'चोरी, शुद्धता पर शक, और गहनों का मेकिंग चार्ज जो आमतौर पर वापस नहीं मिलता।'] },
+    ]
+  : [
+      { name: 'Gold ETF', facts: ['Units of a fund that keeps gold bars in a vault. You need a demat account.', 'A fee comes out. No interest comes in.', 'Like a share, through your broker, while the market is open.', 'If gold falls, so does this. With few buyers around, you may get less than the gold is worth.'] },
+      { name: 'Sovereign Gold Bond', facts: ['A government promise linked to the gold price. No new series since February 2024, so you can only buy on the exchange.', 'Pays you 2.5% interest on the issue price. No fee.', 'On the exchange, or back to the RBI on set dates from year 5.', 'Gold can fall, and buyers on the exchange can be few.'] },
+      { name: 'Gold fund (fund of funds)', facts: ['Units of a mutual fund that buys a gold ETF for you. No demat account needed.', 'Its own fee, plus the fee of the ETF inside it.', "Back to the fund, at that day's NAV (the true value of one unit).", 'If gold falls, so does this, and there are two layers of fees.'] },
+      { name: 'Coins or jewellery', facts: ['The gold itself, in your hands.', `No yearly fee, though a locker costs money. You pay ${GOLD_GST}% GST when you buy: ${gstOnLakh} on ₹1 lakh.`, 'To a jeweller, at the price they offer.', "Theft, doubts about purity, and jewellery making charges you usually don't get back."] },
+    ];
+
+const bondLabels = hi ? ['आपके पास क्या है', 'हर साल', 'बेचने पर', 'मुख्य जोखिम'] : ['What you own', 'Each year', 'When you sell', 'Main risk'];
+const bondEtfs: Slip[] = hi
+  ? [
+      { name: 'सरकारी बॉन्ड ईटीएफ़', facts: ['कई सरकारी बॉन्ड का एक हिस्सा।', 'फ़ीस कटती है। बॉन्ड का ब्याज आमतौर पर फ़ंड में ही जुड़ता है।', 'उस दिन का बाज़ार भाव।', 'ब्याज दरें बढ़ें तो भाव गिरता है। लंबे बॉन्ड वाले फ़ंड में गिरावट ज़्यादा।'] },
+      { name: 'पीएसयू बॉन्ड ईटीएफ़ (तय साल वाला)', facts: ['सरकारी कंपनियों के बॉन्ड, जो लगभग एक ही साल में पूरे होते हैं।', 'फ़ीस कटती है।', 'पहले बेचें तो बाज़ार भाव। तय साल तक रखें तो उस दिन की क़ीमत।', 'बीच में भाव गिर सकता है, और कोई कंपनी पैसा लौटाने में चूक सकती है। रिटर्न की गारंटी नहीं।'] },
+      { name: 'ओवरनाइट या लिक्विड ईटीएफ़', facts: ['एक दिन या बहुत कम समय के कर्ज़।', 'फ़ीस कटती है। कुछ फ़ंड कमाई डिविडेंड के रूप में देते हैं, जिस पर स्लैब दर से टैक्स है।', 'भाव बहुत कम हिलता है।', 'रिटर्न कम, और रोज़ की दरों के साथ बदलता है। यह बैंक जमा नहीं है।'] },
+    ]
+  : [
+      { name: 'Government bond ETF', facts: ['A slice of many government bonds.', "A fee comes out. The bonds' interest usually stays in the fund.", "That day's market price.", 'The price falls when interest rates rise, and falls more if the fund holds long bonds.'] },
+      { name: 'PSU bond ETF (target maturity)', facts: ['Bonds of government-owned companies that all end around the same year.', 'A fee comes out.', "The market price if you sell early; that day's value if you stay to the target year.", 'The price can fall on the way, and a company could fail to repay. The return is not guaranteed.'] },
+      { name: 'Overnight or liquid ETF', facts: ['Loans that last a day, or not much longer.', 'A fee comes out. Some funds pay earnings as a dividend, taxed at your slab rate.', 'The price barely moves.', 'A low return that changes with daily rates. This is not a bank deposit.'] },
+    ];
+const others: Slip[] = hi
+  ? [
+      { name: 'बॉन्ड ख़ुद रखना', facts: ['सीधे एक बॉन्ड।', 'ब्याज आपको मिलता है, उस पर स्लैब दर से टैक्स। फ़ंड की फ़ीस नहीं।', 'आख़िर तक रखें तो तय रक़म। पहले बेचें तो बाज़ार भाव।', 'जल्दी बेचना मुश्किल हो सकता है।'] },
+      { name: 'बैंक एफडी', facts: ['बैंक में तय दर पर जमा।', 'तय ब्याज, उस पर स्लैब दर से टैक्स।', 'कभी भी तोड़ें, आमतौर पर थोड़े जुर्माने के साथ।', 'हर बैंक में प्रति व्यक्ति ₹5 लाख तक ही बीमा।'] },
+    ]
+  : [
+      { name: 'Holding the bond yourself', facts: ['One bond, directly.', 'You receive the interest and pay tax on it at your slab rate. No fund fee.', 'A fixed amount if you hold to the end. The market price if you sell early.', 'Selling early can be slow.'] },
+      { name: 'Bank FD', facts: ['A deposit at a fixed rate.', 'Fixed interest, taxed at your slab rate.', 'Break it any time, usually for a small penalty.', 'Insured only up to ₹5 lakh per person per bank.'] },
+    ];
+const slips = [
+  { id: 'gold-ways', labels: goldLabels, items: goldWays },
+  { id: 'bond-etfs', labels: bondLabels, items: bondEtfs },
+  { id: 'bond-others', labels: bondLabels, items: others },
+];
+const long = `${LONG_RATE}%`;
+---
+
+<Base
+  title={hi ? 'गोल्ड और बॉन्ड ईटीएफ़' : 'Gold and bond ETFs'}
+  description={hi
+    ? 'गोल्ड ईटीएफ़ और बॉन्ड ईटीएफ़ क्या हैं, फ़ीस, ख़र्च और टैक्स के बाद क्या बचता है, और गोल्ड बॉन्ड, गहनों, सिक्कों और एफडी से तुलना। 2026-27 के टैक्स नियम, स्रोत के साथ।'
+    : 'What gold ETFs and bond ETFs are, what is left after the fee, trading costs and tax, and how they compare with gold bonds, jewellery, coins and FDs. Tax rules for 2026-27, with sources.'}
+>
+  <header class="wrap tl-head">
+    <h1>{hi ? 'ईटीएफ़ से हाथ में क्या बचेगा?' : 'What would I keep from an ETF?'}</h1>
+    <p>
+      {hi
+        ? 'ईटीएफ़ सोना या बॉन्ड रखने वाले फ़ंड का एक छोटा हिस्सा है, जिसे शेयर की तरह ख़रीदते-बेचते हैं। देखें कि फ़ीस, ख़र्च और टैक्स के बाद कितना बचता है।'
+        : "An ETF is a small slice of a fund that holds gold or bonds, bought and sold like a share. See what's left after the fee, the trading costs and the tax."}
+    </p>
+  </header>
+
+  <div class="wrap">
+    <EtfCalc client:load lang={lang} />
+    <p class="muted small et-note">
+      {hi
+        ? 'सरचार्ज, ₹12 लाख तक की आय पर मिलने वाली टैक्स छूट और बची हुई टैक्स-फ़्री आय इसमें नहीं गिनी गई, इसलिए कम आय वालों का टैक्स इससे कम हो सकता है। यह सीखने का साधन है, निवेश या टैक्स सलाह नहीं।'
+        : 'Surcharge, the tax rebate for incomes up to ₹12 lakh and any unused tax-free income are left out, so people with lower incomes may pay less tax than this. A learning tool, not investment or tax advice.'}
+    </p>
+  </div>
+
+  <Section id="what" title={hi ? 'ईटीएफ़ क्या है' : 'What an ETF is'}>
+    <ol class="et-chain" role="list">
+      {(hi
+        ? [['आपका पैसा', 'आप ब्रोकर के ऐप से यूनिट ख़रीदते हैं, जैसे शेयर।'], ['आपकी यूनिट', 'ये आपके डीमैट खाते में रहती हैं। यह खाता ज़रूरी है।'], ['फ़ंड का सोना या बॉन्ड', 'हर यूनिट इसका एक हिस्सा है। इसका भाव बदले तो यूनिट का भी बदलता है।']]
+        : [['Your money', "You buy units in a broker's app, as you would a share."], ['Your units', 'They sit in your demat account. You need one.'], ["The fund's gold or bonds", 'Each unit is a slice of these. When their price moves, so does yours.']]
+      ).map(([name, text]) => <li><strong>{name}</strong><span>{text}</span></li>)}
+    </ol>
+    <p class="et-plain">
+      {hi
+        ? 'ETF का पूरा नाम है एक्सचेंज ट्रेडेड फ़ंड, यानी ऐसा फ़ंड जो शेयर बाज़ार में बिकता है। फ़ीस का अलग बिल नहीं आता: वह रोज़ थोड़ी-थोड़ी फ़ंड में से कटती है, इसलिए अक्सर नज़र नहीं आती।'
+        : 'ETF stands for exchange-traded fund: a fund that is sold on the stock exchange. You never get a bill for the fee. A little is taken out of the fund every day, which is why it is easy to miss.'}
+    </p>
+  </Section>
+
+  <Section id="gold" title={hi ? 'सोना रखने के चार तरीके' : 'Four ways to own gold'}>
+    <ul class="et-slips four" role="list">
+      {slips[0].items.map((s) => (
+        <li><h3>{s.name}</h3><dl>{s.facts.map((f, i) => <div><dt>{slips[0].labels[i]}</dt><dd>{f}</dd></div>)}</dl></li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section id="bonds" title={hi ? 'बॉन्ड ईटीएफ़' : 'Bond ETFs'}>
+    <Notice tone="warn" title={hi ? 'ध्यान दें:' : 'Heads up:'}>
+      {hi
+        ? <>बॉन्ड ईटीएफ़ का भाव गिर सकता है। तय साल वाला (टार्गेट मैच्योरिटी) ईटीएफ़ भी गारंटी वाला रिटर्न नहीं देता; ऐसे ही एक फ़ंड का <a href={TARGET_DOC} lang="en">अपना दस्तावेज़</a> यही कहता है।</>
+        : <>The price of a bond ETF can fall. A target-maturity ETF, which ends in a set year, is not a guaranteed return either; <a href={TARGET_DOC}>the document of one such fund</a> says so itself.</>}
+    </Notice>
+    <ul class="et-slips three" role="list">
+      {slips[1].items.map((s) => (
+        <li><h3>{s.name}</h3><dl>{s.facts.map((f, i) => <div><dt>{slips[1].labels[i]}</dt><dd>{f}</dd></div>)}</dl></li>
+      ))}
+    </ul>
+    <h3 class="et-sub">{hi ? 'इनकी जगह ये भी हो सकते हैं' : 'What you could hold instead'}</h3>
+    <ul class="et-slips two" role="list">
+      {slips[2].items.map((s) => (
+        <li><h4>{s.name}</h4><dl>{s.facts.map((f, i) => <div><dt>{slips[2].labels[i]}</dt><dd>{f}</dd></div>)}</dl></li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section id="tax" title={hi ? 'मुनाफ़े पर टैक्स, एक तालिका में' : 'Tax on the gain, in one table'}>
+    <p>{hi ? 'अभी ख़रीदकर 1 अप्रैल 2026 के बाद बेचने पर, भारत में रहने वाले व्यक्ति के लिए। हर दर पर 4% सेस अलग।' : 'For someone living in India who buys now and sells in 2026-27 or later. Add 4% cess to every rate.'}</p>
+    <div class="table-wrap" role="region" aria-labelledby="tax-h" tabindex="0">
+      <table class="et-tax">
+        {hi ? (<>
+          <thead><tr><th scope="col">आपने क्या बेचा</th><th scope="col">जल्दी बेचा</th><th scope="col">ज़्यादा समय रखा</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">गोल्ड ईटीएफ़</th><td>{listed} महीने तक: स्लैब दर</td><td>उसके बाद {long}<sup>1</sup></td></tr>
+            <tr><th scope="row">गोल्ड फ़ंड (फ़ंड ऑफ़ फ़ंड)</th><td>{unlisted} महीने तक: स्लैब दर</td><td>उसके बाद {long}</td></tr>
+            <tr><th scope="row">सिक्के, गहने</th><td>{unlisted} महीने तक: स्लैब दर</td><td>उसके बाद {long}</td></tr>
+            <tr><th scope="row">एक्सचेंज से ख़रीदा गोल्ड बॉन्ड</th><td>{listed} महीने तक: स्लैब दर</td><td>उसके बाद {long}<sup>2</sup></td></tr>
+            <tr><th scope="row">बॉन्ड ईटीएफ़</th><td>स्लैब दर</td><td>स्लैब दर, कितने भी साल रखें<sup>3</sup></td></tr>
+          </tbody>
+        </>) : (<>
+          <thead><tr><th scope="col">What you sold</th><th scope="col">Sold early</th><th scope="col">Held longer</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Gold ETF</th><td>Up to {listed} months: your slab rate</td><td>After that, {long}<sup>1</sup></td></tr>
+            <tr><th scope="row">Gold fund (fund of funds)</th><td>Up to {unlisted} months: your slab rate</td><td>After that, {long}</td></tr>
+            <tr><th scope="row">Coins, jewellery</th><td>Up to {unlisted} months: your slab rate</td><td>After that, {long}</td></tr>
+            <tr><th scope="row">Gold bond bought on the exchange</th><td>Up to {listed} months: your slab rate</td><td>After that, {long}<sup>2</sup></td></tr>
+            <tr><th scope="row">Bond ETF</th><td>Your slab rate</td><td>Your slab rate, however long<sup>3</sup></td></tr>
+          </tbody>
+        </>)}
+      </table>
+    </div>
+    <Notice title={hi ? 'शेयरों वाली छूट यहाँ नहीं:' : 'No share-market allowance:'}>
+      {hi ? 'साल में ₹1.25 लाख तक के मुनाफ़े पर टैक्स न लगने का नियम शेयरों और शेयर वाले फ़ंड के लिए है। सोने और बॉन्ड के ईटीएफ़ पर यह लागू नहीं।' : 'The rule that leaves ₹1.25 lakh of gains a year untaxed is for shares and share-based funds. It does not cover gold or bond ETFs.'}
+    </Notice>
+    <ol class="muted small et-foot">
+      {hi ? (<>
+        <li>वेबसाइटें इस पर एकमत नहीं: कुछ 24 महीने लिखती हैं, और कुछ अब भी पुराना नियम कि हमेशा स्लैब दर लगेगी। हमने क़ानून को माना है (<a href={LAW.period}>धारा 2(101)</a>, <a href={LAW.debt}>76</a> और <a href={LAW.rate}>197</a>) और फ़ंड कंपनियों <a href={GUIDES.sbi} lang="en">SBI</a>, <a href={GUIDES.tata} lang="en">Tata</a> और <a href={GUIDES.hsbc} lang="en">HSBC</a> की 2026-27 की टैक्स गाइड को, जो क़ानून को इसी तरह पढ़ती हैं।</li>
+        <li>इसका 2.5% ब्याज अलग से स्लैब दर पर टैक्स होता है। इश्यू के समय ख़रीदे बॉन्ड के नियम अलग हैं: <a href={to('/india/gold-bond#rules')}>गोल्ड बॉन्ड पेज</a> देखें।</li>
+        <li>यह उन फ़ंड पर है जो 65% से ज़्यादा पैसा कर्ज़ वाली चीज़ों में लगाते हैं और अप्रैल 2023 से ख़रीदे गए। उससे पहले की यूनिट पर दूसरे नियम हैं।</li>
+      </>) : (<>
+        <li>Websites disagree on this one: some say 24 months, and some still give an older rule that always taxed it at your slab rate. We follow the law (<a href={LAW.period}>sections 2(101)</a>, <a href={LAW.debt}>76</a> and <a href={LAW.rate}>197</a>) and the 2026-27 tax guides from three fund houses, <a href={GUIDES.sbi}>SBI</a>, <a href={GUIDES.tata}>Tata</a> and <a href={GUIDES.hsbc}>HSBC</a>, which read it the same way.</li>
+        <li>Its 2.5% interest is taxed separately at your slab rate. Bonds bought at issue have other rules: see the <a href={to('/india/gold-bond#rules')}>gold bond page</a>.</li>
+        <li>This covers funds with more than 65% in debt, bought from April 2023. Older units follow different rules.</li>
+      </>)}
+    </ol>
+    <p class="muted small">
+      {hi
+        ? <>टैक्स नियम 29 दिसंबर 2026 को जाँचे गए। गहनों और सिक्कों पर GST: <a href={GOLD_GST_SOURCE}>GST काउंसिल</a>। बड़ी रक़म हो तो टैक्स सलाहकार से पुष्टि करें।</>
+        : <>Tax rules checked on 29 December 2026. GST on jewellery and coins: <a href={GOLD_GST_SOURCE}>GST Council</a>. For a large sum, confirm with a tax adviser.</>}
+    </p>
+  </Section>
+
+  <Section id="check" title={hi ? 'ख़रीदने से पहले चार बातें देखें' : 'Four things to check before you buy'}>
+    <ol class="et-checks" role="list">
+      {hi ? (<>
+        <li><h3>सालाना फ़ीस</h3><p>इसे एक्सपेंस रेशियो कहते हैं। सेबी ने ईटीएफ़ की मूल फ़ीस पर {BASE_FEE_CAP}% की सीमा रखी है; GST और सौदों का ख़र्च अलग। सितंबर से दिसंबर 2026 के बीच हमने तीन गोल्ड ईटीएफ़ देखे, जिनकी GST समेत सालाना फ़ीस <a href={FEE_PAGES.dsp}>0.45%</a>, <a href={FEE_PAGES.kotak}>0.52%</a> और <a href={FEE_PAGES.hdfc}>0.59%</a> थी। ये सिर्फ़ उदाहरण हैं, सिफ़ारिश नहीं। किसी भी फ़ंड की फ़ीस <a href={AMFI_FEES}>AMFI</a> पर देखें।</p></li>
+        <li><h3>बाज़ार भाव और असली क़ीमत का फ़र्क़</h3><p>NAV एक यूनिट के सोने या बॉन्ड की असली क़ीमत है। iNAV उसी का दिन भर चलने वाला अंदाज़ा है, जो एक्सचेंज और फ़ंड की साइट पर मिलता है। iNAV ₹100 हो और आप ₹102 दें, तो 2% वहीं गया। लिमिट ऑर्डर लगाएँ, ताकि आपके तय भाव से ऊपर सौदा न हो।</p></li>
+        <li><h3>रोज़ कितना बिकता है</h3><p>ब्रोकर के ऐप में दिन की ख़रीद-बिक्री (वॉल्यूम) और ख़रीद-बेच के भाव का फ़र्क़ देखें। कम सौदे और बड़ा फ़र्क़ हो, तो बेचते समय कम मिल सकता है।</p></li>
+        <li><h3>सोने या इंडेक्स से कितना पीछे रहा</h3><p>इसे ट्रैकिंग डिफ़रेंस कहते हैं। यह फ़ीस से ज़्यादा भी हो सकता है। <a href={QUANTUM}>एक गोल्ड ईटीएफ़ का दस्तावेज़</a> दिखाता है कि सितंबर 2026 तक के एक साल में वह सोने के भाव से 0.99% पीछे रहा।</p></li>
+      </>) : (<>
+        <li><h3>The yearly fee</h3><p>Also called the expense ratio. SEBI caps an ETF's base fee at {BASE_FEE_CAP}% a year, with GST and trading costs on top. Three gold ETFs we looked at between September and December 2026 charged <a href={FEE_PAGES.dsp}>0.45%</a>, <a href={FEE_PAGES.kotak}>0.52%</a> and <a href={FEE_PAGES.hdfc}>0.59%</a> a year, GST included. They are examples, not recommendations. Look up any fund's fee at <a href={AMFI_FEES}>AMFI</a>.</p></li>
+        <li><h3>The gap between price and value</h3><p>NAV is what the gold or bonds behind one unit are worth. iNAV is a running estimate of it through the day, shown by the exchange and the fund. If iNAV is ₹100 and you pay ₹102, 2% is gone at once. Use a limit order, so you never pay more than the price you set.</p></li>
+        <li><h3>How much it trades</h3><p>In your broker's app, look at the day's volume and the gap between the buying and selling prices. Few trades and a wide gap mean you may get less when you sell.</p></li>
+        <li><h3>How far it trails gold or its index</h3><p>This is the tracking difference, and it can be larger than the fee. <a href={QUANTUM}>One gold ETF's document</a> shows it trailed the gold price by 0.99% in the year to September 2026.</p></li>
+      </>)}
+    </ol>
+  </Section>
+
+  <Section id="next" title={hi ? 'आगे कहाँ जाएँ' : 'Where next'} compact>
+    <Routes layout="row" items={[
+      { title: hi ? 'गोल्ड बॉन्ड का हिसाब' : 'Work out a gold bond', note: hi ? 'टैक्स के बाद कितना मिलेगा' : 'What it pays after tax', href: to('/india/gold-bond') },
+      { title: hi ? 'सोने का भाव देखें' : 'See the gold price', note: hi ? 'रुपये में सोना, सालों का इतिहास' : 'Gold in rupees, with its history', href: to('/india#gold') },
+      { title: hi ? 'पैसा कहाँ रखें' : 'Park the money', note: hi ? 'एफडी, टी-बिल और फ़ंड, टैक्स के बाद' : 'FDs, T-bills and funds after tax', href: to('/india/park-money') },
+    ]} />
+  </Section>
+</Base>
+
+<style is:global>
+  .et-basis { text-align: center; max-width: 48ch; margin: var(--s1) auto 0; text-wrap: balance; }
+  .et-fee-field :is(.hint, .error) { min-height: 2lh; } /* an error takes the hint's place without moving the form */
+  .et-note { margin: var(--s4) 0 0; max-width: 90ch; }
+  .tl-lines .et-fee > * { font-weight: 700; color: var(--text); }
+  .et-suppose label { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--s4); }
+  .et-suppose output { font-weight: 700; font-family: var(--font-figures); font-size: 1.15rem; }
+  .et-suppose input { display: block; }
+  .et-suppose p { margin: 0; }
+
+  /* your money, your units, the fund's gold or bonds: three boxes joined by a line */
+  .et-chain { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s6); }
+  .et-chain > li { max-width: none; position: relative; border: 1px solid var(--rule); background: var(--surface); padding: var(--s4); }
+  .et-chain > li + li::before { content: ''; position: absolute; left: 50%; top: calc(-1 * var(--s6) - 1px); height: var(--s6); border-left: 2px solid var(--rule); }
+  .et-chain strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; line-height: 1.35; margin-bottom: var(--s1); }
+  .et-plain { margin: var(--s6) 0 0; max-width: 72ch; }
+
+  /* one slip per choice; on wide screens the same fact lines up across the row */
+  .et-slips { list-style: none; margin: 0; padding: 0; display: grid; border: 1px solid var(--rule); background: var(--surface); }
+  .et-slips > li { max-width: none; padding: var(--s4); }
+  .et-slips > li + li { border-top: 1px dashed var(--rule); }
+  .et-slips :is(h3, h4) { margin: 0 0 var(--s2); font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; line-height: 1.3; }
+  .et-slips dl { margin: 0; display: grid; gap: var(--s3); }
+  .et-slips dt { font-weight: 600; font-size: var(--size-small); color: var(--text-2); }
+  .et-slips dd { margin: 0; }
+  .et-sub { margin: var(--s8) 0 var(--s3); }
+  #bonds .callout { margin-bottom: var(--s6); }
+
+  .et-tax { min-width: 0; }
+  .et-tax :is(th, td) { text-align: left; vertical-align: top; white-space: normal; }
+  #tax .callout { margin-top: var(--s4); }
+  .et-foot { margin: var(--s4) 0; padding-left: 1.4em; }
+  .et-foot li { max-width: 90ch; }
+
+  .et-checks { list-style: none; counter-reset: check; margin: 0; padding: 0; display: grid; gap: var(--s6) var(--s12); }
+  .et-checks > li { max-width: none; counter-increment: check; display: grid; grid-template-columns: 40px minmax(0, 1fr); }
+  .et-checks > li::before { content: counter(check); grid-row: 1 / 3; font-family: var(--font-display); font-weight: 700; font-size: 2.2rem; line-height: 1; }
+  .et-checks h3 { margin: 0 0 var(--s1); }
+  .et-checks p { margin: 0; }
+
+  /* phones: label and fact run on together, which keeps nine slips short */
+  @media (max-width: 899.98px) {
+    .et-slips dl { gap: var(--s2); }
+    .et-slips :is(dt, dd) { display: inline; }
+    .et-slips dt::after { content: ': '; }
+  }
+  @media (min-width: 900px) {
+    .et-chain { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s8); }
+    .et-chain > li + li::before { left: calc(-1 * var(--s8) - 1px); top: 50%; width: var(--s8); height: 0; border-left: 0; border-top: 2px solid var(--rule); }
+    .et-slips { grid-template-rows: repeat(5, auto); }
+    .et-slips.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .et-slips.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .et-slips.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .et-slips > li, .et-slips dl { display: grid; grid-template-rows: subgrid; }
+    .et-slips > li { grid-row: span 5; row-gap: var(--s3); }
+    .et-slips dl { grid-row: span 4; }
+    .et-slips > li + li { border-top: 0; border-left: 1px dashed var(--rule); }
+    .et-slips :is(h3, h4) { margin: 0; }
+    .et-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

@@ -64,6 +64,7 @@ export const NAV: NavSection[] = [
       { path: '/india/park-money', label: { en: 'Park money', hi: 'पैसा कहाँ रखें' }, note: { en: "See what's left after tax", hi: 'देखें, टैक्स के बाद क्या बचेगा' } },
       { path: '/india/check-quote', label: { en: 'Check a price', hi: 'दाम जाँचें' }, note: { en: 'Is that bond app overcharging?', hi: 'कहीं ऐप ज़्यादा तो नहीं ले रहा?' } },
       { path: '/india/gold-bond', label: { en: 'Gold bond', hi: 'गोल्ड बॉन्ड' }, note: { en: 'What yours is worth, and when to sell', hi: 'आपका बॉन्ड कितने का है, कब बेचें' } },
+      { path: '/india/etfs', label: { en: 'ETFs', hi: 'ईटीएफ़' }, note: { en: 'Gold and bond funds you buy like a share', hi: 'सोने और बॉन्ड के फ़ंड, शेयर की तरह' } },
     ],
   },
 ];

@@ -30,5 +30,6 @@ describe('search and sharing', () => {
     expect(names('/india/news')).toEqual(['/', '/india']);
     expect(names('/india/bonds/IN0020020106')).toEqual(['/', '/india/bonds']);
     expect(names('/india/park-money')).toEqual(['/']);
+    expect(names('/india/etfs')).toEqual(['/']);
   });
 });
