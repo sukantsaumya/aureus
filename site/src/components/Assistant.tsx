@@ -224,13 +224,9 @@ export default function Assistant({ facts, lang = 'en', path = '/', aiEndpoint }
     <>
       <button ref={launcher} type="button" className="ask-launcher" aria-expanded={open} aria-controls={open ? 'ask-panel' : undefined} onClick={() => (open ? close() : setOpen(true))}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          {open ? (
-            <path d="M6 6l12 12M18 6L6 18" />
-          ) : (
-            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z M9 8.5h6M9 11.5h4" />
-          )}
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z M9 8.5h6M9 11.5h4" />
         </svg>
-        <span>{open ? t.close : t.open}</span>
+        <span>{t.open}</span>
       </button>
 
       {open && (
