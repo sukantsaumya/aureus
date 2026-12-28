@@ -141,9 +141,11 @@ td p { max-width: none; }
 
 .band { height: 12px; background: var(--engrave); -webkit-mask: var(--band) 0 50% / 80px 12px round no-repeat; mask: var(--band) 0 50% / 80px 12px round no-repeat; }
 
-/* ---------- header ---------- */
+/* ---------- header ----------
+   One system for the header, the second row and the phone tab bar, taken from the certificate's own picker (.segmented):
+   every link and control is a cell between ink rules, set in the label face. Filled = the page you are on. Tinted = open or under the pointer. */
 .site-header { background: var(--page); position: relative; border-bottom: 2px solid var(--rule); }
-.site-header > .wrap { display: flex; align-items: center; min-height: 64px; }
+.site-header > .wrap { display: flex; align-items: stretch; min-height: 64px; }
 .brand { color: var(--text); text-decoration: none; display: flex; align-items: center; min-height: 48px; margin-right: auto; }
 /* Aureus logo: gold A mark, AUREUS, and a plain line saying what this is. Always gold. */
 .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--logo); }
@@ -153,19 +155,27 @@ td p { max-width: none; }
 .logo-sub { font-family: var(--font-label); font-weight: 600; font-size: 0.72rem; line-height: 1; letter-spacing: 0.02em; color: var(--text-2); white-space: nowrap; }
 :lang(hi) .logo-sub { font-family: var(--font); font-size: 0.8rem; letter-spacing: 0; line-height: 0.9; } /* the same height as the English line, so the name doesn't move */
 @media (max-width: 379.98px) { .site-header .logo { gap: 6px; } .site-header .logo-sub { font-size: 0.67rem; } :lang(hi) .site-header .logo-sub { font-size: 0.72rem; } }
-@media (max-width: 359.98px) { .site-header .logo-sub { display: none; } .site-header .logo { gap: 6px; } .site-header .logo svg { height: auto; min-width: 0; flex-shrink: 1; } .site-header .logo-mark { max-width: 34px; } .site-header .logo-word { max-width: 78px; } }
-.nav { display: none; }
+@media (max-width: 359.98px) { .site-header .logo-sub { display: none; } .site-header .logo svg { height: auto; min-width: 0; flex-shrink: 1; } .site-header .logo-mark { max-width: 34px; } .site-header .logo-word { max-width: 78px; } }
+
+/* the cell */
+.nav :is(a, button), .header-tools :is(.lang-switch, .theme-toggle, .ask-launcher), .subnav a, .tabbar :is(a, button) {
+  display: flex; align-items: center; justify-content: center; min-width: 48px; min-height: 44px; margin: 0; padding: 0 var(--cell, 18px); border: 0; border-radius: 0; background: none; color: var(--accent);
+  font-family: var(--font-label); font-weight: 600; font-size: 0.9rem; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.1s ease-out, color 0.1s ease-out;
+}
+:lang(hi) :is(.nav :is(a, button), .ask-launcher, .subnav a, .tabbar :is(a, button)), .header-tools .lang-switch { font-family: var(--font); font-size: 0.95rem; }
+:is(.nav, .subnav, .tabbar) :is(a, button):hover, .header-tools :is(a, button):hover, .header-tools .ask-launcher[aria-expanded='true'],
+body:has(#tools-menu:popover-open) :is(.nav, .tabbar) [popovertarget='tools-menu'] { background: var(--accent-soft); }
+:is(.nav, .subnav, .tabbar) :is(a, button)[aria-current], body:has(#tools-menu:popover-open) :is(.nav, .tabbar) [popovertarget='tools-menu'][aria-current] { background: var(--accent); color: var(--accent-ink); }
+:is(.nav, .subnav, .tabbar, .header-tools) :focus-visible { outline-offset: -5px; }
+:is(.nav, .subnav, .tabbar) [aria-current]:focus-visible { outline-color: var(--accent-ink); }
+
 /* Tools opens a menu instead of a page: its arrow says so, and turns while the menu is open */
 .nav-more { margin-left: 8px; transition: transform 0.15s ease-out; }
 body:has(#tools-menu:popover-open) .nav-more { transform: rotate(180deg); }
-body:has(#tools-menu:popover-open) :is(.nav, .tabbar) [popovertarget='tools-menu']:not([aria-current]) { background: var(--accent-soft); box-shadow: inset 0 -4px var(--accent); }
-.header-tools { display: flex; align-items: center; margin-left: auto; }
-.lang-switch, .theme-toggle {
-  display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 4px; color: var(--accent); background: none; border: 0;
-  font: inherit; font-weight: 600; font-size: 0.92rem; text-decoration: none; cursor: pointer;
-}
-.lang-switch:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-.theme-toggle:hover { background: var(--accent-soft); }
+
+.nav { display: none; }
+.header-tools { display: flex; margin-left: auto; }
+.header-tools :is(.lang-switch, .theme-toggle, .ask-launcher) { border-left: 1px solid var(--rule); }
 .theme-toggle .icon-sun { display: none; }
 :root[data-theme='dark'] .theme-toggle .icon-sun { display: block; }
 :root[data-theme='dark'] .theme-toggle .icon-moon { display: none; }
@@ -173,54 +183,43 @@ body:has(#tools-menu:popover-open) :is(.nav, .tabbar) [popovertarget='tools-menu
   :root:where(:not([data-theme='light'])) .theme-toggle .icon-sun { display: block; }
   :root:where(:not([data-theme='light'])) .theme-toggle .icon-moon { display: none; }
 }
+@media (max-width: 899.98px) { /* the controls run to the edge of the screen */
+  .site-header > .wrap { width: auto; margin: 0 0 0 var(--gutter); }
+  .header-tools { --cell: 6px; }
+}
 @media (min-width: 900px) {
   .site-header { position: sticky; top: 0; z-index: 30; }
-  .site-header > .wrap { min-height: 70px; align-items: stretch; }
+  .site-header > .wrap { min-height: 70px; }
   .site-header .brand { margin-right: clamp(16px, 4vw, 48px); } /* the menu starts beside the name, above its own second row */
-  .nav { display: flex; margin-right: var(--s3); }
-  .nav :is(a, button) {
-    display: flex; align-items: center; padding: 0 22px; border: 0; border-left: 1px solid var(--line); background: none; cursor: pointer;
-    font: inherit; font-size: 1.05rem; font-weight: 600; line-height: 1; color: var(--accent); text-decoration: none; transition: background-color 0.1s ease-out, color 0.1s ease-out;
-  }
-  @media (max-width: 999.98px) { .nav :is(a, button) { padding: 0 15px; } }
-  @media (max-width: 999.98px) { .site-header .brand { margin-right: 20px; } .site-header .nav :is(a, button) { padding: 0 12px; } :lang(hi) .site-header .nav :is(a, button) { padding: 0 16px; } .nav-more { margin-left: 5px; } }
-  .nav > :last-child { border-right: 1px solid var(--line); }
-  .nav :is(a, button):hover { background: var(--accent-soft); }
-  .nav [aria-current], .nav [aria-current]:hover { background: var(--accent); color: var(--accent-ink); }
-  .nav :focus-visible { outline-offset: -5px; }
-  .nav [aria-current]:focus-visible { outline-color: var(--accent-ink); }
+  .nav { display: flex; }
+  .nav :is(a, button) { border-left: 1px solid var(--rule); }
+  .nav :is(a, button):last-child, .header-tools .ask-launcher { border-right: 1px solid var(--rule); }
+  .header-tools { --cell: 14px; }
 }
+@media (min-width: 900px) and (max-width: 999.98px) { .site-header .brand { margin-right: 16px; } .nav { --cell: 12px; } .header-tools { --cell: 10px; } }
 
-/* the second row: the pages inside Rates, Bonds and Tools. On a narrow screen it scrolls under the screen's edge, and
-   the script beside it brings the current page into view and fades whichever side has more. */
-.subnav { background: var(--band-bg); }
-.subnav .wrap {
-  position: relative; display: flex; gap: clamp(12px, 3.2vw, 32px); width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); padding-inline: var(--gutter);
-  overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 40px;
-  --fade-l: 0px; --fade-r: 0px; -webkit-mask: linear-gradient(90deg, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent); mask: linear-gradient(90deg, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
+/* the second row: the pages inside Rates, Bonds and Tools. On a phone its cells share the width, as in the tab bar. If a
+   reader's larger text makes them too wide, the row scrolls and the script beside it brings the current page into view. */
+.subnav { background: var(--band-bg); border-bottom: 1px solid var(--rule); }
+.subnav .wrap { position: relative; display: flex; overflow-x: auto; scrollbar-width: none; }
+.subnav a { flex: none; border-right: 1px solid var(--rule); }
+.subnav a:first-child { border-left: 1px solid var(--rule); }
+@media (max-width: 599.98px) {
+  .subnav .wrap { width: 100%; }
+  .subnav a { flex: 1 0 auto; min-width: 44px; --cell: 4px; }
+  .subnav a:not(:lang(hi)) { font-size: clamp(0.74rem, 3.75vw, 0.85rem); }
+  .subnav a:first-child { border-left: 0; }
+  .subnav a:last-child { border-right: 0; }
 }
-.subnav [data-before] { --fade-l: 24px; }
-.subnav [data-after] { --fade-r: 24px; }
-@media (max-width: 479.98px) { .subnav .wrap a { font-size: 0.9rem; } }
-.subnav a { flex: none; display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 46px; color: var(--text-2); font-weight: 600; font-size: 0.95rem; text-decoration: none; border-block: 3px solid transparent; }
-.subnav a:hover { color: var(--accent); text-decoration: underline; }
-.subnav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); }
-.subnav a:focus-visible { outline-offset: -4px; }
 
 /* phone tab bar. The footer leaves room for it, so it never hides the end of a page. */
 .tabbar {
   position: fixed; inset: auto 0 0; z-index: 25; height: var(--tabbar-h); padding-bottom: env(safe-area-inset-bottom, 0px);
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border-top: 2px solid var(--rule);
 }
-.tabbar :is(a, button) {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0; border: 0; border-radius: 0;
-  background: none; color: var(--accent); font-family: var(--font-label); font-weight: 600; font-size: 0.8rem; line-height: 1.25; text-decoration: none; cursor: pointer;
-}
-.tabbar > * + * { border-left: 1px solid var(--line); }
-:lang(hi) .tabbar :is(a, button) { font-family: var(--font); font-size: 0.86rem; }
-.tabbar [aria-current] { background: var(--accent); color: var(--accent-ink); }
-.tabbar :focus-visible { outline-offset: -5px; }
-.tabbar [aria-current]:focus-visible { outline-color: var(--accent-ink); }
+.tabbar :is(a, button) { flex-direction: column; gap: 3px; padding: 0; font-size: 0.8rem; }
+:lang(hi) .tabbar :is(a, button) { font-size: 0.86rem; }
+.tabbar > * + * { border-left: 1px solid var(--rule); }
 @media (min-width: 900px) { .tabbar { display: none; } }
 
 /* the Tools menu: one popover, opened from the header or the tab bar */
@@ -527,11 +526,10 @@ fieldset.field + .grid { margin-top: var(--s4); }
 
 /* ---------- question helper (Assistant.tsx) ----------
    Its button sits at the right end of the header on every screen, so it never covers the page. */
-.ask-launcher { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 48px; height: 48px; padding: 0 4px; border: 1px solid var(--rule); border-radius: 2px; background: var(--surface); color: var(--accent); font-weight: 600; font-size: 0.75rem; line-height: 1.1; font-family: var(--font-label); cursor: pointer; margin-left: 4px; transition: background-color 0.1s ease-out, color 0.1s ease-out; }
-.ask-launcher:is(:hover, [aria-expanded='true']) { background: var(--accent); color: var(--accent-ink); }
 .ask-launcher svg { flex: none; }
-:lang(hi) .ask-launcher { font-family: var(--font); }
 @media (max-width: 899.98px) {
+  .header-tools .ask-launcher { flex-direction: column; gap: 2px; font-size: 0.75rem; line-height: 1.1; }
+  :lang(hi) .header-tools .ask-launcher { font-size: 0.8rem; }
   .ask-launcher span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .ask-launcher::after { content: 'Ask' / ''; }
   :lang(hi) .ask-launcher::after { content: 'पूछें' / ''; }
@@ -541,7 +539,7 @@ fieldset.field + .grid { margin-top: var(--s4); }
   display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--surface); color: var(--text); border-top: 2px solid var(--rule);
 }
 @media (min-width: 900px) {
-  .ask-launcher { flex-direction: row; gap: var(--s2); align-self: center; height: 44px; padding: 0 16px; margin-left: 8px; font-weight: 600; font-size: 0.95rem; line-height: 1.2; font-family: var(--font); white-space: nowrap; }
+  .ask-launcher { gap: var(--s2); }
   .ask-panel { inset: var(--header-h) max(var(--gutter), (100% - var(--max)) / 2) auto auto; width: 420px; height: min(620px, 100dvh - var(--header-h) - 24px); border: 2px solid var(--accent); }
 }
 .ask-head { padding: var(--s4) 18px var(--s3); background: var(--accent); color: var(--accent-ink); }

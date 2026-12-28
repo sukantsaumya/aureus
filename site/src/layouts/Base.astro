@@ -145,19 +145,11 @@ const isHome = here === '/';
           {subnav.map((p) => <a href={href(lang, p.path)} aria-current={p.path === here ? 'page' : here.startsWith(`${p.path}/`) && p.path !== '/india' ? 'true' : undefined}>{p.label[lang]}</a>)}
         </div>
         <script is:inline>
-          // Before first paint: bring the current page into view, and fade the edge that has more pages behind it.
+          // Before first paint: if the row is wider than the screen, bring the current page into view.
           (() => {
             const row = document.querySelector('.subnav .wrap');
             const on = row.querySelector('[aria-current]');
-            const edges = () => {
-              row.toggleAttribute('data-before', row.scrollLeft > 4);
-              row.toggleAttribute('data-after', row.scrollWidth - row.clientWidth - row.scrollLeft > 4);
-            };
-            const show = () => { if (on) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2; edges(); };
-            show();
-            document.fonts?.ready.then(show);
-            row.addEventListener('scroll', edges, { passive: true });
-            addEventListener('resize', edges);
+            if (on) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
           })();
         </script>
       </nav>
