@@ -49,9 +49,9 @@ const similar = bondsData.bonds
 const lede = (() => {
   if (hi) {
     const when = b.maturity_exact ? `${matures} को` : `${year} में`;
-    if (b.kind === 'tbill') return `भारत सरकार को छोटी अवधि का कर्ज़। आप ₹100 से कम देते हैं और ${when} पूरे ₹100 वापस पाते हैं। यही फ़र्क आपकी कमाई है।`;
+    if (b.kind === 'tbill') return `भारत सरकार को छोटी अवधि का कर्ज़। आप ₹100 से कम देते हैं और ${when} पूरे ₹100 वापस पाते हैं। यही फ़र्क़ आपकी कमाई है।`;
     if (b.kind === 'sgb') return `सोने से जुड़ा सरकारी बॉन्ड। कीमत सोने के भाव के साथ चलती है, और इश्यू प्राइस पर 2.5% सालाना ब्याज भी मिलता है। यह ${when} मैच्योर होता है।`;
-    return `${issuer} को दिया गया कर्ज़।${b.coupon ? ` यह फ़ेस वैल्यू पर हर साल ${b.coupon}% ब्याज देता है और` : ' यह'} ${when} आपका पैसा लौटाता है।`;
+    return `${issuer} को दिया गया कर्ज़।${b.coupon ? ` यह फेस वैल्यू पर हर साल ${b.coupon}% ब्याज देता है और` : ' यह'} ${when} आपका पैसा लौटाता है।`;
   }
   const when = b.maturity_exact ? `on ${matures}` : `in ${year}`;
   if (b.kind === 'tbill') return `A short loan to the Government of India. You pay less than ₹100 and get the full ₹100 back ${when}. The difference is what you earn.`;
@@ -64,16 +64,16 @@ const noYield = p === 'stale' && odd
   ? hi ? 'टी-बिल की कीमत रोज़ थोड़ी बढ़ती है, और इसकी आख़िरी कीमत पुरानी है। उससे निकली यील्ड ग़लत होगी।' : 'A T-bill’s price climbs a little every day, and this one is old. A yield worked out from it would be wrong.'
   : odd
   ? hi
-    ? `आख़िरी कीमत से ${ytm!.toFixed(2)}% सालाना निकलता है, जबकि इतनी ही अवधि के भारत सरकार के बॉन्ड लगभग ${market.toFixed(1)}% देते हैं। इतना सुरक्षित उधार लेने वाला इतना ज़्यादा नहीं देता, इसलिए कीमत पुरानी है या फ़ेस वैल्यू ग़लत पढ़ी गई है। इस पर भरोसा न करें।`
+    ? `आख़िरी कीमत से ${ytm!.toFixed(2)}% सालाना निकलता है, जबकि इतनी ही अवधि के भारत सरकार के बॉन्ड लगभग ${market.toFixed(1)}% देते हैं। इतना सुरक्षित उधार लेने वाला इतना ज़्यादा नहीं देता, इसलिए कीमत पुरानी है या फेस वैल्यू ग़लत पढ़ी गई है। इस पर भरोसा न करें।`
     : `The last price works out to ${ytm!.toFixed(2)}% a year, while Government of India bonds of this length pay about ${market.toFixed(1)}%. A borrower this safe doesn’t pay that much, so the price is old or its face value was misread. Don’t rely on it.`
   : over
     ? hi ? 'यह अपनी आख़िरी तारीख़ तक पहुँच चुका है, इसलिए अब इसे ख़रीदने पर कोई कमाई नहीं है।' : 'It has reached its final date, so there is nothing left to earn by buying it.'
     : b.coupon == null
       ? hi ? 'NSE की फ़ाइल में इसकी ब्याज दर नहीं है, इसलिए यील्ड नहीं निकाल सकते।' : 'NSE’s file doesn’t give its interest rate, so we can’t work out a yield.'
       : b.face == null
-        ? hi ? 'इसकी फ़ेस वैल्यू साफ़ नहीं है, इसलिए यील्ड नहीं निकाल सकते।' : 'Its face value isn’t clear from the price, so we can’t work out a yield.'
+        ? hi ? 'इसकी फेस वैल्यू साफ़ नहीं है, इसलिए यील्ड नहीं निकाल सकते।' : 'Its face value isn’t clear from the price, so we can’t work out a yield.'
         : b.kind === 'tbill'
-          ? hi ? 'मैच्योरिटी इतनी पास है कि कीमत में ज़रा सा फ़र्क भी यील्ड को बहुत बदल देता है।' : 'It ends so soon that a tiny change in price would swing the yield wildly.'
+          ? hi ? 'मैच्योरिटी इतनी पास है कि कीमत में ज़रा सा फ़र्क़ भी यील्ड को बहुत बदल देता है।' : 'It ends so soon that a tiny change in price would swing the yield wildly.'
           : b.years < 2 && !b.maturity_exact
             ? hi ? `NSE सिर्फ़ साल (${year}) बताता है, तारीख़ नहीं। इतनी कम अवधि में उससे यील्ड निकालना अंदाज़ा भर होगा।` : `NSE gives only the year (${year}), not the date. With so little time left, any yield would be a guess.`
             : hi ? 'आख़िरी कीमत से कोई भरोसेमंद यील्ड नहीं निकलती।' : 'The last price doesn’t give a believable yield.';
@@ -115,7 +115,7 @@ const NO_PAY: Record<NoPayout, string> = hi
       stale: `टी-बिल की कीमत रोज़ थोड़ी बढ़ती है और अंत में ₹100 हो जाती है। यह आख़िरी बार ${days(age)} पहले बिका था, इसलिए आज इतने में नहीं मिलेगा।`,
       odd: 'आख़िरी कीमत भरोसे लायक नहीं है (ऊपर देखें), इसलिए उससे निकला कोई भी आँकड़ा ग़लत होगा।',
       overpriced: b.kind === 'tbill' ? `आख़िरी कीमत (${price(b.price)}) ₹100 या उससे ज़्यादा है, जबकि अंत में ₹100 ही मिलते हैं। इस कीमत पर कोई कमाई नहीं।` : `आख़िरी कीमत (${price(b.price)}) बॉन्ड के सभी बचे भुगतानों के जोड़ से ज़्यादा है। या तो कीमत पुरानी है, या बॉन्ड पुराना ब्याज भी अंत में एक साथ देता है। शर्तें जाँचे बिना न ख़रीदें।`,
-      face: 'इसकी फ़ेस वैल्यू साफ़ नहीं है। हो सकता है कुछ पैसा पहले ही लौटाया जा चुका हो। ब्याज और वापसी दोनों फ़ेस वैल्यू पर टिके हैं, इसलिए हम अंदाज़ा नहीं लगाते।',
+      face: 'इसकी फेस वैल्यू साफ़ नहीं है। हो सकता है कुछ पैसा पहले ही लौटाया जा चुका हो। ब्याज और वापसी दोनों फेस वैल्यू पर टिके हैं, इसलिए हम अंदाज़ा नहीं लगाते।',
       coupon: 'NSE की फ़ाइल में इसकी ब्याज दर नहीं है, और उसके बिना हम नहीं बता सकते कि यह क्या देगा।',
       zero: 'यह बीच में ब्याज नहीं देता; सब कुछ अंत में एक साथ मिलता है। वह रक़म NSE की फ़ाइल में नहीं है, इसलिए हम अंदाज़ा नहीं लगाते।',
       gold: '',
@@ -140,7 +140,7 @@ const facts: [string, string][] = [
   [hi ? 'जारीकर्ता' : 'Issuer', issuer],
   [hi ? 'ब्याज (कूपन)' : 'Interest (coupon)', interest],
   [hi ? 'मैच्योरिटी' : 'Matures', b.maturity_exact ? matures : `${year}${hi ? ' (सिर्फ़ साल पता है)' : ' (year only)'}`],
-  ...(b.kind === 'sgb' ? [] : [[hi ? 'फ़ेस वैल्यू' : 'Face value', b.face ? `${rupees(b.face)}${gov ? '' : hi ? ' (कीमत से अनुमान)' : ' (judged from the price)'}` : hi ? 'साफ़ नहीं' : 'Not clear'] as [string, string]]),
+  ...(b.kind === 'sgb' ? [] : [[hi ? 'फेस वैल्यू' : 'Face value', b.face ? `${rupees(b.face)}${gov ? '' : hi ? ' (कीमत से अनुमान)' : ' (judged from the price)'}` : hi ? 'साफ़ नहीं' : 'Not clear'] as [string, string]]),
   [hi ? 'आख़िरी बार बिका' : 'Last traded', date(b.last_traded, lang)],
   ['ISIN', b.isin],
   [hi ? 'NSE सिंबल' : 'NSE symbol', b.symbol],
@@ -217,7 +217,7 @@ const facts: [string, string][] = [
             ? <>कुल कमाई नहीं बता सकते: NSE सिर्फ़ साल ({year}) बताता है, इसलिए पता नहीं कि ब्याज के कितने भुगतान बाकी हैं।</>
             : <>We can’t add up the total: NSE gives only the year ({year}), so we don’t know how many interest payments are left.</>}
           {short > pay.cost * 0.005 && (hi
-            ? ` अंत में मूल रक़म ${rupees(short)} कम लौटेगी, क्योंकि कीमत फ़ेस वैल्यू से ऊपर है; ब्याज को इसकी भरपाई करनी होगी।`
+            ? ` अंत में मूल रक़म ${rupees(short)} कम लौटेगी, क्योंकि कीमत फेस वैल्यू से ऊपर है; ब्याज को इसकी भरपाई करनी होगी।`
             : ` You get back ${rupees(short)} less than you pay, because the price is above face value. The interest has to make up for that.`)}
         </p>
         <details class="more">
@@ -227,13 +227,13 @@ const facts: [string, string][] = [
             <li>{hi ? 'पूरे-पूरे बॉन्ड ख़रीदे जाते हैं; बचे हुए पैसे हिसाब में नहीं हैं।' : 'You buy whole bonds; any change left over isn’t counted.'}</li>
             <li>{hi ? 'ब्रोकर की फ़ीस और टैक्स शामिल नहीं हैं।' : 'Broker charges and tax are left out.'}</li>
             {paysAlong && <li>{hi ? 'NSE की कीमत में पिछले भुगतान के बाद जमा हुआ ब्याज भी शामिल होता है। यील्ड का हिसाब इसे अलग नहीं करता, इसलिए यील्ड असल से थोड़ी कम दिख सकती है।' : 'NSE’s price includes the interest built up since the last payment. The yield doesn’t separate that out, so it can read a little low.'}</li>}
-            {!gov && <li>{hi ? `एक बॉन्ड की फ़ेस वैल्यू ${rupees(b.face!)} मानी है। यह कीमत से अनुमान है; ख़रीदने से पहले जाँच लें।` : `Each bond has a face value of ${rupees(b.face!)}. That’s judged from its price, so check it before you buy.`}</li>}
-            {pay.approx && pay.interest != null && <li>{hi ? `ब्याज ${b.years.toFixed(1)} साल के लिए जोड़ा है${b.maturity_exact ? '' : `, यानी मैच्योरिटी ${year} के बीच में मानकर; असल में आधे साल तक का फ़र्क हो सकता है`}। मिला हुआ ब्याज दोबारा निवेश नहीं माना है।` : `Interest is counted for ${b.years.toFixed(1)} years${b.maturity_exact ? '' : `, taking maturity as the middle of ${year}; it could be up to half a year out`}. Interest you receive isn’t reinvested.`}</li>}
+            {!gov && <li>{hi ? `एक बॉन्ड की फेस वैल्यू ${rupees(b.face!)} मानी है। यह कीमत से अनुमान है; ख़रीदने से पहले जाँच लें।` : `Each bond has a face value of ${rupees(b.face!)}. That’s judged from its price, so check it before you buy.`}</li>}
+            {pay.approx && pay.interest != null && <li>{hi ? `ब्याज ${b.years.toFixed(1)} साल के लिए जोड़ा है${b.maturity_exact ? '' : `, यानी मैच्योरिटी ${year} के बीच में मानकर; असल में आधे साल तक का फ़र्क़ हो सकता है`}। मिला हुआ ब्याज दोबारा निवेश नहीं माना है।` : `Interest is counted for ${b.years.toFixed(1)} years${b.maturity_exact ? '' : `, taking maturity as the middle of ${year}; it could be up to half a year out`}. Interest you receive isn’t reinvested.`}</li>}
           </ul>
         </details>
       </>
     )}
-    {yieldOk && b.kind !== 'tbill' && <p class="muted small">{hi ? `तुलना के लिए: बड़े बैंकों की 1–2 साल की FD लगभग ${FD_RATE}% देती है।` : `For comparison: big banks’ 1–2 year FDs pay about ${FD_RATE}%.`}</p>}
+    {yieldOk && b.kind !== 'tbill' && <p class="muted small">{hi ? `तुलना के लिए: बड़े बैंकों की 1–2 साल की एफडी लगभग ${FD_RATE}% देती है।` : `For comparison: big banks’ 1–2 year FDs pay about ${FD_RATE}%.`}</p>}
   </Section>
 
   <Section id="risks" title={hi ? 'क्या ग़लत हो सकता है' : 'What can go wrong'}>
@@ -271,7 +271,7 @@ const facts: [string, string][] = [
           <dt>{hi ? 'क्या कीमत गिर सकती है?' : 'Could its price fall?'}</dt>
           <dd>
             {hi
-              ? <>हाँ। ब्याज दरें 1% बढ़ें तो इसकी कीमत लगभग <strong>{b.duration.toFixed(1)}%</strong> गिरेगी, और दरें घटें तो लगभग उतनी ही बढ़ेगी। अंत तक रखें तो इससे फ़र्क नहीं पड़ता।</>
+              ? <>हाँ। ब्याज दरें 1% बढ़ें तो इसकी कीमत लगभग <strong>{b.duration.toFixed(1)}%</strong> गिरेगी, और दरें घटें तो लगभग उतनी ही बढ़ेगी। अंत तक रखें तो इससे फ़र्क़ नहीं पड़ता।</>
               : <>Yes. If interest rates rise by 1%, it would fall by about <strong>{b.duration.toFixed(1)}%</strong>, and rise by about as much if they drop. If you hold to the end, that doesn’t matter.</>}
           </dd>
         </div>

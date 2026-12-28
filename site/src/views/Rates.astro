@@ -181,11 +181,11 @@ const near = { rootMargin: '400px' };
       <Routes layout="row" label={hi ? 'आगे कहाँ' : 'Where next'} items={hi
         ? [
             { title: 'कोई बॉन्ड खोजें', note: 'NSE पर ट्रेड होने वाले सभी बॉन्ड, कीमत और यील्ड के साथ', href: to('/india/bonds') },
-            { title: 'बॉन्ड के प्रकारों की तुलना करें', note: 'सभी प्रकार, आमने-सामने', href: to('/india/bond-types') },
+            { title: 'बॉन्ड के प्रकारों की तुलना', note: 'सभी प्रकार, आमने-सामने', href: to('/india/bond-types') },
           ]
         : [
             { title: 'Find a bond', note: 'Every bond that trades on NSE, with its price and yield', href: to('/india/bonds') },
-            { title: 'Compare every type of bond', note: 'Side by side', href: to('/india/bond-types') },
+            { title: 'Compare types of bond', note: 'Side by side', href: to('/india/bond-types') },
           ]} />
     </div>
 
@@ -217,7 +217,7 @@ const near = { rootMargin: '400px' };
   <Section id="gold" title={hi ? 'रुपये में सोना' : 'Gold in rupees'} aside={`IBJA 999, ${day(g.latest.date)}`}>
     <div class="split">
       <div>
-        <BigNumber size="section" gold label={hi ? 'आज का भाव' : 'Price today'} value={rupees(g.latest.per_gram)} unit={hi ? 'प्रति ग्राम' : 'a gram'}
+        <BigNumber size="section" gold label={hi ? 'आज का भाव' : 'Price today'} value={rupees(g.latest.per_gram)} unit={hi ? 'प्रति ग्राम' : 'per gram'}
           note={hi ? `${rupees(g.latest.per_gram * 10)} प्रति 10 ग्राम` : `${rupees(g.latest.per_gram * 10)} for 10 grams`} />
 
         <h3 class="sub">{hi ? `साल के सबसे ऊँचे भाव से ${fracPct(fromHigh, 0)} नीचे` : `${fracPct(fromHigh, 0)} below the year's highest price`}</h3>

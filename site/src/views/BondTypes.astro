@@ -50,12 +50,12 @@ const bondCount = bondsData.bonds.length.toLocaleString('en-IN');
     <BondTypes client:load live={live} lang={lang} />
     <p class="muted small kt-source">
       {hi
-        ? `सरकारी बॉन्ड और टी-बिल की यील्ड CCIL से (${live.asOf})। बाक़ी दरें आरबीआई की घोषणाओं और कई बॉन्ड प्लेटफ़ॉर्म से, दिसंबर 2026 में जाँची गईं; निवेश से पहले मौजूदा दर ज़रूर देखें। सुरक्षा के अंक हमारा अपना आसान पैमाना हैं, आधिकारिक रेटिंग नहीं। यह सीखने का साधन है, निवेश सलाह नहीं।`
+        ? `सरकारी बॉन्ड और टी-बिल की यील्ड CCIL से (${live.asOf})। बाकी दरें आरबीआई की घोषणाओं और कई बॉन्ड प्लेटफ़ॉर्म से, दिसंबर 2026 में जाँची गईं; निवेश से पहले मौजूदा दर ज़रूर देखें। सुरक्षा के अंक हमारा अपना आसान पैमाना हैं, आधिकारिक रेटिंग नहीं। यह सीखने का साधन है, निवेश सलाह नहीं।`
         : `Government bond and T-bill yields from CCIL (${live.asOf}). Other rates from RBI announcements and several bond platforms, checked in December 2026; always check the current rate before investing. The safety marks are our own plain-language scale, not an official rating. A learning tool, not investment advice.`}
     </p>
   </div>
 
-  <Section id="next" title={hi ? 'अब आगे' : 'Where next'}>
+  <Section id="next" title={hi ? 'आगे कहाँ जाएँ' : 'Where next'} compact>
     <Routes
       layout="row"
       items={[
