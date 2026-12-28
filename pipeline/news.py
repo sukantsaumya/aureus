@@ -2,7 +2,11 @@
 Bond news, explained: collect the day's Indian bond headlines, check them against
 our own data, and add a plain-language explanation.
 
-    python -m pipeline.news [--out site/public/data] [--history history]
+    python -m pipeline.news [--out site/public/data] [--history history] [--quick]
+
+--quick is for the runs every 3 hours: it asks Gemini only about stories it hasn't answered for yet, keeps
+the models the last full run picked, and leaves news.json alone unless readers would see a difference.
+The full run (once a day, with the market data) also picks the models again.
 
 What is computed vs written:
 - Code decides what a headline claims (yields up / down / flat) and checks it
@@ -66,8 +70,12 @@ FEEDS = [
     ("gnews", "Google News", google_news("G-sec OR T-bill auction India")),
 ]
 
-MAX_ITEMS = 30
+MAX_ITEMS = 30  # newest stories taken from the feeds
+MAX_PAGE = MAX_ITEMS + 10  # stories kept in news.json, including ones the feeds no longer list
 KEEP_DAYS = 7
+MAX_REJECTED = 3  # times Gemini's text for one story may fail the checks before we stop asking
+# RBI reuses the same title for each week's auction: this much later, it is a new story.
+SAME_STORY = dt.timedelta(days=2)
 
 BOND_WORDS = re.compile(
     r"\bbonds?\b|\byields?\b|g-?secs?\b|\bgilts?\b|t-?bills?\b|treasury bills?|\brepo\b|"
@@ -475,8 +483,11 @@ def explain(
             for row in json.loads(text):
                 if isinstance(row, dict) and row.get("id"):
                     out[row["id"]] = row
-        except Exception as exc:
+        except (RuntimeError, OSError) as exc:  # HTTP error, rate limit or timeout
             log.warning("Gemini batch failed: %s", exc)
+            break  # the next batch would fail too; what's left is asked again on a later run
+        except Exception as exc:  # an unusable answer says nothing about the other batches
+            log.warning("Gemini answer unusable: %s", exc)
     return out
 
 
@@ -547,6 +558,44 @@ def vet(row: dict, item: dict, context: str) -> tuple[dict | None, str | None]:
 # ---------------------------------------------------------------- build
 
 
+def newer_story(published: str, before: str) -> bool:
+    """Same title, but published so much later that it is another story."""
+    gap = dt.datetime.fromisoformat(published) - dt.datetime.fromisoformat(before)
+    return gap > SAME_STORY
+
+
+def visible_change(new: dict, old: dict) -> bool:
+    """
+    Would a reader (or the question helper) notice? A new timestamp, a source being down
+    and a story reaching the end of its week don't count.
+    """
+    if any(new[k] != old.get(k) for k in ("model", "ask_model", "policy", "ten_year")):
+        return True
+    before = {i["id"]: i for i in old.get("items", [])}
+    if any(before.get(i["id"]) != i for i in new["items"]):
+        return True
+    kept = {i["id"] for i in new["items"]}
+    irrelevant = {i for i, a in new["asked"].items() if a["result"] == "irrelevant"}
+    return any(i in irrelevant and i not in kept for i in before)
+
+
+def explain_new(
+    todo: list[dict], context: str, key: str, model: str | None, candidates: list[str], post
+) -> tuple[dict[str, dict], str]:
+    """
+    Explain `todo` with `model` if one is given; pick a model (which costs extra requests)
+    only when there is none or it doesn't answer.
+    """
+    if model:
+        raw = explain(todo, context, key, model, post)
+        if raw:
+            return raw, model
+    candidates = candidates or candidate_models(key, lambda url, k: post(url, k, None))
+    # `model` has just failed, so try the others first.
+    model = pick_model(key, sorted(candidates, key=lambda c: c == model), post)
+    return explain(todo, context, key, model, post), model
+
+
 def build(
     out_dir: Path,
     history_dir: Path,
@@ -554,11 +603,16 @@ def build(
     post=_http_json,
     key: str | None = None,
     now: dt.datetime | None = None,
+    quick: bool = False,
 ) -> dict:
+    """
+    Update out_dir/news.json. `generated_at` is when the news last changed, not when we last
+    looked, so the page never claims to be fresher than its stories.
+    """
     now = now or dt.datetime.now(IST)
     key = key if key is not None else os.environ.get("GEMINI_API_KEY", "")
     out_path = out_dir / "news.json"
-    previous = json.loads(out_path.read_text()) if out_path.exists() else {"items": []}
+    previous = json.loads(out_path.read_text()) if out_path.exists() else {}
     cached = {i["id"]: i for i in previous.get("items", [])}
 
     india_json = out_dir / "india.json"
@@ -567,16 +621,51 @@ def build(
     context = data_block(curve, ten)
 
     fresh, errors = collect(get, now)
+    feeds_down = len(errors) == len(FEEDS)
+
+    # Stories Gemini has answered for that have no explanation: off-topic, or its text failed the checks.
+    listed = {i["id"]: i["published"] for i in fresh}
+    old_enough = (now - dt.timedelta(days=KEEP_DAYS)).isoformat()
+    asked = {
+        k: a
+        for k, a in previous.get("asked", {}).items()
+        if a["published"] >= old_enough
+        and not (k in listed and newer_story(listed[k], a["published"]))
+    }
+    irrelevant = {k for k, a in asked.items() if a["result"] == "irrelevant"}
+
+    stories = []
     for i in fresh:
         old = cached.get(i["id"])
-        i["ai"] = old.get("ai") if old else None
+        if old and not newer_story(i["published"], old["published"]):
+            # Google lists the same story with a different publisher or link from run to run:
+            # keep the first one, which is also the one that was explained.
+            i = dict(old)
+        else:
+            i["ai"] = None
         i["claim"] = headline_claim(i["title"])
         i["check"] = check_claim(i["claim"], i["published"], ten)
         i["flag"] = stale_rate(i["title"])
+        stories.append(i)
+    # Keep older items for a week so the page isn't empty on quiet days, or when a source is down.
+    ids = {i["id"] for i in stories}
+    stories += [
+        i
+        for k, i in cached.items()
+        if k not in ids and (feeds_down or i["published"] >= old_enough)
+    ]
+    stories = [i for i in stories if i["id"] not in irrelevant]
+    # Cut to size before asking Gemini, so nothing is explained and then thrown away.
+    items = sorted(stories, key=lambda x: x["published"], reverse=True)[:MAX_PAGE]
 
-    model = ask_model = None
+    def wants_answer(i: dict) -> bool:
+        rejected = asked.get(i["id"], {}).get("tries", 0)
+        return i["ai"] is None and rejected < (1 if quick else MAX_REJECTED)
+
+    todo = [i for i in items if i["id"] in ids and wants_answer(i)]
+    model, ask_model = previous.get("model"), previous.get("ask_model")
     candidates: list[str] = []
-    if key:
+    if key and not (quick and ask_model):
         # The site's question helper answers people while they wait, so it gets the fastest
         # model that answers right now: Flash-Lite first, full Flash only if no Lite model does.
         try:
@@ -586,49 +675,61 @@ def build(
         except Exception as exc:
             errors.append(f"gemini (question helper): {exc}")
             log.warning("No Gemini model for the question helper: %s", exc)
-    todo = [i for i in fresh if i["ai"] is None]
-    if key and todo and candidates:
+    if key and todo and (candidates or quick):
         try:
-            model = pick_model(key, candidates, post)
-            raw = explain(todo, context, key, model, post)
+            known = (os.environ.get("GEMINI_MODEL") or model) if quick else None
+            raw, used = explain_new(todo, context, key, known, candidates, post)
             for i in todo:
-                if i["id"] not in raw:
+                row = raw.get(i["id"])
+                if row is None:
                     continue
-                if raw[i["id"]].get("relevant") is False:
-                    i["drop"] = True
+                if row.get("relevant") is False:
+                    asked[i["id"]] = {"published": i["published"], "result": "irrelevant"}
+                    items.remove(i)
                     continue
-                vetted, why = vet(raw[i["id"]], i, context)
+                try:
+                    vetted, why = vet(row, i, context)
+                except (TypeError, AttributeError) as exc:  # a field of the wrong type
+                    vetted, why = None, f"malformed: {exc}"
                 if vetted:
                     i["ai"] = vetted
+                    asked.pop(i["id"], None)
+                    model = used
                 else:
                     log.info("rejected AI text for %r: %s", i["title"][:60], why)
+                    tries = asked.get(i["id"], {}).get("tries", 0) + 1
+                    asked[i["id"]] = {
+                        "published": i["published"],
+                        "result": "rejected",
+                        "tries": tries,
+                    }
         except Exception as exc:
             errors.append(f"gemini: {exc}")
             log.warning("Gemini unavailable: %s", exc)
-    fresh = [i for i in fresh if not i.pop("drop", False)]
-
-    # Keep older items for a week so the page isn't empty on quiet days.
-    ids = {i["id"] for i in fresh}
-    cutoff = (now - dt.timedelta(days=KEEP_DAYS)).isoformat()
-    older = [
-        i for i in previous.get("items", []) if i["id"] not in ids and i["published"] >= cutoff
-    ]
-    items = sorted(fresh + older, key=lambda x: x["published"], reverse=True)[: MAX_ITEMS + 10]
 
     out = {
         "generated_at": now.isoformat(timespec="minutes"),
-        "model": model or previous.get("model"),
-        "ask_model": ask_model or previous.get("ask_model"),
+        "model": model,
+        "ask_model": ask_model,
         "ai_enabled": bool(key),
         "policy": POLICY,
         "ten_year": {"date": ten.index[-1], "ytm": round(float(ten.iloc[-1]), 4)}
         if len(ten)
         else None,
         "errors": errors,
+        "asked": asked,
         "items": items,
     }
+    changed = not previous or visible_change(out, previous)
+    if not changed:
+        out["generated_at"] = previous["generated_at"]
+        if quick:
+            log.info("no change since %s: news.json left as it is", out["generated_at"])
+            return out
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(out, ensure_ascii=False, indent=1))
+    tmp = out_path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(out, ensure_ascii=False, indent=1))
+    tmp.replace(out_path)  # never leave half a file behind
     return out
 
 
@@ -647,16 +748,21 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--out", type=Path, default=Path("site/public/data"))
     ap.add_argument("--history", type=Path, default=Path("history"))
+    ap.add_argument(
+        "--quick", action="store_true", help="only look for new stories (the 3-hourly run)"
+    )
     args = ap.parse_args()
-    out = build(args.out, args.history)
+    out = build(args.out, args.history, quick=args.quick)
     n_ai = sum(1 for i in out["items"] if i.get("ai"))
     log.info(
-        "wrote %d items (%d explained by %s); errors: %s",
+        "%d items (%d explained, latest by %s); errors: %s",
         len(out["items"]),
         n_ai,
         out["model"],
         out["errors"] or "none",
     )
+    if sum(not e.startswith("gemini") for e in out["errors"]) == len(FEEDS):
+        raise SystemExit("every news source failed; the stories already published were kept")
 
 
 if __name__ == "__main__":

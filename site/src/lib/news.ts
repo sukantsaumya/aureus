@@ -1,5 +1,5 @@
 /**
- * How the news page orders its stories. The feed changes every night, so nothing here is hand-picked:
+ * How the news page orders its stories. The feed changes through the day, so nothing here is hand-picked:
  * every choice comes from fields the pipeline already writes into news.json.
  */
 import type { Point } from './data';

@@ -1,7 +1,8 @@
 name: Daily data
 
 # Fetch CCIL, IBJA, Yahoo, OECD, US Treasury and NSE's daily bond prices, rebuild the site's JSON, explain the day's bond
-# news, and commit the results. Cloudflare rebuilds the site when the commit lands.
+# news, and commit the results. AWS Amplify rebuilds the site when the commit lands. News is also refreshed every 3 hours
+# by news.yml; it stays here too because headlines are checked against the closing yields this job has just fetched.
 on:
   schedule:
     - cron: "30 14 * * *" # 20:00 IST, after CCIL and IBJA publish closing rates
@@ -10,9 +11,11 @@ on:
 permissions:
   contents: write
 
+# Shared with news.yml, so the two never write news.json at once. `queue: max` keeps a waiting run in line; by default
+# GitHub cancels it when another arrives.
 concurrency:
-  group: daily-data
-  cancel-in-progress: false
+  group: site-data
+  queue: max
 
 jobs:
   data:
@@ -20,6 +23,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main # the newest commit, not the one from when this run joined the queue
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -30,6 +35,7 @@ jobs:
       - name: Bond directory (every bond traded on NSE)
         run: python -m pipeline.bonds
       - name: Bond news
+        continue-on-error: true # the day's rates and prices are committed even if news fails; news.yml tries again
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m pipeline.news
