@@ -1,0 +1,12 @@
+---
+// The component sheet: /preview and /hi/preview while running `npm run dev`. A production build makes no page for it,
+// and the import below sits behind DEV so that none of the sheet's code is bundled either.
+import '../../styles/global.css';
+import type { Lang } from '../../lib/i18n';
+
+export const getStaticPaths = () => (import.meta.env.DEV ? [{ params: { lang: undefined } }, { params: { lang: 'hi' } }] : []);
+const lang = (Astro.params.lang ?? 'en') as Lang;
+const Demo = import.meta.env.DEV ? (await import('../../components/ui/demo/Demo.astro')).default : null;
+---
+
+{Demo && <Demo lang={lang} />}
