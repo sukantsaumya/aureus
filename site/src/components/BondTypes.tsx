@@ -369,6 +369,7 @@ export default function BondTypes({ live, lang = 'en' }: { live: Live; lang?: La
                       [t.examples, <span lang="en">{b.examples(live).join(' · ')}</span>],
                     ] as [string, ReactNode][]).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
                   </dl>
+                  {b.id === 'fund' && <p><a href={lang === 'hi' ? '/hi/india/etfs' : '/india/etfs'}>{lang === 'hi' ? 'गोल्ड और बॉन्ड ईटीएफ़: फ़ीस और टैक्स' : 'Gold and bond ETFs: fees and tax'}</a></p>}
                   {on ? <p className="muted">{t.inCompare}</p>
                     : picked.length < MAX ? <button type="button" className="kt-text" onClick={() => add(b.id)}>{t.addThis}</button>
                     : <p className="muted">{t.full}</p>}

@@ -7,6 +7,10 @@ import { fairYield, priceFromYield, yieldFromPrice, type Benchmark, type FairYie
 
 export type Issuer = 'central' | 'state' | 'corporate';
 export type Verdict = 'too-expensive' | 'pricey' | 'fair' | 'good' | 'too-good';
+/** From this far below the market yield (basis points), "a little pricey" is too kind: the page says "pricey". */
+export const PRICEY_BP = 50;
+export const isPlainPricey = (r: Pick<QuoteResult, 'verdict' | 'gapBp'>) => r.verdict === 'pricey' && r.gapBp >= PRICEY_BP - 1e-6;
+
 export type QuoteProblem = 'dates' | 'quote' | 'matured' | 'impossible';
 
 export interface QuoteInput {

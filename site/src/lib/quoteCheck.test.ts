@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { CurvePoint } from './data';
 import { priceFromYield } from './quote';
-import { checkQuote, type QuoteInput, type QuoteResult } from './quoteCheck';
+import { checkQuote, isPlainPricey, type QuoteInput, type QuoteResult } from './quoteCheck';
 
 const point = (security: string, years: number, ytm: number, spread: number | null = null): CurvePoint => ({
   bucket: '', security, issuer: spread === null ? 'Centre' : 'State (SDL)', years, ytm, change_bp: 0, spread_bp: spread,
@@ -33,6 +33,16 @@ describe('verdicts', () => {
   it('allows a wider margin between listed bonds', () => {
     expect(run({ coupon: 7.1, maturity: '2034-04-08', quote: 7.05 }).verdict).toBe('fair');
     expect(run({ coupon: 7.1, maturity: '2034-04-08' }).exact).toBeUndefined();
+  });
+
+  it('drops "a little" once a buyer would lose 0.5% a year', () => {
+    const far = { coupon: 7.1, maturity: '2034-04-08' }; // no listed bond close by, so the margin is wide
+    const gov = run(far).gov;
+    const mild = run({ ...far, quote: gov - 0.4 });
+    const plain = run({ ...far, quote: gov - 0.55 });
+    expect([mild.verdict, isPlainPricey(mild)]).toEqual(['pricey', false]);
+    expect([plain.verdict, isPlainPricey(plain)]).toEqual(['pricey', true]);
+    expect(isPlainPricey(run({ quote: 6.5 }))).toBe(false); // already "too expensive"
   });
 
   it('judges a state bond against the range of state yields', () => {
