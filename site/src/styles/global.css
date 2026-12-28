@@ -41,9 +41,9 @@
   --focus: light-dark(#2c4d3e, #f6f1e4);
   /* gold: the logo and gold prices only */
   --logo: light-dark(#8a640a, #e0b457);
-  --logo-hi: light-dark(#cda04e, #f4dea2);
-  --logo-mid: light-dark(#b8891e, #cb9c4a);
-  --logo-lo: light-dark(#7a570a, #926726);
+  --logo-hi: light-dark(#a97d17, #f0d48c);
+  --logo-mid: light-dark(#96700f, #e0b457);
+  --logo-lo: light-dark(#7a570a, #c9983f);
   --gold: light-dark(#8a640a, #e0b457);
   --gold-soft: light-dark(#ebe3cf, #33290f);
   /* meaning */
@@ -226,7 +226,7 @@ td p { max-width: none; }
 .site-footer .wrap { padding: var(--s12) 0; display: grid; gap: var(--s8) var(--s12); }
 .site-footer a { color: #f6f1e4; }
 .site-footer p { margin: 0 0 var(--s3); }
-.site-footer .logo { --logo: #e2b04a; --logo-hi: #f4dea2; --logo-mid: #cb9c4a; --logo-lo: #a87a34; }
+.site-footer .logo { --logo: #e2b04a; --logo-hi: #f0d48c; --logo-mid: #e0b457; --logo-lo: #c9983f; }
 .site-footer .logo-sub { color: #d9e6dc; }
 .footer-brand p { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.15; margin-top: var(--s4); color: #f6f1e4; }
 .footer-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--s6); }
