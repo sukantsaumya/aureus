@@ -1,6 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useRef, useState } from 'react';
 import { HORIZONS, park, SAVINGS_RATE, type Outcome, type PlaceId } from '../lib/park';
 import type { Lang } from '../lib/i18n';
+import { BigNumber, Certificate, Explain, Field, MoneyInput, Notice, Segmented } from './ui';
+import { Fit, Steady } from './Steady';
 
 /** Today's government yields from the page (CCIL), plus the default FD rate. */
 export interface ParkLive {
@@ -18,37 +20,48 @@ const PRESETS = [50000, 200000, 1000000];
 const SLABS = [0, 5, 10, 15, 20, 25, 30];
 
 type Access = 'any' | 'penalty' | 'days' | 'market';
+type Backing = 'insured' | 'govt' | 'none';
 
-const PLACES: Record<PlaceId, { name: Record<Lang, string>; access: Access; safe: Record<Lang, string> }> = {
+const PLACES: Record<PlaceId, { name: Record<Lang, string>; access: Access; backing: Backing; safe: Record<Lang, string>; what?: Record<Lang, string> }> = {
   savings: {
     name: { en: 'Savings account', hi: 'बचत खाता' },
     access: 'any',
-    safe: { en: 'Insured up to ₹5 lakh per person per bank', hi: 'हर बैंक में प्रति व्यक्ति ₹5 लाख तक बीमित' },
+    backing: 'insured',
+    safe: { en: 'Per person, per bank. Anything above that is not insured', hi: 'हर बैंक में, प्रति व्यक्ति। उससे ऊपर की रक़म का बीमा नहीं' },
   },
   fd: {
     name: { en: 'Fixed deposit', hi: 'फ़िक्स्ड डिपॉज़िट (FD)' },
     access: 'penalty',
-    safe: { en: 'Insured up to ₹5 lakh per person per bank', hi: 'हर बैंक में प्रति व्यक्ति ₹5 लाख तक बीमित' },
+    backing: 'insured',
+    safe: { en: 'Per person, per bank. Anything above that is not insured', hi: 'हर बैंक में, प्रति व्यक्ति। उससे ऊपर की रक़म का बीमा नहीं' },
   },
   tbill: {
     name: { en: 'Treasury bills', hi: 'ट्रेज़री बिल' },
     access: 'market',
-    safe: { en: 'Government of India', hi: 'भारत सरकार' },
+    backing: 'govt',
+    safe: { en: 'You lend to the Government of India', hi: 'आप भारत सरकार को उधार देते हैं' },
+    what: { en: 'A loan to the government for up to a year. You pay less than its face value and get the full value at the end.', hi: 'सरकार को एक साल तक का कर्ज़। आप अंकित मूल्य से कम देते हैं और अंत में पूरा मूल्य पाते हैं।' },
   },
   gsec: {
     name: { en: 'Government bond, held to maturity', hi: 'सरकारी बॉन्ड, मैच्योरिटी तक' },
     access: 'market',
-    safe: { en: 'Government of India', hi: 'भारत सरकार' },
+    backing: 'govt',
+    safe: { en: 'You lend to the Government of India', hi: 'आप भारत सरकार को उधार देते हैं' },
+    what: { en: 'A loan to the government for a fixed number of years. It pays interest every six months and returns your money on the maturity date.', hi: 'सरकार को तय सालों का कर्ज़। हर छह महीने ब्याज मिलता है और मैच्योरिटी की तारीख़ पर पैसा वापस।' },
   },
   liquid: {
     name: { en: 'Liquid fund', hi: 'लिक्विड फ़ंड' },
     access: 'days',
-    safe: { en: 'Very short loans to government, banks and big companies; not guaranteed', hi: 'सरकार, बैंकों और बड़ी कंपनियों को बहुत छोटे कर्ज़; गारंटी नहीं' },
+    backing: 'none',
+    safe: { en: 'Very short loans to government, banks and big companies', hi: 'सरकार, बैंकों और बड़ी कंपनियों को बहुत छोटे कर्ज़' },
+    what: { en: 'A mutual fund that lends for very short periods, usually up to three months.', hi: 'ऐसा म्यूचुअल फ़ंड जो बहुत कम समय के लिए उधार देता है, आम तौर पर तीन महीने तक।' },
   },
   arbitrage: {
     name: { en: 'Arbitrage fund', hi: 'आर्बिट्राज फ़ंड' },
     access: 'days',
-    safe: { en: 'Low risk, but returns vary month to month; not guaranteed', hi: 'कम जोखिम, पर रिटर्न हर महीने बदलता है; गारंटी नहीं' },
+    backing: 'none',
+    safe: { en: 'Low risk, but returns vary month to month', hi: 'कम जोखिम, पर रिटर्न हर महीने बदलता है' },
+    what: { en: 'A mutual fund that buys shares and sells them for a later date at the same time, keeping the small difference in price.', hi: 'ऐसा म्यूचुअल फ़ंड जो शेयर ख़रीदता है और साथ ही आगे की तारीख़ के लिए बेच देता है। दोनों कीमतों का छोटा अंतर उसकी कमाई है।' },
   },
 };
 
@@ -60,9 +73,29 @@ const T = {
     fd: "Your bank's FD rate",
     savings: 'Savings account rate',
     fdHint: 'A typical big-bank rate for 1–2 years. Shorter FDs usually pay less: type your bank’s rate for this period.',
-    min: 'Enter an amount of ₹1,000 or more.',
+    cert: 'Park your money',
+    foot: 'All places, ranked, below',
+    inr: 'INR',
+    amountHint: '₹1,000 or more',
+    min: 'Enter ₹1,000 or more.',
+    max: 'Enter ₹1,000 crore or less.',
+    rateErr: 'Enter 0 to 15%.',
+    slabHint: 'The tax rate on the top part of your income',
+    after: (term: string) => `After ${term} and all tax, you could have`,
+    winner: { savings: 'in a savings account', fd: 'in a fixed deposit', tbill: 'in Treasury bills', gsec: 'in a government bond', liquid: 'in a liquid fund', arbitrage: 'in an arbitrage fund' } as Record<PlaceId, string>,
+    youGain: 'You gain',
+    perYear: 'After-tax return',
+    aYear: (r: string) => `${r} a year`,
+    bestGovt: (id: PlaceId) => `Top govt-backed: ${id === 'gsec' ? 'bond' : 'T-bills'}`,
+    perYearHint: 'A year',
+    estimate: "An estimate on today's rates. Yours can differ.",
+    assumptions: (fd: string, sav: string) => `Assumptions: FD ${fd}, savings ${sav}`,
+    ranked: "What's left after tax, most first",
     youGet: 'After tax you have',
-    gain: (g: string, r: string) => `${g} more, ${r} a year after tax`,
+    gain: (g: string, r: string) => `${g} more · ${r} a year`,
+    risk: 'Risk',
+    getOut: 'Getting your money out',
+    backing: { insured: 'Insured up to ₹5 lakh', govt: 'Government-backed', none: 'Not guaranteed' } as Record<Backing, string>,
     pretax: (r: string) => `${r} before tax`,
     tax: (x: string) => `tax ${x}`,
     noTax: 'no tax',
@@ -75,9 +108,8 @@ const T = {
     } as Record<Access, string>,
     bill: (n: string) => `${n} bill${n === '364-day' ? 's, rolled over each year' : ''}`,
     bond: (n: string) => `${n} bond at today’s yield`,
-    best: 'Most after tax',
     resultsLabel: 'Ranked by what you have at the end, after tax',
-    shortSlab: 'Arbitrage funds are taxed like shares (20% within a year, 12.5% after), not at your slab: that is why they can come out on top for high slabs.',
+    shortSlab: 'Arbitrage funds are taxed like shares (20% within a year, 12.5% after), not at your slab: that is why they can come out on top for high slabs. The 1-year figure uses the lower, long-term tax, so it applies if you hold for just over 12 months.',
   },
   hi: {
     amount: 'रक़म',
@@ -86,9 +118,29 @@ const T = {
     fd: 'आपके बैंक की FD दर',
     savings: 'बचत खाते की दर',
     fdHint: 'बड़े बैंकों की 1–2 साल की आम दर। छोटी अवधि की FD पर अक्सर कम मिलता है: इस अवधि के लिए अपने बैंक की दर डालें।',
-    min: '₹1,000 या उससे ज़्यादा रक़म डालें।',
+    cert: 'पैसा कहाँ रखें',
+    foot: 'नीचे सभी जगहें, क्रम से',
+    inr: 'रुपये',
+    amountHint: '₹1,000 या ज़्यादा',
+    min: '₹1,000 या ज़्यादा डालें।',
+    max: '₹1,000 करोड़ या कम डालें।',
+    rateErr: '0 से 15% डालें।',
+    slabHint: 'आपकी आय के सबसे ऊपरी हिस्से पर टैक्स की दर',
+    after: (term: string) => `${term} बाद, सारा टैक्स देकर आपके पास हो सकते हैं`,
+    winner: { savings: 'बचत खाते में', fd: 'फ़िक्स्ड डिपॉज़िट (FD) में', tbill: 'ट्रेज़री बिल में', gsec: 'सरकारी बॉन्ड में', liquid: 'लिक्विड फ़ंड में', arbitrage: 'आर्बिट्राज फ़ंड में' } as Record<PlaceId, string>,
+    youGain: 'फ़ायदा',
+    perYear: 'टैक्स के बाद रिटर्न',
+    aYear: (r: string) => `${r} सालाना`,
+    bestGovt: (id: PlaceId) => `सरकारी गारंटी में सबसे आगे: ${id === 'gsec' ? 'बॉन्ड' : 'टी-बिल'}`,
+    perYearHint: 'सालाना',
+    estimate: 'आज की दरों पर अनुमान। असल में फ़र्क़ हो सकता है।',
+    assumptions: (fd: string, sav: string) => `हमने माना है: FD ${fd}, बचत खाता ${sav}`,
+    ranked: 'टैक्स के बाद क्या बचेगा, सबसे ज़्यादा पहले',
     youGet: 'टैक्स के बाद आपके पास',
-    gain: (g: string, r: string) => `${g} ज़्यादा, टैक्स के बाद ${r} सालाना`,
+    gain: (g: string, r: string) => `${g} ज़्यादा · ${r} सालाना`,
+    risk: 'जोखिम',
+    getOut: 'पैसा निकालना',
+    backing: { insured: '₹5 लाख तक बीमित', govt: 'सरकारी गारंटी', none: 'गारंटी नहीं' } as Record<Backing, string>,
     pretax: (r: string) => `टैक्स से पहले ${r}`,
     tax: (x: string) => `टैक्स ${x}`,
     noTax: 'कोई टैक्स नहीं',
@@ -102,9 +154,8 @@ const T = {
     bill: (n: string) =>
       ({ '91-day': '91 दिन का बिल', '182-day': '182 दिन का बिल', '364-day': '364 दिन के बिल, हर साल दोबारा' })[n] ?? n,
     bond: (n: string) => `${n.replace('-year', ' साल')} का बॉन्ड, आज की यील्ड पर`,
-    best: 'टैक्स के बाद सबसे ज़्यादा',
     resultsLabel: 'आख़िर में टैक्स के बाद मिलने वाली रक़म के क्रम में',
-    shortSlab: 'आर्बिट्राज फ़ंड पर शेयरों की तरह टैक्स लगता है (एक साल के अंदर 20%, उसके बाद 12.5%), आपके स्लैब से नहीं: इसलिए ऊँचे स्लैब में ये सबसे ऊपर आ सकते हैं।',
+    shortSlab: 'आर्बिट्राज फ़ंड पर शेयरों की तरह टैक्स लगता है (एक साल के अंदर 20%, उसके बाद 12.5%), आपके स्लैब से नहीं: इसलिए ऊँचे स्लैब में ये सबसे ऊपर आ सकते हैं। 1 साल वाले आँकड़े में लंबी अवधि का कम टैक्स लिया है, यानी यह तब सही है जब आप 12 महीने से थोड़ा ज़्यादा रखें।',
   },
 };
 
@@ -129,116 +180,116 @@ export default function ParkMoney({ live, lang = 'en' }: { live: ParkLive; lang?
   const [fd, setFd] = useState(live.fd);
   const [savings, setSavings] = useState(SAVINGS_RATE);
   const horizon = HORIZONS[h];
-  const ok = amount >= 1000 && amount <= 1e10 && fd >= 0 && fd <= 15 && savings >= 0 && savings <= 15;
+  const amountErr = amount < 1000 ? t.min : amount > 1e10 ? t.max : undefined;
+  const rateErr = (x: number) => (x >= 0 && x <= 15 ? undefined : t.rateErr);
+  const ok = !amountErr && !rateErr(fd) && !rateErr(savings);
 
-  const results: Outcome[] = useMemo(
-    () =>
-      ok
-        ? park(amount, horizon.years, slab, {
-            savings,
-            fd,
-            bill91: live.bill91,
-            bill182: live.bill182,
-            bill364: live.bill364,
-            gsec: (y) => curveAt(live.points, y),
-          })
-        : [],
-    [ok, amount, horizon.years, slab, fd, savings, live],
-  );
-  const base = results.find((r) => r.id === 'savings')?.end ?? amount;
-  const top = results[0]?.end ?? amount;
+  const results: Outcome[] = ok
+    ? park(amount, horizon.years, slab, {
+        savings,
+        fd,
+        bill91: live.bill91,
+        bill182: live.bill182,
+        bill364: live.bill364,
+        gsec: (y) => curveAt(live.points, y),
+      })
+    : [];
+  // While a field is half typed, keep the last ranking in place and show dashes for its figures.
+  const last = useRef({ results, amount });
+  if (ok) last.current = { results, amount };
+  const { results: shown, amount: put } = last.current;
+  const fig = (x: string) => (ok ? x : '–');
+
+  const top = shown[0];
+  const govt = shown.find((r) => PLACES[r.id].backing === 'govt')!;
+  const base = shown.find((r) => r.id === 'savings')!.end;
+  const mostGain = top.end - put;
   const pct = (x: number) => `${x.toFixed(2)}%`;
-  const showArbNote = slab >= 20 && results[0]?.id === 'arbitrage';
+  const ids = Object.keys(PLACES) as PlaceId[];
+  const riskLine = (id: PlaceId) => <><strong>{t.backing[PLACES[id].backing]}{stop}</strong> {PLACES[id].safe[lang]}{stop}</>;
+  const stop = lang === 'hi' ? '।' : '.';
 
   return (
-    <div className="park">
-      <div className="card park-inputs">
-        <div className="field">
-          <label htmlFor="pk-amt">{t.amount}</label>
-          <div className="park-amount">
-            <span aria-hidden="true">₹</span>
-            <input id="pk-amt" type="number" inputMode="numeric" min={1000} step={1000} value={amount} aria-invalid={amount < 1000} onChange={(e) => setAmount(Number(e.target.value))} />
-          </div>
-          <div className="park-presets">
-            {PRESETS.map((v) => (
-              <button key={v} type="button" aria-pressed={amount === v} onClick={() => setAmount(v)}>{rs(v)}</button>
-            ))}
-          </div>
-        </div>
-        <fieldset className="field">
-          <legend>{t.howLong}</legend>
-          <div className="segmented park-terms" role="group" aria-label={t.howLong}>
-            {HORIZONS.map((x, k) => (
-              <button key={x.id} type="button" aria-pressed={k === h} onClick={() => setH(k)}>{x.label[lang]}</button>
-            ))}
-          </div>
-        </fieldset>
-        <div className="park-row">
-          <div className="field">
-            <label htmlFor="pk-slab">{t.slab}</label>
-            <select id="pk-slab" value={slab} onChange={(e) => setSlab(Number(e.target.value))}>
-              {SLABS.map((s) => <option key={s} value={s}>{s}%</option>)}
-            </select>
-          </div>
-          <div className="field">
-            <label htmlFor="pk-fd">{t.fd}</label>
-            <div className="park-rate">
-              <input id="pk-fd" type="number" inputMode="decimal" min={0} max={15} step={0.05} value={fd} aria-describedby="pk-fd-hint" onChange={(e) => setFd(Number(e.target.value))} />
-              <span aria-hidden="true">%</span>
+    <>
+      <Certificate title={t.cert} foot={t.foot}>
+        <div className="tl-split">
+          <section className="tl-answer pk-answer" aria-live="polite">
+            <BigNumber center label={t.after(horizon.label[lang])} value={<Fit>{fig(rs(top.end))}</Fit>} />
+            <div className="pk-winner"><Steady show={ids.indexOf(top.id)} options={ids.map((id) => t.winner[id])} /></div>
+            <div className="pk-risk"><Steady show={ids.indexOf(top.id)} options={ids.map(riskLine)} /></div>
+            <div className="tl-lines">
+              <p className="ledger-line"><span>{t.youGain}</span><span>{fig(rs(top.end - put))}</span></p>
+              <p className="ledger-line"><span>{t.perYear}</span><span>{ok ? t.aYear(pct(top.net)) : '–'}</span></p>
+              <p className="ledger-line wraps"><span>{t.bestGovt(govt.id)}</span><span>{fig(rs(govt.end))}</span></p>
             </div>
-          </div>
-          <div className="field">
-            <label htmlFor="pk-sav">{t.savings}</label>
-            <div className="park-rate">
-              <input id="pk-sav" type="number" inputMode="decimal" min={0} max={15} step={0.05} value={savings} onChange={(e) => setSavings(Number(e.target.value))} />
-              <span aria-hidden="true">%</span>
-            </div>
-          </div>
-        </div>
-        <p id="pk-fd-hint" className="hint muted small" style={{ margin: 0 }}>{t.fdHint}</p>
-      </div>
+            <p className="small muted pk-estimate">{t.estimate}</p>
+          </section>
 
-      <div aria-live="polite">
-        {!ok ? (
-          <p className="callout warn">{t.min}</p>
-        ) : (
-          <ol className="park-list" aria-label={t.resultsLabel}>
-            {results.map((r, i) => {
-              const p = PLACES[r.id];
-              const gain = r.end - amount;
-              const width = top > amount ? Math.max(2, ((r.end - amount) / (top - amount)) * 100) : 0;
-              const sub = r.id === 'tbill' && r.detail ? t.bill(r.detail) : r.id === 'gsec' && r.detail ? t.bond(r.detail) : null;
-              return (
-                <li key={r.id} className={i === 0 ? 'park-item park-top' : 'park-item'}>
-                  <div className="park-head">
-                    <span className="park-rank num" aria-hidden="true">{i + 1}</span>
-                    <div>
-                      <h3 className="park-name">{p.name[lang]}</h3>
-                      {sub && <span className="muted small">{sub}</span>}
-                    </div>
-                    {i === 0 && <span className="park-badge">{t.best}</span>}
-                  </div>
-                  <div className="park-figs">
-                    <span className="visually-hidden">{t.youGet}</span>
-                    <strong className="park-end num">{rs(r.end)}</strong>
-                    <span className="small">{t.gain(rs(gain), pct(r.net))}</span>
-                    <span className="park-bar" aria-hidden="true"><span style={{ width: `${width}%` }} /></span>
-                    <span className="muted small">
-                      {t.pretax(pct(r.rate))} · {r.tax > 0.5 ? t.tax(rs(r.tax)) : t.noTax}
-                      {r.id !== 'savings' && r.end > base + 0.5 && <> · <span className="pos">{t.vsSavings(rs(r.end - base))}</span></>}
-                    </span>
-                  </div>
-                  <ul className="park-facts small">
-                    <li>{t.access[p.access]}</li>
-                    <li>{p.safe[lang]}</li>
-                  </ul>
-                </li>
-              );
-            })}
-          </ol>
-        )}
-        {ok && showArbNote && <p className="callout info small">{t.shortSlab}</p>}
-      </div>
-    </div>
+          <form className="tl-ask" onSubmit={(e) => e.preventDefault()} aria-label={t.cert}>
+            <div>
+              <Field label={t.amount} aside={t.inr} prefix="₹" hint={t.amountHint} error={amountErr}>
+                <MoneyInput value={amount} onChange={setAmount} />
+              </Field>
+              <div className="chips-row pk-presets">
+                {PRESETS.map((v) => (
+                  <button key={v} type="button" aria-pressed={amount === v} onClick={() => setAmount(v)}>{rs(v)}</button>
+                ))}
+              </div>
+            </div>
+            <Segmented label={t.howLong} options={HORIZONS.map((x, k) => ({ value: k, label: x.label[lang] }))} value={h} onChange={setH} />
+            <Field label={t.slab} hint={t.slabHint}>
+              <select value={slab} onChange={(e) => setSlab(Number(e.target.value))}>
+                {SLABS.map((x) => <option key={x} value={x}>{x}%</option>)}
+              </select>
+            </Field>
+            <details className="more">
+              <summary>{t.assumptions(`${fd}%`, `${savings}%`)}</summary>
+              <div className="tl-pair">
+                <Field label={t.fd} suffix="%" hint={t.perYearHint} error={rateErr(fd)}>
+                  <input type="number" inputMode="decimal" min={0} max={15} step={0.05} value={fd} onChange={(e) => setFd(Number(e.target.value))} />
+                </Field>
+                <Field label={t.savings} suffix="%" hint={t.perYearHint} error={rateErr(savings)}>
+                  <input type="number" inputMode="decimal" min={0} max={15} step={0.05} value={savings} onChange={(e) => setSavings(Number(e.target.value))} />
+                </Field>
+              </div>
+              <p className="small muted" style={{ margin: '8px 0 0' }}>{t.fdHint}</p>
+            </details>
+          </form>
+        </div>
+      </Certificate>
+
+      <section className="section" id="ranked" aria-labelledby="ranked-h">
+        <div className="section-head"><h2 id="ranked-h">{t.ranked}</h2></div>
+        <ol className="pk-list" data-stale={!ok || undefined} aria-label={t.resultsLabel} role="list">
+          {shown.map((r, i) => {
+            const p = PLACES[r.id];
+            const width = ok && mostGain > 0 ? Math.max(1, ((r.end - put) / mostGain) * 100) : 0;
+            const sub = r.id === 'tbill' && r.detail ? t.bill(r.detail) : r.id === 'gsec' && r.detail ? t.bond(r.detail) : null;
+            return (
+              <li key={r.id} data-place={r.id}>
+                <span className="pk-rank" aria-hidden="true">{i + 1}</span>
+                <div className="pk-name">
+                  <h3>{p.what ? <Explain meaning={p.what[lang]}>{p.name[lang]}</Explain> : p.name[lang]}</h3>
+                  {sub && <span className="small muted">{sub}</span>}
+                </div>
+                <div className="pk-figs">
+                  <span className="visually-hidden">{t.youGet}</span>
+                  <strong className="pk-end"><Fit>{fig(rs(r.end))}</Fit></strong>
+                  <span className="pk-bar" aria-hidden="true"><span style={{ width: `${width}%` }} /></span>
+                  <span className="small">{t.gain(rs(r.end - put), pct(r.net))}</span>
+                  <span className="small muted">{`${r.tax > 0.5 ? t.tax(rs(r.tax)) : t.noTax} · ${t.pretax(pct(r.rate))}`}</span>
+                  <span className="small muted">{r.id !== 'savings' && r.end > base + 0.5 ? t.vsSavings(rs(r.end - base)) : '\u00a0'}</span>
+                </div>
+                <dl className="pk-facts small">
+                  <div><dt>{t.risk}</dt><dd>{riskLine(r.id)}</dd></div>
+                  <div><dt>{t.getOut}</dt><dd>{t.access[p.access]}</dd></div>
+                </dl>
+              </li>
+            );
+          })}
+        </ol>
+        <div style={{ marginTop: 16 }}><Notice>{t.shortSlab}</Notice></div>
+      </section>
+    </>
   );
 }

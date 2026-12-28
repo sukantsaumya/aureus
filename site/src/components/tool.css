@@ -1,0 +1,43 @@
+/* Shared by the gold bond and parking money tools: page heading, the split certificate, steady text and figures. */
+.tl-head { padding-top: clamp(20px, 3vw, 36px); margin-bottom: var(--s6); }
+.tl-head h1 { font-size: clamp(1.85rem, 4vw, 2.9rem); margin-bottom: var(--s2); }
+.tl-head p { margin: 0; max-width: 72ch; }
+.tl-gold { color: var(--gold); }
+
+/* the answer, a tear line, then the questions. Side by side on wide screens. */
+.tl-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+.tl-ask { display: grid; gap: var(--s4); align-content: start; border-top: 1px dashed var(--rule); padding-top: var(--s6); }
+.tl-ask .field + .field { margin: 0; }
+.tl-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4) var(--s3); align-items: start; }
+.tl-pair > .field > :is(.hint, .error) { min-height: 2lh; } /* an error takes the hint's place without moving the form */
+.tl-ask details.more { margin-top: 0; }
+:is(.tl-ask, .tl-more) details.more > summary::before { flex: none; }
+@media (max-width: 899.98px) { .tl-ask details.more > summary { min-height: calc(2lh + 20px); } } /* it holds figures, so it may wrap */
+.tl-ask details.more > .field { margin-bottom: var(--s4); }
+.tl-ask .input-affix input[type='number'] { appearance: textfield; min-width: 0; }
+.tl-ask .input-affix input::-webkit-inner-spin-button { display: none; }
+.tl-more { grid-column: 1 / -1; }
+.tl-more details.more { margin-top: 0; }
+@media (min-width: 900px) {
+  .tl-split { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s8); padding-block: var(--s2); }
+  .tl-ask { border-top: 0; border-left: 1px dashed var(--rule); padding: 0 0 0 var(--s8); }
+}
+.tl-answer .bignum { container-type: inline-size; }
+.tl-answer .bignum-value { font-size: clamp(3rem, 13vw, 5.2rem); }
+.tl-answer .bignum-label { min-height: 2lh; display: grid; align-content: end; text-wrap: balance; }
+
+.tl-steady { display: grid; }
+.tl-steady > * { grid-area: 1 / 1; min-width: 0; }
+.tl-steady > :not([data-on]) { visibility: hidden; }
+.tl-steady p { margin: 0; }
+.tl-fit { display: flex; align-items: center; height: 1.2em; white-space: nowrap; }
+.bignum.center .tl-fit { justify-content: center; }
+.tl-fit > span { font-size: min(1em, calc(100cqi / (var(--len) * 0.6))); }
+
+.tl-lines { margin: var(--s4) 0; border-top: 1px solid var(--rule); }
+.tl-lines .ledger-line { max-width: none; margin: 0; border-top: 0; padding-block: 8px; }
+.tl-lines .ledger-line > :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tl-lines .ledger-line.wraps > :first-child { white-space: normal; min-height: 2lh; align-self: center; display: grid; align-content: center; }
+.tl-lines .ledger-line.wraps { align-items: center; }
+.tl-lines .ledger-line > .pos { color: var(--good); }
+.tl-lines .ledger-line > .neg { color: var(--bad); }
