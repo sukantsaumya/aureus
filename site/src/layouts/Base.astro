@@ -100,6 +100,18 @@ const isHome = here === '/';
       // Apply a saved light/dark choice before first paint, so the page never flashes the other theme.
       try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
     </script>
+    {import.meta.env.PROD && (
+      /* Cloudflare Web Analytics. The token is public. Only the live site is counted, never local builds or previews. */
+      <script is:inline>
+        if (location.hostname === 'aureus.amplify.app') {
+          const s = document.createElement('script');
+          s.defer = true;
+          s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+          s.dataset.cfBeacon = '{"token":"d6f5afe6ed0448d8b3fbb63a0ee6227d"}';
+          document.head.append(s);
+        }
+      </script>
+    )}
   </head>
   <body>
     <a class="skip" href="#main">{t.skip}</a>
