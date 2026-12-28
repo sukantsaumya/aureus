@@ -8,16 +8,14 @@ interface Props {
   children?: ReactNode;
 }
 
-const Wave = () => <span className="band" aria-hidden="true" />;
-
 /** The double-ruled sheet a page opens with. One per page. */
 export default function Certificate({ title, foot, children }: Props) {
   return (
     <div className="certificate">
       <div className="cert-sheet">
-        {title && <div className="cert-band"><Wave /><p className="band-title">{title}</p><Wave /></div>}
+        {title && <div className="cert-band"><p className="band-title">{title}</p></div>}
         <div className="cert-body">{children}</div>
-        {foot && <div className="cert-band"><p className="band-title">{foot}</p><Wave /></div>}
+        {foot && <div className="cert-band"><p className="band-title">{foot}</p></div>}
       </div>
     </div>
   );

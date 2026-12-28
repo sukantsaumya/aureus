@@ -23,13 +23,12 @@ body{width:1200px;height:630px;padding:36px;background:#f6f1e4;color:#143628;ove
 .out{height:100%;border:4px solid #143628;padding:7px;background:#faf7ee}
 .in{height:100%;border:2px solid #143628;position:relative;overflow:hidden}
 .band{height:52px;background:#f1ebda;border-bottom:2px solid #143628;padding:14px 24px}
-.band i{display:block;height:24px;background:#143628;-webkit-mask:url('${file('public/motifs/band.svg')}') 0 50%/160px 24px round no-repeat}
 .rose{position:absolute;right:-150px;top:60px;width:600px;height:600px;background:#143628;opacity:.24;-webkit-mask:url('${file('public/motifs/rosette.svg')}') center/contain no-repeat}
 .body{position:absolute;inset:52px 64px 0;display:flex;flex-direction:column;justify-content:space-between;padding:44px 0 40px}
 .logo{display:flex;align-items:center;gap:20px}.logo svg{height:34px;fill:#8a640a}.logo svg:first-child{height:64px}
 h1{font:700 ${lang === 'hi' ? '78px/1.35' : '88px/1.08'} Playfair,Deva;letter-spacing:${lang === 'hi' ? 0 : '-.01em'};max-width:860px;text-wrap:balance}
 p{font:600 28px/1.4 Raleway,Deva;color:#2c4d3e}
-</style><div class="out"><div class="in"><div class="band"><i></i></div><div class="rose"></div><div class="body">
+</style><div class="out"><div class="in"><div class="band"></div><div class="rose"></div><div class="body">
 <div class="logo">${outline(logo.full)}${outline(logo.word)}</div>
 <h1 lang="${lang}">${text}</h1><p>aureus.amplify.app${lang === 'hi' ? '/hi' : ''}</p></div></div></div>`;
 

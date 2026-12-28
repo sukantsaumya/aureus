@@ -45,7 +45,7 @@ const t = hi
     <div class="xb-sheet">
       <span class="xb-frame"></span>
       <div class="xb-piece xb-issuer out" data-part="1">
-        <b class="xb-no">1</b><span class="band"></span><span class="xb-gov">{t.gov}</span><span class="band"></span>
+        <b class="xb-no">1</b><span class="xb-gov">{t.gov}</span>
       </div>
       <div class="xb-piece xb-face out" data-part="2">
         <b class="xb-no">2</b><span class="xb-rosette"></span><span class="xb-tag">{t.face}</span><span class="xb-big">{rupees(face)}</span>
@@ -120,7 +120,6 @@ const t = hi
     transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1), background-color 0.1s ease-out;
   }
   .xb-issuer { display: flex; align-items: center; justify-content: center; gap: var(--s3); min-height: 40px; padding: 4px 36px; background: var(--band-bg); }
-  .xb-issuer .band { flex: 1; min-width: 16px; }
   .xb-gov { font-weight: 600; line-height: 1.3; }
   .xb-face { margin-top: -1px; padding: var(--s3) var(--s3) var(--s4); overflow: hidden; }
   .xb-rosette { position: absolute; inset: -40% 0; background: var(--engrave); opacity: 0.16; -webkit-mask: var(--rosette) center / contain no-repeat; mask: var(--rosette) center / contain no-repeat; }
