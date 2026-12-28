@@ -1,0 +1,179 @@
+---
+// One bond certificate that comes apart into its five parts and closes up again.
+// The HTML is the finished drawing, already apart, with every part explained in the list. With JavaScript the drawing
+// starts whole and one button takes it apart, a part at a time. The list never hides, so the motion carries no facts.
+import type { Lang } from '../../lib/i18n';
+import { rupees } from '../../lib/format';
+
+interface Props { lang: Lang; name: string; coupon: number; year: string }
+const { lang, name, coupon, year } = Astro.props;
+const hi = lang === 'hi';
+const face = 100000;
+const half = rupees((face * coupon) / 200);
+const rate = `${coupon}%`;
+const t = hi
+  ? {
+      gov: 'भारत सरकार', face: 'फेस वैल्यू', yearly: 'सालाना ब्याज', back: 'पैसा वापस', strip: '6 महीने का ब्याज',
+      open: 'बॉन्ड को खोलें', next: 'अगला', close: 'वापस जोड़ें', of: (n: number) => `5 में से हिस्सा ${n}`, whole: 'बॉन्ड वापस जुड़ गया',
+      alt: `बॉन्ड ${name} के प्रमाणपत्र का चित्र, पाँच हिस्सों में। हर हिस्सा नीचे की सूची में समझाया गया है।`,
+      parts: [
+        ['जारीकर्ता', 'भारत सरकार', 'जो आपसे उधार लेता है और जिसे पैसा लौटाना है।'],
+        ['फेस वैल्यू', rupees(face), 'वह रक़म जो आपको अंत में वापस मिलती है।'],
+        ['कूपन दर', rate, 'हर साल का ब्याज, फेस वैल्यू के % में।'],
+        ['मैच्योरिटी', year, 'जब कर्ज़ ख़त्म होता है और पैसा वापस मिलता है।'],
+        ['कूपन', `${half} का एक`, 'पहले लोग हर छह महीने एक कूपन फाड़कर ब्याज लेते थे। अब ब्याज सीधे बैंक खाते में आता है।'],
+      ],
+      caption: `यह असली बॉन्ड ${name} पर आधारित चित्र है, ${rupees(face)} की फेस वैल्यू के लिए। आजकल बॉन्ड काग़ज़ पर नहीं, इलेक्ट्रॉनिक होते हैं।`,
+    }
+  : {
+      gov: 'Government of India', face: 'Face value', yearly: 'interest a year', back: 'money back', strip: '6 months’ interest',
+      open: 'Take the bond apart', next: 'Next', close: 'Put it back together', of: (n: number) => `Part ${n} of 5`, whole: 'The bond is whole again',
+      alt: `Drawing of a certificate for the bond ${name}, in five parts. Each part is explained in the list that follows.`,
+      parts: [
+        ['Issuer', 'Government of India', 'Who borrows your money and has to pay it back.'],
+        ['Face value', rupees(face), 'The amount you get back at the end.'],
+        ['Coupon rate', rate, 'The interest it pays each year, as a % of the face value.'],
+        ['Maturity date', year, 'When the loan ends and you get your money back.'],
+        ['Coupon strips', `${half} each`, 'People once tore one off every six months to collect interest. Now it goes straight to your bank account.'],
+      ],
+      caption: `A drawing based on a real bond, ${name}, for a face value of ${rupees(face)}. Bonds today are electronic, not paper.`,
+    };
+---
+
+<figure class="xb" data-open={t.open} data-next={t.next} data-close={t.close} data-whole={t.whole}>
+  <div class="xb-stage" role="img" aria-label={t.alt}>
+    <div class="xb-sheet">
+      <span class="xb-frame"></span>
+      <div class="xb-piece xb-issuer out" data-part="1">
+        <b class="xb-no">1</b><span class="band"></span><span class="xb-gov">{t.gov}</span><span class="band"></span>
+      </div>
+      <div class="xb-piece xb-face out" data-part="2">
+        <b class="xb-no">2</b><span class="xb-rosette"></span><span class="xb-tag">{t.face}</span><span class="xb-big">{rupees(face)}</span>
+      </div>
+      <div class="xb-pair">
+        <div class="xb-piece xb-rate out" data-part="3"><b class="xb-no">3</b><span class="xb-mid">{rate}</span><span class="xb-tag">{t.yearly}</span></div>
+        <div class="xb-piece xb-date out" data-part="4"><b class="xb-no">4</b><span class="xb-mid">{year}</span><span class="xb-tag">{t.back}</span></div>
+      </div>
+      <div class="xb-strips">
+        {[0, 1, 2].map((i) => (
+          <div class="xb-piece xb-strip out" data-part="5" style={`--i:${i - 1}`}>
+            {i === 0 && <b class="xb-no">5</b>}<span class="xb-pay">{half}</span><span class="xb-tag">{t.strip}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+  <script is:inline>
+    // Before first paint: with JavaScript the certificate starts whole.
+    document.currentScript.previousElementSibling.querySelectorAll('.out').forEach((p) => p.classList.remove('out'));
+  </script>
+  <div class="xb-control">
+    <button type="button" class="btn btn-primary xb-btn">{t.open}</button>
+    <span class="visually-hidden" role="status"></span>
+  </div>
+  <ol class="xb-list" role="list">
+    {t.parts.map(([term, value, why], i) => (
+      <li data-part={i + 1} data-of={t.of(i + 1)}>
+        <b class="xb-no" aria-hidden="true">{i + 1}</b>
+        <span class="xb-term">{term}</span>
+        <span class="xb-value">{value}</span>
+        <span class="xb-why">{why}</span>
+      </li>
+    ))}
+  </ol>
+  <figcaption class="muted small">{t.caption}</figcaption>
+</figure>
+
+<script>
+  for (const fig of document.querySelectorAll<HTMLElement>('.xb')) {
+    const btn = fig.querySelector<HTMLButtonElement>('.xb-btn')!;
+    const status = fig.querySelector<HTMLElement>('[role=status]')!;
+    const rows = [...fig.querySelectorAll<HTMLElement>('.xb-list li')];
+    const parts = [...fig.querySelectorAll<HTMLElement>('[data-part]')];
+    const term = (n: number) => rows[n - 1].querySelector('.xb-term')!.textContent;
+    let at = 0; // how many parts are off; 0 is the whole certificate
+    const show = (n: number) => {
+      at = n;
+      for (const p of parts) {
+        const own = Number(p.dataset.part);
+        p.classList.toggle('out', own <= n);
+        p.classList.toggle('now', own === n);
+      }
+      btn.textContent = n === 0 ? fig.dataset.open! : n === rows.length ? fig.dataset.close! : `${fig.dataset.next}: ${term(n + 1)}`;
+      const row = rows[n - 1];
+      status.textContent = row ? `${row.dataset.of}. ${[...row.children].slice(1).map((x) => x.textContent).join('. ')}` : fig.dataset.whole!;
+    };
+    btn.addEventListener('click', () => show((at + 1) % (rows.length + 1)));
+    // Tapping a part, or its line in the list, is a shortcut to it. The button alone reaches everything.
+    for (const p of parts) p.addEventListener('click', () => show(Number(p.dataset.part)));
+  }
+</script>
+
+<style>
+  .xb { margin: 0; display: grid; gap: var(--s4); --k: 1; }
+  .xb-stage { padding: 48px 16px 40px; }
+  .xb-sheet { position: relative; max-width: 420px; margin-inline: auto; }
+  /* the outer rule stays put, so you can see where each part belongs */
+  .xb-frame { position: absolute; inset: -6px; border: 2px solid var(--rule); }
+  .xb-piece {
+    position: relative; background: var(--surface); border: 1px solid var(--rule); text-align: center; cursor: pointer;
+    transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1), background-color 0.1s ease-out;
+  }
+  .xb-issuer { display: flex; align-items: center; justify-content: center; gap: var(--s3); min-height: 40px; padding: 4px 36px; background: var(--band-bg); }
+  .xb-issuer .band { flex: 1; min-width: 16px; }
+  .xb-gov { font-weight: 600; line-height: 1.3; }
+  .xb-face { margin-top: -1px; padding: var(--s3) var(--s3) var(--s4); overflow: hidden; }
+  .xb-rosette { position: absolute; inset: -40% 0; background: var(--engrave); opacity: 0.16; -webkit-mask: var(--rosette) center / contain no-repeat; mask: var(--rosette) center / contain no-repeat; }
+  .xb-tag { display: block; position: relative; font-size: 0.8rem; font-weight: 600; line-height: 1.3; color: var(--text-2); }
+  .xb-big, .xb-mid { display: block; position: relative; font-family: var(--font-display); font-weight: 700; line-height: 1.15; }
+  .xb-big { font-size: 2.6rem; }
+  .xb-mid { font-size: 1.6rem; }
+  .xb-pair { display: grid; grid-template-columns: 1fr 1fr; margin-top: -1px; }
+  .xb-pair .xb-piece { padding: var(--s2) var(--s2) var(--s2) var(--s6); }
+  .xb-date { margin-left: -1px; }
+  .xb-strips { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: -1px; }
+  .xb-strip { padding: var(--s3) 4px var(--s2); border-top-style: dashed; }
+  .xb-strip + .xb-strip { margin-left: -1px; border-left-style: dashed; }
+  .xb-pay { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; line-height: 1.2; }
+  .xb-strip .xb-tag { font-size: 0.75rem; }
+
+  .xb-no { display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--rule); border-radius: 50%; background: var(--surface); color: var(--text); font-family: var(--font-label); font-weight: 600; font-size: 0.8rem; line-height: 1; }
+  .xb-piece > .xb-no { position: absolute; z-index: 1; left: 6px; top: 6px; }
+  .xb-strip > .xb-no { left: -10px; top: -12px; }
+
+  /* apart: each part moves just far enough to show its own edges */
+  .xb-issuer.out { transform: translate(-3px, calc(-34px * var(--k))) rotate(-1.4deg); }
+  .xb-face.out { transform: translate(3px, calc(-17px * var(--k))) rotate(0.7deg); }
+  .xb-rate.out { transform: translate(calc(-7px * var(--k)), 0) rotate(-1.6deg); }
+  .xb-date.out { transform: translate(calc(7px * var(--k)), 0) rotate(1.6deg); }
+  .xb-strip.out { transform: translate(calc(var(--i) * 8px * var(--k)), calc(20px * var(--k))) rotate(calc(var(--i) * 3deg)); }
+  .xb-sheet:has(.out) .xb-frame { border: 1px dashed var(--axis); }
+  .xb-piece.now { background: var(--accent-soft); }
+  .now > .xb-no { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+  .xb-control { text-align: center; }
+  .xb-btn { width: min(100%, 420px); }
+  @media (scripting: none) { .xb-control { display: none; } .xb-piece, .xb-list li { cursor: auto; } }
+
+  .xb-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .xb-list li { display: grid; grid-template-columns: 24px auto minmax(0, 1fr); gap: 0 var(--s3); align-items: center; max-width: none; padding: var(--s2) 4px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .xb-list li.now { background: var(--accent-soft); }
+  .xb-term { font-weight: 600; }
+  .xb-value { text-align: right; font-weight: 600; }
+  .xb-why { grid-column: 2 / -1; font-size: var(--size-small); line-height: 1.45; color: var(--text-2); }
+  figcaption { max-width: 68ch; }
+
+  @media (min-width: 900px) {
+    .xb { --k: 1.5; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto; column-gap: var(--s12); }
+    .xb-stage { padding: 72px 28px 56px; align-self: center; }
+    .xb-list { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+    .xb-list li { padding-block: var(--s3); }
+    figcaption { grid-column: 1 / -1; }
+    .xb-big { font-size: 3.2rem; }
+    .xb-mid { font-size: 2rem; }
+    .xb-pay { font-size: 1.35rem; }
+    .xb-tag { font-size: 0.88rem; }
+    .xb-strip .xb-tag { font-size: 0.8rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .xb-piece { transition: none; } }
+</style>
