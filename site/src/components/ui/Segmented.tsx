@@ -4,7 +4,7 @@ interface Props<T extends string | number> {
   /** Shown above the group and read out as its name, unless `hideLabel` is set. */
   label: string;
   hideLabel?: boolean;
-  options: { value: T; label: string }[];
+  options: { value: T; label: string; /** A second, smaller line, e.g. the rate for that period. */ note?: string }[];
   value: T;
   onChange: (value: T) => void;
 }
@@ -19,7 +19,7 @@ export default function Segmented<T extends string | number>({ label, hideLabel,
         {options.map((o) => (
           <label key={o.value}>
             <input type="radio" name={name} checked={o.value === value} onChange={() => onChange(o.value)} />
-            <span>{o.label}</span>
+            <span>{o.label}{o.note && <small>{o.note}</small>}</span>
           </label>
         ))}
       </div>
