@@ -116,3 +116,44 @@ def test_issuer_code():
     assert nse.issuer_code("VCCL 11.6% 2026 SR A", "116VCCL26A") == "VCCL"
     assert nse.issuer_code("SEC RE NCD 10% SR 4", "10ISFL26") == "ISFL"
     assert nse.issuer_code("SEC RE NCD SR VI", "SCL310524A") == "SCL"
+
+
+def test_ytm_traded_takes_out_the_interest_inside_the_price():
+    # 7.54% bond at a 7.25% yield: just before a payment its price carries nearly 3.77 more
+    after = nse.ytm_traded(100.0, 7.0, 0.5, 20)
+    assert after == pytest.approx(7.0, abs=0.001)
+    assert nse.ytm_traded(103.5, 7.0, 0.0, 21) == pytest.approx(7.0, abs=0.001)
+    assert nse.ytm_traded(0, 7.0, 0.5, 20) is None
+
+
+def _weekdays(start, n):
+    out = []
+    while len(out) < n:
+        if start.weekday() < 5:
+            out.append(start)
+        start += dt.timedelta(days=1)
+    return out
+
+
+def test_payment_day_finds_a_drop_of_one_payment():
+    days = _weekdays(dt.date(2026, 11, 2), 24)
+    paid = days[14]
+    steady = [104 + 0.02 * i + (0.1 if i % 2 else 0) for i in range(24)]
+    dropped = [p - (3.77 if d >= paid else 0) for p, d in zip(steady, days, strict=True)]
+    assert nse.payment_day(days, dropped, 3.77) == paid
+    assert nse.payment_day(days, steady, 3.77) is None
+    half = [p - (1.6 if d >= paid else 0) for p, d in zip(steady, days, strict=True)]
+    assert nse.payment_day(days, half, 3.77) is None  # a price fall, not a payment
+    jumpy = [p + (2.5 if i % 2 else 0) for i, p in enumerate(dropped)]
+    assert nse.payment_day(days, jumpy, 3.77) is None
+
+
+def test_yield_range_is_tight_with_dates_and_wide_without():
+    settle, end = dt.date(2026, 12, 24), dt.date(2036, 5, 23)
+    y, pm = nse.yield_range(102.72, 7.54, settle, end, True, None)
+    assert y == pytest.approx(7.24, abs=0.02) and pm == 0  # CCIL's 10-year rate that day: 7.25
+    year_only = dt.date(2036, 6, 30)
+    y, pm = nse.yield_range(102.72, 7.54, settle, year_only, False, dt.date(2026, 11, 20))
+    assert y == pytest.approx(7.24, abs=0.02) and pm < 0.05
+    y, pm = nse.yield_range(102.72, 7.54, settle, year_only, False, None)
+    assert abs(y - 7.24) < pm < 0.35

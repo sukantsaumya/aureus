@@ -25,6 +25,8 @@ export interface Bond {
   price: number;
   last_traded: string;
   ytm: number | null;
+  /** How far off the yield could be, in % points; null when the payment dates leave it too wide to show, or there is none. */
+  ytm_pm: number | null;
   duration: number | null;
   change_1m_pct: number | null;
   days_traded_3m: number;
@@ -222,7 +224,7 @@ export function toRow(b: Bond, lang: Lang): Row {
   ].join(' ').trim();
   return {
     isin: b.isin, symbol: b.symbol, kind: b.kind, name: bondTitle(b, lang), find: extra, state: b.state ?? '',
-    due: b.maturity_exact ? b.maturity : b.maturity.slice(0, 4), years: b.years, price: b.price, ytm: yieldOf(b), odd: oddYield(b),
+    due: b.maturity_exact ? b.maturity : b.maturity.slice(0, 4), years: b.years, price: b.price, ytm: yieldOf(b), pm: b.ytm_pm ?? 0, odd: oddYield(b),
     premium: b.premium_pct ?? null, trade: liquidity(b, bondsData.days_of_history), value: b.value_3m,
   };
 }
