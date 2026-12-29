@@ -10,7 +10,7 @@ const { lang } = Astro.props as { lang: Lang };
 
 <div class="rb">
   <div class="rb-pic">
-    <Photo files={['bond-640', 'bond-960']} fallback="bond-960.jpg" phone={['bond-640', 'bond-520.webp']} sizes="400px" alt={bond.alt[lang]} />
+    <Photo files={['bond-400', 'bond-800']} fallback="bond-800.jpg" phone={['bond-720', 'bond-520.webp']} sizes="400px" alt={bond.alt[lang]} look="bright" />
     {bond.labels.map((l, i) => <span class="rb-no" aria-hidden="true" style={`left:${l.at[0]}%;top:${l.at[1]}%`}>{i + 1}</span>)}
   </div>
   <div>
@@ -26,7 +26,6 @@ const { lang } = Astro.props as { lang: Lang };
 <style>
   .rb { display: grid; gap: var(--s6) var(--s12); margin: var(--s12) 0 var(--s8); }
   .rb-pic { position: relative; align-self: start; max-width: 400px; }
-  .rb-pic :global(.photo) { border-radius: var(--r-in); }
   .rb-no { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border: 1px solid var(--accent-ink); border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-family: var(--font-figures); font-weight: 600; font-size: var(--size-small); line-height: 1; }
   .rb-pic .rb-no { position: absolute; translate: -50% -50%; border-width: 2px; width: 28px; height: 28px; }
   ol { list-style: none; margin: var(--s4) 0 0; padding: 0; border-top: 1px solid var(--rule); }

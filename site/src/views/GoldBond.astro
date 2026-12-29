@@ -29,8 +29,8 @@ const g = india.gold;
     ? <p>सॉवरेन गोल्ड बॉन्ड से टैक्स के बाद कितना मिलेगा, और कब निकलना ठीक रहेगा। आज सोना <strong class="tl-gold">{rupees(g.latest.per_gram)}</strong> प्रति ग्राम है (IBJA, {date(g.latest.date, lang)})।</p>
     : <p>See what your Sovereign Gold Bond pays after tax, and when to cash out. Gold today is <strong class="tl-gold">{rupees(g.latest.per_gram)}</strong> a gram (IBJA, {date(g.latest.date)}).</p>}
   <div class="gb-coins">
-    <Photo files={['coin-front-320']} fallback="coin-front-320.webp" sizes="136px" alt={coinSides.front[lang]} />
-    <Photo files={['coin-back-320']} fallback="coin-back-320.webp" sizes="136px" alt={coinSides.back[lang]} />
+    <Photo files={['coin-front-136', 'coin-front-272']} fallback="coin-front-272.webp" sizes="136px" alt={coinSides.front[lang]} look="cutout" />
+    <Photo files={['coin-back-136', 'coin-back-272']} fallback="coin-back-272.webp" sizes="136px" alt={coinSides.back[lang]} look="cutout" />
   </div>
 </header>
 
@@ -40,9 +40,11 @@ const g = india.gold;
   </SgbCalculator>
 </div>
 
-<PhotoText words={coin} lang={lang} id="coin-h" layout="band">
-  <Photo files={['coin-close-1280', 'coin-close-1920']} fallback="coin-close-1280.jpg" phone={['coin-close-phone-780', 'coin-close-phone-780.jpg']} sizes="100vw" alt={coin.alt[lang]} />
-</PhotoText>
+<div class="wrap section">
+  <PhotoText words={coin} lang={lang} id="coin-h" side="right">
+    <Photo files={['coin-close-640', 'coin-close-1280']} fallback="coin-close-1280.jpg" phone={['coin-close-780', 'coin-close-780.jpg']} sizes="(min-width: 1240px) 634px, (min-width: 720px) 54vw, 100vw" alt={coin.alt[lang]} />
+  </PhotoText>
+</div>
 
 {hi ? (
   <Section id="rules" title="टैक्स के नियम, एक तालिका में">

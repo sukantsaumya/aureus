@@ -72,21 +72,18 @@ const more = hi
     </header>
 
     <LendCalc client:load terms={terms} asOf={day} lang={lang} />
-  </div>
-
-  <div class="hm-bridge">
-    <PhotoText words={bridge} lang={lang} id="money-h" layout="band">
-      <Photo files={['howrah-1280', 'howrah-1920', 'howrah-2560']} fallback="howrah-1280.jpg" phone={['howrah-phone-780', 'howrah-phone-780.jpg']} sizes="100vw" alt={bridge.alt[lang]} />
-    </PhotoText>
-  </div>
-
-  <div class="wrap">
 
     <section class="hm-block" aria-labelledby="rates-h">
       <div class="section-head compact"><h2 id="rates-h">{hi ? 'आज की मुख्य दरें' : "Today's key rates"}</h2><p>{day}</p></div>
       <CouponStrip items={coupons} />
       <p class="hm-all"><a href={to('/india')}>{hi ? 'आज की सभी दरें देखें' : "See all of today's rates"}</a></p>
     </section>
+
+    <div class="hm-photo">
+      <PhotoText words={bridge} lang={lang} id="money-h">
+        <Photo files={['bridge-640', 'bridge-1280']} fallback="bridge-1280.jpg" phone={['bridge-780', 'bridge-780.jpg']} sizes="(min-width: 1240px) 634px, (min-width: 720px) 54vw, 100vw" alt={bridge.alt[lang]} look="bright" />
+      </PhotoText>
+    </div>
 
     <section class="hm-block" aria-labelledby="go-h">
       <div class="section-head compact"><h2 id="go-h">{hi ? 'कहाँ से शुरू करें?' : 'Where would you like to start?'}</h2></div>
@@ -130,8 +127,7 @@ const more = hi
   .hm-intro { margin: var(--s3) 0 var(--s2); }
   .hm-intro h1 { font-size: var(--size-h3); line-height: 1.3; margin: 0; }
   .hm-intro p { display: none; margin: 0; } /* on a phone the calculator says the same thing */
-  .hm-bridge { margin: 40px 0 var(--s16); }
-  .hm-bridge :global(.ph) { margin-top: 0; }
+  .hm-photo { margin: var(--s12) 0; }
   .hm-block { margin-top: var(--s6); }
   .hm-all { margin: var(--s1) 0 0; }
   .hm-all a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
@@ -147,7 +143,7 @@ const more = hi
     .hm-intro { display: grid; grid-template-columns: auto minmax(0, 40ch); justify-content: space-between; align-items: end; gap: var(--s8); margin: var(--s8) 0 var(--s6); }
     .hm-intro h1 { font-size: var(--size-h1); line-height: 1.1; }
     .hm-intro p { display: block; }
-    .hm-bridge { margin-bottom: var(--section); }
+    .hm-photo { margin: var(--s16) 0; }
     .hm-block { margin-top: var(--s12); }
     .hm-end { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s16); margin-top: var(--section); }
   }

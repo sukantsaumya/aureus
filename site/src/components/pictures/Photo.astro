@@ -14,10 +14,12 @@ interface Props {
   /** Shown width on wider screens, as in the sizes attribute. */
   sizes: string;
   alt: string;
+  /** 'bright' is dimmed a little in the dark look. 'cutout' has no background, so no corners to round. */
+  look?: 'bright' | 'cutout';
   /** Only for a picture on the first screen. */
   eager?: boolean;
 }
-const { files, fallback, phone, sizes, alt, eager = false } = Astro.props;
+const { files, fallback, phone, sizes, alt, look, eager = false } = Astro.props;
 const all = import.meta.glob<ImageMetadata>('../../images/*.{avif,jpg,webp}', { eager: true, import: 'default' });
 const pic = (name: string) => {
   const found = all[`../../images/${name}`];
@@ -33,5 +35,5 @@ const PHONE = '(max-width: 599.98px)';
   {small && <source media={PHONE} type="image/avif" srcset={small[0].src} width={small[0].width} height={small[0].height} />}
   {small && <source media={PHONE} srcset={small[1].src} width={small[1].width} height={small[1].height} />}
   <source type="image/avif" srcset={files.map((f) => pic(`${f}.avif`)).map((p) => `${p.src} ${p.width}w`).join(', ')} {sizes} />
-  <img class="photo" src={base.src} width={base.width} height={base.height} {alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <img class:list={['photo', look]} src={base.src} width={base.width} height={base.height} {alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
 </picture>

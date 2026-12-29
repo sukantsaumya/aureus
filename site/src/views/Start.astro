@@ -150,7 +150,7 @@ const stepLabel = (n: number) => (hi ? `5 में से चरण ${n}` : `St
         : `You lend money, get interest, and get your money back on a fixed date. Five short steps to buying your first bond, using real rates from ${asOf}.`}
     </p>
     <figure>
-      <Photo files={['bond-train-640', 'bond-train-1000']} fallback="bond-train-1000.jpg" phone={['bond-train-640', 'bond-train-520.webp']} sizes="430px" alt={trains.alt[lang]} eager />
+      <Photo files={['bond-train-430', 'bond-train-860']} fallback="bond-train-860.jpg" phone={['bond-train-720', 'bond-train-520.webp']} sizes="430px" alt={trains.alt[lang]} look="bright" eager />
       <figcaption class="ph-cap">{trains.caption[lang]}</figcaption>
     </figure>
   </header>
@@ -390,7 +390,6 @@ const stepLabel = (n: number) => (hi ? `5 में से चरण ${n}` : `St
   .intro h1 { margin-bottom: var(--s3); }
   .intro .lede { max-width: 64ch; margin: 0; }
   .intro figure { margin: var(--s6) 0 0; max-width: 430px; }
-  .intro figure :global(.photo) { border-radius: var(--r-panel); }
   .intro figcaption { margin-top: var(--s2); }
 
   /* ---------- the five steps, always in reach ---------- */
@@ -483,7 +482,7 @@ const stepLabel = (n: number) => (hi ? `5 में से चरण ${n}` : `St
   .end-note { margin: var(--s8) 0 0; }
 
   @media (min-width: 900px) {
-    .intro { display: grid; grid-template-columns: minmax(0, 1fr) 430px; grid-template-rows: 1fr auto auto 1fr; column-gap: var(--s16); }
+    .intro { display: grid; grid-template-columns: minmax(0, 1fr) 430px; grid-template-rows: 1fr auto auto 1fr; column-gap: var(--s12); }
     .intro h1 { grid-row: 2; }
     .intro .lede { grid-row: 3; }
     .intro figure { grid-area: 1 / 2 / -1; align-self: center; margin: 0; }

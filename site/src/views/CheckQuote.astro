@@ -34,9 +34,9 @@ const to = (p: string) => href(lang, p);
     <QuoteChecker client:load points={india.curve.points} curveDate={india.curve.date} lang={lang} />
   </div>
 
-  <div class="pc-weights">
-    <PhotoText words={weights} lang={lang} id="weights-h" layout="beside">
-      <Photo files={['weights-780', 'weights-1100']} fallback="weights-1100.jpg" phone={['weights-780', 'weights-780.jpg']} sizes="420px" alt={weights.alt[lang]} />
+  <div class="wrap section pc-weights">
+    <PhotoText words={weights} lang={lang} id="weights-h">
+      <Photo files={['weights-420', 'weights-840']} fallback="weights-840.jpg" phone={['weights-780', 'weights-780.jpg']} sizes="420px" alt={weights.alt[lang]} look="bright" />
     </PhotoText>
   </div>
 
@@ -79,9 +79,8 @@ const to = (p: string) => href(lang, p);
 
 <style is:global>
   .pc-top { padding-top: var(--top); margin-bottom: var(--s6); }
-  .pc-weights { --ph-columns: 420px minmax(0, 1fr); }
+  .pc-weights { --ph-columns: minmax(0, 420fr) minmax(0, 692fr); }
   .pc-weights .ph-pic { max-width: 420px; }
-  .pc-weights .photo { border-radius: var(--r-panel); }
   .pc-top p { margin: 0; max-width: 58ch; }
 
   .pc { display: grid; gap: var(--s8) var(--s12); grid-template-columns: minmax(0, 1fr); align-items: start; scroll-margin-top: calc(var(--header-h) + 16px); }

@@ -1,17 +1,20 @@
 /* Photographs and the words beside them */
-.photo { display: block; width: 100%; height: auto; }
+.photo { display: block; width: 100%; height: auto; border-radius: var(--r-panel); }
+.photo.cutout { border-radius: 0; }
 .ph-cap { margin: var(--s3) 0 0; font-size: var(--size-small); line-height: 1.5; color: var(--text-2); }
 .ph-cap a { color: inherit; }
-.ph { margin-top: var(--s16); }
+.ph { display: grid; gap: var(--s6) var(--s12); align-items: center; }
 .ph-words p { margin-bottom: 0; }
 .ph-words > :is(h2, h3) { margin: 0 0 var(--s3); }
-.ph-band .ph-words { margin-top: var(--s6); }
-.ph-beside { display: grid; gap: var(--s6) var(--s12); align-items: center; }
-
-@media (min-width: 900px) {
-  .ph { margin-top: var(--section); }
-  .ph-band .ph-words { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s16); margin-top: var(--s8); }
-  .ph-beside { grid-template-columns: var(--ph-columns, minmax(0, 1fr) minmax(0, 1fr)); }
+@media (min-width: 720px) {
+  .ph { grid-template-columns: var(--ph-columns, minmax(0, 57fr) minmax(0, 43fr)); }
+  .ph-right { grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); }
+  .ph-right .ph-pic { order: 1; }
 }
+/* pale photographs glare on a dark page */
+@media screen {
+  :root:is([data-theme='dark'], [data-theme='graphite']) .photo.bright { filter: brightness(0.86); }
+}
+@media screen and (prefers-color-scheme: dark) { :root:not([data-theme]) .photo.bright { filter: brightness(0.86); } }
 /* on paper the words stay and the photographs go. The marked bond on Learn is a diagram, so it stays too */
 @media print { .photo:not(.rb .photo) { display: none; } }
