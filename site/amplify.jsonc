@@ -7,6 +7,7 @@
   "env": {
     "production": {
       "backend": {
+        "migrationsDir": "site/migrations", // from the repository root, where every deploy starts
         // This block replaces the one at the bottom (used by the local stack) whole: keep the two in step.
         "auth": {
           "appName": "Aureus",
@@ -32,6 +33,7 @@
     },
     "preview": {
       "backend": {
+        "migrationsDir": "site/migrations", // from the repository root, where every deploy starts
         // This block replaces the one at the bottom (used by the local stack) whole: keep the two in step.
         "auth": {
           "appName": "Aureus",
