@@ -518,10 +518,10 @@ html:lang(hi) { line-height: 1.7; --size-h1: clamp(1.75rem, 5.4vw, 3.4rem); --si
 }
 @media print { .tabbar, .ask-launcher, .header-tools, .nav, .subnav { display: none !important; } }
 /* at night the panels have no outline, so high contrast draws one */
-@media (forced-colors: active) { .certificate { border-width: 2px; } }
+@media (forced-colors: active), (prefers-contrast: more) { :root:root { --lead: var(--s6); } .certificate { border-width: 2px; } }
 @media (prefers-contrast: more) {
   :root { --box: light-dark(var(--rule), var(--axis)); }
-  .certificate { border-width: 2px; border-color: light-dark(var(--rule), var(--axis)); }
+  .certificate { border-color: light-dark(var(--rule), var(--axis)); }
 }
 /* printed from the dark theme: the light colours, dark ink on white. Twice, for a saved choice and for the system setting. */
 @media print {
