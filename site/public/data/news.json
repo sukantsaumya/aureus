@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-29T05:25+05:30",
+ "generated_at": "2026-12-29T21:21+05:30",
  "model": "gemini-3.5-flash-lite",
- "ask_model": "gemini-3.5-flash-lite",
+ "ask_model": "gemini-3.1-flash-lite",
  "ai_enabled": true,
  "policy": {
   "repo_rate": 6.0,
@@ -9,11 +9,179 @@
   "source": "RBI Monetary Policy Statement, 4 December 2026"
  },
  "ten_year": {
-  "date": "2026-12-28",
-  "ytm": 7.2687
+  "date": "2026-12-29",
+  "ytm": 7.2929
  },
  "errors": [],
+ "asked": {
+  "d955613204b3": {
+   "published": "2026-12-26T14:14+05:30",
+   "result": "irrelevant"
+  }
+ },
  "items": [
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "India bonds slide as US debt selloff compounds supply pain",
+   "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxOWjgxZWtEV0ItWi1WVFc5WHBfM3RtNll4QkplOXBmWS1oTk11Y04yanZFZV85dG50U3E3cUlhSUlyelF3Vk43eGU2NmJpTU5lSUgxMkpxelNMLTRVUDFkQkt3ZXM2QnFtdWlBanRvZ0I2cHRBWnhCcEh0a1EteG93MWxHbVNqa2QxbjExT0NwYmQ2dHBmNE9RdGtLeUZmYlFtWE9wMXZzNHFYN1d1d3BNWF8zTTVWc3BTX3BnSW91QlkzUE1tU2ZMaUl0NDhrYldGOEdxb0Y4dW1NYTljdnROb01WOV9Bdzl2SEdwLWNSV2x6WUF4UEpnaEpxWE5maFVXUkZ5WU5wOVY3a2tjeXBXMHo4Zm9FSWRBY28wYVdzZ0ZkOXhkTURiR2I1bVQwZ9IBygFBVV95cUxNUXpGVm5sdG84eTRKT3BqaEdKUlA5VWROY25HdFJpNFBrUU9WWTVJMDNWUzVEWmNmWjVOR1pFTlBWNVZncDJTVHVoLWV0MFNhQ1VEWmVCdE5sbHE1dlRSaWF2VHUzMDhFR0dVT3lJN1M5TjFxRWE3X0tWUk5saWppUGkyeDk2cVc2bEtrR3ZPR0l5M0hTUlM5QkNHbUhHdXFYWGhzOTcwMHYtMmV3V3VuaXF0QzJpN1I4bUpUa1k0WHdmRW13S2lSQjNR?oc=5",
+   "publisher": "The Economic Times",
+   "published": "2026-12-29T19:15+05:30",
+   "summary": "",
+   "id": "ff006aff696f",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "Indian government bond prices fell because of falling bond prices in the United States and high supply pressure.",
+    "why_it_matters": "If you hold government bonds, their market value would have dropped as prices fell.",
+    "bond_effect": "prices_down",
+    "affected": [
+     "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": "When bonds slide, it means their prices went down and yields went up."
+   },
+   "claim": {
+    "subject": "prices",
+    "yields": "up",
+    "forecast": false
+   },
+   "check": {
+    "date": "2026-12-29",
+    "prev_date": "2026-12-28",
+    "change_bp": 2.4,
+    "verdict": "matches",
+    "text": "At the close on 2026-12-29, the 10-year yield was 2 bp higher than on 2026-12-28 (CCIL)."
+   },
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 30, 2026",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64283",
+   "publisher": "RBI press releases",
+   "published": "2026-12-29T19:10+05:30",
+   "summary": "On a review of current and evolving liquidity conditions, it has been decided to conduct a Variable Rate Repo (VRR) auction on Wednesday, December 30, 2026, as under: Sl. No. Notified Amount (₹ crore) Tenor (day) Window Timing Date of Reversal 1 1,50,000 14 09:30 AM to 10:00 AM January 13, 2027 (Wednesday) 2. The operational guidelines for the auction will be same as given in Reserve Bank’s Press Release 2021-2022/1572 dated January 20, 2022 . Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1805",
+   "id": "081fcd8d2f89",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "The Reserve Bank of India announced it will lend money to banks for 14 days through a Variable Rate Repo auction.",
+    "why_it_matters": "This manages short-term cash flow in the banking system, which has a mild indirect influence on very short-term yields like T-bills.",
+    "bond_effect": "unclear",
+    "affected": [
+     "t_bills"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "State Government Securities - Full Auction Result",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64277",
+   "publisher": "RBI press releases",
+   "published": "2026-12-29T16:50+05:30",
+   "summary": "The result of the auction of State Government Securities held on December 29, 2026 is as under: (Amount in ₹ Crore) DELHI SGS 2035 DELHI SGS 2041 GOA SGS 2036* KARNATAKA SGS 2040 Notified Amount 500 1000 100 2000 Tenor Re-issue of 7.95% DELHI SGS 2035 issued on 02-DEC-2026 Re-issue of 8.12% DELHI SGS 2041 issued on 04-NOV-2026 Re-issue of 7.63% GOA SGS 2036 issued on 09-SEP-2026 14 -Years Competitive Bids Received (i) No. 28 59 9 97 (ii) Amount 1568.4 4070 210 6890 Cut-off Yield (%) 7.9801 8.0794 8.06 Cut off Price (₹) 99.80 100.33 100 Competitive Bids Accepted (i) No. 8 9 27 (ii) Amount 477.304 961.948 1834.669 Partial Allotment Percentage of Competitive Bids (i) Percentage 89.4324 79.9919 ",
+   "id": "298d42524d3e",
+   "ai": {
+    "category": "auction",
+    "what_happened": "Several state governments successfully sold their newly issued state bonds (SDLs) to raise funds from the market.",
+    "why_it_matters": "State bonds generally offer yields higher than central government bonds, providing an option for savers looking for state-backed fixed income.",
+    "bond_effect": "none",
+    "affected": [
+     "state_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "brecorder",
+   "title": "India bonds to be rangebound amid thin volumes",
+   "url": "https://www.brecorder.com/news/40455817/india-bonds-to-be-rangebound-amid-thin-volumes",
+   "publisher": "Business Recorder (Reuters)",
+   "published": "2026-12-29T14:25+05:30",
+   "summary": "MUMBAI: Indian government bonds are likely to be little changed in early deals on Tuesday , in thin trading heading into the end of an eventful year. The benchmark 6.94% 2036 bond yield is expected to move in a 7.25% to 7.29% range, after ending at 7.2736% on Monday, according to a trader with a private bank. Bond yields move inversely to prices. “We are unlikely to see any major moves over the next few days, as most traders are away and books have been closed for the quarter, as well as for the year for the offshore participants,” the trader said. The benchmark yield swayed in a 6.58% to 7.50% range this year as the Iran war-led spike in inflation hurt the currency, led to rate hikes by the",
+   "id": "a2b027288508",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "Indian government bond prices were expected to stay mostly steady with little trading activity as the year ends.",
+    "why_it_matters": "For existing bondholders, a quiet market means prices and yields will likely remain stable with minimal changes day-to-day.",
+    "bond_effect": "none",
+    "affected": [
+     "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": "When yields move in a range, it means bond prices are also fluctuating within a corresponding band."
+   },
+   "claim": {
+    "subject": "prices",
+    "yields": "flat",
+    "forecast": false
+   },
+   "check": {
+    "date": "2026-12-29",
+    "prev_date": "2026-12-28",
+    "change_bp": 2.4,
+    "verdict": "small",
+    "text": "At the close on 2026-12-29, the 10-year yield was 2 bp higher than on 2026-12-28 (CCIL)."
+   },
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "Higher US yields, oil drag India bonds in muted trade",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQUFNYdEJjUFVIVDZETVBiSWUtLV9ZQ2xXclhTbGxKa0NGLXlXZE5nY1FqX0JIclRBMDUxY3FXdk1WaXJPalZlazlsY2VzTHBPMUhTZVNZQlRaMTFpMmdHU2xQbzY0NlNxblFacjFjRUpiRVRWclI1U1VPQlZpLVluSXB4NHk3Y1hOYUZsQXFuam54MmpHX1hBVEpaaGs0OFkyWTdEV29vNjN4WVBUOTdmUjR6Zk9LUUdKRzRTc9IBwgFBVV95cUxPMDFONUFZRWFTM1BHamJ5TzhZOVpkRzdobGFwd3ZKTVZZemZBSmtrY2Z3anZ2S2dGemUwLTh5OEo2QzhIN3FibXZZY0FtUlRQRGtwemNJOVBzaXh4T3hVZTdCMF9RQXh2eGR0ZWMxT21yeVlIUGZZSnNxc1BvNkxFNGF1OW9SaTdnZXNiUXhqUm9aSVZhNy0wclhMT3VFZXF5bGRycnF1UkdVVk5za3VMQ2pCT1ZDUTJ6RWRjalZjTGlnQQ?oc=5",
+   "publisher": "The Economic Times",
+   "published": "2026-12-29T10:36+05:30",
+   "summary": "",
+   "id": "7d5b9aab031f",
+   "ai": {
+    "category": "global",
+    "what_happened": "Higher oil prices and higher US bond yields caused Indian bond prices to drop during quiet trading.",
+    "why_it_matters": "External factors like global yields and oil can pull down the market value of your existing government bond holdings.",
+    "bond_effect": "prices_down",
+    "affected": [
+     "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "Crude oil's roller-coaster ride in 2026: How geopolitical shocks rattled India's rupee, bonds...",
+   "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQUThJc1ktRmctcjB1czJ3by1wT0dPWkxkRm1fdXZ0TW0yM1RIaUJMVFFER2k3N1ZOeGxxMmktT1VhTjRqLXVoU29zTUI2SW41Ql9nNTd4c2ZrQ19YTHRkNFI5dDMyZ1dKQzUxRUhELTh1OEM0TWpBS3BLNURLa2NqUlp4QWxEbk1nMWtnWFllbU9FNUhmUFNZWmYwcUE1UkNiQVctM0RDVGxpLWtsTktQeUtOUGZybGlMcWUwNUh2bUhjRG9Fc1ZMZFNnSFJia2xYdHBhbUtGcURYaDk0dndEZEotY3o3RjBKMzNmalh3WS1VbEZIX1Y4YXBvLTk1ZTBNMmlKc3pwUdIBjAJBVV95cUxOYjdUOGZBMGUwQnQyUWFieGdiVFlSSWpHQ3pYdjhlUVFUYjFibUU4NjA2X09qOU44OE93N05lZXRfc3Q5SmlMYkVPMVVfblRlZFRKZXhYall2OUtMbUtyN2tGWGh6SFRnY3Z3YlRXSlJfWjc3ZHJxQWl1aURMdUUwNjhxMWNRSDQ1MlRnaG93SDJtaElFVHBMRjl5MTljdlROaUNnMlpzZExFU2hrTWE4NTUxd1JiTW5NM2prYTJjazR6YmszaG9jWnBueExUYkNXUGJOZTNsUjlmQUJDZjhNRkF4ejlwVnZydnJZbXVTX1BDRnhpTVZEYWRhV2xISlZ1ZDFYTzZxUHRvNXRS?oc=5",
+   "publisher": "Moneycontrol.com",
+   "published": "2026-12-29T10:12+05:30",
+   "summary": "",
+   "id": "e4b183d04fa7",
+   "ai": {
+    "category": "inflation",
+    "what_happened": "Crude oil prices fluctuated heavily throughout the year, which affected the Indian rupee and domestic bond markets.",
+    "why_it_matters": "Wild swings in oil can drive up inflation fears, which typically lowers bond prices and hurts existing holders.",
+    "bond_effect": "prices_down",
+    "affected": [
+     "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
   {
    "kind": "news",
    "feed": "gnews",
@@ -790,160 +958,6 @@
     "verdict": "small",
     "text": "At the close on 2026-12-23, the 10-year yield was almost unchanged (-1 bp, CCIL)."
    },
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "India cuts back bulk of treasury bill sale",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPZ0J1SzhkTFJiaDYxOFQ2eVY5ZnpIdnZEWk5uOXF0bUt5Mzc1eXUzVnZHc2xJQXFXWWFudldwcnRBZTdWM0w3WlJnS1FhNmNvZWFrUHNqYVdmRDRwTG5JcDdZUm01V0JQVUdpd24yRm5OSGlMSkNOdUNEMTJpcHZTNEhQV1d4OGNOQ3YwdkdXeFpHWm1mMklpYTc3SDY5a2EtOTRNOXhR0gGrAUFVX3lxTE5lQkhMRWI4NG9FNzZ6V2pacUl4YjdyamNkVmI1STdXRE5hUXNPM1ZrVzdoczlvM29vR1RnemhTTkxtVThPZzZPMm9TekpUWVo1akhDYktSdlNjU0pnUnhwbGVVQ2JTbGdtb1dsOU5KRnBTVU1rb0hZX0FOTkpvT0QtaXN4ejFuNy1ZTzl6VUp3WjNudGdPd01XV2VoTnlBY3p0LXo3SFZPR0RqWQ?oc=5",
-   "publisher": "bfsi.economictimes.indiatimes.com",
-   "published": "2026-12-23T15:55+05:30",
-   "summary": "",
-   "id": "2a3e38fe1a40",
-   "ai": {
-    "category": "auction",
-    "what_happened": "The government reduced the amount of treasury bills it sold in the market.",
-    "why_it_matters": "When fewer treasury bills are sold, it can affect the choices available for short-term savers.",
-    "bond_effect": "unclear",
-    "affected": [
-     "t_bills"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "Treasury Bills: Full Auction Result",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64246",
-   "publisher": "RBI press releases",
-   "published": "2026-12-23T15:40+05:30",
-   "summary": "(Amount in ₹ crore) Auction Results 91-Day* 182-Day 364-Day I. Notified Amount 8,000 8,000 7,000 II. Competitive Bids Received (i) Number 140 120 119 (ii) Amount 53,366.550 27,247.590 22,149.000 III. Cut-off price (₹) / Yield 98.5001 - - (YTM: 6.1077%) - - IV. Competitive Bids Accepted (i) Number 8 - - (ii) Amount 3,225.000 - - V. Partial Allotment Percentage of Competitive Bids - - - - - - VI. Weighted Average Price (₹)/Yield 98.5019 - - (WAY: 6.1003%) - - VII. Non-Competitive Bids Received (i) Number 11 4 4 (ii) Amount 12,432.137 1,224.300 1,171.728 VIII. Non-Competitive Bids Accepted (i) Number 11 - - (ii) Amount 12,400.000 - - (iii) Partial Allotment Percentage 92.5632 - - * Partial amou",
-   "id": "fc2a837740fb",
-   "ai": {
-    "category": "auction",
-    "what_happened": "The Reserve Bank of India published the detailed results of a treasury bill auction.",
-    "why_it_matters": "It shows what returns treasury bills are currently offering to investors.",
-    "bond_effect": "unclear",
-    "affected": [
-     "t_bills"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "91-Day, 182-Day and 364-Day T-Bill Auction Result: Cut-off",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64245",
-   "publisher": "RBI press releases",
-   "published": "2026-12-23T13:55+05:30",
-   "summary": "T-Bill 91-Day* 182-Day 364-Day I. Total Face Value Notified ₹8,000 Crore ₹8,000 Crore ₹7,000 Crore II. Cut-off Price (₹) and Implicit Yield at Cut-Off Price 98.5001 (YTM: 6.1077%) NA NA III. Total Face Value Accepted ₹3,625 Crore NIL NIL * Partial amount of ₹3,625 crore has been accepted Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1767",
-   "id": "972cb7a04d2f",
-   "ai": null,
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "brecorder",
-   "title": "India bonds boxed in; oil spike adds to caution",
-   "url": "https://www.brecorder.com/news/40454954/india-bonds-boxed-in-oil-spike-adds-to-caution",
-   "publisher": "Business Recorder (Reuters)",
-   "published": "2026-12-23T12:04+05:30",
-   "summary": "MUMBAI: Indian government bonds were stuck in a narrow range amid shallow trading volumes as constant rise in oil prices have led to caution among traders at the fag end of the calendar year. The benchmark 6.94% 2036 bond yield was at 7.2757% as of 10:00 a.m. IST after ending at 7.2821%. Yields move inversely to prices. “The benchmark bond yield could settle around 7.30% by tomorrow if oil prices continue their rising trend,” trader with a private bank said. Brent crude futures surged more than 3% on Tuesday as fresh geopolitical tensions raised fears of supply disruptions in the Middle East, and remained above $93 per barrel in Asian hours. Yemen’s Houthis targeted Saudi energy infrastructu",
-   "id": "c63b34308c38",
-   "ai": {
-    "category": "market_moves",
-    "what_happened": "Indian government bond prices stayed in a tight range while rising oil prices made traders cautious.",
-    "why_it_matters": "For current bondholders, higher oil prices can create uncertainty about future bond market conditions.",
-    "bond_effect": "mixed",
-    "affected": [
-     "long_bonds",
-     "short_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "Result of the Overnight Variable Rate Repo (VRR) auction held on December 23, 2026",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64244",
-   "publisher": "RBI press releases",
-   "published": "2026-12-23T12:00+05:30",
-   "summary": "Tenor 1-day Notified Amount (in ₹ crore) 50,000 Total amount of bids received (in ₹ crore) 14,615 Amount allotted (in ₹ crore) 14,615 Cut off Rate (%) 6.01 Weighted Average Rate (%) 6.01 Partial Allotment Percentage of bids received at cut off rate (%) NA Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1766",
-   "id": "186dd66c9f9d",
-   "ai": {
-    "category": "auction",
-    "what_happened": "The Reserve Bank of India held a 1-day short-term loan auction for banks, allotting ₹14,615 crore out of ₹50,000 crore at a rate of 6.01%.",
-    "why_it_matters": "This is a routine operation to manage daily cash in the banking system and does not directly impact retail deposit rates.",
-    "bond_effect": "unclear",
-    "affected": [
-     "t_bills"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "Underwriting Auction for sale of Government Securities for ₹33,000 crore on December 24, 2026",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64243",
-   "publisher": "RBI press releases",
-   "published": "2026-12-23T11:25+05:30",
-   "summary": "Government of India has announced the sale (re-issue) of Government Securities, as detailed below, through auction to be held on December 24, 2026 (Thursday) . As per the extant scheme of underwriting commitment notified on November 14, 2007, the amounts of Minimum Underwriting Commitment (MUC) and the minimum bidding commitment under Additional Competitive Underwriting (ACU) auction, applicable to each Primary Dealer (PD), are as under: (₹ crore) Security Notified Amount MUC amount per PD Minimum bidding commitment per PD under ACU auction 6.20% GS 2029 9,000 215 215 6.57% GS 2033 12,000 286 286 7.63% GS 2056 9,000 215 215 7.50% GOI SGrB 2056 3,000 72 72 The underwriting auction will be con",
-   "id": "ae30f087ddac",
-   "ai": {
-    "category": "auction",
-    "what_happened": "The government announced an auction on December 24, 2026, to sell ₹33,000 crore of government bonds across four maturities.",
-    "why_it_matters": "This adds new government bonds to the market for institutional buyers and dealers.",
-    "bond_effect": "unclear",
-    "affected": [
-     "short_bonds",
-     "long_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "RBI to conduct Overnight Variable Rate Repo (VRR) auction under LAF on December 23, 2026",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64242",
-   "publisher": "RBI press releases",
-   "published": "2026-12-23T11:05+05:30",
-   "summary": "On a review of current and evolving liquidity conditions, it has been decided to conduct a second Variable Rate Repo (VRR) auction on Wednesday, December 23, 2026, as under: Sl. No. Notified Amount (₹ crore) Tenor (day) Window Timing Date of Reversal 1 50,000 1 11:15 AM to 11:45 AM December 24, 2026 (Thursday) 2. The operational guidelines for the auction will be same as given in Reserve Bank’s Press Release 2021-2022/1572 dated January 20, 2022 . Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1764",
-   "id": "b36174792d01",
-   "ai": {
-    "category": "auction",
-    "what_happened": "The Reserve Bank of India scheduled a second 1-day loan auction of ₹50,000 crore for banks on December 23, 2026.",
-    "why_it_matters": "This helps commercial banks manage their daily short-term cash needs smoothly.",
-    "bond_effect": "unclear",
-    "affected": [
-     "t_bills"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
    "flag": null
   }
  ]
