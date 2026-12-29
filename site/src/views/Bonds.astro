@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import BondFinder from '../components/BondFinder';
 import Section from '../components/ui/Section.astro';
+import { Routes } from '../components/ui';
 import { TradeMeter } from '../components/BondList';
 import { packRows } from '../lib/bondRows';
 import { bondsData, stateName, toRow } from '../lib/bonds';
@@ -88,6 +89,12 @@ const since = date(bonds.reduce((m, b) => (b.history[0]?.[0] < m ? b.history[0][
         </>
       )}
     </p>
+  </Section>
+
+  <Section id="next" title={hi ? 'आगे कहाँ जाएँ' : 'Where next'} compact>
+    <Routes layout="row" items={[
+      { title: hi ? 'गोल्ड बॉन्ड है, या लेने की सोच रहे हैं?' : 'Own a gold bond, or thinking of one?', note: hi ? 'देखें, टैक्स के बाद वह कितने का है' : 'Work out what it’s worth after tax', href: to('/india/gold-bond') },
+    ]} />
   </Section>
 </Base>
 

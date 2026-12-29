@@ -55,6 +55,7 @@ export const NAV: NavSection[] = [
     pages: [
       { path: '/india/bonds', label: { en: 'Find a bond', hi: 'बॉन्ड खोजें' }, note: { en: 'Every bond that trades on NSE', hi: 'NSE पर बिकने वाले सभी बॉन्ड' } },
       { path: '/india/bond-types', label: { en: 'Compare types', hi: 'प्रकारों की तुलना' }, note: { en: 'Side by side, with the risks', hi: 'आमने-सामने, जोखिम के साथ' } },
+      { path: '/india/gold-bond', label: { en: 'Gold bond', hi: 'गोल्ड बॉन्ड' }, note: { en: 'What yours is worth, and when to sell', hi: 'आपका बॉन्ड कितने का है, कब बेचें' } },
     ],
   },
   {
@@ -74,7 +75,6 @@ export const NAV: NavSection[] = [
       { path: '/india/portfolio', label: { en: 'My portfolio', hi: 'मेरा पोर्टफ़ोलियो' }, note: { en: 'Import it from Zerodha or Groww', hi: 'Zerodha या Groww से लाएँ' } },
       { path: '/india/park-money', label: { en: 'Park money', hi: 'पैसा कहाँ रखें' }, note: { en: "See what's left after tax", hi: 'देखें, टैक्स के बाद क्या बचेगा' } },
       { path: '/india/check-quote', label: { en: 'Check a price', hi: 'दाम जाँचें' }, note: { en: 'Is that bond app overcharging?', hi: 'कहीं ऐप ज़्यादा तो नहीं ले रहा?' } },
-      { path: '/india/gold-bond', label: { en: 'Gold bond', hi: 'गोल्ड बॉन्ड' }, note: { en: 'What yours is worth, and when to sell', hi: 'आपका बॉन्ड कितने का है, कब बेचें' } },
     ],
   },
 ];
