@@ -34,14 +34,14 @@ const code = qr(link);
           <rect width={code.size} height={code.size} fill="#fff" /><path d={code.path} fill="#000" />
         </svg>
         <p>{hi ? 'UPI आईडी:' : 'UPI ID:'} <strong class="sp-id">{SUPPORT.upi}</strong><br />{hi ? 'ऐप में नाम दिखेगा:' : 'Name your app should show:'} <strong>{SUPPORT.name}</strong></p>
-        <p class="sp-app"><a class="btn" href={link}>{hi ? 'UPI ऐप खोलें' : 'Open my UPI app'}</a></p>
+        <p class="sp-app"><a class="btn btn-primary" href={link}>{hi ? 'UPI ऐप खोलें' : 'Open my UPI app'}</a></p>
       </section>
     )}
     {SUPPORT.coffee && (
       <section class="card" aria-labelledby="bmc-h">
         <h2 id="bmc-h">{hi ? 'कहीं से भी: Buy Me a Coffee' : 'From anywhere: Buy Me a Coffee'}</h2>
         <p>{hi ? 'यह उनकी साइट पर खुलता है। भुगतान वही लेते हैं और अपनी फ़ीस काटते हैं; आपके कार्ड की जानकारी हम तक नहीं आती।' : 'This opens their site. They take the payment and keep a fee, and we never see your card details.'}</p>
-        <p><a class="btn" href={SUPPORT.coffee}>{hi ? 'Buy Me a Coffee पर जाएँ' : 'Buy me a coffee'}</a></p>
+        <p><a class="btn btn-primary" href={SUPPORT.coffee}>{hi ? 'Buy Me a Coffee पर जाएँ' : 'Buy me a coffee'}</a></p>
       </section>
     )}
   </div>
