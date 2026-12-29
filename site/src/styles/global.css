@@ -19,13 +19,15 @@
   color-scheme: light dark;
 
   /* paper */
-  --page: light-dark(#fcf9f0, #0e1a14);
-  --surface: light-dark(#fffdf8, #14241c);
-  --surface-2: light-dark(#f3ead4, #20362b);
-  --band-bg: light-dark(#f9f1dd, #1a2e24); /* title strips and ledger lines */
-  /* a faint gold light on the page, light theme only */
-  --glow: light-dark(rgb(226 180 74 / 0.22), transparent);
-  --glow-soft: light-dark(rgb(226 180 74 / 0.1), transparent);
+  --page: light-dark(#fdfbf4, #0e1a14);
+  --surface: light-dark(#fffefa, #14241c);
+  --surface-2: light-dark(#f7eed6, #20362b);
+  --band-bg: light-dark(#fbf4e1, #1a2e24); /* title strips and ledger lines */
+  /* a faint gold light, light theme only: behind the first panel, fainter again down long pages, and around certificates */
+  --glow: light-dark(rgb(230 184 72 / 0.055), transparent);
+  --glow-soft: light-dark(rgb(230 184 72 / 0.055), transparent);
+  --glow-panel: light-dark(rgb(214 166 50 / 0.16), transparent);
+  --page-lit: light-dark(#fcf8ec, var(--page)); /* the page where the light falls on it: notches and sticky strips */
   /* ink */
   --text: light-dark(#143628, #e6ecdf);
   --text-2: light-dark(#2c4d3e, #b4c8bc);
@@ -48,7 +50,7 @@
   --logo-mid: light-dark(#96700f, #e0b457);
   --logo-lo: light-dark(#7a570a, #c9983f);
   --gold: light-dark(#7d5a08, #e0b457);
-  --gold-soft: light-dark(#ebe3cf, #33290f);
+  --gold-soft: light-dark(#f7eed6, #33290f);
   /* meaning */
   --good: light-dark(#17692c, #7fd08a);
   --bad: light-dark(#ba1a1a, #ffb4ab);
@@ -83,7 +85,7 @@
   --max: 1160px;
   --gutter: clamp(16px, 4vw, 40px);
   --notch: 12px; /* the punched holes at a coupon's edge */
-  --notch-bg: var(--page); /* what shows through them */
+  --notch-bg: var(--page-lit); /* what shows through them */
   --header-h: 72px; /* sticky header, wide screens only */
   --tabbar-h: 0px; /* phone tab bar; 0 on wide screens */
 
@@ -92,6 +94,8 @@
 }
 :root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; }
+/* a phone shows less page around the panels, so the same light would look yellow */
+@media (max-width: 599.98px) { :root { --glow: light-dark(rgb(230 184 72 / 0.035), transparent); --glow-soft: light-dark(rgb(230 184 72 / 0.045), transparent); --glow-panel: light-dark(rgb(214 166 50 / 0.12), transparent); } }
 @media (max-width: 899.98px) { :root { --tabbar-h: calc(60px + env(safe-area-inset-bottom, 0px)); } }
 
 /* ---------- base ---------- */
@@ -101,8 +105,8 @@
 
 html {
   background:
-    radial-gradient(min(1200px, 150vw) min(680px, 110vw) at 80% -100px, var(--glow), transparent 72%) no-repeat,
-    radial-gradient(min(1000px, 120vw) 800px at 0 1000px, var(--glow-soft), transparent 70%) no-repeat,
+    radial-gradient(max(75vw, 620px) 760px at 50% 420px, var(--glow), color-mix(in srgb, var(--glow) 55%, transparent) 45%, transparent) 0 0 / 100% 1200px no-repeat,
+    radial-gradient(max(75vw, 620px) 880px at 50% 900px, var(--glow-soft), color-mix(in srgb, var(--glow-soft) 55%, transparent) 45%, transparent) 0 -480px / 100% 1800px repeat-y,
     var(--page);
   color: var(--text);
   font-family: var(--font);
@@ -264,7 +268,7 @@ body:has(#tools-menu:popover-open) :is(.nav, .tabbar) [popovertarget='tools-menu
 }
 
 /* ---------- certificate: a double rule, with a title strip across the top ---------- */
-.certificate, .hero-band .hero { position: relative; isolation: isolate; background: var(--surface); border: 2px solid var(--rule); padding: 4px; }
+.certificate, .hero-band .hero { position: relative; isolation: isolate; background: var(--surface); border: 2px solid var(--rule); padding: 4px; box-shadow: 0 0 48px var(--glow-panel); }
 .cert-sheet { border: 1px solid var(--rule); height: 100%; display: flex; flex-direction: column; }
 .cert-body { padding: var(--s4) clamp(14px, 3vw, 32px); flex: 1; }
 .cert-band { display: flex; align-items: center; justify-content: center; gap: var(--s3); min-height: 32px; padding: 4px var(--s3); background: var(--band-bg); }
@@ -567,6 +571,8 @@ html:lang(hi) { line-height: 1.7; --size-h1: clamp(1.75rem, 5.4vw, 3.4rem); --si
 :lang(hi) p.lede { line-height: 1.65; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+/* paper and high contrast get a plain page */
+@media print, (forced-colors: active), (prefers-contrast: more) { :root { --glow: transparent; --glow-soft: transparent; --glow-panel: transparent; --page-lit: var(--page); } html { background-image: none; } }
 @media print { .tabbar, .ask-launcher, .header-tools, .nav, .subnav { display: none !important; } }
 
 /* ==================== bridge ====================
