@@ -30,11 +30,10 @@ export function cardFor(path: string, lang: Lang): { image: string; alt: string 
 export function parents(path: string, lang: Lang): { name: string; path: string }[] {
   if (path === '/') return [];
   const home = { name: lang === 'hi' ? 'होम' : 'Home', path: '/' };
-  if (path.startsWith('/india/etfs/')) return [home, { name: lang === 'hi' ? 'ईटीएफ़' : 'ETFs', path: '/india/etfs' }];
   const up = sectionOf(path);
   if (!up?.path || up.path === path) return [home];
-  return [home, { name: up.pages.find((p) => p.path === up.path)!.label[lang], path: up.path }];
+  return [home, { name: up.id === 'etfs' ? up.label[lang] : up.pages.find((p) => p.path === up.path)!.label[lang], path: up.path }];
 }
 
 /** Every page except the single-bond ones, by English path. lib/seo.test.ts checks this against src/pages. */
-export const MAIN_PAGES = ['/', ...NAV.flatMap((s) => s.pages.map((p) => p.path)), '/india/etfs/list', '/india/etfs/compare', '/privacy', '/terms'];
+export const MAIN_PAGES = ['/', ...NAV.flatMap((s) => s.pages.map((p) => p.path)), '/privacy', '/terms'];
