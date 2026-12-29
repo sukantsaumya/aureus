@@ -51,6 +51,15 @@ describe('reading a holdings file', () => {
     expect(got).toEqual([{ code: 'INE001A01036', name: 'A, B LTD', units: 1200, avg: 1500.5, last: 1650 }]);
   });
 
+  it('reads Groww’s stocks holding statement, summary lines and all', () => {
+    const got = readTables([[
+      ['Name', 'Someone'], ['Unique Client Code', '123'], [], ['Holdings statement for stocks as on 29-12-2026'], [], ['Summary'], ['Invested Value', '1000'], ['Closing Value', '1100'], ['Unrealised P&L', '100'], [],
+      ['Stock Name', 'ISIN', 'Quantity', 'Average buy price', 'Buy value', 'Closing price', 'Closing value', 'Unrealised P&L'],
+      ['A LTD', 'INE001A01036', '2', '500', '1000', '550', '1100', '100'],
+    ]]);
+    expect(got).toEqual([{ code: 'INE001A01036', name: 'A LTD', units: 2, avg: 500, last: 550 }]);
+  });
+
   it('uses the symbol when there is no ISIN', () => {
     const got = readTables([parseCsv('"Instrument","Qty.","Avg. cost","LTP","Invested"\n"710GS2034-GS",10,99,101,990\n')]);
     expect(got[0]).toMatchObject({ code: '710GS2034-GS', units: 10, avg: 99, last: 101 });

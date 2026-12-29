@@ -159,13 +159,13 @@ export default function Portfolio({ lang }: { lang: Lang }) {
         {offline && <Notice tone="warn" title={say('Your account can’t be reached right now.', 'अभी आपका खाता नहीं खुल रहा।')}>{say('Your saved list is safe. You can still import a file; it will stay on this device for now.', 'आपकी सेव की गई सूची सुरक्षित है। आप फ़ाइल ला सकते हैं; वह अभी इसी डिवाइस पर रहेगी।')}</Notice>}
       </div>
 
-      <Certificate label={say('Your holdings', 'आपकी होल्डिंग')} foot={sum && data ? say(`Bond prices: NSE, up to ${date(data.asof)}`, `बॉन्ड की कीमतें: NSE, ${date(data.asof, 'hi')} तक`) : undefined}>
+      <Certificate label={say('Your holdings', 'आपकी होल्डिंग')} foot={sum && data ? !sum.lines.some((l) => l.bond) ? say('Prices: from the file you imported', 'कीमतें: आपकी लाई हुई फ़ाइल से') : say(`Bond prices: NSE, up to ${date(data.asof)}`, `बॉन्ड की कीमतें: NSE, ${date(data.asof, 'hi')} तक`) : undefined}>
         {sum ? (
           <div className="pf-face">
             <BigNumber center label={say('Worth today, before tax', 'आज की कीमत, टैक्स से पहले')} value={rupees(sum.value)}
               note={sum.missing ? say(`Leaves out ${sum.missing} with no known price.`, `इसमें ${sum.missing} होल्डिंग शामिल नहीं, जिनकी कीमत पता नहीं।`) : undefined} />
             <dl className="pf-lines">
-              <div><dt>{say('Interest from bonds, a year', 'बॉन्ड से सालाना ब्याज')}</dt><dd>{sum.yearly ? rupees(sum.yearly) : '–'}</dd></div>
+              {sum.lines.some((l) => l.bond) && <div><dt>{say('Interest from bonds, a year', 'बॉन्ड से सालाना ब्याज')}</dt><dd>{sum.yearly ? rupees(sum.yearly) : '–'}</dd></div>}
               {sum.cost > 0 && <div><dt>{sum.gain >= 0 ? say('Up since you bought', 'ख़रीद के बाद बढ़त') : say('Down since you bought', 'ख़रीद के बाद गिरावट')}</dt><dd>{rupees(Math.abs(sum.gain))} <small>{fracPct(Math.abs(sum.gain) / sum.cost)}</small></dd></div>}
               <div><dt>{say('Holdings', 'होल्डिंग')}</dt><dd>{list.length}</dd></div>
             </dl>
