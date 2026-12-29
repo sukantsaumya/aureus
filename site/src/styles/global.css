@@ -476,6 +476,9 @@ html:lang(hi) { line-height: 1.7; --size-h1: clamp(1.75rem, 5.4vw, 3.4rem); --si
 }
 /* Windows high contrast removes our fills, so a choice made by colour alone would not show */
 @media (forced-colors: active) {
-  :is(.chips-row, .segmented) button[aria-pressed='true'], .segmented label:has(:checked), .tabbar a[aria-current] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  :is(.chips-row, .segmented, .finder-chips, .gb-dates) button[aria-pressed='true'], :is(.segmented, .kt-goals, .decode-name) label:has(:checked), :is(.tabbar, .path, .jump) a[aria-current] {
+    &, & * { forced-color-adjust: none; color: HighlightText !important; }
+    & { background: Highlight !important; }
+  }
 }
 @media print { .tabbar, .ask-launcher, .header-tools, .nav, .subnav { display: none !important; } }
