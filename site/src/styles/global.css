@@ -59,7 +59,7 @@
   --series-2: light-dark(#cf5515, #e76624);
   --series-alt: light-dark(#3a78b5, #4a90d6); /* the second line where the first is ink */
 
-  /* What each colour is for. Here they repeat the colours above, so Light and Dark look the same as each other in kind;
+  /* What each colour is for. Here they repeat the colours above, which is how Light and Dark use them;
      Graphite, further down, gives them its own. A rule that would need a colour per theme takes one of these. */
   --box: var(--rule); /* the outline of a panel or list */
   --edge: var(--rule); /* lines that must be seen: inputs, meters, chart axes */
