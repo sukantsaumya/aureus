@@ -32,7 +32,8 @@ But what's written about them is either jargon for professionals or marketing fr
 selling them.
 
 Aureus shows today's numbers, explains what they mean, and checks the prices you're quoted. It runs
-on public data, with no accounts, tracking or ads.
+on public data, with no accounts, cookies or ads. Cloudflare Web Analytics counts page visits; the
+[privacy page](https://aureus.amplify.app/privacy/) says what that records.
 
 ## Contents
 
