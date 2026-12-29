@@ -210,7 +210,7 @@ const forecasts = FORECASTS.map((f) => [
   .ep-list li:focus { outline: 2px solid var(--focus); outline-offset: 6px; }
 
   @media (min-width: 900px) {
-    .ep-plain > div, .ep-dated > li { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: var(--s6); }
+    .ep-plain > div, .ep-dated > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--s12); }
     .ep-plain dd { margin: 0; }
     .ep-dated > li { align-items: baseline; }
     .ep-asks { grid-template-columns: repeat(2, minmax(0, 1fr)); }

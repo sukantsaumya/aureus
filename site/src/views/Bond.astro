@@ -375,6 +375,11 @@ const facts: [string, string][] = [
   .one-risks > div:first-child { border-top: 0; padding-top: 0; }
   .one-risks dt { font-weight: 600; }
   .one-risks dd { margin: 0; }
+  :global(#history .table-wrap) { max-width: 40rem; } /* two short columns: kept close enough to read across */
+  @media (min-width: 1080px) {
+    :global(#similar .bond-list) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s12); }
+    :global(#similar .bond-list > li:nth-child(2)) { border-top: 0; }
+  }
   .one-facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--s4) var(--s6); }
   .one-facts dt { color: var(--text-2); font-size: var(--size-small); }
   .one-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
@@ -388,6 +393,6 @@ const facts: [string, string][] = [
     .one-lines > div:first-child { padding-left: 0; }
     .one-lines > div + div { border-left: 1px solid var(--line); }
     .one-lines dd { text-align: left; }
-    .one-risks > div { grid-template-columns: 260px minmax(0, 1fr); gap: var(--s6); }
+    .one-risks > div { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--s12); }
   }
 </style>

@@ -234,7 +234,7 @@ const long = `${LONG_RATE}%`;
   .et-foot li { max-width: 90ch; }
 
   .et-checks { list-style: none; counter-reset: check; margin: 0; padding: 0; display: grid; gap: var(--s6) var(--s12); }
-  .et-checks > li { max-width: none; counter-increment: check; display: grid; grid-template-columns: 40px minmax(0, 1fr); }
+  .et-checks > li { max-width: none; counter-increment: check; display: grid; grid-template: auto 1fr / 40px minmax(0, 1fr); }
   .et-checks > li::before { content: counter(check); grid-row: 1 / 3; font-family: var(--font-display); font-weight: 600; font-size: var(--size-num); line-height: 1; }
   .et-checks h3 { margin: 0 0 var(--s1); }
   .et-checks p { margin: 0; }

@@ -152,7 +152,7 @@ Tap, click or press Enter on the word; Esc closes it. Keep `meaning` to one or t
 | Paper | `--page` (canvas), `--surface` (sheets), `--surface-2` (empty part of a bar), `--band-bg` (quiet fills), `--open` (main panel), `--field` (inputs), `--track`, `--tile`, `--chip` (choices) |
 | Ink | `--text`, `--text-2` (secondary), `--accent` (ink fill: buttons, selected, links), `--accent-ink` (text on it), `--accent-soft` |
 | Lines | `--line` (hairlines), `--rule` (totals, table heads), `--axis` (inputs, chart axes), `--gold-line`, `--gold-top`, `--frame-line` |
-| Meaning | `--good`, `--bad`, `--info-bg`, `--warn-bg`, `--focus`, `--live` (bars, arrows, current item), `--pick*` (chosen) |
+| Meaning | `--good`, `--bad`, `--info-bg`, `--warn-bg`, `--warn-line`, `--warn-ink`, `--focus`, `--live` (bars, arrows, current item), `--pick*` (chosen) |
 | Gold | `--gold`, `--logo*` |
 | Charts | `--series-1`, `--series-2` |
 | Type | `--font`, `--font-display`, `--font-figures`; `--size-face`, `--size-h1`, `--size-h2`, `--size-num`, `--size-figure`, `--size-h3`, `--size-lead`, `--size-small` |

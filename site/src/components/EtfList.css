@@ -46,3 +46,7 @@
   .etl-notes, .etl-checks, .etl-gap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .etl-gap > p { grid-column: 1 / -1; min-height: 1lh; }
 }
+@media (min-width: 1080px) {
+  .etl-group ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s12); }
+  .etl-group li:nth-child(2) { border-top: 0; }
+}

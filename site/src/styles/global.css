@@ -49,7 +49,7 @@
   --good: light-dark(#17692c, #63cd7f);
   --bad: light-dark(#ba1a1a, #ff8f85);
   --info-bg: light-dark(#e5efe8, #26292b);
-  --warn-bg: light-dark(#ffdad6, #352511);
+  --warn-bg: light-dark(#ffdad6, #26292b);
   /* charts */
   --series-1: light-dark(#257de0, #4a9af2);
   --series-2: light-dark(#cf5515, #e76624);
@@ -57,6 +57,7 @@
 
   /* What each colour is for. A rule that would need a colour per theme takes one of these. */
   --box: transparent; /* the outline of a card. No theme draws one; high contrast does */
+  --warn-line: light-dark(var(--box), var(--bad)); --warn-ink: light-dark(var(--text), var(--bad)); /* a warning's outline and heading: Dark's box is plain grey, so these carry the red */
   --edge: var(--axis); /* the outline of a box you type in, meters, chart axes */
   --frame-line: light-dark(#f0b90f, transparent); /* the main panel's edge */
   --open: light-dark(#ffffff, #1f2123); /* the main panel */
@@ -94,7 +95,7 @@
   --pad: 16px; /* inside a panel or card */
   --top: 24px; /* above a page's heading */
 
-  --max: 1160px;
+  --max: 1280px;
   --gutter: 16px;
   /* shapes, the same in every theme */
   --r-panel: 14px; --r-ctl: 8px; --r-in: 6px; /* panels and cards, controls, a choice inside its strip */
@@ -146,7 +147,12 @@ h1 { font-size: var(--size-h1); line-height: 1.08; }
 h2 { font-size: var(--size-h2); }
 h3 { font-size: var(--size-h3); font-weight: 600; line-height: 1.25; letter-spacing: 0; }
 p { margin: 0 0 1em; text-wrap: pretty; }
+/* the line under a page's heading: the same gap on every page, and never a word or two left alone */
+h1:has(+ p) { margin-bottom: var(--s2); }
+h1 + p { text-wrap: balance; }
+@media (min-width: 900px) { :root h1 + p { max-width: 92ch; } }
 p, li, dd, .lede { max-width: 68ch; }
+li, dd { text-wrap: pretty; }
 td p { max-width: none; }
 .muted { color: var(--text-2); }
 .small { font-size: var(--size-small); }
@@ -380,7 +386,8 @@ details.more[open] > summary::before { content: '−'; }
 .callout { padding: var(--s3) var(--s4); border: 1px solid var(--box); border-radius: var(--r-ctl); }
 .callout p:last-child { margin: 0; }
 .callout.info { background: var(--info-bg); }
-.callout.warn { background: var(--warn-bg); }
+.callout.warn { background: var(--warn-bg); border-color: var(--warn-line); }
+.callout.warn > strong:first-child { color: var(--warn-ink); }
 
 /* ---------- choices ----------
    One look for a chosen option on every page: --pick fill, --pick-ink words, --pick-line ring. */
