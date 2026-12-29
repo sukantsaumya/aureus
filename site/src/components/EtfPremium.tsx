@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { premium } from '../lib/etfList';
 import type { Lang } from '../lib/i18n';
 import { Field } from './ui';
@@ -26,11 +26,18 @@ export default function EtfPremium({ lang }: { lang: Lang }) {
   const t = T[lang];
   const [price, setPrice] = useState('');
   const [value, setValue] = useState('');
+  const box = useRef<HTMLDivElement>(null);
+  // Someone can type in the page's boxes before this code has loaded. Take over what is already there.
+  useLayoutEffect(() => {
+    const [a, b] = box.current!.querySelectorAll('input');
+    if (a.value) setPrice(a.value);
+    if (b.value) setValue(b.value);
+  }, []);
   const gap = premium(read(price), read(value));
   const bad = [price, value].some((s) => s.trim() && !(read(s) > 0));
   const p = gap === null ? '' : Math.abs(gap).toFixed(1);
   return (
-    <div className="etl-gap">
+    <div className="etl-gap" ref={box}>
       <Field label={t.price} prefix="₹"><input type="text" inputMode="decimal" autoComplete="off" value={price} onChange={(e) => setPrice(e.target.value)} /></Field>
       <Field label={t.value} prefix="₹" hint={t.hint}><input type="text" inputMode="decimal" autoComplete="off" value={value} onChange={(e) => setValue(e.target.value)} /></Field>
       <p role="status" className={gap === null ? 'wait' : undefined}>{gap === null ? (bad ? t.bad : t.wait) : p === '0.0' ? t.same : gap > 0 ? t.above(p) : t.below(p)}</p>
