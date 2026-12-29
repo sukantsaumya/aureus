@@ -44,7 +44,9 @@ import Section from '../components/ui/Section.astro'; // .astro files only
 </div>
 ```
 
-`title` and `foot` are the title bands; leave either out. Keep them to a few words so they fit a phone. `BigNumber`:
+`title` and `foot` are the title bands; leave either out. Leave `title` out when it would only repeat the page heading, and
+pass `label` instead so screen readers still hear the panel's name. A calculator puts its inputs first and its answer second,
+in the HTML and on screen. Keep bands to a few words so they fit a phone. `BigNumber`:
 `center`, `size="section"` for a smaller answer further down the page, `gold` for a gold price. A ruled line inside a
 certificate: `<p class="ledger-line"><span>Today's rate</span><span>7.13% a year</span></p>`.
 `demo/Estimator.tsx` shows a whole calculator on a certificate.
@@ -53,13 +55,13 @@ certificate: `<p class="ledger-line"><span>Today's rate</span><span>7.13% a year
 
 ```astro
 <CouponStrip label="Today's rates" items={[
-  { serial: 'CPN 01', name: '3-month T-bill', note: 'Buy for less, get the full amount', value: pct(bill.ytm), unit: 'a year' },
+  { name: '3-month T-bill', note: 'Buy for less, get the full amount', value: pct(bill.ytm), unit: 'a year' },
   { name: 'Gold', note: 'IBJA 999', value: rupees(gold.latest.per_gram), unit: 'per gram', gold: true },
 ]} />
 ```
 
-`row` (the default) holds two to four coupons side by side and stacks on phones; `layout="stack"` always stacks. `serial` is
-decoration and hidden from screen readers. On a surface other than the page, set `--notch-bg` to that surface's colour.
+`row` (the default) holds two to four coupons side by side and stacks on phones; `layout="stack"` always stacks. On a
+surface other than the page, set `--notch-bg` to that surface's colour.
 
 ### Routes
 

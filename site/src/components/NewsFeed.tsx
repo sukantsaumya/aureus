@@ -222,13 +222,6 @@ export default function NewsFeed({ items, bonds, history, policy, lang = 'en' }:
       <div className="wrap">
         <Certificate title={t.certTitle} foot={leads.length ? t.certFoot : undefined}>
           <div className="nw-face">
-            <div aria-live="polite">
-              {week
-                ? <BigNumber label={t.bigLabel} value={ok ? rupees(move(week.bp)) : '–'} unit={ok ? t.on(plain(amount)) : undefined}
-                    note={t.weekNote(pct(week.from[1]), pct(week.to[1]), date(week.from[0], lang), date(week.to[0], lang), dir)} />
-                : <p>{t.noWeek}</p>}
-              <p className="nw-hold">{t.hold}</p>
-            </div>
             <div className="nw-form">
               <Field label={t.bond}>
                 <select value={pick} onChange={(e) => setPick(e.target.value)}>
@@ -243,6 +236,15 @@ export default function NewsFeed({ items, bonds, history, policy, lang = 'en' }:
               <Field label={t.worth} prefix="₹" error={ok ? undefined : t.low}>
                 <MoneyInput value={amount} onChange={setAmount} />
               </Field>
+            </div>
+            <div aria-live="polite">
+              {week
+                ? <BigNumber label={t.bigLabel} value={ok ? rupees(move(week.bp)) : '–'} unit={ok ? t.on(plain(amount)) : undefined}
+                    note={t.weekNote(pct(week.from[1]), pct(week.to[1]), date(week.from[0], lang), date(week.to[0], lang), dir)} />
+                : <p>{t.noWeek}</p>}
+              <p className="nw-hold">{t.hold}</p>
+            </div>
+            <div className="nw-extra">
               <p className="ledger-line nw-repo"><span>{t.repo}</span><span>{pct(policy.repo_rate)}, {t.since(date(policy.repo_rate_since, lang))}</span></p>
               <details className="more nw-whatif">
                 <summary>{t.ifMoved}</summary>

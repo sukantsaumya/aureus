@@ -3,8 +3,6 @@ import type { ReactNode } from 'react';
 export interface CouponProps {
   /** What the figure is for, e.g. "1-year T-bill". */
   name: ReactNode;
-  /** A small serial above the name. Decoration, so keep meaning out of it. */
-  serial?: string;
   note?: ReactNode;
   value: ReactNode;
   /** Under the figure: "a year", "per gram". */
@@ -28,10 +26,7 @@ export default function CouponStrip({ items, layout = 'row', label }: StripProps
       {items.map((c, i) => (
         <li key={i}>
           <div className={`coupon${c.gold ? ' gold' : ''}`}>
-            <span className="coupon-name">
-              {c.serial && <span className="coupon-serial" aria-hidden="true">{c.serial}</span>}
-              {c.name}
-            </span>
+            <span className="coupon-name">{c.name}</span>
             {c.note && <span className="coupon-note">{c.note}</span>}
             <span className="coupon-figure">
               <span className="coupon-value">{c.value}</span>

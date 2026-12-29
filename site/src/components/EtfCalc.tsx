@@ -113,25 +113,9 @@ export default function EtfCalc({ lang = 'en' }: { lang?: Lang }) {
   const rule = r.gain <= 0 ? 'loss' : what === 'bondEtf' ? 'bond' : r.rule.longTerm ? 'long' : 'short';
 
   return (
-    <Certificate title={t.cert} foot={t.foot}>
+    <Certificate label={t.cert} foot={t.foot}>
       <div className="tl-split">
-        <section className="tl-answer" aria-label={t.cert}>
-          <p className="visually-hidden" aria-live="polite">{ok && t.say(rs(r.end), rs(r.fee), t.holds[h])}</p>
-          <BigNumber center label={t.left(t.holds[h])} value={<Fit>{fig(rs(r.end))}</Fit>} />
-          <div className="et-basis small">
-            <Steady show={1} options={[t.basis(t.kinds.bondEtf, 10), t.basis(t.kinds[what], growth)]} />
-          </div>
-          <div className="tl-lines">
-            <p className="ledger-line"><span>{t.putIn}</span><span>{fig(rs(amount))}</span></p>
-            <p className="ledger-line"><span>{t.change}</span><span>{fig(signed(r.priceChange))}</span></p>
-            <p className="ledger-line et-fee"><span>{t.feeLine}</span><span>{fig(minus(r.fee))}</span></p>
-            <p className="ledger-line"><span>{t.costLine}</span><span>{fig(minus(r.costs))}</span></p>
-            <p className="ledger-line"><span>{t.tax}</span><span>{fig(minus(r.tax))}</span></p>
-          </div>
-          <Steady show={RULES.indexOf(rule)} options={RULES.map((k) => t.rules[k])} />
-        </section>
-
-        <form className="tl-ask" onSubmit={(e) => e.preventDefault()} aria-label={t.cert}>
+        <form className="tl-ask" onSubmit={(e) => e.preventDefault()}>
           <Segmented label={t.what} options={[{ value: 'goldEtf', label: t.kinds.goldEtf }, { value: 'bondEtf', label: t.kinds.bondEtf }]} value={what} onChange={(v) => setWhat(v as Inputs['what'])} />
           <Field label={t.amount} prefix="₹" error={amountOk ? undefined : t.amountErr} hint={t.amountHint}>
             <MoneyInput value={amount} onChange={setAmount} />
@@ -162,6 +146,22 @@ export default function EtfCalc({ lang = 'en' }: { lang?: Lang }) {
             </Field>
           </details>
         </form>
+        <section className="tl-answer">
+          <p className="visually-hidden" aria-live="polite">{ok && t.say(rs(r.end), rs(r.fee), t.holds[h])}</p>
+          <BigNumber center label={t.left(t.holds[h])} value={<Fit>{fig(rs(r.end))}</Fit>} />
+          <div className="et-basis small">
+            <Steady show={1} options={[t.basis(t.kinds.bondEtf, 10), t.basis(t.kinds[what], growth)]} />
+          </div>
+          <div className="tl-lines">
+            <p className="ledger-line"><span>{t.putIn}</span><span>{fig(rs(amount))}</span></p>
+            <p className="ledger-line"><span>{t.change}</span><span>{fig(signed(r.priceChange))}</span></p>
+            <p className="ledger-line et-fee"><span>{t.feeLine}</span><span>{fig(minus(r.fee))}</span></p>
+            <p className="ledger-line"><span>{t.costLine}</span><span>{fig(minus(r.costs))}</span></p>
+            <p className="ledger-line"><span>{t.tax}</span><span>{fig(minus(r.tax))}</span></p>
+          </div>
+          <Steady show={RULES.indexOf(rule)} options={RULES.map((k) => t.rules[k])} />
+        </section>
+
       </div>
     </Certificate>
   );

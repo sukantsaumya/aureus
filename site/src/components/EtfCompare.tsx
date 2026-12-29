@@ -53,7 +53,7 @@ export default function EtfCompare({ lang = 'en', names, kinds }: Props) {
   const chosen = kinds.filter((k) => ids.includes(k.id));
 
   return (
-    <Certificate title={t.title}>
+    <Certificate label={t.title}>
       <div className="ec">
         <div className="ec-pick" role="group" aria-labelledby="ec-pick">
           <p id="ec-pick" className="ec-pick-name">{t.pick}</p>

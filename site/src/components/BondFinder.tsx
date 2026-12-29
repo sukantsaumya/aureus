@@ -160,7 +160,7 @@ export default function BondFinder({ data, states, lang }: Props) {
   return (
     <div className="finder">
       <div className="finder-form">
-        <Certificate title={t.title}>
+        <Certificate label={t.title}>
           <Chips legend={t.who} any={t.anyone} total={forWho.length} value={f.who}
             options={WHO.map((k) => ({ id: k, label: WHO_LABEL[k][lang], n: forWho.filter((r) => r.kind === k).length }))}
             onPick={(id) => set({ who: id as Kind | '', state: '' })} />

@@ -130,7 +130,7 @@ const isHome = here === '/';
     {subnav.length > 0 && (
       <nav class="subnav" aria-label={t.sub}>
         <div class="wrap">
-          {subnav.map((p) => <a href={href(lang, p.path)} aria-current={p.path === here ? 'page' : here.startsWith(`${p.path}/`) && p.path !== '/india' ? 'true' : undefined}>{p.label[lang]}</a>)}
+          {subnav.map((p) => <a href={href(lang, p.path)} aria-current={p.path === here ? 'page' : here.startsWith(`${p.path}/`) && !subnav.some((x) => x.path === here) ? 'true' : undefined}>{p.label[lang]}</a>)}
         </div>
         <script is:inline>
           // Before first paint: if the row is wider than the screen, bring the current page into view.

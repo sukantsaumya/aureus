@@ -17,7 +17,7 @@ export function href(lang: Lang, path: string): string {
 /** The same page in the other language. */
 export const otherLang = (lang: Lang): Lang => (lang === 'en' ? 'hi' : 'en');
 
-/* ---------- the menu: four items, with the other pages one level below ---------- */
+/* ---------- the menu: five items, with the other pages one level below ---------- */
 
 export interface NavPage {
   path: string; // the English path
@@ -25,7 +25,7 @@ export interface NavPage {
   note: Record<Lang, string>;
 }
 export interface NavSection {
-  id: 'learn' | 'rates' | 'bonds' | 'tools';
+  id: 'learn' | 'rates' | 'bonds' | 'etfs' | 'tools';
   label: Record<Lang, string>;
   /** The section's own page. Tools has none, so its menu item goes to its first page (see startOf). */
   path?: string;
@@ -58,13 +58,22 @@ export const NAV: NavSection[] = [
     ],
   },
   {
+    id: 'etfs',
+    label: { en: 'ETFs', hi: 'ईटीएफ़' },
+    path: '/india/etfs',
+    pages: [
+      { path: '/india/etfs', label: { en: 'How they work', hi: 'कैसे काम करते हैं' }, note: { en: 'What you keep after fees and tax', hi: 'फ़ीस और टैक्स के बाद क्या बचेगा' } },
+      { path: '/india/etfs/list', label: { en: 'Find an ETF', hi: 'ईटीएफ़ खोजें' }, note: { en: 'Names, official links and six checks', hi: 'नाम, आधिकारिक लिंक और छह जाँच' } },
+      { path: '/india/etfs/compare', label: { en: 'Compare types', hi: 'प्रकारों की तुलना' }, note: { en: 'Gold, silver, bonds and shares', hi: 'सोना, चाँदी, बॉन्ड और शेयर' } },
+    ],
+  },
+  {
     id: 'tools',
     label: { en: 'Tools', hi: 'टूल' },
     pages: [
       { path: '/india/park-money', label: { en: 'Park money', hi: 'पैसा कहाँ रखें' }, note: { en: "See what's left after tax", hi: 'देखें, टैक्स के बाद क्या बचेगा' } },
       { path: '/india/check-quote', label: { en: 'Check a price', hi: 'दाम जाँचें' }, note: { en: 'Is that bond app overcharging?', hi: 'कहीं ऐप ज़्यादा तो नहीं ले रहा?' } },
       { path: '/india/gold-bond', label: { en: 'Gold bond', hi: 'गोल्ड बॉन्ड' }, note: { en: 'What yours is worth, and when to sell', hi: 'आपका बॉन्ड कितने का है, कब बेचें' } },
-      { path: '/india/etfs', label: { en: 'ETFs', hi: 'ईटीएफ़' }, note: { en: 'Gold and bond funds you buy like a share', hi: 'सोने और बॉन्ड के फ़ंड, शेयर की तरह' } },
     ],
   },
 ];
@@ -72,9 +81,9 @@ export const NAV: NavSection[] = [
 /** Where a section's menu item goes. Its other pages are in the row below the menu. */
 export const startOf = (s: NavSection) => s.path ?? s.pages[0].path;
 
-/** Which menu item a page sits under, from its English path. A single bond's page sits under Bonds, the ETF pages under Tools. */
+/** Which menu item a page sits under, from its English path. A single bond's page sits under Bonds. */
 export const sectionOf = (path: string): NavSection | undefined =>
-  NAV.find((s) => s.pages.some((p) => p.path === path)) ?? (path.startsWith('/india/bonds/') ? NAV.find((s) => s.id === 'bonds') : path.startsWith('/india/etfs/') ? NAV.find((s) => s.id === 'tools') : undefined);
+  NAV.find((s) => s.pages.some((p) => p.path === path)) ?? (path.startsWith('/india/bonds/') ? NAV.find((s) => s.id === 'bonds') : undefined);
 
 /** Where the footer's contact link goes: the owner's GitHub profile. */
 export const CONTACT_URL = 'https://github.com/sukantsaumya';

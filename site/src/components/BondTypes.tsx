@@ -231,7 +231,7 @@ export default function BondTypes({ live, lang = 'en' }: { live: Live; lang?: La
 
   return (
     <div className="kt">
-      <Certificate title={t.band} foot={m ? t.foot : undefined}>
+      <Certificate label={t.band} foot={m ? t.foot : undefined}>
         <div className="kt-ask">
           <fieldset className="field">
             <legend className="kt-q">{t.goal}</legend>
