@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-28T13:26+05:30",
- "model": "gemini-3.5-flash",
+ "generated_at": "2026-12-29T05:25+05:30",
+ "model": "gemini-3.5-flash-lite",
  "ask_model": "gemini-3.5-flash-lite",
  "ai_enabled": true,
  "policy": {
@@ -9,11 +9,72 @@
   "source": "RBI Monetary Policy Statement, 4 December 2026"
  },
  "ten_year": {
-  "date": "2026-12-24",
-  "ytm": 7.2517
+  "date": "2026-12-28",
+  "ytm": 7.2687
  },
  "errors": [],
  "items": [
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "India bonds hemmed in by oil risks, cash crunch",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQRWwzRnN6Z3pqeUpiSV8xTW5uQm94bFhqcGhhNjBuOTY0NHJmbVgxMVFYUWF1N2NhN05OY0F1VldrSklGQkxHZVNhaHZxM09ya0RKdWIwQzVZOEFBY1h4aWtKbnhnRnktQnRLT1IwZnVaS2V6d3VkdEtGSWE5WTFEOWxTczhrcjVzX05OWjFnREhuLThTQTVDdGpnTzMtejFPMDJTLTVFNWhPNG1TNmRWV0Uydk7SAboBQVVfeXFMT0pwSzRNT3BINE55QlAwSzhtelFFNDBsM0xJd0Z3bHUyckhtLVllYnRYczNVY0NqNkU3cWgzaHlfMnhpckFScnktbEtWdTVCV0JhRzBJUFJCaDF5NGtyNy1kSzVHOEdCTmI1ekxxbUpPakh1dlVTbjhyZUk4NV9JZ2U2dTIzRUhxR2h1bVZHb2dWWlZtbzVHUTN3OTUzaVh2UEJ1QlRXcVlmQld0cUp5UHZCNWI3SHdPajJB?oc=5",
+   "publisher": "The Economic Times",
+   "published": "2026-12-28T18:54+05:30",
+   "summary": "",
+   "id": "5e3416ced4eb",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "Indian bond trading was restricted or held back because of worries about oil price risks and a shortage of cash in the banking system.",
+    "why_it_matters": "When cash is tight and oil risks rise, bond markets can be unstable, which affects the value of existing government securities.",
+    "bond_effect": "unclear",
+    "affected": [
+     "long_bonds",
+     "short_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "Auction of Government of India Dated Securities",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64271",
+   "publisher": "RBI press releases",
+   "published": "2026-12-28T17:50+05:30",
+   "summary": "Government of India (GoI) has announced the sale (re-issue) of two dated securities for a notified amount of ₹36,000 crore as per the following details: Sr No Security Date of Repayment Notified Amount (₹ Crore) GoI specific Notification Auction Date Settlement Date 1 7.06% GS 2041 Jul 27, 2041 23,000 F.No.4(1)-B(W&M)/2026 dated December 28, 2026 January 01, 2027 (Friday) January 04, 2027 (Monday) 2 7.43% GS 2076 Jan 19, 2076 13,000 Total 36,000 2. GoI will have the option to retain additional subscription up to ₹2,000 crore against each security mentioned above. 3. The securities will be sold through Reserve Bank of India Mumbai Office, Fort, Mumbai – 400001. The sale will be subject to the",
+   "id": "02385ce637ec",
+   "ai": {
+    "category": "auction",
+    "what_happened": "The government is selling a total of a specified amount of dated securities through an auction to borrow money.",
+    "why_it_matters": "New government bond auctions change the supply of bonds in the market, which can influence prevailing yields and prices for existing holders.",
+    "bond_effect": "unclear",
+    "affected": [
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "Conversion/Switch of State Government Securities",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64270",
+   "publisher": "RBI press releases",
+   "published": "2026-12-28T17:40+05:30",
+   "summary": "The following State Governments have announced the conversion/switch of their securities through auction for an aggregate amount of ₹14,050 crore (face value). The security-wise details of the conversion/switch are given as under: Date of Auction Source Securities Amount (FV) of Source Securities (in ₹ crore) Destination Securities December 31, 2026 (Thursday) 7.6% Andhra Pradesh SDL 2027 (maturing on Apr 26, 2027) 1,000 7.68% Andhra Pradesh SGS 2051 (maturing on Jul 29, 2051) 7.54% Andhra Pradesh SGS 2029 (maturing on Jan 11, 2029) 1,000 7.51% Andhra Pradesh SGS 2036 (maturing on Jul 15, 2036) 7.61% Assam SDL 2027 (maturing on Oct 25, 2027) 500 8.15% Assam SGS 2035 (maturing on Oct 28, 2035",
+   "id": "ab6130c36d5b",
+   "ai": null,
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
   {
    "kind": "news",
    "feed": "brecorder",
@@ -41,9 +102,9 @@
    "kind": "news",
    "feed": "gnews",
    "title": "Year-end lull, oil risks curb India bond moves",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWFFYc1hDUG53eGVEME81V1dVUVFFLXNIb056ZWtTbm1rVDFwajRlSlRlU1hpdEZKVl9Fd0R2cGJPa1puOWE5TlplOGlkeDBpVlMxZFVENU44UUdYSHc3QU5Rb2ZURFRjcmwtZlVVUjFYNmpjTHhjQkNpSE5xcjFjWDVlaDZNRUZrUVplMzh4RFZvMjZ6clpaQlZyYzFjQ3VBYXV4QjdwZkhTV1lqeUlHOWZ4NNIBuAFBVV95cUxOcF9tOG9KRUZoWFFMeVllaWZ2MzJOSlBaTENVYVJXNWZTWUgwbnA4SXM4YlNMTl9MN01IYTNEV1diV2JRbFl5SWtnRVlSOXozVUhrQml0TlgzdE04LXJodXV6WXBQVkE2NlVHclFhdEhJbl9RZWhUd2pZdC1DaHQ0VmFJb2p3R3JXb20tNGVHd3ozOEFRZ0ppc0dFTDAySXhCT1U5bXNkbWVCM3lEcU40UW9jdzRKS3k4?oc=5",
-   "publisher": "The Economic Times",
-   "published": "2026-12-28T11:22+05:30",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRnktTWl0LVVBeDdtRzdDcXFBSlVaVEtSemhhUjl4TXJjUzdFUDU1ZF9lWVN6cDhiVmY2WWJZQVhQYVN6Mnp4QWRGZ1Z1S1dfb1dvQzVfZkNHWHI2cldPdldFLUN3eXFGLXlTcjlEYWZHRE5zWWlrN1NlSXlvVE1iTlJ6d19FSzl6R1hSV1FvbEs0dDgwazlMQll6bEo5eDRRUkswZ21UcjJ5eHNqS2xB0gGvAUFVX3lxTE1GeS1NaXQtVUF4N21HN0NxcUFKVVpUS1J6aGFSOXhNcmNTN0VQNTVkX2VZU3pwOGJWZjZZYllBWFBhU3oyenhBZEZnVnVLV19vV29DNV9mQ0dYcjZyV092V0UtQ3d5cUYteVNyOURhZkdETnNZaWs3U2VJeW9UTWJOUnp3X0VLOXpHWFJXUW9sSzR0ODBrOUxCWXpsSjl4NFFSSzBnbVRyMnl4c2pLbEE?oc=5",
+   "publisher": "bfsi.economictimes.indiatimes.com",
+   "published": "2026-12-28T12:45+05:30",
    "summary": "",
    "id": "6ed2f2fd4b1d",
    "ai": {
@@ -76,6 +137,30 @@
      "fd_savers"
     ],
     "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "India rupee hits lifetime low, bond yields spike tracking oil",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQQkF3aWpBMWs2Z19KeUk4N1dqNW92S1p5ODA2dG9Pakw3WWUySm9jMzJkVWU4QmpQdGNNU1h2Tm1EX0ZyeXowTUgwUnhmbExnNG5YRTVrVHBJbjFoZFh4WVY2Vmt1NmF0WkpwaGl4eUFBaURPQnNQdHhiZ3c0OVlPeFhrVkVSeE4tT1NGQlNEbGl0VjJWeV9aT2tta0EwbGlrR3JtLTlESXVINnh6X3BVUFlEVXN0c0VZTWZhYnFjSdIBuwFBVV95cUxPeXkzZlNTdElCRzRNelo2b2Y0bUhhMzROODI0Rm52WUtjb2kyTld4dXBjS1lqZzdjLS1JV0ZSRE1kMDdCcHd4LWx6QTR3RjBvSW04MlJwN0tveGlTUU1hbnlkZDNSSjNnMlB5RlNNZHF3U21IS1gybkZjYm0tSHBXQkJfU1RrUzBNUk9HaG5BUTBKbnFhUFhtRDZ2YnJHU3RLeXNpUkh0eTFLMC1HbDZxa2lSMmJVSjF3Zll3?oc=5",
+   "publisher": "cfo.economictimes.indiatimes.com",
+   "published": "2026-12-27T21:36+05:30",
+   "summary": "",
+   "id": "54bf179c17eb",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "The Indian rupee fell to its lowest level ever, and government bond yields spiked upward because of oil price movements.",
+    "why_it_matters": "When yields spike upward, the market prices of existing bonds drop. This reduces the resale value for anyone looking to sell their bonds early.",
+    "bond_effect": "prices_down",
+    "affected": [
+     "long_bonds",
+     "short_bonds"
+    ],
+    "misreading": "When the headline says bond yields spike, it means bond prices actually went down, which is generally bad news for current bondholders."
    },
    "claim": null,
    "check": null,
@@ -854,96 +939,6 @@
     "bond_effect": "unclear",
     "affected": [
      "t_bills"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 23, 2026",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64241",
-   "publisher": "RBI press releases",
-   "published": "2026-12-23T10:20+05:30",
-   "summary": "Tenor 14-day Notified Amount (in ₹ crore) 50,000 Total amount of bids received (in ₹ crore) 45,590 Amount allotted (in ₹ crore) 45,590 Cut off Rate (%) 6.01 Weighted Average Rate (%) 6.01 Partial Allotment Percentage of bids received at cut off rate (%) NA Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1763",
-   "id": "cdbf0dd1dd56",
-   "ai": {
-    "category": "auction",
-    "what_happened": "The Reserve Bank of India provided ₹45,590 crore of 14-day loans to banks at a cut-off rate of 6.01% against a target of ₹50,000 crore.",
-    "why_it_matters": "This two-week funding operation assists commercial banks in maintaining adequate short-term liquidity.",
-    "bond_effect": "unclear",
-    "affected": [
-     "t_bills"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 23, 2026",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64239",
-   "publisher": "RBI press releases",
-   "published": "2026-12-22T19:10+05:30",
-   "summary": "On a review of current and evolving liquidity conditions, it has been decided to conduct a Variable Rate Repo (VRR) auction on Wednesday, December 23, 2026, as under: Sl. No. Notified Amount (₹ crore) Tenor (day) Window Timing Date of Reversal 1 50,000 14 09:30 AM to 10:00 AM January 06, 2027 (Wednesday) 2. The operational guidelines for the auction will be same as given in Reserve Bank's Press Release 2021-2022/1572 dated January 20, 2022 . Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1761",
-   "id": "081fcd8d2f89",
-   "ai": {
-    "category": "rates_policy",
-    "what_happened": "The Reserve Bank of India announced it will lend money to banks for fourteen days through a variable rate repo auction to manage cash flow in the banking system.",
-    "why_it_matters": "This is a behind-the-scenes tool used by the central bank to manage day-to-day money availability in the banking system and does not directly change your savings returns.",
-    "bond_effect": "unclear",
-    "affected": [],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "State Government Securities - Full Auction Result",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64238",
-   "publisher": "RBI press releases",
-   "published": "2026-12-22T17:00+05:30",
-   "summary": "The result of the auction of State Government Securities held on December 22, 2026 is as under: (Amount in ₹ Crore) ASSAM SGS 2036 * ASSAM SGS 2046 BIHAR SGS 2035 BIHAR SGS 2041 Notified Amount 700 800 2000 1600 Tenor Re-issue of 7.66% ASSAM SGS 2036 issued on 17-JUN-2026 Re-issue of 7.83% ASSAM SGS 2046 issued on 29-APR-2026 Re-issue of 8.18% BIHAR SGS 2035 issued on 28-OCT-2026 Re-issue of 7.84% BIHAR SGS 2041 issued on 27-MAY-2026 Competitive Bids Received (i) No. 23 43 48 76 (ii) Amount 1084 1460 2576.5 2480 Cut-off Yield (%) 7.9996 8.0787 8.0635 8.1002 Cut off Price (₹) 97.77 97.57 100.71 97.8 Competitive Bids Accepted (i) No. 11 15 35 52 (ii) Amount 639 787.823 1848.809 1521.918 Partia",
-   "id": "298d42524d3e",
-   "ai": {
-    "category": "auction",
-    "what_happened": "State governments like Assam and Bihar raised money from the market by selling new batches of their state development loans to investors.",
-    "why_it_matters": "If you hold state government bonds, this auction activity sets the prevailing market returns for state debt.",
-    "bond_effect": "unclear",
-    "affected": [
-     "state_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "Result of Yield/Price Based Auction of State Government Securities",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64237",
-   "publisher": "RBI press releases",
-   "published": "2026-12-22T15:50+05:30",
-   "summary": "Sr. No State/UT Amount to be raised (₹ Crore) Amount Accepted (₹ Crore) Cut off Price (₹)/ Yield (%) Tenor (Year) 1. Assam* 700 648.045 97.77/7.9996 Re-issue of 7.66% Assam SGS 2036, issued on June 17, 2026 800 800 97.57/8.0787 Re-issue of 7.83% Assam SGS 2046, issued on April 29, 2026 2. Bihar 2000 2000 100.71/8.0635 Re-issue of 8.18% Bihar SGS 2035, issued on October 28, 2026 1600 1600 97.80/8.1002 Re-issue of 7.84% Bihar SGS 2041, issued on May 27, 2026 3. Chhattisgarh # 1000 1000 98.79/8.0387 Re-issue of 7.88% Chhattisgarh SGS 2038, issued on September 16, 2026 800 501.058 98.69/8.1197 Re-issue of 7.99% Chhattisgarh SGS 2047, issued on September 16, 2026 4. Gujarat 1000 1000 99.30/7.9215",
-   "id": "25d434c5a136",
-   "ai": {
-    "category": "auction",
-    "what_happened": "Assam, Bihar, Chhattisgarh, and Gujarat successfully raised funds by issuing state government bonds at various yields and prices.",
-    "why_it_matters": "This shows the borrowing costs for various state governments, which serve as benchmarks if you invest in state government securities.",
-    "bond_effect": "unclear",
-    "affected": [
-     "state_bonds"
     ],
     "misreading": ""
    },
