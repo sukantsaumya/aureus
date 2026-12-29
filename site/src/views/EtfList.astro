@@ -16,20 +16,21 @@ const hi = lang === 'hi';
 const to = (p: string) => href(lang, p);
 const missing = `${LEFT_OUT.slice(0, -1).join(', ')} ${hi ? 'और' : 'and'} ${LEFT_OUT.at(-1)}`;
 
-// what to check, what it tells you, where to look
+const AMFI = 'https://www.amfiindia.com'; // its terms allow links to the home page only
+// what to check, what it tells you, where to look, and whether AMFI publishes it too
 const checks = hi
   ? [
-      ['यह किसके साथ चलता है', 'सोना, बॉन्ड या शेयरों की कोई सूची (इंडेक्स)। फ़ंड का ज़्यादातर उतार-चढ़ाव इसी से तय होता है।', 'कहाँ देखें: फ़ंड का नाम और उसकी कंपनी का पेज।'],
-      ['हर साल की फ़ीस', 'इसे एक्सपेंस रेशियो (TER) कहते हैं। एक ही चीज़ के साथ चलने वाले दो फ़ंड हों, तो कम फ़ीस वाला आपका कम पैसा काटता है।', 'कहाँ देखें: फ़ंड का पेज या हर महीने की फ़ैक्टशीट।'],
-      ['कितना पीछे रहा', 'ट्रैकिंग डिफ़रेंस बताता है कि फ़ंड अपने इंडेक्स या सोने से साल में कितना पीछे रहा। शून्य के पास होना अच्छा है। ट्रैकिंग एरर बताता है कि यह फ़र्क़ कितना घटता-बढ़ता है; कम होना अच्छा है।', 'कहाँ देखें: फ़ैक्टशीट। एक ही अवधि के आँकड़े मिलाएँ।'],
+      ['यह किसके साथ चलता है', 'सोना, बॉन्ड या शेयरों की कोई सूची (इंडेक्स)। फ़ंड का ज़्यादातर उतार-चढ़ाव इसी से तय होता है।', 'कहाँ देखें: फ़ंड का पेज, जो ऊपर की सूची में हर नाम से खुलता है।'],
+      ['हर साल की फ़ीस', 'इसे एक्सपेंस रेशियो (TER) कहते हैं। एक ही चीज़ के साथ चलने वाले दो फ़ंड हों, तो कम फ़ीस वाला आपका कम पैसा काटता है।', 'कहाँ देखें: फ़ंड का पेज या हर महीने की फ़ैक्टशीट।', true],
+      ['कितना पीछे रहा', 'ट्रैकिंग डिफ़रेंस बताता है कि फ़ंड अपने इंडेक्स या सोने से साल में कितना पीछे रहा। शून्य के पास होना अच्छा है। ट्रैकिंग एरर बताता है कि यह फ़र्क़ कितना घटता-बढ़ता है; कम होना अच्छा है।', 'कहाँ देखें: फ़ैक्टशीट। एक ही अवधि के आँकड़े मिलाएँ।', true],
       ['फ़ंड कितना बड़ा है', 'इसे AUM कहते हैं, यानी फ़ंड में लगा कुल पैसा। बहुत छोटे फ़ंड के बंद होने या दूसरे में मिलाए जाने की संभावना ज़्यादा होती है।', 'कहाँ देखें: फ़ैक्टशीट। उसी तरह के दूसरे फ़ंड से मिलाएँ।'],
       ['रोज़ कितना बिकता है', 'कम सौदे हों तो ख़रीदने और बेचने के भाव में बड़ा फ़र्क़ हो सकता है, और बेचते समय कम मिल सकता है।', 'कहाँ देखें: ब्रोकर का ऐप। एक नहीं, कई दिनों का वॉल्यूम देखें, और ख़रीद-बेच के भाव का फ़र्क़ भी।'],
       ['भाव असली क़ीमत के पास है या नहीं', 'बाज़ार का भाव फ़ंड की असली क़ीमत से ऊपर या नीचे जा सकता है। ऊपर ख़रीदा, तो वह फ़र्क़ आपकी जेब से गया।', 'कहाँ देखें: फ़ंड कंपनी की साइट पर iNAV, और ब्रोकर के ऐप में भाव। नीचे दोनों मिलाकर देखें।'],
     ]
   : [
-      ['What it follows', 'Gold, bonds, or a list of shares called an index. This decides most of how the fund rises and falls.', "Where to look: the fund's name and its page on the fund house's site."],
-      ['The yearly cost', 'Called the expense ratio, or TER. Between two funds that follow the same thing, the one with the lower cost takes less of your money.', "Where to look: the fund's page or its monthly factsheet."],
-      ['How far it falls behind', 'Tracking difference is how far the fund trailed its index or gold over a year. Close to zero is good. Tracking error is how much that gap jumps around. Lower is better.', 'Where to look: the factsheet. Compare the same period for both funds.'],
+      ['What it follows', 'Gold, bonds, or a list of shares called an index. This decides most of how the fund rises and falls.', "Where to look: the fund's page, which each name in the list above opens."],
+      ['The yearly cost', 'Called the expense ratio, or TER. Between two funds that follow the same thing, the one with the lower cost takes less of your money.', "Where to look: the fund's page or its monthly factsheet.", true],
+      ['How far it falls behind', 'Tracking difference is how far the fund trailed its index or gold over a year. Close to zero is good. Tracking error is how much that gap jumps around. Lower is better.', 'Where to look: the factsheet. Compare the same period for both funds.', true],
       ['How big it is', 'Called AUM: all the money in the fund. A very small fund is more likely to be closed or merged into another.', 'Where to look: the factsheet. Compare it with others of the same kind.'],
       ['How much it trades', 'With few trades, the gap between the buying and selling prices can be wide, and you may get less when you sell.', "Where to look: your broker's app. Check the volume over several days, not one, and the gap between the buy and sell prices."],
       ['Whether the price is close to the value', "The market price can drift above or below what the fund's holdings are worth. If you buy above it, that gap comes out of your pocket.", "Where to look: iNAV on the fund house's site, and the price in your broker's app. Compare the two below."],
@@ -64,11 +65,11 @@ const checks = hi
         </p>
       </div>
       <div>
-        <h3>{hi ? 'क्या छोड़ा, और आँकड़े क्यों नहीं' : 'What we left out, and why there are no figures'}</h3>
+        <h3>{hi ? 'फ़ंड कैसे चुने, और आँकड़े क्यों नहीं' : 'How we chose, and why there are no figures'}</h3>
         <p>
           {hi
-            ? `एक ही उद्योग, विदेशी शेयर या किसी ख़ास रणनीति वाले फ़ंड नहीं रखे। भाव, फ़ीस और आकार इसलिए नहीं दिए कि एक्सचेंज और कई फ़ंड कंपनियाँ उन्हें दोबारा छापने की इजाज़त नहीं देतीं। नाम और लिंक ${date(CHECKED, lang)} को जाँचे गए।`
-            : `Funds on a single industry, foreign shares or a special strategy are not listed. Prices, fees and sizes are missing because the stock exchange and many fund houses do not let other sites reprint them. Names and links checked on ${date(CHECKED, lang)}.`}
+            ? `जिन फ़ंड का नाम और इंडेक्स हम उनकी कंपनी के पेज पर पक्का कर पाए, सिर्फ़ वही यहाँ हैं। एक ही उद्योग, विदेशी शेयर या किसी ख़ास रणनीति वाले फ़ंड नहीं रखे, और PSU जैसे दूसरे बॉन्ड वाला कोई फ़ंड पक्का नहीं हो सका। भाव, फ़ीस और आकार इसलिए नहीं दिए कि एक्सचेंज और कई फ़ंड कंपनियाँ उन्हें दोबारा छापने की इजाज़त नहीं देतीं। नाम और लिंक ${date(CHECKED, lang)} को जाँचे गए।`
+            : `We list funds whose name and index we could confirm on the fund house's own page. Funds on a single industry, foreign shares or a special strategy are not listed, and we could not confirm any on other bonds, such as PSU bonds. Prices, fees and sizes are missing because the stock exchange and many fund houses do not let other sites reprint them. Names and links checked on ${date(CHECKED, lang)}.`}
         </p>
       </div>
     </div>
@@ -76,7 +77,9 @@ const checks = hi
 
   <Section id="check" title={hi ? 'ख़रीदने से पहले छह बातें जाँचें' : 'Six things to check before you buy'}>
     <ul class="etl-checks" role="list">
-      {checks.map(([name, why, where]) => <li><h3>{name}</h3><p>{why}</p><p>{where}</p></li>)}
+      {checks.map(([name, why, where, amfi]) => (
+        <li><h3>{name}</h3><p>{why}</p><p>{where}{amfi && (hi ? <> <a href={AMFI}>AMFI</a> भी इसे छापता है।</> : <> <a href={AMFI}>AMFI</a>, the fund houses' association, publishes it too.</>)}</p></li>
+      ))}
     </ul>
   </Section>
 

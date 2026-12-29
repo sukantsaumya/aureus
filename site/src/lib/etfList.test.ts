@@ -16,6 +16,10 @@ describe('the ETF directory', () => {
     expect(ETFS.map((e) => e.name)).toEqual(sorted.map((e) => e.name));
   });
 
+  it('names the index of every fund except gold and silver', () => {
+    for (const e of ETFS) expect(Boolean(e.follows), e.name).toBe(!['gold', 'silver'].includes(e.group));
+  });
+
   it('uses every group and fund house, and counts add up', () => {
     for (const g of GROUPS) expect(ETFS.some((e) => e.group === g.id), g.id).toBe(true);
     for (const h of Object.keys(HOUSES)) expect(ETFS.some((e) => e.house === h), h).toBe(true);

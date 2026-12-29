@@ -1,10 +1,11 @@
 /**
  * A directory of ETFs listed in India: names, what each follows, and a link to the fund house's own page. No prices, fees,
  * sizes or rankings: the terms of NSE, AMFI and most fund houses don't let a site republish them. Compiled by hand from
- * the fund houses' own sites, and every link opened and matched to the fund's name, on CHECKED. When a fund launches,
+ * the fund houses' own sites, and each fund's name and index confirmed on its own page, on CHECKED. When a fund launches,
  * closes or changes its name, edit it here and move the date only after checking every link again.
  *
- * To add a trading or cost check later, give Etf an optional field with its own source and date.
+ * To add figures or a pass/fail test later, give Etf an optional field per figure ({ value, source, on }) and show it in the
+ * row's second line in EtfList.tsx; the filters and groups stay as they are.
  */
 import type { Lang } from './i18n';
 
@@ -53,7 +54,7 @@ export type House = keyof typeof HOUSES;
 /** Fund houses with ETFs that are not listed: their sites turn automated checks away, or want permission before a link. */
 export const LEFT_OUT = ['Axis', 'Baroda BNP Paribas', 'Edelweiss', 'HDFC', 'ICICI Prudential', 'Invesco', 'Kotak', 'Mirae Asset', 'Nippon India', 'Quantum', 'Tata'];
 
-export interface Etf { group: GroupId; house: House; name: string; url: string }
+export interface Etf { group: GroupId; house: House; name: string; /** Its index, as the fund's page names it. Gold and silver funds follow the metal's price in India. */ follows?: string; url: string }
 
 /** In group order, then A to Z. */
 export const ETFS: Etf[] = [
@@ -75,64 +76,67 @@ export const ETFS: Etf[] = [
   { group: 'silver', house: 'motilal', name: 'Motilal Oswal Silver ETF', url: 'https://www.motilaloswalmf.com/mutual-funds/motilal-oswal-silver-etf' },
   { group: 'silver', house: 'sbi', name: 'SBI Silver ETF', url: 'https://www.sbimf.com/sbimf-scheme-details/sbi-silver-etf-652' },
   { group: 'silver', house: 'zerodha', name: 'Zerodha CASE Silver ETF', url: 'https://www.zerodhacasefunds.com/etfs/zerodha-silver-etf-ZSLVR' },
-  { group: 'bonds', house: 'dsp', name: 'DSP Nifty 10 Yr Benchmark G-Sec ETF', url: 'https://www.dspim.com/invest/mutual-fund-schemes/exchange-traded-funds/nifty-10-yr-benchmark-g-sec-etf/dntbg-direct-growth' },
-  { group: 'bonds', house: 'lic', name: 'LIC MF Nifty 8-13 yr G-Sec ETF', url: 'https://www.licmf.com/snapshot/lic-mf-nifty-8-13-yr-g-sec-etf/LIC168' },
-  { group: 'bonds', house: 'motilal', name: 'Motilal Oswal Nifty 10 yr Benchmark G-Sec ETF', url: 'https://www.motilaloswalmf.com/mutual-funds/motilal-oswal-nifty-10-yr-benchmark-g-sec-etf' },
-  { group: 'bonds', house: 'motilal', name: 'Motilal Oswal Nifty 5 Yr Benchmark G Sec ETF', url: 'https://www.motilaloswalmf.com/mutual-funds/motilal-oswal-nifty-5-yr-benchmark-g-sec-etf' },
-  { group: 'bonds', house: 'sbi', name: 'SBI Nifty 10 yr Benchmark G-Sec ETF', url: 'https://www.sbimf.com/sbimf-scheme-details/sbi-nifty-10-yr-benchmark-g-sec-etf-455' },
-  { group: 'bonds', house: 'uti', name: 'UTI Nifty 10 yr Benchmark G-Sec ETF', url: 'https://www.utimf.com/mutual-funds/uti-nifty-10-yr-benchmark-g-sec-etf' },
-  { group: 'bonds', house: 'zerodha', name: 'Zerodha CASE Nifty 8-13 Yr G-Sec ETF', url: 'https://www.zerodhacasefunds.com/etfs/zerodha-nifty-8-13yr-gsec-etf-ZLTGC' },
-  { group: 'cash', house: 'angel', name: 'Angel One Nifty 1D Rate Liquid ETF - Growth', url: 'https://www.angelonemf.com/product-details/angel-one-nifty-1d-rate-liquid-etf-growth' },
-  { group: 'cash', house: 'dsp', name: 'DSP BSE Liquid Rate ETF', url: 'https://www.dspim.com/invest/mutual-fund-schemes/exchange-traded-funds/bse-liquid-rate-etf/dsplr-direct-growth' },
-  { group: 'cash', house: 'groww', name: 'Groww Nifty 1D Rate Liquid ETF', url: 'https://growwmf.in/mutual-funds/groww-nifty-d-rate-liquid-etf' },
-  { group: 'cash', house: 'sbi', name: 'SBI Nifty 1D Rate Liquid ETF - Growth', url: 'https://www.sbimf.com/sbimf-scheme-details/sbi-nifty-1d-rate-liquid-etf---growth-677' },
-  { group: 'cash', house: 'sbi', name: 'SBI Nifty 1D Rate Liquid ETF - IDCW', url: 'https://www.sbimf.com/sbimf-scheme-details/sbi-nifty-1d-rate-etf-643' },
-  { group: 'cash', house: 'uti', name: 'UTI Nifty 1D Rate Liquid ETF - Growth', url: 'https://www.utimf.com/mutual-funds/uti-nifty-1d-rate-liquid-etf' },
-  { group: 'cash', house: 'zerodha', name: 'Zerodha CASE Nifty 1D Rate Liquid ETF', url: 'https://www.zerodhacasefunds.com/etfs/zerodha-nifty-1d-rate-liquid-etf-ZLIQD' },
-  { group: 'nifty50', house: 'absl', name: 'Aditya Birla Sun Life Nifty 50 ETF', url: 'https://mutualfund.adityabirlacapital.com/products/wealth-creation-solutions/aditya-birla-sun-life-nifty-50-etf' },
-  { group: 'nifty50', house: 'angel', name: 'Angel One Nifty 50 ETF', url: 'https://www.angelonemf.com/product-details/angel-one-nifty-50-etf' },
-  { group: 'nifty50', house: 'bandhan', name: 'Bandhan Nifty 50 ETF', url: 'https://bandhanmutual.com/mutual-funds/index-funds-and-etfs/bandhan-nifty-50-etf/regular' },
-  { group: 'nifty50', house: 'dsp', name: 'DSP Nifty 50 ETF', url: 'https://www.dspim.com/invest/mutual-fund-schemes/exchange-traded-funds/nifty-50/dnyet-direct-growth' },
-  { group: 'nifty50', house: 'groww', name: 'Groww Nifty 50 ETF', url: 'https://growwmf.in/mutual-funds/groww-nifty-50-etf' },
-  { group: 'nifty50', house: 'lic', name: 'LIC MF Nifty 50 ETF', url: 'https://www.licmf.com/snapshot/lic-mf-nifty-50-etf-/LIC175' },
-  { group: 'nifty50', house: 'motilal', name: 'Motilal Oswal Nifty 50 ETF', url: 'https://www.motilaloswalmf.com/mutual-funds/motilal-oswal-nifty-50-etf' },
-  { group: 'nifty50', house: 'sbi', name: 'SBI Nifty 50 ETF', url: 'https://www.sbimf.com/sbimf-scheme-details/sbi-nifty-50-etf-433' },
-  { group: 'nifty50', house: 'uti', name: 'UTI Nifty 50 ETF', url: 'https://www.utimf.com/mutual-funds/uti-nifty-50-etf' },
-  { group: 'nifty50', house: 'zerodha', name: 'Zerodha CASE Nifty 50 ETF', url: 'https://www.zerodhacasefunds.com/etfs/zerodha-nifty-50-etf-ZEN50' },
-  { group: 'sensex', house: 'absl', name: 'Aditya Birla Sun Life BSE Sensex ETF', url: 'https://mutualfund.adityabirlacapital.com/products/wealth-creation-solutions/aditya-birla-sun-life-bse-sensex-etf' },
-  { group: 'sensex', house: 'bandhan', name: 'Bandhan BSE Sensex ETF', url: 'https://bandhanmutual.com/mutual-funds/index-funds-and-etfs/bandhan-bse-sensex-etf' },
-  { group: 'sensex', house: 'dsp', name: 'DSP BSE Sensex ETF', url: 'https://www.dspim.com/invest/mutual-fund-schemes/exchange-traded-funds/bse-sensex-etf/dspbs-direct-growth' },
-  { group: 'sensex', house: 'lic', name: 'LIC MF BSE Sensex ETF', url: 'https://www.licmf.com/snapshot/lic-mf-bse-sensex-etf/LIC176' },
-  { group: 'sensex', house: 'sbi', name: 'SBI BSE Sensex ETF', url: 'https://www.sbimf.com/sbimf-scheme-details/sbi-bse-sensex-etf-294' },
-  { group: 'sensex', house: 'uti', name: 'UTI BSE Sensex ETF', url: 'https://www.utimf.com/mutual-funds/uti-bse-sensex-etf' },
-  { group: 'next', house: 'absl', name: 'Aditya Birla Sun Life Nifty Next 50 ETF', url: 'https://mutualfund.adityabirlacapital.com/products/wealth-creation-solutions/aditya-birla-sun-life-nifty-next-50-etf' },
-  { group: 'next', house: 'dsp', name: 'DSP BSE Sensex Next 30 ETF', url: 'https://www.dspim.com/invest/mutual-fund-schemes/exchange-traded-funds/BSE-Sensex-Next-30-ETF/dssne-direct-growth' },
-  { group: 'next', house: 'dsp', name: 'DSP Nifty Next 50 ETF', url: 'https://www.dspim.com/invest/mutual-fund-schemes/exchange-traded-funds/nifty-next-50-etf/dnnfe-direct-growth' },
-  { group: 'next', house: 'groww', name: 'Groww Nifty Next 50 ETF', url: 'https://growwmf.in/mutual-funds/groww-nifty-next-50-etf' },
-  { group: 'next', house: 'motilal', name: 'Motilal Oswal Nifty Next 50 ETF', url: 'https://www.motilaloswalmf.com/mutual-funds/motilal-oswal-nifty-next-50-etf' },
-  { group: 'next', house: 'sbi', name: 'SBI BSE Sensex Next 50 ETF', url: 'https://www.sbimf.com/sbimf-scheme-details/sbi-bse-sensex-next-50-etf-499' },
-  { group: 'next', house: 'sbi', name: 'SBI Nifty Next 50 ETF', url: 'https://www.sbimf.com/sbimf-scheme-details/sbi-nifty-next-50-etf-416' },
-  { group: 'next', house: 'uti', name: 'UTI BSE Sensex Next 50 ETF', url: 'https://www.utimf.com/mutual-funds/uti-sp-bse-sensex-next-50-exchange-traded-fund' },
-  { group: 'next', house: 'zerodha', name: 'Zerodha CASE Nifty Next 100 ETF', url: 'https://www.zerodhacasefunds.com/etfs/zerodha-nifty-next-100-etf-ZENXC' },
-  { group: 'wide', house: 'angel', name: 'Angel One Nifty Total Market ETF', url: 'https://www.angelonemf.com/product-details/angel-one-nifty-total-market-etf' },
-  { group: 'wide', house: 'dsp', name: 'DSP MSCI India ETF', url: 'https://www.dspim.com/invest/mutual-fund-schemes/exchange-traded-funds/DSPMSCIIndiaETF/dmsci-direct-growth' },
-  { group: 'wide', house: 'groww', name: 'Groww Nifty 200 ETF', url: 'https://growwmf.in/mutual-funds/groww-nifty-200-etf' },
-  { group: 'wide', house: 'lic', name: 'LIC MF Nifty 100 ETF', url: 'https://www.licmf.com/snapshot/lic-mf-nifty-100-etf/LIC177' },
-  { group: 'wide', house: 'motilal', name: 'Motilal Oswal Nifty 100 ETF', url: 'https://www.motilaloswalmf.com/mutual-funds/motilal-oswal-nifty-100-etf' },
-  { group: 'wide', house: 'motilal', name: 'Motilal Oswal Nifty 500 ETF', url: 'https://www.motilaloswalmf.com/mutual-funds/motilal-oswal-nifty-500-etf' },
-  { group: 'wide', house: 'sbi', name: 'SBI BSE 100 ETF', url: 'https://www.sbimf.com/sbimf-scheme-details/sbi-bse-100-etf-418' },
-  { group: 'wide', house: 'zerodha', name: 'Zerodha CASE Nifty 100 ETF', url: 'https://www.zerodhacasefunds.com/etfs/zerodha-nifty-100-etf-ZE100' },
-  { group: 'mid', house: 'dsp', name: 'DSP Nifty Midcap 150 ETF', url: 'https://www.dspim.com/invest/mutual-fund-schemes/exchange-traded-funds/DSP-Nifty-Midcap-150-ETF/dnmcp-direct-growth' },
-  { group: 'mid', house: 'groww', name: 'Groww Nifty Midcap 150 ETF', url: 'https://growwmf.in/mutual-funds/groww-nifty-midcap-150-etf' },
-  { group: 'mid', house: 'lic', name: 'LIC MF Nifty Midcap 100 ETF', url: 'https://www.licmf.com/snapshot/lic-mf-nifty-midcap-100-etf/LIC195' },
-  { group: 'mid', house: 'motilal', name: 'Motilal Oswal Nifty Midcap 100 ETF', url: 'https://www.motilaloswalmf.com/mutual-funds/motilal-oswal-nifty-midcap-100-etf' },
-  { group: 'mid', house: 'sbi', name: 'SBI Nifty Midcap 150 ETF', url: 'https://www.sbimf.com/sbimf-scheme-details/sbi-nifty-midcap-150-etf-682' },
-  { group: 'mid', house: 'zerodha', name: 'Zerodha CASE Nifty Midcap 150 ETF', url: 'https://www.zerodhacasefunds.com/etfs/zerodha-nifty-midcap-150-etf-ZE150' },
-  { group: 'small', house: 'dsp', name: 'DSP Nifty Smallcap 250 ETF', url: 'https://www.dspim.com/invest/mutual-fund-schemes/exchange-traded-funds/DSPNiftySmallcap250%20ETF/dnscp-direct-growth' },
-  { group: 'small', house: 'groww', name: 'Groww Nifty Smallcap 250 ETF', url: 'https://growwmf.in/mutual-funds/groww-nifty-smallcap-250-etf' },
-  { group: 'small', house: 'motilal', name: 'Motilal Oswal Nifty Smallcap 250 ETF', url: 'https://www.motilaloswalmf.com/mutual-funds/motilal-oswal-nifty-smallcap-250-etf' },
-  { group: 'small', house: 'zerodha', name: 'Zerodha CASE Nifty Smallcap 100 ETF', url: 'https://www.zerodhacasefunds.com/etfs/zerodha-smallcap-etf-ZESML' },
+  { group: 'bonds', house: 'dsp', name: 'DSP Nifty 10 Yr Benchmark G-Sec ETF', follows: 'Nifty 10 yr Benchmark G-Sec', url: 'https://www.dspim.com/invest/mutual-fund-schemes/exchange-traded-funds/nifty-10-yr-benchmark-g-sec-etf/dntbg-direct-growth' },
+  { group: 'bonds', house: 'lic', name: 'LIC MF Nifty 8-13 yr G-Sec ETF', follows: 'Nifty 8-13 yr G-Sec', url: 'https://www.licmf.com/snapshot/lic-mf-nifty-8-13-yr-g-sec-etf/LIC168' },
+  { group: 'bonds', house: 'motilal', name: 'Motilal Oswal Nifty 10 yr Benchmark G-Sec ETF', follows: 'Nifty 10 yr Benchmark G-Sec', url: 'https://www.motilaloswalmf.com/mutual-funds/motilal-oswal-nifty-10-yr-benchmark-g-sec-etf' },
+  { group: 'bonds', house: 'motilal', name: 'Motilal Oswal Nifty 5 Yr Benchmark G Sec ETF', follows: 'Nifty 5 yr Benchmark G-Sec', url: 'https://www.motilaloswalmf.com/mutual-funds/motilal-oswal-nifty-5-yr-benchmark-g-sec-etf' },
+  { group: 'bonds', house: 'sbi', name: 'SBI Nifty 10 yr Benchmark G-Sec ETF', follows: 'Nifty 10 yr Benchmark G-Sec', url: 'https://www.sbimf.com/sbimf-scheme-details/sbi-nifty-10-yr-benchmark-g-sec-etf-455' },
+  { group: 'bonds', house: 'uti', name: 'UTI Nifty 10 yr Benchmark G-Sec ETF', follows: 'Nifty 10 yr Benchmark G-Sec', url: 'https://www.utimf.com/mutual-funds/uti-nifty-10-yr-benchmark-g-sec-etf' },
+  { group: 'bonds', house: 'zerodha', name: 'Zerodha CASE Nifty 8-13 Yr G-Sec ETF', follows: 'Nifty 8-13 yr G-Sec', url: 'https://www.zerodhacasefunds.com/etfs/zerodha-nifty-8-13yr-gsec-etf-ZLTGC' },
+  { group: 'cash', house: 'angel', name: 'Angel One Nifty 1D Rate Liquid ETF - Growth', follows: 'Nifty 1D Rate', url: 'https://www.angelonemf.com/product-details/angel-one-nifty-1d-rate-liquid-etf-growth' },
+  { group: 'cash', house: 'dsp', name: 'DSP BSE Liquid Rate ETF', follows: 'BSE Liquid Rate', url: 'https://www.dspim.com/invest/mutual-fund-schemes/exchange-traded-funds/bse-liquid-rate-etf/dsplr-direct-growth' },
+  { group: 'cash', house: 'groww', name: 'Groww Nifty 1D Rate Liquid ETF', follows: 'Nifty 1D Rate', url: 'https://growwmf.in/mutual-funds/groww-nifty-d-rate-liquid-etf' },
+  { group: 'cash', house: 'sbi', name: 'SBI Nifty 1D Rate Liquid ETF - Growth', follows: 'Nifty 1D Rate', url: 'https://www.sbimf.com/sbimf-scheme-details/sbi-nifty-1d-rate-liquid-etf---growth-677' },
+  { group: 'cash', house: 'sbi', name: 'SBI Nifty 1D Rate Liquid ETF - IDCW', follows: 'Nifty 1D Rate', url: 'https://www.sbimf.com/sbimf-scheme-details/sbi-nifty-1d-rate-etf-643' },
+  { group: 'cash', house: 'uti', name: 'UTI Nifty 1D Rate Liquid ETF - Growth', follows: 'Nifty 1D Rate', url: 'https://www.utimf.com/mutual-funds/uti-nifty-1d-rate-liquid-etf' },
+  { group: 'cash', house: 'zerodha', name: 'Zerodha CASE Nifty 1D Rate Liquid ETF', follows: 'Nifty 1D Rate', url: 'https://www.zerodhacasefunds.com/etfs/zerodha-nifty-1d-rate-liquid-etf-ZLIQD' },
+  { group: 'nifty50', house: 'absl', name: 'Aditya Birla Sun Life Nifty 50 ETF', follows: 'Nifty 50', url: 'https://mutualfund.adityabirlacapital.com/products/wealth-creation-solutions/aditya-birla-sun-life-nifty-50-etf' },
+  { group: 'nifty50', house: 'angel', name: 'Angel One Nifty 50 ETF', follows: 'Nifty 50', url: 'https://www.angelonemf.com/product-details/angel-one-nifty-50-etf' },
+  { group: 'nifty50', house: 'bandhan', name: 'Bandhan Nifty 50 ETF', follows: 'Nifty 50', url: 'https://bandhanmutual.com/mutual-funds/index-funds-and-etfs/bandhan-nifty-50-etf/regular' },
+  { group: 'nifty50', house: 'dsp', name: 'DSP Nifty 50 ETF', follows: 'Nifty 50', url: 'https://www.dspim.com/invest/mutual-fund-schemes/exchange-traded-funds/nifty-50/dnyet-direct-growth' },
+  { group: 'nifty50', house: 'groww', name: 'Groww Nifty 50 ETF', follows: 'Nifty 50', url: 'https://growwmf.in/mutual-funds/groww-nifty-50-etf' },
+  { group: 'nifty50', house: 'lic', name: 'LIC MF Nifty 50 ETF', follows: 'Nifty 50', url: 'https://www.licmf.com/snapshot/lic-mf-nifty-50-etf-/LIC175' },
+  { group: 'nifty50', house: 'motilal', name: 'Motilal Oswal Nifty 50 ETF', follows: 'Nifty 50', url: 'https://www.motilaloswalmf.com/mutual-funds/motilal-oswal-nifty-50-etf' },
+  { group: 'nifty50', house: 'sbi', name: 'SBI Nifty 50 ETF', follows: 'Nifty 50', url: 'https://www.sbimf.com/sbimf-scheme-details/sbi-nifty-50-etf-433' },
+  { group: 'nifty50', house: 'uti', name: 'UTI Nifty 50 ETF', follows: 'Nifty 50', url: 'https://www.utimf.com/mutual-funds/uti-nifty-50-etf' },
+  { group: 'nifty50', house: 'zerodha', name: 'Zerodha CASE Nifty 50 ETF', follows: 'Nifty 50', url: 'https://www.zerodhacasefunds.com/etfs/zerodha-nifty-50-etf-ZEN50' },
+  { group: 'sensex', house: 'absl', name: 'Aditya Birla Sun Life BSE Sensex ETF', follows: 'BSE Sensex', url: 'https://mutualfund.adityabirlacapital.com/products/wealth-creation-solutions/aditya-birla-sun-life-bse-sensex-etf' },
+  { group: 'sensex', house: 'bandhan', name: 'Bandhan BSE Sensex ETF', follows: 'BSE Sensex', url: 'https://bandhanmutual.com/mutual-funds/index-funds-and-etfs/bandhan-bse-sensex-etf' },
+  { group: 'sensex', house: 'dsp', name: 'DSP BSE Sensex ETF', follows: 'BSE Sensex', url: 'https://www.dspim.com/invest/mutual-fund-schemes/exchange-traded-funds/bse-sensex-etf/dspbs-direct-growth' },
+  { group: 'sensex', house: 'lic', name: 'LIC MF BSE Sensex ETF', follows: 'BSE Sensex', url: 'https://www.licmf.com/snapshot/lic-mf-bse-sensex-etf/LIC176' },
+  { group: 'sensex', house: 'sbi', name: 'SBI BSE Sensex ETF', follows: 'BSE Sensex', url: 'https://www.sbimf.com/sbimf-scheme-details/sbi-bse-sensex-etf-294' },
+  { group: 'sensex', house: 'uti', name: 'UTI BSE Sensex ETF', follows: 'BSE Sensex', url: 'https://www.utimf.com/mutual-funds/uti-bse-sensex-etf' },
+  { group: 'next', house: 'absl', name: 'Aditya Birla Sun Life Nifty Next 50 ETF', follows: 'Nifty Next 50', url: 'https://mutualfund.adityabirlacapital.com/products/wealth-creation-solutions/aditya-birla-sun-life-nifty-next-50-etf' },
+  { group: 'next', house: 'dsp', name: 'DSP BSE Sensex Next 30 ETF', follows: 'BSE Sensex Next 30', url: 'https://www.dspim.com/invest/mutual-fund-schemes/exchange-traded-funds/BSE-Sensex-Next-30-ETF/dssne-direct-growth' },
+  { group: 'next', house: 'dsp', name: 'DSP Nifty Next 50 ETF', follows: 'Nifty Next 50', url: 'https://www.dspim.com/invest/mutual-fund-schemes/exchange-traded-funds/nifty-next-50-etf/dnnfe-direct-growth' },
+  { group: 'next', house: 'groww', name: 'Groww Nifty Next 50 ETF', follows: 'Nifty Next 50', url: 'https://growwmf.in/mutual-funds/groww-nifty-next-50-etf' },
+  { group: 'next', house: 'motilal', name: 'Motilal Oswal Nifty Next 50 ETF', follows: 'Nifty Next 50', url: 'https://www.motilaloswalmf.com/mutual-funds/motilal-oswal-nifty-next-50-etf' },
+  { group: 'next', house: 'sbi', name: 'SBI BSE Sensex Next 50 ETF', follows: 'BSE Sensex Next 50', url: 'https://www.sbimf.com/sbimf-scheme-details/sbi-bse-sensex-next-50-etf-499' },
+  { group: 'next', house: 'sbi', name: 'SBI Nifty Next 50 ETF', follows: 'Nifty Next 50', url: 'https://www.sbimf.com/sbimf-scheme-details/sbi-nifty-next-50-etf-416' },
+  { group: 'next', house: 'uti', name: 'UTI BSE Sensex Next 50 ETF', follows: 'BSE Sensex Next 50', url: 'https://www.utimf.com/mutual-funds/uti-sp-bse-sensex-next-50-exchange-traded-fund' },
+  { group: 'next', house: 'zerodha', name: 'Zerodha CASE Nifty Next 100 ETF', follows: 'Nifty Next 100', url: 'https://www.zerodhacasefunds.com/etfs/zerodha-nifty-next-100-etf-ZENXC' },
+  { group: 'wide', house: 'angel', name: 'Angel One Nifty Total Market ETF', follows: 'Nifty Total Market', url: 'https://www.angelonemf.com/product-details/angel-one-nifty-total-market-etf' },
+  { group: 'wide', house: 'dsp', name: 'DSP MSCI India ETF', follows: 'MSCI India', url: 'https://www.dspim.com/invest/mutual-fund-schemes/exchange-traded-funds/DSPMSCIIndiaETF/dmsci-direct-growth' },
+  { group: 'wide', house: 'groww', name: 'Groww Nifty 200 ETF', follows: 'Nifty 200', url: 'https://growwmf.in/mutual-funds/groww-nifty-200-etf' },
+  { group: 'wide', house: 'lic', name: 'LIC MF Nifty 100 ETF', follows: 'Nifty 100', url: 'https://www.licmf.com/snapshot/lic-mf-nifty-100-etf/LIC177' },
+  { group: 'wide', house: 'motilal', name: 'Motilal Oswal Nifty 100 ETF', follows: 'Nifty 100', url: 'https://www.motilaloswalmf.com/mutual-funds/motilal-oswal-nifty-100-etf' },
+  { group: 'wide', house: 'motilal', name: 'Motilal Oswal Nifty 500 ETF', follows: 'Nifty 500', url: 'https://www.motilaloswalmf.com/mutual-funds/motilal-oswal-nifty-500-etf' },
+  { group: 'wide', house: 'sbi', name: 'SBI BSE 100 ETF', follows: 'BSE 100', url: 'https://www.sbimf.com/sbimf-scheme-details/sbi-bse-100-etf-418' },
+  { group: 'wide', house: 'zerodha', name: 'Zerodha CASE Nifty 100 ETF', follows: 'Nifty 100', url: 'https://www.zerodhacasefunds.com/etfs/zerodha-nifty-100-etf-ZE100' },
+  { group: 'mid', house: 'dsp', name: 'DSP Nifty Midcap 150 ETF', follows: 'Nifty Midcap 150', url: 'https://www.dspim.com/invest/mutual-fund-schemes/exchange-traded-funds/DSP-Nifty-Midcap-150-ETF/dnmcp-direct-growth' },
+  { group: 'mid', house: 'groww', name: 'Groww Nifty Midcap 150 ETF', follows: 'Nifty Midcap 150', url: 'https://growwmf.in/mutual-funds/groww-nifty-midcap-150-etf' },
+  { group: 'mid', house: 'lic', name: 'LIC MF Nifty Midcap 100 ETF', follows: 'Nifty Midcap 100', url: 'https://www.licmf.com/snapshot/lic-mf-nifty-midcap-100-etf/LIC195' },
+  { group: 'mid', house: 'motilal', name: 'Motilal Oswal Nifty Midcap 100 ETF', follows: 'Nifty Midcap 100', url: 'https://www.motilaloswalmf.com/mutual-funds/motilal-oswal-nifty-midcap-100-etf' },
+  { group: 'mid', house: 'sbi', name: 'SBI Nifty Midcap 150 ETF', follows: 'Nifty Midcap 150', url: 'https://www.sbimf.com/sbimf-scheme-details/sbi-nifty-midcap-150-etf-682' },
+  { group: 'mid', house: 'zerodha', name: 'Zerodha CASE Nifty Midcap 150 ETF', follows: 'Nifty Midcap 150', url: 'https://www.zerodhacasefunds.com/etfs/zerodha-nifty-midcap-150-etf-ZE150' },
+  { group: 'small', house: 'dsp', name: 'DSP Nifty Smallcap 250 ETF', follows: 'Nifty Smallcap 250', url: 'https://www.dspim.com/invest/mutual-fund-schemes/exchange-traded-funds/DSPNiftySmallcap250%20ETF/dnscp-direct-growth' },
+  { group: 'small', house: 'motilal', name: 'Motilal Oswal Nifty Smallcap 250 ETF', follows: 'Nifty Smallcap 250', url: 'https://www.motilaloswalmf.com/mutual-funds/motilal-oswal-nifty-smallcap-250-etf' },
+  { group: 'small', house: 'zerodha', name: 'Zerodha CASE Nifty Smallcap 100 ETF', follows: 'Nifty Smallcap 100', url: 'https://www.zerodhacasefunds.com/etfs/zerodha-smallcap-etf-ZESML' },
 ];
+
+/** What a fund follows, in words. */
+export const followsText = (e: Etf, lang: Lang) =>
+  e.follows ? (lang === 'hi' ? `${e.follows} इंडेक्स` : `${e.follows} index`) : e.group === 'gold' ? (lang === 'hi' ? 'सोने का भाव' : 'Price of gold') : lang === 'hi' ? 'चाँदी का भाव' : 'Price of silver';
 
 const kindOf = new Map(GROUPS.map((g) => [g.id, g.kind]));
 export const countOf = (kind: Kind) => ETFS.filter((e) => kindOf.get(e.group) === kind).length;
@@ -144,7 +148,7 @@ const PLAIN: Record<Kind, string> = {
 };
 const text = new Map(ETFS.map((e) => {
   const g = GROUPS.find((x) => x.id === e.group)!;
-  return [e, fold([e.name, HOUSES[e.house], g.title.en, g.title.hi, PLAIN[g.kind]].join(' '))];
+  return [e, fold([e.name, e.follows ?? '', HOUSES[e.house], g.title.en, g.title.hi, PLAIN[g.kind]].join(' '))];
 }));
 
 /** Is the word in the text? A number must be the whole number: "50" is not in "Nifty 500" or "Midcap 150". */
