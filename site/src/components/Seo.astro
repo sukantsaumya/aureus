@@ -25,7 +25,7 @@ const code = { en: 'en-IN', hi: 'hi-IN' };
 
 // Only what the page itself shows: which site it belongs to, what it is called and where it sits.
 const site = { '@type': 'WebSite', '@id': `${abs('/')}#website`, name: 'Aureus', url: abs('/'), inLanguage: Object.values(code) };
-const trail = [...parents(path, lang), { name: title.replace(/ · Aureus$/, ''), path }];
+const trail = [...parents(path, lang), { name: title.replace(/ · Aureus$/, '').split(/ \(IN[A-Z0-9]{10}\)|: /)[0], path }];
 const graph = {
   '@context': 'https://schema.org',
   '@graph': [

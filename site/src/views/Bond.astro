@@ -152,7 +152,7 @@ const facts: [string, string][] = [
 ---
 
 <Base
-  title={name}
+  title={`${name} (${b.isin}): ${hi ? 'कीमत' : 'price'}`}
   description={hi
     ? `${name}: आख़िरी कीमत ${price(b.price)}${yieldOk ? `, यील्ड ${yieldText(ytm!, pm)}` : ''}। ₹10,000 पर क्या मिलेगा, जोखिम, कीमत का इतिहास और कैसे ख़रीदें।`
     : `${name}: last price ${price(b.price)}${yieldOk ? `, yield ${yieldText(ytm!, pm)}` : ''}. What ₹10,000 would pay, the risks, price history and how to buy it.`}
