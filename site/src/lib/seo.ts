@@ -37,4 +37,4 @@ export function parents(path: string, lang: Lang): { name: string; path: string 
 }
 
 /** Every page except the single-bond ones, by English path. lib/seo.test.ts checks this against src/pages. */
-export const MAIN_PAGES = ['/', ...NAV.flatMap((s) => s.pages.map((p) => p.path)), '/privacy', '/terms'];
+export const MAIN_PAGES = ['/', ...NAV.flatMap((s) => s.pages.map((p) => p.path)), '/support', '/privacy', '/terms'];

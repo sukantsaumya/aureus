@@ -1,0 +1,74 @@
+---
+// Ways to tip: a UPI code for India and Buy Me a Coffee for everyone else. Set in lib/support.ts.
+import Base from '../layouts/Base.astro';
+import { CONTACT_URL, type Lang } from '../lib/i18n';
+import { SUPPORT, qr, upiLink } from '../lib/support';
+
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+const link = upiLink();
+const code = qr(link);
+---
+
+<Base
+  title={hi ? 'Aureus का साथ दें' : 'Support Aureus'}
+  description={hi
+    ? 'Aureus मुफ़्त है और इस पर विज्ञापन नहीं हैं। काम आया हो, तो UPI या Buy Me a Coffee से छोटी-सी मदद कर सकते हैं।'
+    : 'Aureus is free and has no ads. If it helped you, you can leave a small tip by UPI or Buy Me a Coffee.'}
+>
+  <header class="wrap sp-top">
+    <h1>{hi ? 'Aureus काम आया? साथ दें' : 'Did Aureus help? Chip in'}</h1>
+    <p>
+      {hi
+        ? 'यह साइट एक व्यक्ति चलाता है। यह मुफ़्त है और इस पर विज्ञापन नहीं हैं। आपकी मदद इसे चलाने और बेहतर बनाने में लगती है।'
+        : 'One person runs this site. It’s free and has no ads. Tips go towards running it and making it better.'}
+    </p>
+  </header>
+
+  <div class="wrap sp-ways">
+    {SUPPORT.upi && (
+      <section class="card" aria-labelledby="upi-h">
+        <h2 id="upi-h">{hi ? 'भारत से: UPI' : 'From India: UPI'}</h2>
+        <p>{hi ? 'किसी भी UPI ऐप से स्कैन करें और अपनी मर्ज़ी की रक़म भरें।' : 'Scan with any UPI app and enter any amount you like.'}</p>
+        <svg class="sp-qr" viewBox={`0 0 ${code.size} ${code.size}`} role="img" aria-label={hi ? `${SUPPORT.upi} को पैसे भेजने का UPI QR कोड` : `UPI QR code to pay ${SUPPORT.upi}`} shape-rendering="crispEdges">
+          <rect width={code.size} height={code.size} fill="#fff" /><path d={code.path} fill="#000" />
+        </svg>
+        <p>{hi ? 'UPI आईडी:' : 'UPI ID:'} <strong class="sp-id">{SUPPORT.upi}</strong><br />{hi ? 'ऐप में नाम दिखेगा:' : 'Name your app should show:'} <strong>{SUPPORT.name}</strong></p>
+        <p class="sp-app"><a class="btn" href={link}>{hi ? 'UPI ऐप खोलें' : 'Open my UPI app'}</a></p>
+      </section>
+    )}
+    {SUPPORT.coffee && (
+      <section class="card" aria-labelledby="bmc-h">
+        <h2 id="bmc-h">{hi ? 'कहीं से भी: Buy Me a Coffee' : 'From anywhere: Buy Me a Coffee'}</h2>
+        <p>{hi ? 'यह उनकी साइट पर खुलता है। भुगतान वही लेते हैं और अपनी फ़ीस काटते हैं; आपके कार्ड की जानकारी हम तक नहीं आती।' : 'This opens their site. They take the payment and keep a fee, and we never see your card details.'}</p>
+        <p><a class="btn" href={SUPPORT.coffee}>{hi ? 'Buy Me a Coffee पर जाएँ' : 'Buy me a coffee'}</a></p>
+      </section>
+    )}
+  </div>
+
+  <div class="wrap sp-notes">
+    <h2>{hi ? 'भेजने से पहले' : 'Before you send anything'}</h2>
+    <ul>
+      <li>{hi ? 'यह पूरी तरह आपकी मर्ज़ी है। पैसे देने से साइट पर कुछ अलग नहीं खुलता।' : 'It’s entirely optional, and it doesn’t unlock anything on the site.'}</li>
+      <li>{hi ? 'इससे निवेश की सलाह नहीं मिलती। Aureus किसी को सलाह नहीं देता।' : 'It doesn’t buy investment advice. Aureus doesn’t give any.'}</li>
+      <li>{hi ? 'यह चैरिटी नहीं है, इसलिए इस पर टैक्स में छूट नहीं मिलती।' : 'This isn’t a charity, so there’s no tax deduction.'}</li>
+      <li>{hi ? <>ग़लती से ज़्यादा भेज दिया? <a href={CONTACT_URL}>हमें बताएँ</a>।</> : <>Sent too much by mistake? <a href={CONTACT_URL}>Tell us</a>.</>}</li>
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .sp-top { margin-top: var(--top); }
+  .sp-top p { max-width: 56ch; }
+  .sp-ways { display: grid; gap: var(--s6); margin-top: var(--s8); align-items: start; }
+  .sp-ways h2 { font-size: var(--size-h3); }
+  .sp-ways .card > :last-child { margin-bottom: 0; }
+  .sp-qr { display: block; width: min(100%, 240px); height: auto; border-radius: var(--r-ctl); margin: 0 0 var(--s4); }
+  .sp-id { overflow-wrap: anywhere; }
+  .sp-notes { margin-top: var(--s12); }
+  .sp-notes h2 { font-size: var(--size-figure); }
+  .sp-notes ul { padding-left: 1.2em; }
+  .sp-notes li + li { margin-top: var(--s1); }
+  @media (hover: hover) and (pointer: fine) { .sp-app { display: none; } .sp-ways .card > :nth-last-child(2) { margin-bottom: 0; } }
+  @media (min-width: 900px) { .sp-ways { grid-template-columns: 1fr 1fr; } }
+</style>
