@@ -19,7 +19,7 @@ English and हिन्दी · light and dark · rates refreshed every evenin
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/home-dark.webp">
-  <img src="docs/screenshots/home-light.webp" alt="Aureus home page: 'Grow your savings by lending to the government', with a calculator showing ₹10,000 lent for 1 year returns ₹10,673 at today's rate" width="100%">
+  <img src="docs/screenshots/home-light.webp" alt="Aureus home page: 'Government bonds, made simple', with a calculator showing ₹1,00,000 lent for 5 years returns ₹1,35,655 at today's rate" width="100%">
 </picture>
 
 </div>
@@ -51,7 +51,7 @@ on public data, with no accounts, tracking or ads.
 <table>
   <tr>
     <td width="50%"><a href="https://aureus.amplify.app/india/park-money/"><img src="docs/screenshots/park-money.webp" alt="Where to park money: five options ranked by what you keep after tax"></a></td>
-    <td width="50%"><a href="https://aureus.amplify.app/india/"><img src="docs/screenshots/todays-rates.webp" alt="Today's rates in dark mode: T-bill and bond yields, fitted yield curve and a plain-language summary"></a></td>
+    <td width="50%"><a href="https://aureus.amplify.app/india/"><img src="docs/screenshots/todays-rates.webp" alt="Today's rates in dark mode: the 10-year rate, a table of T-bill and bond yields, and the fitted yield curve"></a></td>
   </tr>
   <tr>
     <td><b>Where to park?</b> Savings account, FD, T-bills, liquid and arbitrage funds ranked by what you keep after tax.</td>
@@ -66,7 +66,7 @@ on public data, with no accounts, tracking or ads.
     <td><b>Gold bonds.</b> What a Sovereign Gold Bond pays back after tax under Budget 2026, for every exit date.</td>
   </tr>
   <tr>
-    <td><a href="https://aureus.amplify.app/india/bond-types/"><img src="docs/screenshots/bond-types.webp" alt="Types of bonds in India: filter by goal and compare side by side"></a></td>
+    <td><a href="https://aureus.amplify.app/india/bond-types/"><img src="docs/screenshots/bond-types.webp" alt="Which kind of bond fits: pick a goal and compare types side by side"></a></td>
     <td><a href="https://aureus.amplify.app/india/news/"><img src="docs/screenshots/news.webp" alt="Bond news, explained: headlines checked against closing yields"></a></td>
   </tr>
   <tr>

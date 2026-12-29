@@ -1,4 +1,6 @@
 import Chart from './Chart';
+import { priceText } from '../lib/bondRows';
+import { date } from '../lib/format';
 import type { Lang } from '../lib/i18n';
 
 /** A bond's closing prices on the days it traded on NSE. */
@@ -11,7 +13,8 @@ export default function BondChart({ history, lang, name }: { history: [string, n
       series={[{ id: 'price', name: hi ? 'आख़िरी कीमत (₹)' : 'Closing price (₹)', color: 'var(--series-1)', points: history.map(([d, v]) => ({ x: t(d), y: v })), endLabel: true }]}
       xType="time"
       formatX={(x) => fmtDay.format(x)}
-      formatY={(y) => `₹${y.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`}
+      formatPoint={(x) => date(new Date(x).toISOString(), lang)}
+      formatY={priceText}
       ariaLabel={hi ? `${name} की NSE पर रोज़ की कीमत` : `${name}: closing price on NSE each day it traded`}
       tableXLabel={hi ? 'तारीख़' : 'Date'}
       lang={lang}

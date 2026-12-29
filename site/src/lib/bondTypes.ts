@@ -121,7 +121,7 @@ export const TYPES: BondType[] = [
   {
     id: 'gsec',
     tone: 'gov',
-    name: { en: 'Central government bonds (G-Secs)', hi: 'केंद्र सरकार के बॉन्ड (जी-सेक)' },
+    name: { en: 'Central government bonds (G-secs)', hi: 'केंद्र सरकार के बॉन्ड (जी-सेक)' },
     what: {
       en: 'Longer loans to the Government of India that pay interest every six months and return your money at maturity.',
       hi: 'भारत सरकार को लंबी अवधि का कर्ज़, जो हर छह महीने ब्याज देता है और मैच्योरिटी पर आपका पैसा लौटाता है।',
@@ -146,7 +146,7 @@ export const TYPES: BondType[] = [
     tone: 'gov',
     name: { en: 'State government bonds (SDLs)', hi: 'राज्य सरकार के बॉन्ड (एसडीएल)' },
     what: {
-      en: 'Like G-Secs, but issued by a state. They usually pay a little more for being a little harder to sell.',
+      en: 'Like G-secs, but issued by a state. They usually pay a little more for being a little harder to sell.',
       hi: 'जी-सेक जैसे ही, पर किसी राज्य द्वारा जारी। बेचना थोड़ा मुश्किल होने के कारण आमतौर पर थोड़ा ज़्यादा देते हैं।',
     },
     examples: (l) => [l.sdlName],
@@ -343,7 +343,7 @@ export const TYPES: BondType[] = [
     tax: { en: 'Gains are taxed at your slab rate, however long you hold (for funds bought from April 2023).', hi: 'मुनाफ़े पर आपकी स्लैब दर से टैक्स, चाहे जितने समय रखें (अप्रैल 2023 से ख़रीदे फ़ंड पर)।' },
     taxKind: 'fund',
     sell: 'easy',
-    sellNote: { en: 'Sell any working day; the value moves with interest rates.', hi: 'किसी भी कामकाजी दिन बेचें; क़ीमत ब्याज दरों के साथ बदलती है।' },
+    sellNote: { en: 'Sell any working day; the value moves with interest rates.', hi: 'किसी भी कामकाजी दिन बेचें; कीमत ब्याज दरों के साथ बदलती है।' },
     buy: { en: 'Any mutual fund app or your broker.', hi: 'कोई भी म्यूचुअल फ़ंड ऐप या आपका ब्रोकर।' },
     watch: { en: 'The easiest way in, and spread across many bonds, but there’s no fixed amount at the end.', hi: 'शुरू करने का सबसे आसान तरीका, और कई बॉन्ड में बँटा हुआ, पर आख़िर में कोई तय रक़म नहीं।' },
     goals: ['income'],

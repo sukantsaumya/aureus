@@ -91,7 +91,8 @@ export function GoldChart({ daily, weekly, lang = 'en' }: { daily: Point[]; week
   const last = pts[pts.length - 1];
   const change = first?.y ? (last.y / first.y - 1) * 100 : 0;
   const size = Math.abs(change).toFixed(0);
-  const since = first && month(iso(first.x), lang);
+  // over a single year the day matters: it can move the percentage by a point
+  const since = first && (range === 1 ? date : month)(iso(first.x), lang);
   return (
     <div>
       <p className="gold-take" aria-live="polite">

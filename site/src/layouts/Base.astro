@@ -235,6 +235,11 @@ const isHome = here === '/';
       });
       dark.addEventListener('change', label);
       label();
+
+      // Tools keep the visitor's answers in the address. The other language gets them too.
+      const other = document.querySelector<HTMLAnchorElement>('.lang-switch')!;
+      const carry = () => { other.search = location.search; other.hash = location.hash; };
+      for (const e of ['pointerdown', 'focus', 'click']) other.addEventListener(e, carry);
     </script>
   </body>
 </html>

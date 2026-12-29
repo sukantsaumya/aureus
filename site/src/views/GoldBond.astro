@@ -28,7 +28,7 @@ const g = india.gold;
 </header>
 
 <div class="wrap">
-  <SgbCalculator client:load today={g.latest.date} goldToday={g.latest.per_gram} daily={g.ibja_daily} weekly={g.weekly} lang={lang}>
+  <SgbCalculator client:load today={g.latest.date} goldToday={g.latest.per_gram} daily={g.ibja_daily} weekly={g.weekly} past={g.cagr['10'] !== null && g.cagr['1'] !== null ? [g.cagr['10'], g.cagr['1']] : undefined} lang={lang}>
     <SgbWhere lang={lang} />
   </SgbCalculator>
 </div>
@@ -36,7 +36,7 @@ const g = india.gold;
 {hi ? (
   <Section id="rules" title="टैक्स के नियम, एक तालिका में">
     <p>1 अप्रैल 2026 से (बजट 2026)। ब्याज पर हमेशा आपकी स्लैब दर से टैक्स लगता है।</p>
-    <div class="table-wrap" role="region" aria-labelledby="rules-h" tabindex="0">
+    <div class="table-wrap" role="region" aria-label="टैक्स तालिका" tabindex="0">
       <table class="gb-rules">
         <thead><tr><th>बॉन्ड कैसे मिला</th><th>कैसे निकले</th><th>मुनाफ़े पर टैक्स</th></tr></thead>
         <tbody>
@@ -57,7 +57,7 @@ const g = india.gold;
 ) : (
   <Section id="rules" title="The tax rules, in one table">
     <p>From 1 April 2026 (Budget 2026). Interest is always taxed at your slab rate.</p>
-    <div class="table-wrap" role="region" aria-labelledby="rules-h" tabindex="0">
+    <div class="table-wrap" role="region" aria-label="Tax table" tabindex="0">
       <table class="gb-rules">
         <thead><tr><th>How you got the bond</th><th>How you exit</th><th>Tax on the gain</th></tr></thead>
         <tbody>
@@ -87,6 +87,7 @@ const g = india.gold;
 </Base>
 
 <style is:global>
+  .gb-rules { font-family: var(--font); }
   .gb-basis { text-align: center; max-width: 48ch; margin: var(--s1) auto 0; }
   /* a date needs the full width of a phone */
   .gb-bought { grid-column: 1 / -1; display: grid; gap: var(--s4) var(--s3); }

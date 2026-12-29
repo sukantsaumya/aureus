@@ -129,13 +129,11 @@ The first cell of each row is its heading. A wide table scrolls inside its own b
 <p>The bond's <Explain meaning="The yearly return if you hold to maturity.">yield</Explain> is 7.25%.</p>
 ```
 
-Tap, click or press Enter on the word; Esc closes it. Keep `meaning` to one or two sentences. This replaces the older
-hover-only `.term`. Don't use it inside a link or a button.
+Tap, click or press Enter on the word; Esc closes it. Keep `meaning` to one or two sentences. Don't use it inside a link or a button.
 
 ### Plain classes
 
-`.wrap` (page width), `.card` (paper sheet), `.grid` with `.grid-2`, `.grid-3` or `.grid-4`, `.muted`, `.small`, `.num`, `.label`, `.ledger-line`, `details.more` (a disclosure), `.steps`, `.glossary`, `.calc-grid` with `.calc-result` (form beside a sticky
-result), `.result-hero`, `.breakdown`, `.legend`, `.link-button`.
+`.wrap` (page width), `.card` (paper sheet), `.grid` with `.grid-2`, `.muted`, `.small`, `.num`, `.label`, `.ledger-line`, `details.more` (a disclosure), `.steps`, `.glossary`, `.breakdown`, `.link-button`.
 
 ## Tokens
 
@@ -145,8 +143,8 @@ result), `.result-hero`, `.breakdown`, `.legend`, `.link-button`.
 | Ink | `--text`, `--text-2` (secondary), `--accent` (ink fill: buttons, selected, links), `--accent-ink` (text on it), `--accent-soft` |
 | Lines | `--rule` (frames, boxes, inputs), `--line` (hairlines), `--axis` (chart axes), `--engrave` (patterns) |
 | Meaning | `--good`, `--bad`, `--info-bg`, `--info-line`, `--warn-bg`, `--warn-line`, `--focus` |
-| Gold | `--gold`, `--gold-soft`, `--logo*` |
-| Charts | `--series-1`, `--series-2`, `--series-3` |
+| Gold | `--gold`, `--logo*` |
+| Charts | `--series-1`, `--series-2` |
 | Type | `--font`, `--font-display`, `--font-label`, `--font-figures`; `--size-face`, `--size-h1`, `--size-h2`, `--size-h3`, `--size-figure`, `--size-small`, `--size-label` |
 | Space | `--s1` 4px, `--s2` 8, `--s3` 12, `--s4` 16, `--s6` 24, `--s8` 32, `--s12` 48, `--s16` 64, `--s24` 96; `--section` between sections; `--gutter`; `--max` |
 | Fixed bars | `--header-h` (sticky header, wide screens), `--tabbar-h` (phone tab bar, 0 on wide screens) |
@@ -164,10 +162,7 @@ Weights are 500 (text), 600 (labels, names) and 700 (headings, figures). Body te
 - Anything sticky needs `top: calc(var(--header-h) + 16px)`. Anything fixed to the bottom needs `bottom: calc(var(--tabbar-h) + 12px)`.
 - The footer's contact link is `CONTACT_URL` in `src/lib/i18n.ts`; the source code link is `SOURCE_URL`, just below it.
 
-## Rebuilding an older page
-
-The end of `global.css` has a "bridge" block that dresses pages not rebuilt yet, using `#main` selectors that beat scoped
-styles. Use new class names in a rebuilt page so those rules don't touch it, and report which bridge rules can go.
+## Generated files
 
 The patterns come from `python3 scripts/guilloche.py`. The small font files in `fonts/` come from `python3 scripts/fonts.py`;
 the font list at the top of `global.css` covers English, Hindi and ₹. Other alphabets and rare symbols fall back to a system font.
