@@ -154,7 +154,7 @@ const g = india.gold;
 
   /* two sides of one coin, wide screens only: on a phone they would push the calculator down */
   .gb-coins { display: none; }
-  @media (min-width: 900px) {
+  @media screen and (min-width: 900px) {
     .gb-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto auto 1fr; column-gap: var(--s12); }
     .gb-head h1 { grid-row: 2; }
     .gb-head p { grid-row: 3; }

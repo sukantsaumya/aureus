@@ -17,4 +17,7 @@
 }
 @media screen and (prefers-color-scheme: dark) { :root:not([data-theme]) .photo.bright { filter: brightness(0.86); } }
 /* on paper the words stay and the photographs go. The marked bond on Learn is a diagram, so it stays too */
-@media print { .photo:not(.rb .photo) { display: none; } }
+@media print {
+  .ph { display: block; }
+  .photo:not(.rb .photo) { display: none; }
+}
