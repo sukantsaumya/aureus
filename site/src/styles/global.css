@@ -153,6 +153,7 @@ h1 + p { text-wrap: balance; }
 @media (min-width: 900px) { :root h1 + p { max-width: 92ch; } }
 p, li, dd, .lede { max-width: 68ch; }
 li, dd { text-wrap: pretty; }
+.small, .section > p { text-wrap: balance; } /* short notes: no word or two left alone on the last line */
 td p { max-width: none; }
 .muted { color: var(--text-2); }
 .small { font-size: var(--size-small); }
