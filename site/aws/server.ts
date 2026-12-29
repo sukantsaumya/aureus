@@ -4,8 +4,8 @@
  * Cloudflare Worker (worker/index.ts). Two things differ from Cloudflare:
  *
  * - Static data (india.json, news.json) is fetched from the live site (SITE_ORIGIN), cached for a few minutes.
- * - Limits are kept in memory, per server instance: 10 questions a minute per visitor, and 20 a minute
- *   and 300 a day for everyone together.
+ * - Limits: 10 questions a minute per visitor, kept in memory so no address is stored; and 20 a minute and
+ *   300 a day for everyone together, counted in the database so restarts and extra server copies share them.
  *
  * Environment: GEMINI_API_KEY (an Amplify secret), optional GEMINI_MODEL, ASK_PER_MINUTE,
  * ASK_TOTAL_PER_MINUTE, ASK_TOTAL_PER_DAY, and SITE_DATA_ORIGIN (another copy of the data, for local use).
@@ -14,6 +14,8 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { isIPv6 } from 'node:net';
 import { createServerAdmin } from '@aws-amplifygen3/auth-js/server';
+import { createClient } from '@aws-amplifygen3/backend-client-js';
+import { fromNodeProviderChain } from '@aws-sdk/credential-providers';
 import { ask, type Env } from '../worker/index';
 
 export const SITE_ORIGIN = 'https://aureus.amplify.app';
@@ -66,6 +68,36 @@ export function minuteLimiter(limit = 10, now: () => number = Date.now, { perMin
       today++;
       return { success: true };
     },
+  };
+}
+
+type Limiter = ReturnType<typeof minuteLimiter>;
+
+/**
+ * This server's own limits first, then the total shared by every copy. When the database can't answer (the free plan
+ * pauses it after a quiet week), the helper keeps working on `alone`, a much smaller allowance.
+ */
+export function sharedLimiter(own: Limiter, take: () => Promise<boolean>, alone: Limiter): Limiter {
+  return {
+    async limit(o) {
+      if (!(await own.limit(o)).success) return { success: false };
+      try {
+        return { success: await take() };
+      } catch (e) {
+        console.error('ask limit: database', (e as Error).message);
+        return alone.limit(o);
+      }
+    },
+  };
+}
+
+/** One question from the shared total: public.take_slot(), which only this server's AWS role may call. */
+function takeFrom(url: string, perMinute: number, perDay: number) {
+  const db = createClient<any>(url, { awsCredentialsProvider: fromNodeProviderChain() });
+  return async () => {
+    const { data, error } = await db.rpc('take_slot', { what: 'ask', per_minute: perMinute, per_day: perDay }).abortSignal(AbortSignal.timeout(4_000));
+    if (error) throw new Error(error.code || 'unreachable');
+    return data === true;
   };
 }
 
@@ -150,9 +182,10 @@ export function accounts(url: string, key: string, fetcher: typeof fetch = fetch
 }
 
 /** Deletes the account whose sign-in came with the request, and never any other. Its rows go with it (site/migrations/). */
-async function deleteAccount(req: IncomingMessage, who?: Accounts): Promise<Response> {
+async function deleteAccount(req: IncomingMessage, limit: Limiter, who?: Accounts): Promise<Response> {
   if (req.method !== 'POST') return refuse(405, 'method');
   if (!who) return refuse(503, 'no-accounts');
+  if (!(await limit.limit({ key: visitor(req) })).success) return refuse(429, 'slow-down'); // before the database is asked
   const token = /^Bearer (\S+)$/.exec(req.headers.authorization ?? '')?.[1];
   const id = token ? await who.whoIs(token) : null;
   if (!id) return refuse(401, 'signed-out');
@@ -160,12 +193,13 @@ async function deleteAccount(req: IncomingMessage, who?: Accounts): Promise<Resp
 }
 
 export function app(env: Env, fetcher: typeof fetch = fetch, who?: Accounts) {
+  const deletions = minuteLimiter(5, Date.now, { perMinute: 30, perDay: 1000 });
   return async (req: IncomingMessage, res: ServerResponse) => {
     try {
       const path = (req.url ?? '/').split('?')[0];
       const response =
         path === '/api/ask' ? (notFromHere(req) ?? (await ask(await toRequest(req), env, fetcher)))
-        : path === '/api/delete-account' ? (notFromHere(req) ?? (await deleteAccount(req, who)))
+        : path === '/api/delete-account' ? (notFromHere(req) ?? (await deleteAccount(req, deletions, who)))
         : refuse(404, 'not-found');
       res.writeHead(response.status, Object.fromEntries(response.headers));
       res.end(await response.text());
@@ -182,15 +216,16 @@ export function app(env: Env, fetcher: typeof fetch = fetch, who?: Accounts) {
 export const count = (v: string | undefined, fallback: number) => (/^\d+$/.test(v ?? '') ? Number(v) : fallback);
 
 if (process.env.PORT) {
+  const { AMPLIFY_BACKEND_URL: url, AMPLIFY_BACKEND_PUBLISHABLE_KEY: key } = process.env;
+  const perMinute = count(process.env.ASK_TOTAL_PER_MINUTE, 20);
+  const perDay = count(process.env.ASK_TOTAL_PER_DAY, 300);
+  const each = count(process.env.ASK_PER_MINUTE, 10);
+  const own = minuteLimiter(each, Date.now, { perMinute, perDay });
   const env: Env = {
     ASSETS: siteAssets(fetch, undefined, process.env.SITE_DATA_ORIGIN || SITE_ORIGIN),
     GEMINI_API_KEY: process.env.GEMINI_API_KEY,
     GEMINI_MODEL: process.env.GEMINI_MODEL,
-    ASK_LIMIT: minuteLimiter(count(process.env.ASK_PER_MINUTE, 10), Date.now, {
-      perMinute: count(process.env.ASK_TOTAL_PER_MINUTE, 20),
-      perDay: count(process.env.ASK_TOTAL_PER_DAY, 300),
-    }),
+    ASK_LIMIT: url ? sharedLimiter(own, takeFrom(url, perMinute, perDay), minuteLimiter(each, Date.now, { perMinute: 5, perDay: Math.min(50, perDay) })) : own,
   };
-  const { AMPLIFY_BACKEND_URL: url, AMPLIFY_BACKEND_PUBLISHABLE_KEY: key } = process.env;
   createServer(app(env, fetch, url && key ? accounts(url, key) : undefined)).listen(Number(process.env.PORT), process.env.HOST ?? '0.0.0.0');
 }

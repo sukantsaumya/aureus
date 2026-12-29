@@ -8,7 +8,7 @@
 
 .etl-group { margin-top: var(--s6); }
 .etl-group + .etl-group { margin-top: var(--s12); }
-.etl-about h3 { margin: 0; }
+.etl-about h2 { margin: 0; font-size: var(--size-h3); font-weight: 600; line-height: 1.25; letter-spacing: 0; }
 .etl-about p { margin: var(--s1) 0 0; color: var(--text-2); }
 .etl-group ul { list-style: none; margin: var(--s3) 0 0; padding: 0; }
 .etl-group li { max-width: none; }

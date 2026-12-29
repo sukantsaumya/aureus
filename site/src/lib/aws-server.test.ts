@@ -1,7 +1,7 @@
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it } from 'vitest';
-import { app, count, minuteLimiter, siteAssets, visitor } from '../../aws/server';
+import { app, count, minuteLimiter, sharedLimiter, siteAssets, visitor } from '../../aws/server';
 import type { Env } from '../../worker/index';
 import india from '../../public/data/india.json';
 import news from '../../public/data/news.json';
@@ -104,6 +104,33 @@ describe('Amplify Node.js server for /api/ask', () => {
     const r = await ask(base, '198.51.100.2');
     expect(r.status).toBe(429);
     expect(await r.json()).toEqual({ error: 'slow-down' });
+  });
+
+  it('shares the total between servers, and allows only a little when the database is down', async () => {
+    let left = 3;
+    const take = async () => left-- > 0;
+    const one = sharedLimiter(minuteLimiter(10), take, minuteLimiter(10));
+    const two = sharedLimiter(minuteLimiter(10), take, minuteLimiter(10));
+    const got = [];
+    for (const l of [one, two, one, two]) got.push((await l.limit({ key: 'a' })).success);
+    expect(got).toEqual([true, true, true, false]);
+    let asked = 0;
+    const down = sharedLimiter(minuteLimiter(3), async () => { asked++; throw new Error('down'); }, minuteLimiter(10, Date.now, { perMinute: 2, perDay: 2 }));
+    const alone = [];
+    for (let i = 0; i < 5; i++) alone.push((await down.limit({ key: 'a' })).success);
+    expect(alone).toEqual([true, true, false, false, false]);
+    expect(asked).toBe(3); // a visitor over their own limit never reaches the database
+  });
+
+  it('limits account deletion before the database is asked', async () => {
+    let asked = 0;
+    server = createServer(app({ ASSETS: siteAssets(fake) }, fake, { whoIs: async () => { asked++; return null; }, remove: async () => true }));
+    await new Promise<void>((r) => server!.listen(0, '127.0.0.1', r));
+    const url = `http://127.0.0.1:${(server!.address() as AddressInfo).port}/api/delete-account`;
+    const codes = [];
+    for (let i = 0; i < 7; i++) codes.push((await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer made-up' }, body: '{}' })).status);
+    expect(codes).toEqual([401, 401, 401, 401, 401, 429, 429]);
+    expect(asked).toBe(5);
   });
 
   it('keeps the default for a limit that is not a whole number', () => {

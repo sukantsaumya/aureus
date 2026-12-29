@@ -160,8 +160,8 @@ const stepLabel = (n: number) => (hi ? `5 में से चरण ${n}` : `St
       <ol role="list">
         {steps.map((s, i) => (
           <li>
-            <a href={`#${s.id}`} aria-label={`${stepLabel(i + 1)}: ${s.title}`}>
-              <b>{i + 1}</b><span class="path-short">{s.short}</span><span class="path-long">{s.title}</span>
+            <a href={`#${s.id}`}>
+              <span class="visually-hidden">{hi ? '5 में से चरण ' : 'Step '}</span><b>{i + 1}</b><span class="visually-hidden">{hi ? ': ' : ' of 5: '}</span><span class="path-short">{s.short}</span><span class="path-long">{s.title}</span>
             </a>
           </li>
         ))}

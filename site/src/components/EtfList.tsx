@@ -54,7 +54,7 @@ export default function EtfList({ lang }: { lang: Lang }) {
       {groups.map((g) => (
         <section className="etl-group" key={g.id} aria-labelledby={`etl-${g.id}`}>
           <div className="etl-about">
-            <h3 id={`etl-${g.id}`}>{g.title[lang]}</h3>
+            <h2 id={`etl-${g.id}`}>{g.title[lang]}</h2>
             <p>{g.about[lang]}</p>
           </div>
           <ul role="list">

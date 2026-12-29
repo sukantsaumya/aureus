@@ -137,7 +137,7 @@ const long = `${LONG_RATE}%`;
 
   <Section id="tax" title={hi ? 'मुनाफ़े पर टैक्स, एक तालिका में' : 'Tax on the gain, in one table'}>
     <p>{hi ? 'अभी ख़रीदकर 1 अप्रैल 2026 के बाद बेचने पर, भारत में रहने वाले व्यक्ति के लिए। हर दर पर 4% सेस अलग।' : 'For someone living in India who buys now and sells in 2026-27 or later. Add 4% cess to every rate.'}</p>
-    <div class="table-wrap" role="region" aria-labelledby="tax-h" tabindex="0">
+    <div class="table-wrap" role="region" aria-label={hi ? 'टैक्स तालिका' : 'Tax table'} tabindex="0">
       <table class="et-tax">
         {hi ? (<>
           <thead><tr><th scope="col">आपने क्या बेचा</th><th scope="col">जल्दी बेचा</th><th scope="col">ज़्यादा समय रखा</th></tr></thead>

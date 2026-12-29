@@ -11,7 +11,7 @@ import { createServerAdmin } from '@aws-amplifygen3/auth-js/server';
 import { createClient } from '@aws-amplifygen3/backend-client-js';
 import { fromNodeProviderChain } from '@aws-sdk/credential-providers';
 import nodemailer from 'nodemailer';
-import { letter } from '../src/lib/alertMail';
+import { deliver, letter } from '../src/lib/alertMail';
 import { reached, type Alert, type PortfolioData } from '../src/lib/portfolio';
 
 const need = (name: string) => process.env[name] || (() => { throw new Error(`${name} is not set`); })();
@@ -34,21 +34,27 @@ for (let last = 0; ; ) {
   last = rows[rows.length - 1].id;
 }
 
-let sent = 0;
-let failed = 0;
-for (const a of dry ? [] : due) {
-  try {
+// Brevo's free plan sends 300 emails a day, sign-up and password emails included: leave room for those.
+const PER_DAY = 200;
+const today = `${new Date().toISOString().slice(0, 10)}T00:00:00Z`;
+const { count: already, error: uncounted } = await db.from('alerts').select('id', { count: 'exact', head: true }).gte('sent_at', today);
+if (uncounted || already == null) throw new Error(`count: ${uncounted?.code}`);
+
+const mark = async (id: number, from: 'sent' | 'unsent') => {
+  const q = db.from('alerts').update({ sent_at: from === 'unsent' ? new Date().toISOString() : null }).eq('id', id);
+  const { data: rows, error } = await (from === 'unsent' ? q.is('sent_at', null) : q).select('id');
+  if (error) throw new Error(error.code);
+  return rows.length > 0;
+};
+const { sent, failed, waiting } = await deliver(dry ? [] : due, Math.max(0, PER_DAY - already), {
+  async address(a) {
     const { data: found, error } = await admin.getUser({ id: a.owner_id });
     const user = (found as any)?.user ?? found;
-    if (error || !user?.email || !user.emailVerified) continue;
-    await post!.sendMail({ from, to: user.email, ...letter(a, data) });
-    const { error: unmarked } = await db.from('alerts').update({ sent_at: new Date().toISOString() }).eq('id', a.id);
-    if (unmarked) throw new Error(unmarked.code);
-    sent++;
-  } catch (e) {
-    failed++;
-    console.error(`alert ${a.id}:`, (e as { code?: string }).code ?? 'failed');
-  }
-}
-console.log(`${due.length} reached, ${sent} sent, ${failed} failed`);
+    return !error && user?.email && user.emailVerified ? user.email : null;
+  },
+  claim: (a) => mark(a.id, 'unsent'),
+  release: async (a) => void (await mark(a.id, 'sent')),
+  send: async (to, a) => void (await post!.sendMail({ from, to, ...letter(a, data) })),
+}, (id, e) => console.error(`alert ${id}:`, (e as { code?: string }).code ?? 'failed'));
+console.log(`${due.length} reached, ${sent} sent, ${failed} failed, ${waiting} waiting for tomorrow`);
 process.exitCode = failed ? 1 : 0;
