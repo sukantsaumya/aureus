@@ -1,7 +1,7 @@
 import qrcode from 'qrcode-generator';
 
 /** Where tips go. Leave one empty to hide it. The UPI ID and name are public: use an ID that isn't a phone number. */
-export const SUPPORT = { upi: '', name: '', coffee: '' };
+export const SUPPORT = { upi: '', name: '', coffee: 'https://buymeacoffee.com/sukantsaumya' };
 
 /** The link every UPI app opens. The amount is left to the person paying. */
 export const upiLink = ({ upi, name } = SUPPORT) =>

@@ -8,13 +8,14 @@ const { lang } = Astro.props as { lang: Lang };
 const hi = lang === 'hi';
 const link = upiLink();
 const code = qr(link);
+const ways = [SUPPORT.upi && 'UPI', SUPPORT.coffee && 'Buy Me a Coffee'].filter(Boolean).join(hi ? ' या ' : ' or ');
 ---
 
 <Base
   title={hi ? 'Aureus का साथ दें' : 'Support Aureus'}
   description={hi
-    ? 'Aureus मुफ़्त है और इस पर विज्ञापन नहीं हैं। काम आया हो, तो UPI या Buy Me a Coffee से छोटी-सी मदद कर सकते हैं।'
-    : 'Aureus is free and has no ads. If it helped you, you can leave a small tip by UPI or Buy Me a Coffee.'}
+    ? `Aureus मुफ़्त है और इस पर विज्ञापन नहीं हैं। काम आया हो, तो ${ways} से छोटी-सी मदद कर सकते हैं।`
+    : `Aureus is free and has no ads. If it helped you, you can leave a small tip by ${ways}.`}
 >
   <header class="wrap sp-top">
     <h1>{hi ? 'Aureus काम आया? साथ दें' : 'Did Aureus help? Chip in'}</h1>
@@ -25,7 +26,7 @@ const code = qr(link);
     </p>
   </header>
 
-  <div class="wrap sp-ways">
+  <div class:list={['wrap', 'sp-ways', SUPPORT.upi && SUPPORT.coffee && 'sp-two']}>
     {SUPPORT.upi && (
       <section class="card" aria-labelledby="upi-h">
         <h2 id="upi-h">{hi ? 'भारत से: UPI' : 'From India: UPI'}</h2>
@@ -39,7 +40,7 @@ const code = qr(link);
     )}
     {SUPPORT.coffee && (
       <section class="card" aria-labelledby="bmc-h">
-        <h2 id="bmc-h">{hi ? 'कहीं से भी: Buy Me a Coffee' : 'From anywhere: Buy Me a Coffee'}</h2>
+        <h2 id="bmc-h">Buy Me a Coffee</h2>
         <p>{hi ? 'यह उनकी साइट पर खुलता है। भुगतान वही लेते हैं और अपनी फ़ीस काटते हैं; आपके कार्ड की जानकारी हम तक नहीं आती।' : 'This opens their site. They take the payment and keep a fee, and we never see your card details.'}</p>
         <p><a class="btn btn-primary" href={SUPPORT.coffee}>{hi ? 'Buy Me a Coffee पर जाएँ' : 'Buy me a coffee'}</a></p>
       </section>
@@ -70,5 +71,5 @@ const code = qr(link);
   .sp-notes ul { padding-left: 1.2em; }
   .sp-notes li + li { margin-top: var(--s1); }
   @media (hover: hover) and (pointer: fine) { .sp-app { display: none; } .sp-ways .card > :nth-last-child(2) { margin-bottom: 0; } }
-  @media (min-width: 900px) { .sp-ways { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 900px) { .sp-two { grid-template-columns: 1fr 1fr; } }
 </style>
