@@ -140,7 +140,7 @@ const more = hi
 
 <style is:global>
   /* the panel a visitor fills in (LendCalc.tsx): what you put in, then what comes back */
-  .lc { --lc-int: light-dark(#c08400, #e0b457); --lc-own: light-dark(#143628, #a9c9b8); --lc-quiet: light-dark(#f1f5f3, var(--surface-2)); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); padding-top: var(--s2); }
+  .lc { --lc-int: light-dark(#f0b90f, #e0b457); --lc-cut: light-dark(#143628, var(--surface)); --lc-own: light-dark(#143628, #a9c9b8); --lc-quiet: light-dark(#f1f5f3, var(--surface-2)); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); padding-top: var(--s2); }
   .lc :is(.label, .field > label, .field > legend, .field .field-label) { font-family: var(--font); font-size: 0.95rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text-2); }
   .lc-form { display: grid; gap: var(--s4); align-content: start; }
   .lc .input-affix { border-color: var(--axis); border-radius: 8px; font-family: var(--font-figures); }
@@ -159,7 +159,7 @@ const more = hi
   .lc-sum[hidden] { display: block; visibility: hidden; } /* keeps its place, so nothing jumps while you type */
   .lc-bar { display: flex; height: 36px; border-radius: 6px; overflow: hidden; }
   .lc-own { flex: 1 1 0; background: var(--lc-own); }
-  .lc-int { flex: none; width: var(--share); min-width: 5px; background: repeating-linear-gradient(to right, var(--surface) 0 1.5px, transparent 0 calc(100% / var(--n))), var(--lc-int); }
+  .lc-int { flex: none; width: var(--share); min-width: 5px; background: repeating-linear-gradient(to right, var(--lc-cut) 0 1.5px, transparent 0 calc(100% / var(--n))), var(--lc-int); }
   .lc-key { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s4); padding-top: var(--s2); font-size: 0.95rem; line-height: 1.4; color: var(--text-2); }
   .lc-key b { display: block; font-size: 1.15rem; font-weight: 700; color: var(--text); }
   .lc-key b::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; background: var(--lc-own); }
