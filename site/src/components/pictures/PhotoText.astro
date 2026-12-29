@@ -1,0 +1,26 @@
+---
+// A photograph beside a few words, inside the page width; on a phone the words go below. The photograph goes in the slot.
+import { href, type Lang } from '../../lib/i18n';
+import type { PhotoWords } from '../../lib/photos';
+import './photos.css';
+
+interface Props {
+  words: PhotoWords;
+  lang: Lang;
+  id: string;
+  side?: 'left' | 'right';
+  /** 3 inside a section that has its own heading. */
+  level?: 2 | 3;
+}
+const { words, lang, id, side = 'left', level = 2 } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+---
+
+<section class:list={['ph', { 'ph-right': side === 'right' }]} aria-labelledby={id}>
+  <div class="ph-pic"><slot /></div>
+  <div class="ph-words">
+    <H id={id}>{words.heading[lang]}</H>
+    <p>{words.text[lang]}</p>
+    <p class="ph-cap">{words.caption && `${words.caption[lang]} `}<a href={`${href(lang, '/terms')}#pictures`}>{words.credit[lang]}</a></p>
+  </div>
+</section>
