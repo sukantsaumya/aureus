@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react';
-import { ETFS, HOUSES, KINDS, countOf, find, type House, type Kind } from '../lib/etfList';
+import { ETFS, HOUSES, KINDS, countOf, find, followsText, type House, type Kind } from '../lib/etfList';
 import type { Lang } from '../lib/i18n';
 import { Field } from './ui';
 import './EtfList.css';
@@ -7,11 +7,11 @@ import './EtfList.css';
 const T = {
   en: {
     search: 'Search by name', hint: 'For example: gold, Nifty 50, SBI', house: 'Fund house', allHouses: 'All fund houses', kind: 'What it holds', all: 'All',
-    count: (n: number) => `${n} ${n === 1 ? 'fund' : 'funds'}, A to Z in each group`, none: 'No fund here matches that.', noneWhy: 'Check the spelling, or clear the search. Some fund houses are not in this list at all.', clear: 'Clear search', site: "opens the fund house's site",
+    follows: 'Follows', count: (n: number) => `${n} ${n === 1 ? 'fund' : 'funds'}, A to Z in each group`, none: 'No fund here matches that.', noneWhy: 'Check the spelling, or clear the search. Some fund houses are not in this list at all.', clear: 'Clear search', site: "opens the fund house's site",
   },
   hi: {
     search: 'नाम से खोजें', hint: 'जैसे: सोना, Nifty 50, SBI', house: 'फ़ंड कंपनी', allHouses: 'सभी फ़ंड कंपनियाँ', kind: 'फ़ंड में क्या है', all: 'सभी',
-    count: (n: number) => `${n} फ़ंड, हर समूह में A से Z तक`, none: 'इससे मिलता कोई फ़ंड यहाँ नहीं है।', noneWhy: 'वर्तनी देखें या खोज हटाएँ। कुछ फ़ंड कंपनियाँ इस सूची में हैं ही नहीं।', clear: 'खोज हटाएँ', site: 'फ़ंड कंपनी की साइट पर खुलेगा',
+    follows: 'किसके साथ चलता है', count: (n: number) => `${n} फ़ंड, हर समूह में A से Z तक`, none: 'इससे मिलता कोई फ़ंड यहाँ नहीं है।', noneWhy: 'वर्तनी देखें या खोज हटाएँ। कुछ फ़ंड कंपनियाँ इस सूची में हैं ही नहीं।', clear: 'खोज हटाएँ', site: 'फ़ंड कंपनी की साइट पर खुलेगा',
   },
 };
 type Pick = Kind | 'all';
@@ -61,7 +61,7 @@ export default function EtfList({ lang }: { lang: Lang }) {
             {g.etfs.map((e) => (
               <li key={e.url}>
                 <a href={e.url} rel="noopener">
-                  <span lang="en"><b>{e.name}</b><small>{HOUSES[e.house]}</small></span>
+                  <span><b lang="en">{e.name}</b><small>{t.follows}: {followsText(e, lang)}</small><small lang="en">{HOUSES[e.house]}</small></span>
                   <span className="visually-hidden">, {t.site}</span>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
                 </a>
