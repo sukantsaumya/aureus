@@ -58,11 +58,11 @@ export const bond = {
     hi: 'बॉन्ड पब्लिक डोमेन में है। स्कैन: William Creswell, CC BY 2.0, किनारे काटे गए।',
   },
   labels: [
-    { en: ['Issuer', 'Kanawha & Michigan Railway Company'], hi: ['जारीकर्ता', 'कनावा एंड मिशिगन रेलवे कंपनी'], at: [4, 20.5] },
+    { en: ['Issuer', 'Kanawha & Michigan Railway Company'], hi: ['जारीकर्ता', 'कनावा एंड मिशिगन रेलवे कंपनी'], at: [3.2, 20.5] },
     { en: ['Face value', '$1,000'], hi: ['फेस वैल्यू', '1,000 डॉलर'], at: [50, 0.8] },
-    { en: ['Coupon rate', '4% a year'], hi: ['कूपन दर', '4% सालाना'], at: [4, 30.2] },
-    { en: ['Maturity date', '1 April 1990'], hi: ['मैच्योरिटी', '1 अप्रैल 1990'], at: [96, 38.2] },
-    { en: ['Coupons', '1 April and 1 October each year'], hi: ['कूपन', 'हर साल 1 अप्रैल और 1 अक्टूबर'], at: [96, 43.5] },
+    { en: ['Coupon rate', '4% a year'], hi: ['कूपन दर', '4% सालाना'], at: [3.2, 30.2] },
+    { en: ['Maturity date', '1 April 1990'], hi: ['मैच्योरिटी', '1 अप्रैल 1990'], at: [96.8, 38.2] },
+    { en: ['Coupons', '1 April and 1 October each year'], hi: ['कूपन', 'हर साल 1 अप्रैल और 1 अक्टूबर'], at: [96.8, 43.5] },
   ],
 };
 

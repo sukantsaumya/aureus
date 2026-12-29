@@ -13,7 +13,7 @@
 }
 /* pale photographs glare on a dark page */
 @media screen {
-  :root:is([data-theme='dark'], [data-theme='graphite']) .photo.bright { filter: brightness(0.86); }
+  :root[data-theme='dark'] .photo.bright { filter: brightness(0.86); }
 }
 @media screen and (prefers-color-scheme: dark) { :root:not([data-theme]) .photo.bright { filter: brightness(0.86); } }
 /* on paper the words stay and the photographs go. The marked bond on Learn is a diagram, so it stays too */
