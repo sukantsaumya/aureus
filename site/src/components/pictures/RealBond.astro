@@ -1,0 +1,36 @@
+---
+// A real paper bond from 1890 with the same five parts marked. The numbers are HTML on top; the scan itself is untouched.
+import { href, type Lang } from '../../lib/i18n';
+import { bond } from '../../lib/photos';
+import Photo from './Photo.astro';
+import './photos.css';
+
+const { lang } = Astro.props as { lang: Lang };
+---
+
+<div class="rb">
+  <div class="rb-pic">
+    <Photo files={['bond-640', 'bond-960']} fallback="bond-960.jpg" phone={['bond-640', 'bond-520.webp']} sizes="400px" alt={bond.alt[lang]} />
+    {bond.labels.map((l, i) => <span class="rb-no" aria-hidden="true" style={`left:${l.at[0]}%;top:${l.at[1]}%`}>{i + 1}</span>)}
+  </div>
+  <div>
+    <h3>{bond.heading[lang]}</h3>
+    <p>{bond.text[lang]}</p>
+    <ol role="list">
+      {bond.labels.map((l, i) => <li><span class="rb-no" aria-hidden="true">{i + 1}</span><span>{l[lang][0]}</span><b>{l[lang][1]}</b></li>)}
+    </ol>
+    <p class="ph-cap"><a href={`${href(lang, '/terms')}#pictures`}>{bond.credit[lang]}</a></p>
+  </div>
+</div>
+
+<style>
+  .rb { display: grid; gap: var(--s6) var(--s12); margin: var(--s12) 0 var(--s8); }
+  .rb-pic { position: relative; align-self: start; max-width: 400px; }
+  .rb-pic :global(.photo) { border-radius: var(--r-in); }
+  .rb-no { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border: 1px solid var(--accent-ink); border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-family: var(--font-figures); font-weight: 600; font-size: var(--size-small); line-height: 1; }
+  .rb-pic .rb-no { position: absolute; translate: -50% -50%; border-width: 2px; width: 28px; height: 28px; }
+  ol { list-style: none; margin: var(--s4) 0 0; padding: 0; border-top: 1px solid var(--rule); }
+  li { display: flex; align-items: center; gap: var(--s3); max-width: none; padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+  li b { margin-left: auto; text-align: right; }
+  @media (min-width: 900px) { .rb { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); } }
+</style>

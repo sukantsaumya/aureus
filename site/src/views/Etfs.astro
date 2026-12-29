@@ -1,10 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import EtfCalc from '../components/EtfCalc';
+import Photo from '../components/pictures/Photo.astro';
+import PhotoText from '../components/pictures/PhotoText.astro';
 import Section from '../components/ui/Section.astro';
 import { Notice, Routes } from '../components/ui';
 import { BASE_FEE_CAP, GOLD_GST, GOLD_GST_SOURCE, GUIDES, LONG_AFTER, LONG_RATE } from '../lib/etf';
 import { href, type Lang } from '../lib/i18n';
+import { beads } from '../lib/photos';
 
 // Gold and bond ETFs, explained. English (/india/etfs) or Hindi (/hi/india/etfs).
 const { lang } = Astro.props as { lang: Lang };
@@ -87,6 +90,11 @@ const long = `${LONG_RATE}%`;
   </div>
 
   <Section id="what" title={hi ? 'ईटीएफ़ क्या है' : 'What an ETF is'}>
+    <div class="et-beads">
+      <PhotoText words={beads} lang={lang} id="beads-h" layout="beside" level={3}>
+        <Photo files={['fish-beads-720', 'fish-beads-1100']} fallback="fish-beads-1100.webp" phone={['fish-beads-720', 'fish-beads-720.webp']} sizes="(min-width: 1080px) 520px, (min-width: 900px) 45vw, 100vw" alt={beads.alt[lang]} />
+      </PhotoText>
+    </div>
     <ol class="et-chain" role="list">
       {(hi
         ? [['आपका पैसा', 'आप ब्रोकर के ऐप से यूनिट ख़रीदते हैं, जैसे शेयर।'], ['आपकी यूनिट', 'ये आपके डीमैट खाते में रहती हैं। यह खाता ज़रूरी है।'], ['फ़ंड का सोना या बॉन्ड', 'हर यूनिट इसका एक हिस्सा है। इसका भाव बदले तो यूनिट का भी बदलता है।']]
@@ -214,6 +222,8 @@ const long = `${LONG_RATE}%`;
   .et-chain > li { max-width: none; position: relative; border: 1px solid var(--box); border-radius: var(--r-panel); background: var(--band-bg); padding: var(--s4); }
   .et-chain > li + li::before { content: ''; position: absolute; left: 50%; top: calc(-1 * var(--s6) - 1px); height: var(--s6); border-left: 2px solid var(--rule); }
   .et-chain strong { display: block; font-family: var(--font-display); font-weight: 600; font-size: var(--size-h3); line-height: 1.35; margin-bottom: var(--s1); }
+  .et-beads { margin-bottom: var(--s12); }
+  .et-beads .ph { margin-top: 0; }
   .et-plain { margin: var(--s6) 0 0; max-width: 72ch; }
 
   /* one slip per choice; on wide screens the same fact lines up across the row */

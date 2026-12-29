@@ -1,12 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import SgbCalculator from '../components/SgbCalculator';
+import Photo from '../components/pictures/Photo.astro';
+import PhotoText from '../components/pictures/PhotoText.astro';
 import SgbWhere from '../components/pictures/SgbWhere.astro';
 import { india } from '../lib/data';
 import { rupees, date } from '../lib/format';
 import Section from '../components/ui/Section.astro';
 import { Routes } from '../components/ui';
 import { href, type Lang } from '../lib/i18n';
+import { coin, coinSides } from '../lib/photos';
 
 // The gold bond calculator, in English (/india/gold-bond) or Hindi (/hi/india/gold-bond).
 const { lang } = Astro.props as { lang: Lang };
@@ -20,11 +23,15 @@ const g = india.gold;
     ? 'बजट 2026 के नियमों के तहत टैक्स के बाद आपके सॉवरेन गोल्ड बॉन्ड की कीमत: ब्याज, रिडेम्पशन वैल्यू, कैपिटल गेन टैक्स और सालाना रिटर्न, आरबीआई की हर निकासी तारीख़ के लिए।'
     : 'What your Sovereign Gold Bond is worth after tax under the Budget 2026 rules: interest, redemption value, capital gains tax and yearly return, for every RBI exit date.'}
 >
-<header class="wrap tl-head">
+<header class="wrap tl-head gb-head">
   <h1>{hi ? 'मेरा गोल्ड बॉन्ड कितने का है?' : "What's my gold bond worth?"}</h1>
   {hi
     ? <p>सॉवरेन गोल्ड बॉन्ड से टैक्स के बाद कितना मिलेगा, और कब निकलना ठीक रहेगा। आज सोना <strong class="tl-gold">{rupees(g.latest.per_gram)}</strong> प्रति ग्राम है (IBJA, {date(g.latest.date, lang)})।</p>
     : <p>See what your Sovereign Gold Bond pays after tax, and when to cash out. Gold today is <strong class="tl-gold">{rupees(g.latest.per_gram)}</strong> a gram (IBJA, {date(g.latest.date)}).</p>}
+  <div class="gb-coins">
+    <Photo files={['coin-front-320']} fallback="coin-front-320.webp" sizes="136px" alt={coinSides.front[lang]} />
+    <Photo files={['coin-back-320']} fallback="coin-back-320.webp" sizes="136px" alt={coinSides.back[lang]} />
+  </div>
 </header>
 
 <div class="wrap">
@@ -32,6 +39,10 @@ const g = india.gold;
     <SgbWhere lang={lang} />
   </SgbCalculator>
 </div>
+
+<PhotoText words={coin} lang={lang} id="coin-h" layout="band">
+  <Photo files={['coin-close-1280', 'coin-close-1920']} fallback="coin-close-1280.jpg" phone={['coin-close-phone-780', 'coin-close-phone-780.jpg']} sizes="100vw" alt={coin.alt[lang]} />
+</PhotoText>
 
 {hi ? (
   <Section id="rules" title="टैक्स के नियम, एक तालिका में">
@@ -139,6 +150,14 @@ const g = india.gold;
     :lang(hi) .gb-tax { min-height: 2lh; }
   }
 
+  /* two sides of one coin, wide screens only: on a phone they would push the calculator down */
+  .gb-coins { display: none; }
+  @media (min-width: 900px) {
+    .gb-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto auto 1fr; column-gap: var(--s12); }
+    .gb-head h1 { grid-row: 2; }
+    .gb-head p { grid-row: 3; }
+    .gb-coins { grid-area: 1 / 2 / -1; align-self: center; display: grid; grid-template-columns: 136px 136px; gap: var(--s4); }
+  }
   .gb-rules { min-width: 0; }
   .gb-rules :is(th, td) { text-align: left; vertical-align: top; }
   .gb-foot { margin-top: var(--s3); }

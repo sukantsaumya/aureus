@@ -1,0 +1,22 @@
+---
+// A photograph with a few words: a band across the whole page with the words below it, or a picture beside its words.
+// The photograph goes in the slot.
+import { href, type Lang } from '../../lib/i18n';
+import type { PhotoWords } from '../../lib/photos';
+import './photos.css';
+
+interface Props { words: PhotoWords; lang: Lang; id: string; layout: 'band' | 'beside'; /** 3 inside a section that has its own heading. */ level?: 2 | 3 }
+const { words, lang, id, layout, level = 2 } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+---
+
+<section class:list={['ph', `ph-${layout}`, { wrap: layout === 'beside' && level === 2 }]} aria-labelledby={id}>
+  <div class="ph-pic"><slot /></div>
+  <div class:list={['ph-words', { wrap: layout === 'band' }]}>
+    <H id={id}>{words.heading[lang]}</H>
+    <div>
+      <p>{words.text[lang]}</p>
+      <p class="ph-cap">{words.caption && `${words.caption[lang]} `}<a href={`${href(lang, '/terms')}#pictures`}>{words.credit[lang]}</a></p>
+    </div>
+  </div>
+</section>

@@ -2,10 +2,13 @@
 import Base from '../layouts/Base.astro';
 import BondName from '../components/pictures/BondName.astro';
 import ExplodedBond from '../components/pictures/ExplodedBond.astro';
+import Photo from '../components/pictures/Photo.astro';
+import RealBond from '../components/pictures/RealBond.astro';
 import Seesaw from '../components/pictures/Seesaw.astro';
 import Section from '../components/ui/Section.astro';
 import { Button, Notice, Routes } from '../components/ui';
 import { href, type Lang } from '../lib/i18n';
+import { trains } from '../lib/photos';
 import { india, byBucket } from '../lib/data';
 import { pct, rupees, date } from '../lib/format';
 import { couponFromName, modifiedDuration, price } from '../lib/bond';
@@ -146,6 +149,10 @@ const stepLabel = (n: number) => (hi ? `5 में से चरण ${n}` : `St
         ? `आप पैसा उधार देते हैं, ब्याज पाते हैं, और तय तारीख़ पर पैसा वापस पाते हैं। पहला बॉन्ड ख़रीदने तक के पाँच छोटे चरण, ${asOf} की असली दरों के साथ।`
         : `You lend money, get interest, and get your money back on a fixed date. Five short steps to buying your first bond, using real rates from ${asOf}.`}
     </p>
+    <figure>
+      <Photo files={['bond-train-640', 'bond-train-1000']} fallback="bond-train-1000.jpg" phone={['bond-train-640', 'bond-train-520.webp']} sizes="430px" alt={trains.alt[lang]} eager />
+      <figcaption class="ph-cap">{trains.caption[lang]}</figcaption>
+    </figure>
   </header>
 
   <div class="wrap lesson">
@@ -210,6 +217,7 @@ const stepLabel = (n: number) => (hi ? `5 में से चरण ${n}` : `St
                 : 'Longer bonds also pay interest along the way. They used to be paper certificates. Take one apart to see how it works.'}
             </p>
             <ExplodedBond lang={lang} name={ten.security} coupon={tenCoupon} year={endYear} />
+            <RealBond lang={lang} />
           </>)}
 
           {i === 2 && (<>
@@ -381,6 +389,9 @@ const stepLabel = (n: number) => (hi ? `5 में से चरण ${n}` : `St
   .intro { padding-top: var(--top); padding-bottom: var(--s6); }
   .intro h1 { margin-bottom: var(--s3); }
   .intro .lede { max-width: 64ch; margin: 0; }
+  .intro figure { margin: var(--s6) 0 0; max-width: 430px; }
+  .intro figure :global(.photo) { border-radius: var(--r-panel); }
+  .intro figcaption { margin-top: var(--s2); }
 
   /* ---------- the five steps, always in reach ---------- */
   .path { position: sticky; top: 0; z-index: 5; background: var(--page); padding-block: var(--s1); margin-inline: -4px; }
@@ -472,6 +483,10 @@ const stepLabel = (n: number) => (hi ? `5 में से चरण ${n}` : `St
   .end-note { margin: var(--s8) 0 0; }
 
   @media (min-width: 900px) {
+    .intro { display: grid; grid-template-columns: minmax(0, 1fr) 430px; grid-template-rows: 1fr auto auto 1fr; column-gap: var(--s16); }
+    .intro h1 { grid-row: 2; }
+    .intro .lede { grid-row: 3; }
+    .intro figure { grid-area: 1 / 2 / -1; align-self: center; margin: 0; }
     .lesson { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--s16); align-items: start; }
     .path { top: calc(var(--header-h) + 16px); padding: 0; margin: var(--s8) 0 0; }
     .path ol { grid-template-columns: 1fr; }

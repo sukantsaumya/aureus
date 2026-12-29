@@ -1,10 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import QuoteChecker from '../components/QuoteChecker';
+import Photo from '../components/pictures/Photo.astro';
+import PhotoText from '../components/pictures/PhotoText.astro';
 import { Routes } from '../components/ui';
 import Section from '../components/ui/Section.astro';
 import { india } from '../lib/data';
 import { href, type Lang } from '../lib/i18n';
+import { weights } from '../lib/photos';
 
 // Check a price, in English (/india/check-quote) or Hindi (/hi/india/check-quote).
 const { lang } = Astro.props as { lang: Lang };
@@ -29,6 +32,12 @@ const to = (p: string) => href(lang, p);
 
   <div class="wrap">
     <QuoteChecker client:load points={india.curve.points} curveDate={india.curve.date} lang={lang} />
+  </div>
+
+  <div class="pc-weights">
+    <PhotoText words={weights} lang={lang} id="weights-h" layout="beside">
+      <Photo files={['weights-780', 'weights-1100']} fallback="weights-1100.jpg" phone={['weights-780', 'weights-780.jpg']} sizes="420px" alt={weights.alt[lang]} />
+    </PhotoText>
   </div>
 
   <Section id="how" title={hi ? 'मार्कअप कीमत में कैसे छिपता है' : 'How a markup hides in the price'}>
@@ -70,6 +79,9 @@ const to = (p: string) => href(lang, p);
 
 <style is:global>
   .pc-top { padding-top: var(--top); margin-bottom: var(--s6); }
+  .pc-weights { --ph-columns: 420px minmax(0, 1fr); }
+  .pc-weights .ph-pic { max-width: 420px; }
+  .pc-weights .photo { border-radius: var(--r-panel); }
   .pc-top p { margin: 0; max-width: 58ch; }
 
   .pc { display: grid; gap: var(--s8) var(--s12); grid-template-columns: minmax(0, 1fr); align-items: start; scroll-margin-top: calc(var(--header-h) + 16px); }
