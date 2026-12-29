@@ -5,8 +5,56 @@
 {
   "name": "aureus",
   "env": {
-    "production": {},
-    "preview": {}
+    "production": {
+      "backend": {
+        // This block replaces the one at the bottom (used by the local stack) whole: keep the two in step.
+        "auth": {
+          "appName": "Aureus",
+          "emailAndPassword": {
+            "enabled": true,
+            "requireEmailVerification": true,
+            "minPasswordLength": 10
+          },
+          "platform": {
+            // Sign-up and password emails go through Brevo. The login and key are secrets: `var set SMTP_LOGIN --secret --scope BACKEND`.
+            "customEmail": {
+              "smtp": {
+                "host": "smtp-relay.brevo.com",
+                "port": 587,
+                "username": "${env:SMTP_LOGIN}",
+                "password": "${env:SMTP_KEY}",
+                "from": "Aureus <alerts@sukantsaumya.tech>"
+              }
+            }
+          }
+        }
+      }
+    },
+    "preview": {
+      "backend": {
+        // This block replaces the one at the bottom (used by the local stack) whole: keep the two in step.
+        "auth": {
+          "appName": "Aureus",
+          "emailAndPassword": {
+            "enabled": true,
+            "requireEmailVerification": true,
+            "minPasswordLength": 10
+          },
+          "platform": {
+            // Sign-up and password emails go through Brevo. The login and key are secrets: `var set SMTP_LOGIN --secret --scope BACKEND`.
+            "customEmail": {
+              "smtp": {
+                "host": "smtp-relay.brevo.com",
+                "port": 587,
+                "username": "${env:SMTP_LOGIN}",
+                "password": "${env:SMTP_KEY}",
+                "from": "Aureus <alerts@sukantsaumya.tech>"
+              }
+            }
+          }
+        }
+      }
+    }
   },
   "deploy": {
     "install": "npm ci",
