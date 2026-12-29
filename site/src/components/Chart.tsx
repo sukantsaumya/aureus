@@ -149,9 +149,14 @@ export default function Chart({
   y0 = Math.min(y0 - (yZero ? 0 : yPad / 2), yTicks[0]);
   y1 = Math.max(y1 + yPad / 2, yTicks[yTicks.length - 1]);
 
+  const at = (s: Series, x: number) => s.points.find((p) => p.x === x);
+  const xGrid = useMemo(() => [...new Set(lines.flatMap((s) => s.points.map((p) => p.x)))].sort((a, b) => a - b), [series]);
+  // At rest a line chart shows the latest date that every line has reached, both in the readout and beside the lines.
+  const latest = [...xGrid].reverse().find((x) => lines.every((s) => at(s, x))) ?? xGrid[xGrid.length - 1];
+
   const ends = lines
     .filter((s) => s.endLabel && s.points.length)
-    .map((s) => ({ s, p: s.points[s.points.length - 1] }))
+    .map((s) => ({ s, p: at(s, latest) ?? s.points[s.points.length - 1] }))
     .sort((a, b) => b.p.y - a.p.y);
   const pad = {
     top: 14,
@@ -182,11 +187,7 @@ export default function Chart({
   });
 
   /* ---- picking a point ---- */
-  const at = (s: Series, x: number) => s.points.find((p) => p.x === x);
-  const xGrid = useMemo(() => [...new Set(lines.flatMap((s) => s.points.map((p) => p.x)))].sort((a, b) => a - b), [series]);
   const stops = useMemo(() => dots.flatMap((s) => s.points.map((p, i) => ({ s, i, p }))).sort((a, b) => a.p.x - b.p.x), [series]);
-  // at rest a line chart reads out the latest date that every line has reached
-  const latest = [...xGrid].reverse().find((x) => lines.every((s) => at(s, x))) ?? xGrid[xGrid.length - 1];
 
   const onPointer = (e: React.PointerEvent<SVGSVGElement>) => {
     const r = e.currentTarget.getBoundingClientRect();

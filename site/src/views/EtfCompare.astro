@@ -1,0 +1,217 @@
+---
+import Base from '../layouts/Base.astro';
+import EtfCompare from '../components/EtfCompare';
+import Section from '../components/ui/Section.astro';
+import { Notice, Routes, Table } from '../components/ui';
+import { DECIDED, FACTS, FORECASTS, KINDS, OPEN, PLAIN, RESEARCH, missBy, type FactId, type L } from '../lib/etfCompare';
+import { CHECKED, SOURCES, cite } from '../lib/etfSources';
+import { date } from '../lib/format';
+import { href, type Lang } from '../lib/i18n';
+import '../components/tool.css';
+
+// Types of ETF compared, what research says, and what may change. English (/india/etfs/compare) or Hindi (/hi/...).
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+const to = (p: string) => (p.startsWith('#') ? p : href(lang, p));
+const html = (x: L) => cite(x[lang], lang);
+
+const NAMES: Record<FactId, L> = {
+  what: { en: 'What it holds', hi: 'इसमें क्या है' },
+  moves: { en: 'What moves the price', hi: 'भाव किससे बदलता है' },
+  fall: { en: 'A bad time', hi: 'बुरा दौर' },
+  back: { en: 'Getting back', hi: 'वापसी में कितना समय' },
+  time: { en: 'Which money it suits', hi: 'किस पैसे के लिए' },
+  cost: { en: 'What it costs', hi: 'ख़र्च' },
+  tax: { en: 'Tax, plus 4% cess', hi: 'टैक्स, 4% सेस अलग' },
+};
+const kinds = KINDS.map((k) => ({
+  id: k.id,
+  name: k.name[lang],
+  facts: FACTS.map((f) => html(k.facts[f])),
+  instead: { text: k.instead[lang], href: to(k.insteadPath) },
+}));
+
+const usd = (x: number) => `$${x.toLocaleString('en-US')}`;
+const metal = { gold: hi ? 'सोना' : 'Gold', silver: hi ? 'चाँदी' : 'Silver' };
+const forecasts = FORECASTS.map((f) => [
+  `${metal[f.metal]}, ${f.year}`,
+  usd(f.said),
+  f.estimate ? (hi ? `${usd(f.got)} (अनुमान)` : `${usd(f.got)} (estimate)`) : usd(f.got),
+  hi ? `${missBy(f).toFixed(0)}% ज़्यादा` : `${missBy(f).toFixed(0)}% higher`,
+]);
+---
+
+<Base
+  title={hi ? 'ईटीएफ़ की तुलना' : 'Compare types of ETF'}
+  description={hi
+    ? 'गोल्ड, सिल्वर, बॉन्ड, ओवरनाइट और शेयर वाले ईटीएफ़ की तुलना: भाव किससे बदलता है, बुरे दौर में कितने गिरे, टैक्स, शोध क्या कहता है और आगे क्या बदल सकता है। स्रोत के साथ।'
+    : 'Gold, silver, bond, overnight and share ETFs compared: what moves them, how far they have fallen, tax, what research says and what may change next. With sources.'}
+>
+  <header class="wrap tl-head">
+    <h1>{hi ? 'कौन-सा ईटीएफ़ किस काम का है?' : 'Which type of ETF does what?'}</h1>
+    <p>
+      {hi
+        ? 'जो पैसा जल्दी चाहिए, वह ओवरनाइट या लिक्विड ईटीएफ़ में सबसे कम हिलता है। शेयर, सोना और चाँदी ज़्यादा बढ़ सकते हैं, पर तीनों में ऐसी गहरी गिरावट आ चुकी है जिससे लौटने में बरसों लगे। सरकारी बॉन्ड इनके बीच में है।'
+        : 'Money you need soon moves least in an overnight or liquid ETF. Shares, gold and silver can grow more, but each has had deep falls that took years to recover. Government bonds sit in between.'}
+    </p>
+  </header>
+
+  <div class="wrap">
+    <EtfCompare client:load lang={lang} names={FACTS.map((f) => NAMES[f][lang])} kinds={kinds} />
+    <p class="muted small ep-note">
+      {hi
+        ? 'यह सीखने का साधन है, निवेश या टैक्स सलाह नहीं। छोटे नंबर नीचे दिए स्रोत पर ले जाते हैं।'
+        : 'A learning tool, not investment or tax advice. The small numbers lead to the sources below.'}
+    </p>
+  </div>
+
+  <Section id="instead" title={hi ? 'ईटीएफ़ के बिना भी हो सकता है' : 'You may not need an ETF'}>
+    <dl class="ep-plain">
+      {PLAIN.map((p) => (
+        <div><dt>{p.path ? <a href={to(p.path)}>{p.name[lang]}</a> : p.name[lang]}</dt><dd>{p.text[lang]}</dd></div>
+      ))}
+    </dl>
+  </Section>
+
+  <Section id="research" title={hi ? 'शोध क्या कहता है' : 'What research says'}>
+    <div class="ep-asks">
+      {RESEARCH.map((r) => (
+        <article id={r.id}>
+          <h3>{r.q[lang]}</h3>
+          <p>{r.short[lang]}</p>
+          <details class="more">
+            <summary>{hi ? 'सबूत देखें' : 'See the evidence'}<span class="visually-hidden">: {r.q[lang]}</span></summary>
+            <ul>{r.found.map((f) => <li set:html={html(f)} />)}</ul>
+            <p><strong>{hi ? 'इससे क्या पता नहीं चलता:' : 'What this does not tell you:'}</strong> {r.not[lang]}</p>
+          </details>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="decided" title={hi ? 'जो तय हो चुका है' : 'What has already changed'}>
+    <ol class="ep-dated" role="list">
+      {DECIDED.map((d) => (
+        <li><p class="ep-when">{d.when[lang]}</p><div><h3>{d.what[lang]}</h3><p set:html={html(d.means)} /></div></li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section id="open" title={hi ? 'जो अभी तय नहीं' : 'What nobody knows yet'}>
+    <div class="ep-asks">
+      {OPEN.map((o) => (
+        <article>
+          <h3>{o.q[lang]}</h3>
+          <p set:html={html(o.now)} />
+          <ul><li>{o.one[lang]}</li><li>{o.other[lang]}</li></ul>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="forecasts" title={hi ? 'भाव के अनुमान कितने सही निकले' : 'How good are price forecasts?'}>
+    <p class="ep-lead" set:html={html({
+      en: 'Not good enough to plan around. Even the World Bank was far off, only months ahead. Its forecasts for 2025 and 2026 were all too low. Yet by December 2026 both metals were far below their January high. [[fpj]]',
+      hi: 'इतने नहीं कि उन पर योजना बनाई जाए। कुछ ही महीने आगे के अनुमान में विश्व बैंक भी बहुत चूका। 2025 और 2026 के उसके सारे अनुमान कम निकले। फिर भी दिसंबर 2026 तक दोनों धातुएँ जनवरी के अपने सबसे ऊँचे भाव से बहुत नीचे थीं। [[fpj]]',
+    })} />
+    <Table
+      caption={hi ? 'साल का औसत भाव, डॉलर प्रति औंस' : 'Average price for the year, US dollars an ounce'}
+      columns={hi ? ['धातु और साल', 'पिछले अक्टूबर का अनुमान', 'असल में', 'फ़र्क़'] : ['Metal and year', 'Forecast the October before', 'What happened', 'Difference']}
+      rows={forecasts}
+    />
+    <p class="muted small" set:html={html({
+      en: 'World Bank, CC BY 3.0 IGO. The 2026 figures are its own estimates from October 2026; the differences are our working. [[wb24,wb25,wb26]]',
+      hi: 'विश्व बैंक, CC BY 3.0 IGO। 2026 के आँकड़े अक्टूबर 2026 के उसके अपने अनुमान हैं; फ़र्क़ हमने निकाला है। [[wb24,wb25,wb26]]',
+    })} />
+    <p class="ep-lead" set:html={html({
+      en: 'For 2027 the World Bank expects averages of $4,250 for gold and $62 for silver. [[wb26]] That is its view, not ours. A study that tested many ways of forecasting gold found that, one month ahead and nine months ahead, none beat simply assuming today’s price. [[hassani]]',
+      hi: '2027 के लिए विश्व बैंक का अनुमान है: सोना औसतन $4,250 और चाँदी $62। [[wb26]] यह उसकी राय है, हमारी नहीं। सोने का भाव बताने के कई तरीक़ों को परखने वाले एक अध्ययन में, एक और नौ महीने आगे के लिए कोई भी तरीक़ा इस सीधी बात से बेहतर नहीं निकला कि भाव आज जितना ही रहेगा। [[hassani]]',
+    })} />
+  </Section>
+
+  <Section id="sources" title={hi ? 'स्रोत' : 'Sources'} aside={hi ? `आख़िरी जाँच: ${date(CHECKED, lang)}` : `Last checked ${date(CHECKED, lang)}`}>
+    <p class="ep-lead">
+      {hi
+        ? <>हमने नीचे का हर स्रोत खोलकर पढ़ा, और जहाँ सिर्फ़ सारांश पढ़ा वहाँ लिख दिया है। भाव का पूरा इतिहास यहाँ नहीं है, क्योंकि उसे छापने वाले दोबारा छापने की इजाज़त नहीं देते। किसी फ़ंड का इतिहास <a href="https://www.amfiindia.com/net-asset-value/nav-history">AMFI</a> पर और इंडेक्स का <a href="https://www.niftyindices.com/reports/historical-data">Nifty Indices</a> पर देखें।</>
+        : <>We opened and read every source below, and say so where we read only the abstract. There is no full price history here, because those who publish it do not allow it to be republished. Look up a fund’s history at <a href="https://www.amfiindia.com/net-asset-value/nav-history">AMFI</a> and an index’s at <a href="https://www.niftyindices.com/reports/historical-data">Nifty Indices</a>.</>}
+    </p>
+    <Notice title={hi ? 'किसका फ़ायदा है:' : 'Who gains:'}>
+      {hi ? 'इंडेक्स बनाने वाले, ब्रोकर और फ़ंड बेचने वाले जो लिखते हैं, उससे उनका कारोबार जुड़ा है। ऐसे स्रोत के नीचे यह लिखा है।' : 'Index makers, brokers and fund sellers have a business interest in what they write. Where that applies, the source says so.'}
+    </Notice>
+    <details class="more ep-list">
+      <summary>{hi ? `सभी ${SOURCES.length} स्रोत और उनकी सीमाएँ` : `All ${SOURCES.length} sources and their limits`}</summary>
+      <ol>
+        {SOURCES.map((s) => (
+          <li id={`source-${s.id}`} tabindex="-1">
+            <a href={s.url} lang="en">{s.title}</a>
+            <span class="ep-by" lang="en">{s.by}, {s.date}</span>
+            <span class="muted small">{s.caution[lang]}</span>
+          </li>
+        ))}
+      </ol>
+    </details>
+  </Section>
+
+  <Section id="next" title={hi ? 'आगे कहाँ जाएँ' : 'Where next'} compact>
+    <Routes layout="row" items={[
+      { title: hi ? 'हाथ में क्या बचेगा' : 'What you would keep', note: hi ? 'फ़ीस, ख़र्च और टैक्स के बाद' : 'After the fee, costs and tax', href: to('/india/etfs') },
+      { title: hi ? 'पैसा कहाँ रखें' : 'Park the money', note: hi ? 'एफडी, टी-बिल और फ़ंड, टैक्स के बाद' : 'FDs, T-bills and funds after tax', href: to('/india/park-money') },
+      { title: hi ? 'आज की दरें' : 'Today’s rates', note: hi ? 'बॉन्ड की दरें और सोने का भाव' : 'Bond rates and the gold price', href: to('/india') },
+    ]} />
+  </Section>
+</Base>
+
+<script>
+  // A source number opens the folded list, or the link would lead to something hidden.
+  const open = () => {
+    const el = location.hash.startsWith('#source-') ? document.getElementById(location.hash.slice(1)) : null;
+    if (!el) return;
+    el.closest('details')!.open = true;
+    el.scrollIntoView({ block: 'center' });
+    el.focus({ preventScroll: true });
+  };
+  addEventListener('hashchange', open);
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest('.ec-cite a');
+    if (a && a.getAttribute('href') === location.hash) open(); // the same number twice does not change the hash
+  });
+  open();
+</script>
+
+<style is:global>
+  .ep-note { margin: var(--s4) 0 0; }
+  .ep-lead { max-width: 72ch; }
+
+  .ep-plain { margin: 0; display: grid; gap: var(--s6); }
+  .ep-plain dt { font-weight: 700; font-size: 1.15rem; line-height: 1.35; }
+  .ep-plain dd { margin: var(--s1) 0 0; max-width: 72ch; }
+
+  .ep-asks { display: grid; gap: var(--s8) var(--s12); }
+  .ep-asks > article { min-width: 0; }
+  .ep-asks h3 { margin: 0 0 var(--s2); font-size: 1.25rem; line-height: 1.35; text-wrap: balance; }
+  .ep-asks p { margin: 0; }
+  .ep-asks details.more { border-top: 0; margin-top: var(--s1); }
+  .ep-asks summary { min-height: 44px; }
+  .ep-asks ul { margin: var(--s2) 0; padding-left: 1.2em; display: grid; gap: var(--s2); }
+  .ep-asks details p { margin: var(--s3) 0 var(--s2); }
+
+  .ep-dated { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s6); }
+  .ep-dated > li { max-width: none; margin: 0; }
+  .ep-dated :is(h3, p) { margin: 0; }
+  .ep-dated h3 { font-size: 1.15rem; line-height: 1.35; }
+  .ep-dated div p { margin-top: var(--s1); max-width: 72ch; }
+  .ep-when { font-weight: 600; font-size: var(--size-small); color: var(--text-2); }
+
+  #forecasts .table-wrap { margin: var(--s6) 0 var(--s3); }
+  .ep-list ol { margin: var(--s3) 0 0; padding-left: 2em; display: grid; gap: var(--s4); }
+  .ep-list li { max-width: 80ch; margin: 0; padding-left: var(--s1); }
+  .ep-list li > span { display: block; }
+  .ep-list li:focus { outline: 2px solid var(--focus); outline-offset: 6px; }
+
+  @media (min-width: 900px) {
+    .ep-plain > div, .ep-dated > li { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: var(--s6); }
+    .ep-plain dd { margin: 0; }
+    .ep-dated > li { align-items: baseline; }
+    .ep-asks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

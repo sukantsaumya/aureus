@@ -27,7 +27,10 @@ export const fracPct = (x: number, digits = 1, signed = false) =>
   `${signed && x > 0 ? '+' : ''}${x < 0 ? '−' : ''}${Math.abs(x * 100).toFixed(digits)}%`;
 
 /** A change in basis points, written for beginners as a percent: +0.12%, −0.03%. */
-export const bp = (x: number) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(x / 100).toFixed(2)}%`;
+export const bp = (x: number) => {
+  const size = Math.abs(x / 100).toFixed(2);
+  return `${size === '0.00' ? '' : x > 0 ? '+' : '−'}${size}%`; // too small to show is no change
+};
 
 const dateFmt = {
   en: new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }),

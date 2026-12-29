@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { useLayoutEffect, useMemo, useState } from 'react';
 import BondList from './BondList';
 import { Button, Certificate, Field, Notice } from './ui';
 import { NO_FILTERS, PAGE, SORTS, WHEN, WHO, WHO_LABEL, matches, readFilters, search, unpackRows, writeFilters, type Filters, type Kind, type Sort } from '../lib/bondRows';
@@ -127,11 +127,6 @@ export default function BondFinder({ data, states, lang }: Props) {
     addEventListener('pagehide', leave);
     return () => { removeEventListener('popstate', read); removeEventListener('pagehide', leave); };
   }, []);
-  // Switching language keeps the choices too.
-  useEffect(() => {
-    const link = document.querySelector<HTMLAnchorElement>('.lang-switch');
-    if (link) link.search = writeFilters(f);
-  }, [f]);
 
   /** A new choice starts again from the first page of results. */
   const set = (patch: Partial<Filters>) => {

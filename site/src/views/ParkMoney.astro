@@ -26,7 +26,7 @@ const live: ParkLive = {
 <Base
   title={hi ? 'पैसा कहाँ रखें' : 'Where to park money'}
   description={hi
-    ? 'कुछ महीनों या सालों के लिए पैसा कहाँ रखें? बचत खाता, FD, टी-बिल, सरकारी बॉन्ड, लिक्विड और आर्बिट्राज फ़ंड की टैक्स के बाद तुलना, आपके स्लैब और आज की दरों पर।'
+    ? 'कुछ महीनों या सालों के लिए पैसा कहाँ रखें? बचत खाता, एफडी, टी-बिल, सरकारी बॉन्ड, लिक्विड और आर्बिट्राज फ़ंड की टैक्स के बाद तुलना, आपके स्लैब और आज की दरों पर।'
     : 'Where should you keep money for a few months or years? Savings account, FD, T-bills, government bonds, liquid and arbitrage funds compared after tax, at your slab and today’s rates.'}
 >
   <header class="wrap tl-head">
@@ -45,9 +45,9 @@ const live: ParkLive = {
   <Section id="why" title={hi ? 'टैक्स कब लगता है, यह क्यों मायने रखता है' : 'Why it matters when tax is paid'}>
     <dl class="pk-when">
       {hi ? (<>
-        <div><dt>बचत, FD और बॉन्ड<span>हर साल</span></dt><dd>ब्याज पर हर साल आपके स्लैब से टैक्स। सिर्फ़ टैक्स के बाद बची रक़म आगे बढ़ती है।</dd></div>
+        <div><dt>बचत, एफडी और बॉन्ड<span>हर साल</span></dt><dd>ब्याज पर हर साल आपके स्लैब से टैक्स। सिर्फ़ टैक्स के बाद बची रक़म आगे बढ़ती है।</dd></div>
         <div><dt>टी-बिल<span>मैच्योरिटी पर</span></dt><dd>मिली छूट (डिस्काउंट) पर मैच्योरिटी के समय स्लैब से टैक्स।</dd></div>
-        <div><dt>लिक्विड फ़ंड<span>बेचने पर</span></dt><dd>स्लैब से ही टैक्स, पर सिर्फ़ बेचने पर। तब तक पूरी रक़म बढ़ती है, इसलिए कुछ सालों में यह FD से आगे निकल सकता है।</dd></div>
+        <div><dt>लिक्विड फ़ंड<span>बेचने पर</span></dt><dd>स्लैब से ही टैक्स, पर सिर्फ़ बेचने पर। तब तक पूरी रक़म बढ़ती है, इसलिए कुछ सालों में यह एफडी से आगे निकल सकता है।</dd></div>
         <div><dt>आर्बिट्राज फ़ंड<span>बेचने पर, शेयरों की तरह</span></dt><dd>12 महीने तक 20%, उसके बाद 12.5%, और हर साल ₹1.25 लाख तक का लंबी अवधि का मुनाफ़ा टैक्स-फ़्री। ऊँचे स्लैब वालों के लिए यह बड़ा फ़र्क़ है।</dd></div>
       </>) : (<>
         <div><dt>Savings, FDs and bonds<span>Every year</span></dt><dd>Interest is taxed every year at your slab. Only what's left after tax keeps growing.</dd></div>
@@ -64,7 +64,7 @@ const live: ParkLive = {
       {hi ? (<>
         <li><strong>इमरजेंसी का पैसा।</strong> जो पैसा कभी भी चाहिए हो सकता है, उसे वहाँ रखें जहाँ से तुरंत निकले, भले थोड़ा कम मिले।</li>
         <li><strong>फ़ंड की कोई गारंटी नहीं।</strong> हम आज की टी-बिल दर से अंदाज़ा लगाते हैं (लिक्विड फ़ंड: 3 महीने का टी-बिल घटा {FUND_FEE}% फ़ीस; आर्बिट्राज: उससे {ARB_GAP}% कम)। असली रिटर्न बदलेगा।</li>
-        <li><strong>आपके बैंक की दर।</strong> FD और बचत की दरें आपके बैंक पर निर्भर हैं; अपनी दर डालें। बचत खाते की डिफ़ॉल्ट दर {SAVINGS_RATE}% है, बड़े बैंकों जैसी।</li>
+        <li><strong>आपके बैंक की दर।</strong> एफडी और बचत की दरें आपके बैंक पर निर्भर हैं; अपनी दर डालें। बचत खाते की डिफ़ॉल्ट दर {SAVINGS_RATE}% है, बड़े बैंकों जैसी।</li>
         <li><strong>7 साल के लिए पैसा बंद कर सकते हैं?</strong> आरबीआई फ्लोटिंग रेट सेविंग्स बॉन्ड अभी {FRSB_RATE}% देते हैं: <a href={to('/india/bond-types')}>बॉन्ड के प्रकार</a> देखें।</li>
       </>) : (<>
         <li><strong>Emergency money.</strong> Money you might need at any moment belongs somewhere you can get it out at once, even if it earns a little less.</li>

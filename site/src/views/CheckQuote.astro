@@ -56,13 +56,13 @@ const to = (p: string) => href(lang, p);
     </details>
   </Section>
 
-  <Section id="next" title={hi ? 'अब आगे' : 'Where next'}>
+  <Section id="next" title={hi ? 'आगे कहाँ जाएँ' : 'Where next'} compact>
     <Routes
       layout="row"
       items={[
         { title: hi ? 'आरबीआई से सीधे ख़रीदें' : 'Buy from the RBI, with no fees', note: hi ? 'आरबीआई रिटेल डायरेक्ट पर नीलामी में, बिना फ़ीस। समय से पहले बेचना वहाँ धीमा हो सकता है।' : 'At auction, on RBI Retail Direct. Selling early there can be slow.', href: 'https://rbiretaildirect.org.in/' },
         { title: hi ? 'बॉन्ड खोजें' : 'Find a bond', note: hi ? 'NSE पर बिकने वाले बॉन्ड और उनकी पिछली कीमत' : 'Bonds that trade on NSE, with their last price', href: to('/india/bonds') },
-        { title: hi ? 'बॉन्ड के प्रकार देखें' : 'Compare types of bonds', note: hi ? 'सुरक्षा, दर और टैक्स, आमने-सामने' : 'Safety, rate and tax, side by side', href: to('/india/bond-types') },
+        { title: hi ? 'बॉन्ड के प्रकारों की तुलना' : 'Compare types of bond', note: hi ? 'सुरक्षा, दर और टैक्स, आमने-सामने' : 'Safety, rate and tax, side by side', href: to('/india/bond-types') },
       ]}
     />
   </Section>
