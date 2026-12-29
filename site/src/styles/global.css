@@ -19,33 +19,34 @@
   color-scheme: light dark;
 
   /* paper */
-  --page: light-dark(#fdfbf4, #0e1a14);
-  --surface: light-dark(#fffefa, #14241c);
-  --surface-2: light-dark(#f7eed6, #20362b);
-  --band-bg: light-dark(#fbf4e1, #1a2e24); /* title strips and ledger lines */
-  /* a faint gold light, light theme only: behind the first panel, fainter again down long pages, and around certificates */
-  --glow: light-dark(rgb(230 184 72 / 0.055), transparent);
-  --glow-soft: light-dark(rgb(230 184 72 / 0.055), transparent);
-  --glow-panel: light-dark(rgb(214 166 50 / 0.16), transparent);
-  --page-lit: light-dark(#fcf8ec, var(--page)); /* the page where the light falls on it: notches and sticky strips */
+  --page: light-dark(#ffffff, #0e1a14);
+  --surface: light-dark(#ffffff, #14241c);
+  --surface-2: light-dark(#fff3cc, #20362b);
+  --band-bg: light-dark(#fffbeb, #1a2e24); /* title strips and ledger lines */
+  /* bright gold on white, light theme only: the main panel's edge and shadow, and the lines at the top of the page.
+     Decoration, never the only sign of a state */
+  --gold-1: light-dark(#d39a00, transparent);
+  --gold-2: light-dark(#ffdc73, transparent);
+  --gold-line: light-dark(#ecc044, var(--rule));
+  --glow-panel: light-dark(rgb(240 190 50 / 0.26), transparent);
   /* ink */
   --text: light-dark(#143628, #e6ecdf);
   --text-2: light-dark(#2c4d3e, #b4c8bc);
   --accent: light-dark(#143628, #d3e6d9);
-  --accent-ink: light-dark(#f6f1e4, #10231a);
+  --accent-ink: light-dark(#ffffff, #10231a);
   --accent-soft: light-dark(#e5efe8, #213a2e);
   --footer: #143628; /* the same in both themes */
   /* lines */
   --rule: light-dark(#143628, #7f9f8e); /* frames, coupons, boxes */
-  --line: light-dark(#b8c7be, #33503f); /* hairlines inside them */
+  --line: light-dark(#eedd9e, #33503f); /* hairlines inside them */
   --axis: light-dark(#5c7e6d, #7f9f8e);
   --focus: light-dark(#2c4d3e, #f6f1e4);
   /* gold: the logo and gold prices only */
-  --logo: light-dark(#8a640a, #e0b457);
-  --logo-hi: light-dark(#a97d17, #f0d48c);
-  --logo-mid: light-dark(#96700f, #e0b457);
-  --logo-lo: light-dark(#7a570a, #c9983f);
-  --gold: light-dark(#7d5a08, #e0b457);
+  --logo: light-dark(#966500, #e0b457);
+  --logo-hi: light-dark(#f0b90f, #f0d48c);
+  --logo-mid: light-dark(#cf9600, #e0b457);
+  --logo-lo: light-dark(#a87200, #c9983f);
+  --gold: light-dark(#966500, #e0b457);
   /* meaning */
   --good: light-dark(#17692c, #7fd08a);
   --bad: light-dark(#ba1a1a, #ffb4ab);
@@ -76,15 +77,17 @@
 
   --max: 1160px;
   --gutter: clamp(16px, 4vw, 40px);
+  /* the certificate's frame. light-dark() only takes colours, so the dark values are in the two blocks below */
+  --frame: 2px; --hair: 0px; --frame-gap: 0px; --r-panel: 14px;
   --notch: 12px; /* the punched holes at a coupon's edge */
-  --notch-bg: var(--page-lit); /* what shows through them */
+  --notch-bg: var(--page); /* what shows through them */
   --header-h: 72px; /* sticky header, wide screens only */
   --tabbar-h: 0px; /* phone tab bar; 0 on wide screens */
 }
 :root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; }
-/* a phone shows less page around the panels, so the same light would look yellow */
-@media (max-width: 599.98px) { :root { --glow: light-dark(rgb(230 184 72 / 0.035), transparent); --glow-soft: light-dark(rgb(230 184 72 / 0.045), transparent); --glow-panel: light-dark(rgb(214 166 50 / 0.12), transparent); } }
+:root[data-theme='dark'] { --hair: 1px; --frame-gap: 4px; --r-panel: 0px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --hair: 1px; --frame-gap: 4px; --r-panel: 0px; } }
 @media (max-width: 899.98px) { :root { --tabbar-h: calc(60px + env(safe-area-inset-bottom, 0px)); } }
 
 /* ---------- base ---------- */
@@ -93,10 +96,7 @@
 *::after { box-sizing: border-box; }
 
 html {
-  background:
-    radial-gradient(max(75vw, 620px) 760px at 50% 420px, var(--glow), color-mix(in srgb, var(--glow) 55%, transparent) 45%, transparent) 0 0 / 100% 1200px no-repeat,
-    radial-gradient(max(75vw, 620px) 880px at 50% 900px, var(--glow-soft), color-mix(in srgb, var(--glow-soft) 55%, transparent) 45%, transparent) 0 -480px / 100% 1800px repeat-y,
-    var(--page);
+  background: var(--page);
   color: var(--text);
   font-family: var(--font);
   font-size: 17px;
@@ -141,7 +141,8 @@ td p { max-width: none; }
 /* ---------- header ----------
    Both rows are plain words in the site's text face, set apart by space, with an ink line under the page you are on.
    Only the question button has a frame. The phone tab bar uses the same type and fills the current tab. */
-.site-header { background: var(--page); position: relative; border-bottom: 2px solid var(--rule); }
+.site-header { background: var(--page); position: relative; border-bottom: 2px solid var(--gold-line); }
+.site-header::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--gold-1), var(--gold-2) 50%, var(--gold-1)); }
 .site-header:has(+ .subnav) { border-bottom: 1px solid var(--line); } /* the strong rule closes the header, below its last row */
 .site-header > .wrap { display: flex; align-items: center; min-height: 64px; }
 .brand { color: var(--text); text-decoration: none; display: flex; align-items: center; min-height: 48px; margin-right: auto; }
@@ -190,7 +191,7 @@ td p { max-width: none; }
 
 /* the second row: the pages inside Rates, Bonds and Tools. Smaller and lighter than the row above. If a reader's larger
    text makes it wider than the screen, it scrolls and the script beside it brings the current page into view. */
-.subnav { background: var(--page); border-bottom: 2px solid var(--rule); }
+.subnav { background: var(--page); border-bottom: 2px solid var(--gold-line); }
 .subnav .wrap { position: relative; display: flex; gap: 14px; width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); padding-inline: calc(var(--gutter) - 7px); overflow-x: auto; scrollbar-width: none; }
 .subnav a { flex: none; --inset: 7px; padding: 0 7px; font-size: 0.95rem; color: var(--text-2); }
 .subnav a[aria-current] { color: var(--accent); }
@@ -235,13 +236,16 @@ td p { max-width: none; }
   .footer-notes, .footer-legal { grid-column: 1 / -1; }
 }
 
-/* ---------- certificate: a double rule, with a title strip across the top ---------- */
-.certificate { position: relative; isolation: isolate; background: var(--surface); border: 2px solid var(--rule); padding: 4px; box-shadow: 0 0 48px var(--glow-panel); }
-.cert-sheet { border: 1px solid var(--rule); height: 100%; display: flex; flex-direction: column; }
+/* ---------- certificate: a rounded gold edge by day, a double rule at night, with a title strip across the top ---------- */
+.certificate {
+  position: relative; isolation: isolate; border: var(--frame) solid light-dark(transparent, var(--rule)); border-radius: var(--r-panel); padding: var(--frame-gap); box-shadow: 0 12px 44px var(--glow-panel);
+  background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, var(--gold-1), var(--gold-2) 30%, var(--gold-1) 60%, var(--gold-2) 80%, var(--gold-1)) border-box;
+}
+.cert-sheet { border: var(--hair) solid var(--rule); height: 100%; display: flex; flex-direction: column; }
 .cert-body { padding: var(--s4) clamp(14px, 3vw, 32px); flex: 1; }
 .cert-band { display: flex; align-items: center; justify-content: center; gap: var(--s3); min-height: 32px; padding: 4px var(--s3); background: var(--band-bg); }
-.cert-band:first-child { border-bottom: 1px solid var(--rule); }
-.cert-band:last-child { border-top: 1px solid var(--rule); }
+.cert-band:first-child { border-bottom: 1px solid var(--gold-line); border-radius: calc(var(--r-panel) - var(--frame)) calc(var(--r-panel) - var(--frame)) 0 0; }
+.cert-band:last-child { border-top: 1px solid var(--gold-line); border-radius: 0 0 calc(var(--r-panel) - var(--frame)) calc(var(--r-panel) - var(--frame)); }
 .cert-band p { margin: 0; }
 .band-title { color: var(--text); text-align: center; }
 /* a ruled line inside a certificate: words on the left, a figure on the right */
@@ -464,8 +468,12 @@ html:lang(hi) { line-height: 1.7; --size-h1: clamp(1.75rem, 5.4vw, 3.4rem); --si
 :lang(hi) p.lede { line-height: 1.65; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
-/* paper and high contrast get a plain page */
-@media print, (forced-colors: active), (prefers-contrast: more) { :root { --glow: transparent; --glow-soft: transparent; --glow-panel: transparent; --page-lit: var(--page); } html { background-image: none; } }
+/* on paper and in high contrast the gold gives way to plain dark lines */
+@media print, (forced-colors: active), (prefers-contrast: more) {
+  :root { --gold-line: var(--rule); --glow-panel: transparent; }
+  .site-header::before { content: none; }
+  .certificate { border-color: var(--rule); }
+}
 /* Windows high contrast removes our fills, so a choice made by colour alone would not show */
 @media (forced-colors: active) {
   :is(.chips-row, .segmented) button[aria-pressed='true'], .segmented label:has(:checked), .tabbar a[aria-current] { forced-color-adjust: none; background: Highlight; color: HighlightText; }

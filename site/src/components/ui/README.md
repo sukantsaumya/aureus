@@ -1,6 +1,6 @@
 # The certificate look
 
-Aureus is drawn like a printed bond certificate: cream paper, deep green ink, a double-ruled frame with plain
+Aureus is drawn like a printed bond certificate: white paper, deep green ink, a frame with a gold edge (a double rule in dark mode), plain
 title bands, and perforated coupons with punched holes. The look follows the owner's Stitch design. Everything here works in
 light and dark, English and Hindi, on a 375px phone and up.
 
