@@ -140,10 +140,11 @@ td p { max-width: none; }
 
 
 /* ---------- header ----------
-   One system for the header, the second row and the phone tab bar, taken from the certificate's own picker (.segmented):
-   every link and control is a cell between ink rules, set in the label face. Filled = the page you are on. Tinted = open or under the pointer. */
+   Both rows are plain words in the site's text face, set apart by space, with an ink line under the page you are on.
+   Only the question button has a frame. The phone tab bar uses the same type and fills the current tab. */
 .site-header { background: var(--page); position: relative; border-bottom: 2px solid var(--rule); }
-.site-header > .wrap { display: flex; align-items: stretch; min-height: 64px; }
+.site-header:has(+ .subnav) { border-bottom: 1px solid var(--line); } /* the strong rule closes the header, below its last row */
+.site-header > .wrap { display: flex; align-items: center; min-height: 64px; }
 .brand { color: var(--text); text-decoration: none; display: flex; align-items: center; min-height: 48px; margin-right: auto; }
 /* Aureus logo: gold A mark, AUREUS, and a plain line saying what this is. Always gold. */
 .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--logo); }
@@ -155,25 +156,23 @@ td p { max-width: none; }
 @media (max-width: 379.98px) { .site-header .logo { gap: 6px; } .site-header .logo-sub { font-size: 0.67rem; } :lang(hi) .site-header .logo-sub { font-size: 0.72rem; } }
 @media (max-width: 359.98px) { .site-header .logo-sub { display: none; } .site-header .logo svg { height: auto; min-width: 0; flex-shrink: 1; } .site-header .logo-mark { max-width: 34px; } .site-header .logo-word { max-width: 78px; } }
 
-/* the cell */
-.nav :is(a, button), .header-tools :is(.lang-switch, .theme-toggle, .ask-launcher), .subnav a, .tabbar :is(a, button) {
-  display: flex; align-items: center; justify-content: center; min-width: 48px; min-height: 44px; margin: 0; padding: 0 var(--cell, 18px); border: 0; border-radius: 0; background: none; color: var(--accent);
-  font-family: var(--font-label); font-weight: 600; font-size: 0.9rem; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.1s ease-out, color 0.1s ease-out;
+.nav a, .header-tools :is(.lang-switch, .theme-toggle, .ask-launcher), .subnav a, .tabbar a {
+  position: relative; display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--accent);
+  font-family: var(--font); font-weight: 600; font-size: 1.05rem; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer;
 }
-:lang(hi) :is(.nav :is(a, button), .ask-launcher, .subnav a, .tabbar :is(a, button)), .header-tools .lang-switch { font-family: var(--font); font-size: 0.95rem; }
-:is(.nav, .subnav, .tabbar) :is(a, button):hover, .header-tools :is(a, button):hover, .header-tools .ask-launcher[aria-expanded='true'],
-body:has(#tools-menu:popover-open) :is(.nav, .tabbar) [popovertarget='tools-menu'] { background: var(--accent-soft); }
-:is(.nav, .subnav, .tabbar) :is(a, button)[aria-current], body:has(#tools-menu:popover-open) :is(.nav, .tabbar) [popovertarget='tools-menu'][aria-current] { background: var(--accent); color: var(--accent-ink); }
-:is(.nav, .subnav, .tabbar, .header-tools) :focus-visible { outline-offset: -5px; }
-:is(.nav, .subnav, .tabbar) [aria-current]:focus-visible { outline-color: var(--accent-ink); }
-
-/* Tools opens a menu instead of a page: its arrow says so, and turns while the menu is open */
-.nav-more { margin-left: 8px; transition: transform 0.15s ease-out; }
-body:has(#tools-menu:popover-open) .nav-more { transform: rotate(180deg); }
+:is(.nav, .subnav) a::after { content: ''; position: absolute; inset: auto var(--inset, 0px) 0; height: 3px; background: currentColor; opacity: 0; }
+:is(.nav, .subnav) a[aria-current]::after { opacity: 1; }
+:is(.nav, .subnav) a:hover::after { opacity: 0.35; }
+:is(.nav, .subnav) a[aria-current]:hover::after { opacity: 1; }
+:is(.nav, .subnav, .tabbar) :focus-visible { outline-offset: -3px; }
 
 .nav { display: none; }
-.header-tools { display: flex; margin-left: auto; }
-.header-tools :is(.lang-switch, .theme-toggle, .ask-launcher) { border-left: 1px solid var(--rule); }
+.header-tools { display: flex; align-items: center; margin-left: auto; }
+.header-tools :is(.lang-switch, .theme-toggle, .ask-launcher) { height: 44px; font-size: 0.95rem; }
+.header-tools .lang-switch { padding: 0 6px; }
+.header-tools :is(.lang-switch, .theme-toggle):hover { background: var(--accent-soft); }
+.header-tools .ask-launcher { margin-left: 8px; padding: 0 10px; border: 1px solid var(--rule); }
+.header-tools .ask-launcher:is(:hover, [aria-expanded='true']) { background: var(--accent-soft); }
 .theme-toggle .icon-sun { display: none; }
 :root[data-theme='dark'] .theme-toggle .icon-sun { display: block; }
 :root[data-theme='dark'] .theme-toggle .icon-moon { display: none; }
@@ -181,58 +180,39 @@ body:has(#tools-menu:popover-open) .nav-more { transform: rotate(180deg); }
   :root:where(:not([data-theme='light'])) .theme-toggle .icon-sun { display: block; }
   :root:where(:not([data-theme='light'])) .theme-toggle .icon-moon { display: none; }
 }
-@media (max-width: 899.98px) { /* the controls run to the edge of the screen */
-  .site-header > .wrap { width: auto; margin: 0 0 0 var(--gutter); }
-  .header-tools { --cell: 6px; }
-}
 @media (min-width: 900px) {
   .site-header { position: sticky; top: 0; z-index: 30; }
-  .site-header > .wrap { min-height: 70px; }
-  .site-header .brand { margin-right: clamp(16px, 4vw, 48px); } /* the menu starts beside the name, above its own second row */
-  .nav { display: flex; }
-  .nav :is(a, button) { border-left: 1px solid var(--rule); }
-  .nav :is(a, button):last-child, .header-tools .ask-launcher { border-right: 1px solid var(--rule); }
-  .header-tools { --cell: 14px; }
+  .site-header > .wrap { min-height: 70px; align-items: stretch; }
+  .site-header .brand { margin-right: clamp(28px, 5vw, 64px); }
+  .nav { display: flex; gap: clamp(20px, 3vw, 40px); }
+  .header-tools { gap: 4px; }
+  .header-tools .ask-launcher { padding: 0 16px; margin-left: 12px; }
 }
-@media (min-width: 900px) and (max-width: 999.98px) { .site-header .brand { margin-right: 16px; } .nav { --cell: 12px; } .header-tools { --cell: 10px; } }
 
-/* the second row: the pages inside Rates, Bonds and Tools. On a phone its cells share the width, as in the tab bar. If a
-   reader's larger text makes them too wide, the row scrolls and the script beside it brings the current page into view. */
-.subnav { background: var(--band-bg); border-bottom: 1px solid var(--rule); }
-.subnav .wrap { position: relative; display: flex; overflow-x: auto; scrollbar-width: none; }
-.subnav a { flex: none; border-right: 1px solid var(--rule); }
-.subnav a:first-child { border-left: 1px solid var(--rule); }
-@media (max-width: 599.98px) {
-  .subnav .wrap { width: 100%; }
-  .subnav a { flex: 1 0 auto; min-width: 44px; --cell: 4px; }
-  .subnav a:not(:lang(hi)) { font-size: clamp(0.74rem, 3.75vw, 0.85rem); }
-  .subnav a:first-child { border-left: 0; }
-  .subnav a:last-child { border-right: 0; }
+/* the second row: the pages inside Rates, Bonds and Tools. Smaller and lighter than the row above. If a reader's larger
+   text makes it wider than the screen, it scrolls and the script beside it brings the current page into view. */
+.subnav { background: var(--page); border-bottom: 2px solid var(--rule); }
+.subnav .wrap { position: relative; display: flex; gap: 14px; width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); padding-inline: calc(var(--gutter) - 7px); overflow-x: auto; scrollbar-width: none; }
+.subnav a { flex: none; --inset: 7px; padding: 0 7px; font-size: 0.95rem; color: var(--text-2); }
+.subnav a[aria-current] { color: var(--accent); }
+@media (max-width: 479.98px) {
+  .subnav a { font-size: clamp(0.78rem, 4.05vw, 0.95rem); }
+  .subnav .wrap { gap: 10px; }
+  .subnav .wrap:has(a:nth-child(4)) { gap: 0; justify-content: space-between; }
 }
+@media (max-width: 379.98px) { .header-tools .ask-launcher { margin-left: 4px; } }
+@media (max-width: 359.98px) { .subnav a { --inset: 4px; padding: 0 4px; } .subnav .wrap { padding-inline: calc(var(--gutter) - 4px); } }
 
 /* phone tab bar. The footer leaves room for it, so it never hides the end of a page. */
 .tabbar {
   position: fixed; inset: auto 0 0; z-index: 25; height: var(--tabbar-h); padding-bottom: env(safe-area-inset-bottom, 0px);
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border-top: 2px solid var(--rule);
 }
-.tabbar :is(a, button) { flex-direction: column; gap: 3px; padding: 0; font-size: 0.8rem; }
-:lang(hi) .tabbar :is(a, button) { font-size: 0.86rem; }
-.tabbar > * + * { border-left: 1px solid var(--rule); }
+.tabbar a { flex-direction: column; gap: 3px; font-size: 0.86rem; }
+.tabbar a:hover { background: var(--accent-soft); }
+.tabbar a[aria-current] { background: var(--accent); color: var(--accent-ink); }
+.tabbar a[aria-current]:focus-visible { outline-color: var(--accent-ink); outline-offset: -5px; }
 @media (min-width: 900px) { .tabbar { display: none; } }
-
-/* the Tools menu: one popover, opened from the header or the tab bar */
-.tools-menu { border: 0; color: var(--text); background: var(--page); }
-.tools-menu:popover-open { position: fixed; inset: auto 0 var(--tabbar-h); width: auto; max-width: none; max-height: calc(100dvh - var(--tabbar-h)); margin: 0; padding: var(--s4) 0 var(--s6); overflow-y: auto; border-top: 2px solid var(--rule); }
-.tools-menu::backdrop { background: rgb(5 20 14 / 0.45); inset: 0 0 var(--tabbar-h); } /* the menu it belongs to stays lit */
-.tools-menu .route { align-content: start; } /* titles line up when one card's note is longer */
-.tools-menu h2 { font-size: 1.6rem; margin: 0 0 var(--s3); }
-@media (min-width: 900px) {
-  .tools-menu:popover-open { inset: var(--header-h) 0 auto; border-top: 0; border-bottom: 2px solid var(--rule); padding: var(--s8) 0; }
-  .tools-menu::backdrop { background: rgb(5 20 14 / 0.3); inset: var(--header-h) 0 0; }
-  .tools-menu h2 { display: none; }
-}
-/* browsers without popovers: the same links are in the footer */
-@supports not selector(:popover-open) { .tools-menu, [popovertarget='tools-menu'] { display: none !important; } }
 
 /* ---------- footer: the inverse of the paper ---------- */
 .site-footer { color-scheme: dark; margin-top: var(--section); background: var(--footer); color: #d9e6dc; font-size: 0.92rem; padding-bottom: var(--tabbar-h); --focus: #f6f1e4; }
@@ -514,8 +494,7 @@ fieldset.field + .grid { margin-top: var(--s4); }
    Its button sits at the right end of the header on every screen, so it never covers the page. */
 .ask-launcher svg { flex: none; }
 @media (max-width: 899.98px) {
-  .header-tools .ask-launcher { flex-direction: column; gap: 2px; font-size: 0.75rem; line-height: 1.1; }
-  :lang(hi) .header-tools .ask-launcher { font-size: 0.8rem; }
+  .ask-launcher svg { display: none; }
   .ask-launcher span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .ask-launcher::after { content: 'Ask' / ''; }
   :lang(hi) .ask-launcher::after { content: 'पूछें' / ''; }

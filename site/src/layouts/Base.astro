@@ -2,12 +2,11 @@
 import '../styles/global.css';
 import { india, byBucket } from '../lib/data';
 import { date, pct, rupees } from '../lib/format';
-import { href, langOf, enPath, otherLang, sectionOf, NAV, CONTACT_URL, SOURCE_URL } from '../lib/i18n';
+import { href, langOf, enPath, otherLang, sectionOf, startOf, NAV, CONTACT_URL, SOURCE_URL } from '../lib/i18n';
 import Assistant from '../components/Assistant';
 import Logo from '../components/Logo.astro';
 import Seo from '../components/Seo.astro';
 import Icon from '../components/ui/Icon.astro';
-import Routes from '../components/ui/Routes';
 import type { Facts } from '../lib/faq';
 import newsRaw from '../../public/data/news.json';
 
@@ -29,7 +28,6 @@ const t = hi
       home: 'होम',
       skip: 'सीधे सामग्री पर जाएँ',
       sub: 'इस भाग के पेज',
-      tools: 'टूल: क्या जाँचना है?',
       privacy: 'निजता',
       terms: 'शर्तें',
       logoSub: 'सरकारी बॉन्ड और सोना',
@@ -46,7 +44,6 @@ const t = hi
       home: 'Home',
       skip: 'Skip to content',
       sub: 'Pages in this section',
-      tools: 'Tools: what do you want to work out?',
       privacy: 'Privacy',
       terms: 'Terms',
       logoSub: 'Govt. bonds & gold',
@@ -64,7 +61,6 @@ const section = sectionOf(here);
 /** aria-current: 'page' on the page itself, 'true' on the menu item it sits under. */
 const current = (p?: string, id?: string) => (p === here ? 'page' : id && id === section?.id ? 'true' : undefined);
 const subnav = section && section.pages.length > 1 ? section.pages : [];
-const tools = NAV.find((s) => s.id === 'tools')!.pages.map((p) => ({ title: p.label[lang], note: p.note[lang], href: href(lang, p.path), current: p.path === here }));
 const other = otherLang(lang);
 const otherHref = href(other, enPath(path));
 const updated = india.generated_at.slice(0, 10);
@@ -119,9 +115,7 @@ const isHome = here === '/';
       <div class="wrap">
         <a class="brand" href={href(lang, '/')} aria-label={hi ? `${site}, होम` : `${site}, home`}><Logo id="logo-head" size={34} sub={t.logoSub} /></a>
         <nav class="nav" aria-label={t.navLabel}>
-          {NAV.map((n) => n.path
-            ? <a href={href(lang, n.path)} aria-current={current(n.path, n.id)}>{n.label[lang]}</a>
-            : <button type="button" popovertarget="tools-menu" aria-current={current(undefined, n.id)}>{n.label[lang]}<svg class="nav-more" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 4l4 4 4-4" /></svg></button>)}
+          {NAV.map((n) => <a href={href(lang, startOf(n))} aria-current={current(startOf(n), n.id)}>{n.label[lang]}</a>)}
         </nav>
         <div class="header-tools">
           <a class="lang-switch" href={otherHref} lang={other} hreflang={other === 'hi' ? 'hi-IN' : 'en-IN'} aria-label={t.switchLabel} title={t.switchLabel}>{t.switchTo}</a>
@@ -133,12 +127,6 @@ const isHome = here === '/';
         </div>
       </div>
     </header>
-    <div class="tools-menu" id="tools-menu" popover>
-      <nav class="wrap" aria-labelledby="tools-h">
-        <h2 id="tools-h">{t.tools}</h2>
-        <Routes items={tools} layout="row" />
-      </nav>
-    </div>
     {subnav.length > 0 && (
       <nav class="subnav" aria-label={t.sub}>
         <div class="wrap">
@@ -202,9 +190,7 @@ const isHome = here === '/';
       </div>
     </footer>
     <nav class="tabbar" aria-label={t.navLabel}>
-      {NAV.map((n) => n.path
-        ? <a href={href(lang, n.path)} aria-current={current(n.path, n.id)}><Icon name={n.id} />{n.label[lang]}</a>
-        : <button type="button" popovertarget="tools-menu" aria-current={current(undefined, n.id)}><Icon name={n.id} />{n.label[lang]}</button>)}
+      {NAV.map((n) => <a href={href(lang, startOf(n))} aria-current={current(startOf(n), n.id)}><Icon name={n.id} />{n.label[lang]}</a>)}
     </nav>
     <script>
       // Light/dark switch: flips whichever theme is showing now (saved choice, else the system's) and remembers it.
