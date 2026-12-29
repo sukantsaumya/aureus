@@ -17,6 +17,7 @@ export const CARDS: Record<string, { file: string; en: string; hi: string }> = {
   '/india/gold-bond': { file: 'gold-bond', en: 'What is your gold bond worth?', hi: 'आपका गोल्ड बॉन्ड कितने का है?' },
   '/india/etfs': { file: 'etfs', en: 'Gold and bond ETFs, after fees and tax', hi: 'गोल्ड और बॉन्ड ईटीएफ़, फ़ीस और टैक्स के बाद' },
   '/india/etfs/compare': { file: 'etf-compare', en: 'Gold, bond and share ETFs, side by side', hi: 'सोना, बॉन्ड और शेयर वाले ईटीएफ़, आमने-सामने' },
+  '/india/etfs/list': { file: 'etf-list', en: 'Find an ETF, then check it yourself', hi: 'ईटीएफ़ खोजें, फिर ख़ुद जाँचें' },
 };
 
 /** The sharing image for a page: its own, the directory's for a single bond, otherwise the home page's. */
@@ -29,10 +30,11 @@ export function cardFor(path: string, lang: Lang): { image: string; alt: string 
 export function parents(path: string, lang: Lang): { name: string; path: string }[] {
   if (path === '/') return [];
   const home = { name: lang === 'hi' ? 'होम' : 'Home', path: '/' };
+  if (path.startsWith('/india/etfs/')) return [home, { name: lang === 'hi' ? 'ईटीएफ़' : 'ETFs', path: '/india/etfs' }];
   const up = sectionOf(path);
   if (!up?.path || up.path === path) return [home];
   return [home, { name: up.pages.find((p) => p.path === up.path)!.label[lang], path: up.path }];
 }
 
 /** Every page except the single-bond ones, by English path. lib/seo.test.ts checks this against src/pages. */
-export const MAIN_PAGES = ['/', ...NAV.flatMap((s) => s.pages.map((p) => p.path)), '/india/etfs/compare', '/privacy', '/terms'];
+export const MAIN_PAGES = ['/', ...NAV.flatMap((s) => s.pages.map((p) => p.path)), '/india/etfs/list', '/india/etfs/compare', '/privacy', '/terms'];
