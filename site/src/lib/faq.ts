@@ -390,7 +390,7 @@ export const FAQS: Faq[] = [
     q: 'Is this site free? What do you sell?',
     keys: ['free', 'sign up', 'signup', 'ads', 'who run', 'who made', 'sell anything', 'cost'],
     answer: () =>
-      "Yes, it's free. We have nothing to sell: no ads and no products. An account is optional: it only keeps your portfolio. It's a learning tool, not investment or tax advice.",
+      "Yes, it's free. We have nothing to sell: no ads and no products. An account is optional: it only keeps your portfolio and alerts. It's a learning tool, not investment or tax advice.",
     links: [START],
   },
   {

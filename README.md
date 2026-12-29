@@ -128,7 +128,7 @@ page is the last change, not the last look. GitHub can start scheduled jobs late
 **My portfolio.** The page reads a broker's holdings file (.xlsx or .csv) inside the browser (`site/src/lib/importHoldings.ts`),
 matches it to the bonds above and adds it up (`site/src/lib/portfolio.ts`). The list stays in the browser unless the reader makes an
 account. To run it with accounts: `aws amplifygen3 local run` in `site/` (needs Docker). `npm run alerts` in `site/` emails
-people whose alert level has been reached; nothing schedules it yet.
+people whose alert level has been reached; `.github/workflows/alerts.yml` runs it every evening for the live site.
 
 ## Tech stack
 

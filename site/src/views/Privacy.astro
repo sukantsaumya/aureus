@@ -11,6 +11,7 @@ const GOOGLE_TERMS = 'https://ai.google.dev/gemini-api/terms';
 const GOOGLE_KEEPS = 'https://ai.google.dev/gemini-api/docs/usage-policies';
 const COUNTER = 'https://developers.cloudflare.com/speed/observatory/rum-beacon/';
 const HOST = 'https://aws.amazon.com/privacy/';
+const MAIL = 'https://www.brevo.com/legal/privacypolicy/';
 ---
 
 <Legal
@@ -81,7 +82,8 @@ const HOST = 'https://aws.amazon.com/privacy/';
       <section aria-labelledby="host">
         <h2 id="host">साइट कहाँ चलती है</h2>
         <p>यह साइट Amazon Web Services पर चलती है। किसी भी वेब होस्ट की तरह, हर पेज के साथ उसे आपका आईपी एड्रेस, ब्राउज़र की जानकारी और पेज का पता मिलता है। इस पर <a href={HOST}>Amazon की निजता नीति</a> लागू होती है।</p>
-        <p>Amazon, Cloudflare और Google यह जानकारी भारत के बाहर भी प्रोसेस कर सकते हैं।</p>
+        {ALERTS_ON && <p>अलर्ट वाले ईमेल Brevo के ज़रिए जाते हैं। उसे आपका ईमेल पता और अलर्ट का टेक्स्ट मिलता है। इस पर <a href={MAIL}>Brevo की निजता नीति</a> लागू होती है।</p>}
+        <p>Amazon, Cloudflare{ALERTS_ON ? ', Google और Brevo' : ' और Google'} यह जानकारी भारत के बाहर भी प्रोसेस कर सकते हैं।</p>
       </section>
       <section aria-labelledby="contact">
         <h2 id="contact">संपर्क और बदलाव</h2>
@@ -142,7 +144,8 @@ const HOST = 'https://aws.amazon.com/privacy/';
       <section aria-labelledby="host">
         <h2 id="host">Where the site runs</h2>
         <p>The site runs on Amazon Web Services. Like any web host, it receives your IP address, browser details and the page address with every page you open. <a href={HOST}>Amazon's privacy notice</a> covers this.</p>
-        <p>Amazon, Cloudflare and Google may process this information outside India.</p>
+        {ALERTS_ON && <p>Alert emails are sent through Brevo, which receives your email address and the text of the alert. <a href={MAIL}>Brevo's privacy policy</a> covers this.</p>}
+        <p>Amazon, Cloudflare{ALERTS_ON ? ', Google and Brevo' : ' and Google'} may process this information outside India.</p>
       </section>
       <section aria-labelledby="contact">
         <h2 id="contact">Contact and changes</h2>

@@ -1,0 +1,47 @@
+name: Alert emails
+
+# Email people whose rate or price has reached the level they chose, once per alert. It signs in to AWS as `aureus-alerts`,
+# a role that only main can use and that can only reach the live site's database. It prints counts, never addresses.
+# Skipped until the repository variable AMPLIFY_BACKEND_URL holds the live backend's address.
+on:
+  schedule:
+    - cron: "10 16 * * *" # 21:40 IST: daily-data.yml starts at 20:00, then the site has to rebuild
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # to sign in to AWS
+
+# Two runs at once could send the same alert twice.
+concurrency:
+  group: alerts
+
+jobs:
+  send:
+    if: github.ref == 'refs/heads/main' && vars.AMPLIFY_BACKEND_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci --ignore-scripts # before signing in, so no package's install script sees the AWS credentials
+      - uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708 # v5
+        with:
+          role-to-assume: arn:aws:iam::908542276659:role/aureus-alerts
+          aws-region: ap-south-1
+      - name: Send
+        env:
+          AMPLIFY_BACKEND_URL: ${{ vars.AMPLIFY_BACKEND_URL }}
+          MAIL_FROM: Aureus <alerts@sukantsaumya.tech>
+          SMTP_LOGIN: ${{ secrets.SMTP_LOGIN }}
+          SMTP_KEY: ${{ secrets.SMTP_KEY }}
+        run: npm run alerts
