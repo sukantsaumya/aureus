@@ -72,9 +72,9 @@ export const NAV: NavSection[] = [
 /** Where a section's menu item goes. Its other pages are in the row below the menu. */
 export const startOf = (s: NavSection) => s.path ?? s.pages[0].path;
 
-/** Which menu item a page sits under, from its English path. A single bond's page sits under Bonds. */
+/** Which menu item a page sits under, from its English path. A single bond's page sits under Bonds, the ETF pages under Tools. */
 export const sectionOf = (path: string): NavSection | undefined =>
-  NAV.find((s) => s.pages.some((p) => p.path === path)) ?? (path.startsWith('/india/bonds/') ? NAV.find((s) => s.id === 'bonds') : undefined);
+  NAV.find((s) => s.pages.some((p) => p.path === path)) ?? (path.startsWith('/india/bonds/') ? NAV.find((s) => s.id === 'bonds') : path.startsWith('/india/etfs/') ? NAV.find((s) => s.id === 'tools') : undefined);
 
 /** Where the footer's contact link goes: the owner's GitHub profile. */
 export const CONTACT_URL = 'https://github.com/sukantsaumya';

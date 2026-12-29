@@ -200,6 +200,7 @@ const long = `${LONG_RATE}%`;
 
   <Section id="next" title={hi ? 'आगे कहाँ जाएँ' : 'Where next'} compact>
     <Routes layout="row" items={[
+      { title: hi ? 'ईटीएफ़ की सूची' : 'Find an ETF', note: hi ? 'नाम, आधिकारिक लिंक और छह जाँच' : 'Names, official links and six checks', href: to('/india/etfs/list') },
       { title: hi ? 'गोल्ड बॉन्ड का हिसाब' : 'Work out a gold bond', note: hi ? 'टैक्स के बाद कितना मिलेगा' : 'What it pays after tax', href: to('/india/gold-bond') },
       { title: hi ? 'सोने का भाव देखें' : 'See the gold price', note: hi ? 'रुपये में सोना, सालों का इतिहास' : 'Gold in rupees, with its history', href: to('/india#gold') },
       { title: hi ? 'पैसा कहाँ रखें' : 'Park the money', note: hi ? 'एफडी, टी-बिल और फ़ंड, टैक्स के बाद' : 'FDs, T-bills and funds after tax', href: to('/india/park-money') },

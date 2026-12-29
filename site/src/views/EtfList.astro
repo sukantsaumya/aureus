@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import EtfDirectory from '../components/EtfList';
+import EtfPremium from '../components/EtfPremium';
+import Section from '../components/ui/Section.astro';
+import { Routes } from '../components/ui';
+import { CHECKED, LEFT_OUT } from '../lib/etfList';
+import { date } from '../lib/format';
+import { href, type Lang } from '../lib/i18n';
+import '../components/tool.css';
+
+// A directory of ETFs with official links, and how to check one. English (/india/etfs/list) or Hindi (/hi/...).
+// It gives no figures, ranking or picks: see lib/etfList.ts for why.
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+const to = (p: string) => href(lang, p);
+const missing = `${LEFT_OUT.slice(0, -1).join(', ')} ${hi ? 'और' : 'and'} ${LEFT_OUT.at(-1)}`;
+
+// what to check, what it tells you, where to look
+const checks = hi
+  ? [
+      ['यह किसके साथ चलता है', 'सोना, बॉन्ड या शेयरों की कोई सूची (इंडेक्स)। फ़ंड का ज़्यादातर उतार-चढ़ाव इसी से तय होता है।', 'कहाँ देखें: फ़ंड का नाम और उसकी कंपनी का पेज।'],
+      ['हर साल की फ़ीस', 'इसे एक्सपेंस रेशियो (TER) कहते हैं। एक ही चीज़ के साथ चलने वाले दो फ़ंड हों, तो कम फ़ीस वाला आपका कम पैसा काटता है।', 'कहाँ देखें: फ़ंड का पेज या हर महीने की फ़ैक्टशीट।'],
+      ['कितना पीछे रहा', 'ट्रैकिंग डिफ़रेंस बताता है कि फ़ंड अपने इंडेक्स या सोने से साल में कितना पीछे रहा। शून्य के पास होना अच्छा है। ट्रैकिंग एरर बताता है कि यह फ़र्क़ कितना घटता-बढ़ता है; कम होना अच्छा है।', 'कहाँ देखें: फ़ैक्टशीट। एक ही अवधि के आँकड़े मिलाएँ।'],
+      ['फ़ंड कितना बड़ा है', 'इसे AUM कहते हैं, यानी फ़ंड में लगा कुल पैसा। बहुत छोटे फ़ंड के बंद होने या दूसरे में मिलाए जाने की संभावना ज़्यादा होती है।', 'कहाँ देखें: फ़ैक्टशीट। उसी तरह के दूसरे फ़ंड से मिलाएँ।'],
+      ['रोज़ कितना बिकता है', 'कम सौदे हों तो ख़रीदने और बेचने के भाव में बड़ा फ़र्क़ हो सकता है, और बेचते समय कम मिल सकता है।', 'कहाँ देखें: ब्रोकर का ऐप। एक नहीं, कई दिनों का वॉल्यूम देखें, और ख़रीद-बेच के भाव का फ़र्क़ भी।'],
+      ['भाव असली क़ीमत के पास है या नहीं', 'बाज़ार का भाव फ़ंड की असली क़ीमत से ऊपर या नीचे जा सकता है। ऊपर ख़रीदा, तो वह फ़र्क़ आपकी जेब से गया।', 'कहाँ देखें: फ़ंड कंपनी की साइट पर iNAV, और ब्रोकर के ऐप में भाव। नीचे दोनों मिलाकर देखें।'],
+    ]
+  : [
+      ['What it follows', 'Gold, bonds, or a list of shares called an index. This decides most of how the fund rises and falls.', "Where to look: the fund's name and its page on the fund house's site."],
+      ['The yearly cost', 'Called the expense ratio, or TER. Between two funds that follow the same thing, the one with the lower cost takes less of your money.', "Where to look: the fund's page or its monthly factsheet."],
+      ['How far it falls behind', 'Tracking difference is how far the fund trailed its index or gold over a year. Close to zero is good. Tracking error is how much that gap jumps around. Lower is better.', 'Where to look: the factsheet. Compare the same period for both funds.'],
+      ['How big it is', 'Called AUM: all the money in the fund. A very small fund is more likely to be closed or merged into another.', 'Where to look: the factsheet. Compare it with others of the same kind.'],
+      ['How much it trades', 'With few trades, the gap between the buying and selling prices can be wide, and you may get less when you sell.', "Where to look: your broker's app. Check the volume over several days, not one, and the gap between the buy and sell prices."],
+      ['Whether the price is close to the value', "The market price can drift above or below what the fund's holdings are worth. If you buy above it, that gap comes out of your pocket.", "Where to look: iNAV on the fund house's site, and the price in your broker's app. Compare the two below."],
+    ];
+---
+
+<Base
+  title={hi ? 'भारत के ईटीएफ़ की सूची' : 'A list of Indian ETFs'}
+  description={hi
+    ? 'सोना, चाँदी, सरकारी बॉन्ड, लिक्विड और बड़े शेयर इंडेक्स वाले भारतीय ईटीएफ़ के नाम, फ़ंड कंपनी के पेज के लिंक के साथ, और ख़रीदने से पहले जाँचने वाली छह बातें।'
+    : "Names of Indian ETFs on gold, silver, government bonds, overnight lending and broad share indexes, each linked to its fund house's page, and six things to check before buying one."}
+>
+  <header class="wrap tl-head">
+    <h1>{hi ? 'ईटीएफ़ खोजें, फिर ख़ुद जाँचें' : 'Find an ETF, then check it yourself'}</h1>
+    <p>
+      {hi
+        ? 'हर नाम फ़ंड कंपनी के अपने पेज पर ले जाता है, जहाँ ताज़ा आँकड़े मिलते हैं। सूची में होना सिफ़ारिश नहीं है।'
+        : "Each name takes you to the fund house's own page, where the current figures are. Being on this list is not a recommendation."}
+    </p>
+  </header>
+
+  <div class="wrap">
+    <EtfDirectory client:load lang={lang} />
+
+    <div class="etl-notes">
+      <div>
+        <h3>{hi ? 'सूची अधूरी है' : 'The list is not complete'}</h3>
+        <p>
+          {hi
+            ? <><span lang="en">{LEFT_OUT.slice(0, -1).join(', ')}</span> और <span lang="en">{LEFT_OUT.at(-1)}</span> के भी ईटीएफ़ हैं, पर वे यहाँ नहीं हैं। उनकी साइट ने हमारी जाँच रोक दी, या वे लिंक देने से पहले अनुमति माँगती हैं। कुछ और कंपनियाँ भी छूटी हो सकती हैं। इससे उन फ़ंड के अच्छे या बुरे होने का पता नहीं चलता।</>
+            : `${missing} run ETFs too, but they are not here. Their sites turned our checks away, or ask for permission before anyone links to them. Other fund houses may be missing as well. It says nothing about whether their funds are good or bad.`}
+        </p>
+      </div>
+      <div>
+        <h3>{hi ? 'क्या छोड़ा, और आँकड़े क्यों नहीं' : 'What we left out, and why there are no figures'}</h3>
+        <p>
+          {hi
+            ? `एक ही उद्योग, विदेशी शेयर या किसी ख़ास रणनीति वाले फ़ंड नहीं रखे। भाव, फ़ीस और आकार इसलिए नहीं दिए कि एक्सचेंज और कई फ़ंड कंपनियाँ उन्हें दोबारा छापने की इजाज़त नहीं देतीं। नाम और लिंक ${date(CHECKED, lang)} को जाँचे गए।`
+            : `Funds on a single industry, foreign shares or a special strategy are not listed. Prices, fees and sizes are missing because the stock exchange and many fund houses do not let other sites reprint them. Names and links checked on ${date(CHECKED, lang)}.`}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <Section id="check" title={hi ? 'ख़रीदने से पहले छह बातें जाँचें' : 'Six things to check before you buy'}>
+    <ul class="etl-checks" role="list">
+      {checks.map(([name, why, where]) => <li><h3>{name}</h3><p>{why}</p><p>{where}</p></li>)}
+    </ul>
+  </Section>
+
+  <Section id="gap" title={hi ? 'कहीं ज़्यादा तो नहीं दे रहे?' : 'Would you be overpaying?'}>
+    <EtfPremium client:visible lang={lang} />
+    <p class="muted small etl-after">
+      {hi
+        ? 'दोनों रक़में बाज़ार खुला हो तब की लें। लिमिट ऑर्डर लगाएँ, ताकि आपके तय भाव से ऊपर सौदा न हो। आप जो भरते हैं, वह सेव नहीं होता।'
+        : 'Take both amounts while the market is open. Use a limit order, so you never pay more than the price you set. What you type is not saved.'}
+    </p>
+  </Section>
+
+  <Section id="next" title={hi ? 'आगे कहाँ जाएँ' : 'Where next'} compact>
+    <Routes layout="row" items={[
+      { title: hi ? 'ईटीएफ़ क्या है, टैक्स कितना' : 'How ETFs work, and the tax', note: hi ? 'फ़ीस और टैक्स के बाद क्या बचेगा' : "What's left after the fee and tax", href: to('/india/etfs') },
+      { title: hi ? 'पैसा कहाँ रखें' : 'Park the money', note: hi ? 'एफडी, टी-बिल और फ़ंड, टैक्स के बाद' : 'FDs, T-bills and funds after tax', href: to('/india/park-money') },
+    ]} />
+    <p class="muted small etl-after">{hi ? 'यह सीखने का साधन है, निवेश सलाह नहीं।' : 'A learning tool, not investment advice.'}</p>
+  </Section>
+</Base>
