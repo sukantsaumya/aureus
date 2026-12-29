@@ -20,6 +20,8 @@ export interface Row {
   years: number;
   price: number;
   ytm: number | null;
+  /** How far off the yield could be, in % points: see yieldText. */
+  pm: number;
   /** The yield comes from an old or unbelievable price, so it isn't shown. */
   odd: boolean;
   premium: number | null;
@@ -30,16 +32,24 @@ export interface Row {
 const num = (s: string) => (s === '' ? null : Number(s));
 const clean = (s: string | number | null) => String(s ?? '').replace(/[\t\n]/g, ' ');
 
+/**
+ * A yield, no more exactly than we know it. NSE's price holds the interest built up since the last payment. When the
+ * payment dates are known that is taken out exactly: 7.24%. When they aren't it is a middle estimate, ~7.4%, and when that
+ * could be more than half a point off, a range: 5.1–6.6%.
+ */
+export const yieldText = (ytm: number, pm: number) =>
+  pm <= 0.05 ? `${ytm.toFixed(2)}%` : pm <= 0.5 ? `~${ytm.toFixed(1)}%` : `${(ytm - pm).toFixed(1)}–${(ytm + pm).toFixed(1)}%`;
+
 export const packRows = (rows: Row[]): string =>
   rows
-    .map((r) => [r.isin, r.symbol, r.kind, r.name, r.find, r.state, r.due, r.years, r.price, r.ytm, r.odd ? 1 : 0, r.premium, r.trade, r.value].map(clean).join('\t'))
+    .map((r) => [r.isin, r.symbol, r.kind, r.name, r.find, r.state, r.due, r.years, r.price, r.ytm, r.pm, r.odd ? 1 : 0, r.premium, r.trade, r.value].map(clean).join('\t'))
     .join('\n');
 
 export const unpackRows = (text: string): Row[] =>
   text.split('\n').filter(Boolean).map((line) => {
-    const [isin, symbol, kind, name, find, state, due, years, price, ytm, odd, premium, trade, value] = line.split('\t');
+    const [isin, symbol, kind, name, find, state, due, years, price, ytm, pm, odd, premium, trade, value] = line.split('\t');
     return {
-      isin, symbol, kind: kind as Kind, name, find, state, due, years: Number(years), price: Number(price), ytm: num(ytm),
+      isin, symbol, kind: kind as Kind, name, find, state, due, years: Number(years), price: Number(price), ytm: num(ytm), pm: Number(pm),
       odd: odd === '1', premium: num(premium), trade: trade as Trade, value: Number(value),
     };
   });

@@ -4,7 +4,7 @@ import BondChart from '../components/BondChart';
 import BondList, { TradeMeter } from '../components/BondList';
 import { BigNumber, Certificate, CouponStrip, Notice, Table, type CouponProps } from '../components/ui';
 import Section from '../components/ui/Section.astro';
-import { priceText as price, timeLeft } from '../lib/bondRows';
+import { priceText as price, timeLeft, yieldText } from '../lib/bondRows';
 import { bondsData, bondTitle, govYield, issuerName, liquidity, oddYield, payout, priceAge, toRow, typeOf, yieldOf, KIND_LABEL, type Bond, type NoPayout } from '../lib/bonds';
 import { FD_RATE } from '../lib/bondTypes';
 import { date, rupees } from '../lib/format';
@@ -25,6 +25,7 @@ const over = b.maturity_exact && b.maturity <= bondsData.asof;
 const left = over ? '' : timeLeft(b.years, b.maturity_exact, lang);
 const odd = oddYield(b);
 const ytm = yieldOf(b);
+const pm = b.ytm_pm ?? 0;
 const yieldOk = ytm != null && !odd;
 const p = payout(b);
 const market = govYield(b.years);
@@ -74,6 +75,8 @@ const noYield = p === 'stale' && odd
         ? hi ? 'इसकी फेस वैल्यू साफ़ नहीं है, इसलिए यील्ड नहीं निकाल सकते।' : 'Its face value isn’t clear from the price, so we can’t work out a yield.'
         : b.kind === 'tbill'
           ? hi ? 'मैच्योरिटी इतनी पास है कि कीमत में ज़रा सा फ़र्क़ भी यील्ड को बहुत बदल देता है।' : 'It ends so soon that a tiny change in price would swing the yield wildly.'
+          : b.ytm == null && b.ytm_pm != null
+            ? hi ? 'NSE की कीमत में पिछले भुगतान के बाद जमा हुआ ब्याज भी शामिल होता है। भुगतान की तारीख़ें पता नहीं हैं, और इतनी कम अवधि में उससे यील्ड बहुत बदल जाती है।' : 'NSE’s price includes the interest built up since the last payment. We don’t know the payment dates, and with this little time left that changes the yield too much to guess.'
           : b.years < 2 && !b.maturity_exact
             ? hi ? `NSE सिर्फ़ साल (${year}) बताता है, तारीख़ नहीं। इतनी कम अवधि में उससे यील्ड निकालना अंदाज़ा भर होगा।` : `NSE gives only the year (${year}), not the date. With so little time left, any yield would be a guess.`
             : hi ? 'आख़िरी कीमत से कोई भरोसेमंद यील्ड नहीं निकलती।' : 'The last price doesn’t give a believable yield.';
@@ -151,8 +154,8 @@ const facts: [string, string][] = [
 <Base
   title={name}
   description={hi
-    ? `${name}: आख़िरी कीमत ${price(b.price)}${yieldOk ? `, यील्ड ${ytm}%` : ''}। ₹10,000 पर क्या मिलेगा, जोखिम, कीमत का इतिहास और कैसे ख़रीदें।`
-    : `${name}: last price ${price(b.price)}${yieldOk ? `, yield ${ytm}%` : ''}. What ₹10,000 would pay, the risks, price history and how to buy it.`}
+    ? `${name}: आख़िरी कीमत ${price(b.price)}${yieldOk ? `, यील्ड ${yieldText(ytm!, pm)}` : ''}। ₹10,000 पर क्या मिलेगा, जोखिम, कीमत का इतिहास और कैसे ख़रीदें।`
+    : `${name}: last price ${price(b.price)}${yieldOk ? `, yield ${yieldText(ytm!, pm)}` : ''}. What ₹10,000 would pay, the risks, price history and how to buy it.`}
 >
   <div class="wrap one-top">
     <a class="one-back" href={to('/india/bonds')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" /></svg>{hi ? 'सभी बॉन्ड' : 'All bonds'}</a>
@@ -171,10 +174,10 @@ const facts: [string, string][] = [
                   : `Gold is ${rupees(b.gold_per_gram)} a gram, so this is ${Math.abs(b.premium_pct).toFixed(1)}% ${b.premium_pct >= 0 ? 'above' : 'below'} the gold price.`
                 : undefined} />
           ) : yieldOk ? (
-            <BigNumber label={hi ? 'अंत तक रखें तो कमाई' : 'What it earns, held to the end'} value={`${b.maturity_exact ? '' : '~'}${ytm!.toFixed(2)}%`} unit={hi ? 'सालाना' : 'a year'}
+            <BigNumber label={hi ? 'अंत तक रखें तो कमाई' : 'What it earns, held to the end'} value={yieldText(ytm!, pm)} unit={hi ? 'सालाना' : 'a year'}
               note={hi
-                ? `${b.maturity_exact ? '' : 'अनुमान। '}${b.kind === 'taxfree' ? 'ब्याज पर टैक्स नहीं' : 'टैक्स से पहले'}। इसे यील्ड कहते हैं।`
-                : `${b.maturity_exact ? '' : 'An estimate. '}${b.kind === 'taxfree' ? 'The interest is tax-free.' : 'Before tax.'} This is called the yield.`} />
+                ? `${pm <= 0.05 ? '' : 'अनुमान, क्योंकि NSE ब्याज की तारीख़ें नहीं बताता। '}${b.kind === 'taxfree' ? 'ब्याज पर टैक्स नहीं' : 'टैक्स से पहले'}। इसे यील्ड कहते हैं।`
+                : `${pm <= 0.05 ? '' : 'An estimate, because NSE doesn’t give the interest dates. '}${b.kind === 'taxfree' ? 'The interest is tax-free.' : 'Before tax.'} This is called the yield.`} />
           ) : (
             <BigNumber label={hi ? 'आख़िरी कीमत' : 'Last price'} value={price(b.price)} note={`${hi ? 'यील्ड नहीं दिखा रहे।' : 'No yield shown.'} ${noYield}`} />
           )}
@@ -226,7 +229,9 @@ const facts: [string, string][] = [
             <li>{hi ? `आप ${date(b.last_traded, lang)} की NSE कीमत पर ख़रीदते हैं और अंत तक रखते हैं। आज की कीमत अलग हो सकती है।` : `You buy at NSE’s closing price from ${date(b.last_traded, lang)} and hold to the end. Today’s price may differ.`}</li>
             <li>{hi ? 'पूरे-पूरे बॉन्ड ख़रीदे जाते हैं; बचे हुए पैसे हिसाब में नहीं हैं।' : 'You buy whole bonds; any change left over isn’t counted.'}</li>
             <li>{hi ? 'ब्रोकर की फ़ीस और टैक्स शामिल नहीं हैं।' : 'Broker charges and tax are left out.'}</li>
-            {paysAlong && <li>{hi ? 'NSE की कीमत में पिछले भुगतान के बाद जमा हुआ ब्याज भी शामिल होता है। यील्ड का हिसाब इसे अलग नहीं करता, इसलिए यील्ड असल से थोड़ी कम दिख सकती है।' : 'NSE’s price includes the interest built up since the last payment. The yield doesn’t separate that out, so it can read a little low.'}</li>}
+            {paysAlong && yieldOk && <li>{pm <= 0.05
+              ? hi ? 'NSE की कीमत में पिछले भुगतान के बाद जमा हुआ ब्याज भी शामिल होता है। यील्ड निकालते समय हमने इसे अलग कर दिया है।' : 'NSE’s price includes the interest built up since the last payment. We take that out when we work out the yield.'
+              : hi ? 'NSE की कीमत में पिछले भुगतान के बाद जमा हुआ ब्याज भी शामिल होता है। भुगतान की तारीख़ें पता न होने से हम नहीं जानते कि कितना, इसलिए यील्ड एक अनुमान है।' : 'NSE’s price includes the interest built up since the last payment. Without the payment dates we can’t tell how much, so the yield is an estimate.'}</li>}
             {!gov && <li>{hi ? `एक बॉन्ड की फेस वैल्यू ${rupees(b.face!)} मानी है। यह कीमत से अनुमान है; ख़रीदने से पहले जाँच लें।` : `Each bond has a face value of ${rupees(b.face!)}. That’s judged from its price, so check it before you buy.`}</li>}
             {pay.approx && pay.interest != null && <li>{hi ? `ब्याज ${b.years.toFixed(1)} साल के लिए जोड़ा है${b.maturity_exact ? '' : `, यानी मैच्योरिटी ${year} के बीच में मानकर; असल में आधे साल तक का फ़र्क़ हो सकता है`}। मिला हुआ ब्याज दोबारा निवेश नहीं माना है।` : `Interest is counted for ${b.years.toFixed(1)} years${b.maturity_exact ? '' : `, taking maturity as the middle of ${year}; it could be up to half a year out`}. Interest you receive isn’t reinvested.`}</li>}
           </ul>
