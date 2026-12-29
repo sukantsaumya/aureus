@@ -14,6 +14,11 @@ describe('content security policy', () => {
     expect(scripts).not.toContain('unsafe');
   });
 
+  it('lets pages reach the accounts host only when there is one', () => {
+    expect(withPolicy(page(''), 'https://abc.example.com/x')).toContain("connect-src 'self' https://cloudflareinsights.com https://abc.example.com;");
+    expect(withPolicy(page(''), '')).toContain("connect-src 'self' https://cloudflareinsights.com;");
+  });
+
   it('stops the build rather than leave a page without one', () => {
     expect(() => withPolicy('<html></html>')).toThrow();
   });

@@ -190,6 +190,7 @@ const facts: [string, string][] = [
         <div><dt>{hi ? 'बेचना कितना आसान' : 'How easily it sells'}</dt><dd><TradeMeter level={liq} lang={lang} /></dd></div>
         {yieldOk && b.years >= 0.2 && <div><dt>{hi ? 'भारत सरकार, इतनी ही अवधि' : 'Govt of India, same length'}</dt><dd>~{market.toFixed(1)}%</dd></div>}
       </dl>
+      <p class="one-mine"><a href={`${to('/india/portfolio')}?bond=${b.isin}`}>{hi ? 'मेरे पोर्टफ़ोलियो में जोड़ें' : 'Add to my portfolio'}</a></p>
     </Certificate>
     {age > 7 && !over && (
       <div class="one-stale"><Notice tone="warn" title={hi ? 'पुरानी कीमत:' : 'Old price:'}>
@@ -358,6 +359,8 @@ const facts: [string, string][] = [
   .one-top { padding-top: calc(var(--top) - 12px); } /* the link below has 12px of its own */
   .one-back { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; font-weight: 600; text-decoration: none; }
   .one-back:hover { text-decoration: underline; }
+  .one-mine { margin: var(--s2) 0 0; }
+  .one-mine a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
   .one-face { display: grid; gap: var(--s6); }
   .one-who h1 { font-size: var(--size-h2); line-height: 1.15; overflow-wrap: anywhere; }
   :lang(hi) .one-who h1 { line-height: 1.35; }

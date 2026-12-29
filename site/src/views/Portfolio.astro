@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Portfolio from '../components/Portfolio';
+import type { Lang } from '../lib/i18n';
+
+// Someone's own holdings: imported from a broker's file, kept in the browser or in their account.
+const { lang } = Astro.props as { lang: Lang };
+const hi = lang === 'hi';
+---
+
+<Base
+  title={hi ? 'मेरा पोर्टफ़ोलियो' : 'My portfolio'}
+  description={hi
+    ? 'Zerodha, Groww या किसी भी ब्रोकर की होल्डिंग फ़ाइल लाएँ और देखें कि बॉन्ड, सोना, फ़ंड और शेयर मिलाकर कितना है, कितना ब्याज आता है और पैसा कब लौटेगा।'
+    : 'Import your holdings file from Zerodha, Groww or any broker. See what your bonds, gold, funds and shares add up to, the interest they pay and when the money comes back.'}
+>
+  <div class="wrap pf-top">
+    <h1>{hi ? 'आपका निवेश, एक जगह' : 'Your holdings, added up'}</h1>
+    <p>{hi ? 'ब्रोकर की फ़ाइल चुनें और देखें कि कुल कितना है, कितना ब्याज आता है और पैसा कब लौटेगा।' : 'Choose your broker’s file and see what it’s worth, the interest it pays and when the money comes back.'}</p>
+  </div>
+  <div class="wrap">
+    <Portfolio client:load lang={lang} />
+    <noscript><p>{hi ? 'इस पेज के लिए JavaScript चालू करें: फ़ाइल आपके ब्राउज़र में ही पढ़ी जाती है।' : 'Turn on JavaScript to use this page: your file is read inside your browser.'}</p></noscript>
+  </div>
+</Base>
+
+<style>
+  .pf-top { padding-top: var(--top); margin-bottom: var(--s6); }
+  .pf-top p { margin: 0; }
+</style>

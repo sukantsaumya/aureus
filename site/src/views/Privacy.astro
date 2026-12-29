@@ -14,18 +14,18 @@ const HOST = 'https://aws.amazon.com/privacy/';
 
 <Legal
   {lang}
-  updated="2026-12-29"
+  updated="2026-12-30"
   title={hi ? 'निजता' : 'Privacy'}
   description={hi
-    ? 'Aureus आपके बारे में क्या जानकारी लेता है और क्या नहीं: खाता, विज्ञापन और कुकी नहीं; सवालों के जवाब Google का AI देता है और विज़िट Cloudflare गिनता है।'
-    : 'What Aureus does with your data: no accounts, ads or cookies, AI answers from Google and visit counts from Cloudflare, in plain words.'}
+    ? 'Aureus आपके बारे में क्या जानकारी लेता है और क्या नहीं: विज्ञापन और कुकी नहीं, खाता ज़रूरी नहीं; सवालों के जवाब Google का AI देता है और विज़िट Cloudflare गिनता है।'
+    : 'What Aureus does with your data: no ads or cookies, an account only if you want one, AI answers from Google and visit counts from Cloudflare, in plain words.'}
   heading={hi ? 'आपकी निजता' : 'Your privacy'}
   lead={hi
     ? 'पढ़ने या हिसाब लगाने के लिए आपको अपने बारे में कुछ बताना नहीं पड़ता। बस एक बात याद रखें: आप जो सवाल टाइप करते हैं, वह Google के AI के पास जा सकता है।'
     : "You can read and use everything here without telling us who you are. One thing to remember: a question you type may be sent to Google's AI."}
   facts={hi
-    ? [['खाता', 'नहीं चाहिए'], ['विज्ञापन', 'नहीं'], ['कुकी', 'नहीं'], ['विज़िट की गिनती', 'Cloudflare'], ['AI के जवाब', 'Google'], ['साइट की होस्टिंग', 'Amazon']]
-    : [['Account', 'Not needed'], ['Ads', 'None'], ['Cookies', 'None'], ['Visit counts', 'Cloudflare'], ['AI answers', 'Google'], ['Hosting', 'Amazon']]}
+    ? [['खाता', 'ज़रूरी नहीं'], ['विज्ञापन', 'नहीं'], ['कुकी', 'नहीं'], ['विज़िट की गिनती', 'Cloudflare'], ['AI के जवाब', 'Google'], ['साइट की होस्टिंग', 'Amazon']]
+    : [['Account', 'Optional'], ['Ads', 'None'], ['Cookies', 'None'], ['Visit counts', 'Cloudflare'], ['AI answers', 'Google'], ['Hosting', 'Amazon']]}
 >
   {hi ? (
     <>
@@ -55,9 +55,27 @@ const HOST = 'https://aws.amazon.com/privacy/';
         <p>सारा हिसाब आपके ब्राउज़र में ही होता है। आपकी भरी रक़म गिनती के लिए कहीं नहीं भेजी जाती।</p>
         <p>कुछ पेज आपकी भरी जानकारी पेज के लिंक में जोड़ देते हैं, ताकि आप उसे सेव या शेयर कर सकें: गोल्ड बॉन्ड कैलकुलेटर (जैसे मात्रा और कीमत), दाम की जाँच (बॉन्ड, रक़म और कीमत), और बॉन्ड खोजने व बॉन्ड के प्रकारों की तुलना के पेज (आपकी पसंद)। वह लिंक जिसे भी भेजेंगे, वह यह जानकारी देख सकेगा। लिंक खोलने या पेज दोबारा लोड करने पर वह हमारे होस्ट तक भी पहुँचती है।</p>
       </section>
+      <section aria-labelledby="account">
+        <h2 id="account">पोर्टफ़ोलियो और खाता</h2>
+        <p>ब्रोकर की फ़ाइल आपके ब्राउज़र में ही पढ़ी जाती है; फ़ाइल हमें नहीं मिलती। खाता न हो तो उससे बनी सूची भी आपके डिवाइस पर ही रहती है।</p>
+        <p>खाता बनाने पर हम ये चीज़ें Amazon पर अपने डेटाबेस में रखते हैं:</p>
+        <ul>
+          <li>आपका ईमेल पता, और पासवर्ड ऐसे रूप में जिसे पढ़ा नहीं जा सकता</li>
+          <li>हर साइन-इन का समय, आईपी एड्रेस और ब्राउज़र</li>
+          <li>आपकी होल्डिंग: नाम, यूनिट, औसत कीमत और आपकी भरी मैच्योरिटी तारीख़</li>
+          <li>आप जो बॉन्ड फ़ॉलो करते हैं और जो अलर्ट लगाते हैं</li>
+        </ul>
+        <p>इनका इस्तेमाल सिर्फ़ आपको आपकी सूची दिखाने और माँगे गए ईमेल भेजने के लिए होता है। हम इन्हें न बेचते हैं, न विज्ञापन में इस्तेमाल करते हैं, न AI को भेजते हैं। दूसरे खाते इन्हें नहीं देख सकते; साइट चलाने वाला देख सकता है।</p>
+        <p>पोर्टफ़ोलियो पेज पर “मेरा खाता मिटाएँ” चुनने से खाता और उसमें सेव सब कुछ मिट जाता है।</p>
+      </section>
       <section aria-labelledby="saved">
         <h2 id="saved">आपके ब्राउज़र में क्या सेव होता है</h2>
-        <p>सिर्फ़ एक चीज़: अगर आप लाइट या डार्क मोड बदलते हैं, तो आपकी पसंद। यह आपके डिवाइस पर ही रहती है। ब्राउज़र की सेटिंग में इस साइट का डेटा मिटाने से यह भी मिट जाती है।</p>
+        <ul>
+          <li>लाइट या डार्क मोड की आपकी पसंद, अगर आप उसे बदलें</li>
+          <li>आपका पोर्टफ़ोलियो, अगर आप बिना खाते के उसे जोड़ें</li>
+          <li>आपका साइन-इन, जब तक आप साइन आउट न करें</li>
+        </ul>
+        <p>ब्राउज़र की सेटिंग में इस साइट का डेटा मिटाने से ये सब मिट जाते हैं।</p>
       </section>
       <section aria-labelledby="host">
         <h2 id="host">साइट कहाँ चलती है</h2>
@@ -98,9 +116,27 @@ const HOST = 'https://aws.amazon.com/privacy/';
         <p>The sums are done in your own browser. The amounts you enter aren't sent anywhere to be worked out.</p>
         <p>Some pages add what you entered to the page's link, so you can save or share it: the gold bond calculator (such as grams and price), the price check (the bond, amount and price), and the pages for finding a bond and comparing types (your choices). Anyone you send that link to can see those entries. They also reach our host when the link is opened or the page is reloaded.</p>
       </section>
+      <section aria-labelledby="account">
+        <h2 id="account">Your portfolio and account</h2>
+        <p>Your broker's file is read inside your browser; we never receive the file. Without an account, the list made from it stays on your device too.</p>
+        <p>If you create an account, we keep these in our database on Amazon:</p>
+        <ul>
+          <li>your email address, and your password in a form that can't be read back</li>
+          <li>the time, IP address and browser of each sign-in</li>
+          <li>your holdings: names, units, average prices and any maturity dates you enter</li>
+          <li>the bonds you follow and the alerts you set</li>
+        </ul>
+        <p>We use them only to show you your list and send the emails you ask for. We don't sell them, use them for ads or send them to the AI. Other accounts can't see them; the person who runs the site can.</p>
+        <p>To delete your account and everything saved in it, choose “Delete my account” on the portfolio page.</p>
+      </section>
       <section aria-labelledby="saved">
         <h2 id="saved">What is saved in your browser</h2>
-        <p>One thing: your choice of light or dark mode, if you change it. It stays on your device. Clearing this site's data in your browser settings removes it.</p>
+        <ul>
+          <li>your choice of light or dark mode, if you change it</li>
+          <li>your portfolio, if you add one without an account</li>
+          <li>your sign-in, until you sign out</li>
+        </ul>
+        <p>Clearing this site's data in your browser settings removes all of these.</p>
       </section>
       <section aria-labelledby="host">
         <h2 id="host">Where the site runs</h2>

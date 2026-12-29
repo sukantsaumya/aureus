@@ -12,6 +12,7 @@ export const CARDS: Record<string, { file: string; en: string; hi: string }> = {
   '/india/news': { file: 'news', en: 'What the headlines mean for bonds', hi: 'सुर्ख़ियों का बॉन्ड पर असर' },
   '/india/bonds': { file: 'bonds', en: 'Look up any bond that trades on NSE', hi: 'NSE पर बिकने वाला कोई भी बॉन्ड खोजें' },
   '/india/bond-types': { file: 'bond-types', en: 'Types of bonds, side by side', hi: 'हर तरह के बॉन्ड, आमने-सामने' },
+  '/india/portfolio': { file: 'portfolio', en: 'See what your holdings add up to', hi: 'देखें, आपका निवेश कुल कितना है' },
   '/india/park-money': { file: 'park-money', en: 'Where to park money, after tax', hi: 'पैसा कहाँ रखें, टैक्स के बाद' },
   '/india/check-quote': { file: 'check-quote', en: 'Is that bond price fair?', hi: 'क्या बॉन्ड का यह दाम सही है?' },
   '/india/gold-bond': { file: 'gold-bond', en: 'What is your gold bond worth?', hi: 'आपका गोल्ड बॉन्ड कितने का है?' },

@@ -425,7 +425,7 @@ tbody tr:hover > * { background-color: color-mix(in srgb, var(--accent-soft) 55%
 legend { padding: 0; margin-bottom: 8px; }
 .field-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); }
 .field .hint { color: var(--text-2); font-size: var(--size-small); }
-input[type='number'], input[type='date'], input[type='search'], input[type='text'], input[type='email'], select {
+input[type='number'], input[type='date'], input[type='search'], input[type='text'], input[type='email'], input[type='password'], select {
   font: inherit; font-family: var(--font-figures); color: var(--text); background: var(--field); border: 1px solid var(--edge); border-radius: var(--r-ctl);
   padding: 12px 12px; width: 100%; min-height: 48px;
 }

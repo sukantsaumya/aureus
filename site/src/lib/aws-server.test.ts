@@ -159,3 +159,24 @@ describe('Amplify Node.js server for /api/ask', () => {
     expect(seen).toEqual(['http://localhost:4321/data/india.json']);
   });
 });
+
+describe('deleting an account', () => {
+  it('deletes only the account that is signed in', async () => {
+    const removed: string[] = [];
+    const who = { whoIs: async (t: string) => (t === 'good' ? 'user-1' : null), remove: async (id: string) => (removed.push(id), true) };
+    const s = createServer(app({} as never, fetch, who));
+    await new Promise<void>((r) => s.listen(0, '127.0.0.1', r));
+    const url = `http://127.0.0.1:${(s.address() as AddressInfo).port}/api/delete-account`;
+    const post = (headers: Record<string, string>) => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: '{"userId":"user-2"}' }).then((r) => r.status);
+    try {
+      expect(await post({})).toBe(401);
+      expect(await post({ authorization: 'Bearer bad' })).toBe(401);
+      expect(await post({ authorization: 'Bearer good', 'sec-fetch-site': 'cross-site' })).toBe(403);
+      expect(removed).toEqual([]);
+      expect(await post({ authorization: 'Bearer good' })).toBe(200);
+      expect(removed).toEqual(['user-1']);
+    } finally {
+      s.close();
+    }
+  });
+});

@@ -13,6 +13,7 @@
  */
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { isIPv6 } from 'node:net';
+import { createServerAdmin } from '@aws-amplifygen3/auth-js/server';
 import { ask, type Env } from '../worker/index';
 
 export const SITE_ORIGIN = 'https://aureus.amplify.app';
@@ -123,12 +124,49 @@ export async function toRequest(req: IncomingMessage): Promise<Request> {
   return new Request(`${SITE_ORIGIN}${req.url ?? '/'}`, { method, headers, body });
 }
 
-export function app(env: Env, fetcher: typeof fetch = fetch) {
+/** Where accounts live. Amplify sets both on every deployment that has a backend. */
+export interface Accounts {
+  /** Whose sign-in this is; null when the token is missing, expired or made up. */
+  whoIs(token: string): Promise<string | null>;
+  remove(userId: string): Promise<boolean>;
+}
+export function accounts(url: string, key: string, fetcher: typeof fetch = fetch): Accounts {
+  return {
+    // The database checks the token's signature and answers with its owner.
+    async whoIs(token) {
+      const r = await fetcher(`${url}/rest/rpc/whoami`, {
+        method: 'POST', body: '{}', signal: AbortSignal.timeout(10_000),
+        headers: { 'content-type': 'application/json', apikey: key, authorization: `Bearer ${token}` },
+      });
+      const id = r.ok ? await r.json() : null;
+      return typeof id === 'string' && id ? id : null;
+    },
+    async remove(userId) {
+      const { error } = await createServerAdmin({ baseUrl: `${url}/auth` }).deleteUser({ userId });
+      if (error) console.error('delete-account', error.code ?? error.status); // the reason only, never who
+      return !error;
+    },
+  };
+}
+
+/** Deletes the account whose sign-in came with the request, and never any other. Its rows go with it (site/migrations/). */
+async function deleteAccount(req: IncomingMessage, who?: Accounts): Promise<Response> {
+  if (req.method !== 'POST') return refuse(405, 'method');
+  if (!who) return refuse(503, 'no-accounts');
+  const token = /^Bearer (\S+)$/.exec(req.headers.authorization ?? '')?.[1];
+  const id = token ? await who.whoIs(token) : null;
+  if (!id) return refuse(401, 'signed-out');
+  return (await who.remove(id)) ? new Response('{"ok":true}', { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } }) : refuse(502, 'not-deleted');
+}
+
+export function app(env: Env, fetcher: typeof fetch = fetch, who?: Accounts) {
   return async (req: IncomingMessage, res: ServerResponse) => {
     try {
       const path = (req.url ?? '/').split('?')[0];
       const response =
-        path === '/api/ask' ? (notFromHere(req) ?? (await ask(await toRequest(req), env, fetcher))) : refuse(404, 'not-found');
+        path === '/api/ask' ? (notFromHere(req) ?? (await ask(await toRequest(req), env, fetcher)))
+        : path === '/api/delete-account' ? (notFromHere(req) ?? (await deleteAccount(req, who)))
+        : refuse(404, 'not-found');
       res.writeHead(response.status, Object.fromEntries(response.headers));
       res.end(await response.text());
     } catch (e) {
@@ -153,5 +191,6 @@ if (process.env.PORT) {
       perDay: count(process.env.ASK_TOTAL_PER_DAY, 300),
     }),
   };
-  createServer(app(env)).listen(Number(process.env.PORT), process.env.HOST ?? '0.0.0.0');
+  const { AMPLIFY_BACKEND_URL: url, AMPLIFY_BACKEND_PUBLISHABLE_KEY: key } = process.env;
+  createServer(app(env, fetch, url && key ? accounts(url, key) : undefined)).listen(Number(process.env.PORT), process.env.HOST ?? '0.0.0.0');
 }

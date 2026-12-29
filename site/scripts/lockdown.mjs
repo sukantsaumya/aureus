@@ -15,7 +15,7 @@ const SCRIPT = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
 const HEAD = /<meta charset="utf-8"\s*\/?>/i;
 
 /** `html` with its policy placed first in the head, where it covers everything after it. */
-export function withPolicy(html) {
+export function withPolicy(html, backend = process.env.AMPLIFY_BACKEND_URL) {
   const hashes = new Set();
   for (const [, attrs, code] of html.matchAll(SCRIPT)) {
     if (/\ssrc=/i.test(attrs) || /application\/ld\+json/i.test(attrs)) continue;
@@ -27,7 +27,7 @@ export function withPolicy(html) {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
     "font-src 'self' data:",
-    "connect-src 'self' https://cloudflareinsights.com",
+    ["connect-src 'self' https://cloudflareinsights.com", ...(backend ? [new URL(backend).origin] : [])].join(' '), // accounts live on their own host
     "object-src 'none'",
     "base-uri 'none'",
     "form-action 'self'",

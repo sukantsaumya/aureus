@@ -32,7 +32,7 @@ But what's written about them is either jargon for professionals or marketing fr
 selling them.
 
 Aureus shows today's numbers, explains what they mean, and checks the prices you're quoted. It runs
-on public data, with no accounts, cookies or ads. Cloudflare Web Analytics counts page visits; the
+on public data, with no cookies or ads, and an account only for people who want to save a portfolio. Cloudflare Web Analytics counts page visits; the
 [privacy page](https://aureus.amplify.app/privacy/) says what that records.
 
 ## Contents
@@ -118,12 +118,17 @@ flowchart LR
 
 CCIL and IBJA only publish their last few days of data, so each run appends what they show to `history/`
 and the history grows over time. If a source is down, the previous day's section is kept and
-flagged as stale, so the site never goes blank. There is no database and no server beyond the one
-API route.
+flagged as stale, so the site never goes blank. None of this uses a database, so the public
+pages keep working if the accounts service is down.
 
 News is checked every 3 hours by its own job (`.github/workflows/news.yml`), which commits only when a
 story, explanation or check has changed, so quiet hours don't trigger a rebuild. The date on the news
 page is the last change, not the last look. GitHub can start scheduled jobs late, sometimes by hours.
+
+**My portfolio.** The page reads a broker's holdings file (.xlsx or .csv) inside the browser (`site/src/lib/importHoldings.ts`),
+matches it to the bonds above and adds it up (`site/src/lib/portfolio.ts`). The list stays in the browser unless the reader makes an
+account. To run it with accounts: `aws amplifygen3 local run` in `site/` (needs Docker). `npm run alerts` in `site/` emails
+people whose alert level has been reached; nothing schedules it yet.
 
 ## Tech stack
 
@@ -131,7 +136,8 @@ page is the last change, not the last look. GitHub can start scheduled jobs late
 | --- | --- |
 | Data pipeline | Python 3.11+, NumPy, pandas, SciPy |
 | Website | Astro 7, React 19, TypeScript, static output |
-| API | One Node.js route on Amplify compute, per-visitor rate limit |
+| API | Two Node.js routes on Amplify compute: questions (rate limited per visitor) and account deletion |
+| Accounts | Amplify Gen 3 backend: Postgres with row level security, email sign-in. Tables in `site/migrations/` |
 | AI | Google Gemini (news explanations and question fallback), with checks on every number it outputs |
 | Hosting and CI | AWS Amplify Gen 3 (deploys on push), GitHub Actions (daily data, news every 3 hours) |
 | Tests | pytest, ruff, Vitest |

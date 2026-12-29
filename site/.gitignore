@@ -5,3 +5,6 @@ dist/
 .dev.vars
 /.amplify/
 /.server/
+
+.secrets/
+/amplify.local.json
