@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState, type InputHTMLAttributes } from 'react';
+import { rupeeDigits } from '../../lib/format';
 
 interface Props extends Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange' | 'type'> {
   value: number;
@@ -24,7 +25,7 @@ export default function MoneyInput({ value, onChange, onFocus, onBlur, ...rest }
       onFocus={(e) => { setTyping(value ? String(value) : ''); onFocus?.(e); }}
       onBlur={(e) => { setTyping(null); onBlur?.(e); }}
       onChange={(e) => {
-        const digits = e.target.value.replace(/\D/g, '').slice(0, 12);
+        const digits = rupeeDigits(e.target.value);
         setTyping(digits);
         onChange(Number(digits));
       }}

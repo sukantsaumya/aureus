@@ -53,3 +53,6 @@ export function tenor(years: number, lang: Lang = 'en'): string {
   if (years < 1.5) return hi ? '1 साल' : '1 year';
   return `${Math.round(years)} ${hi ? 'साल' : 'years'}`;
 }
+
+/** The whole rupees in what someone typed or pasted: "Rs. 1,50,000.75" is 150000, not 15000075. */
+export const rupeeDigits = (typed: string) => typed.replace(/(\d)\.\d*/, '$1').replace(/\D/g, '').slice(0, 12);
