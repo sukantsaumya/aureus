@@ -225,6 +225,6 @@ export function toRow(b: Bond, lang: Lang): Row {
   return {
     isin: b.isin, symbol: b.symbol, kind: b.kind, name: bondTitle(b, lang), find: extra, state: b.state ?? '',
     due: b.maturity_exact ? b.maturity : b.maturity.slice(0, 4), years: b.years, price: b.price, ytm: yieldOf(b), pm: b.ytm_pm ?? 0, odd: oddYield(b),
-    premium: b.premium_pct ?? null, trade: liquidity(b, bondsData.days_of_history), value: b.value_3m,
+    premium: b.premium_pct == null ? null : b.premium_pct + 0 /* never -0 */, trade: liquidity(b, bondsData.days_of_history), value: b.value_3m,
   };
 }
