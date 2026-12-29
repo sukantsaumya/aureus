@@ -11,15 +11,6 @@ const { lang } = Astro.props as { lang: Lang };
 const hi = lang === 'hi';
 const to = (p: string) => href(lang, p);
 
-// Fees and tracking figures come from these pages; each is dated where it is quoted.
-const FEE_PAGES = {
-  dsp: 'https://www.dspim.com/invest/mutual-fund-schemes/exchange-traded-funds/gold-etf/dsgle-direct-growth',
-  kotak: 'https://www.kotakmf.com/mutual-funds/passive-funds/kotak-gold-etf',
-  hdfc: 'https://files.hdfcfund.com/s3fs-public/SID/2026-11/SID_HDFC%20Gold%20ETF%20Fund%20of%20Fund%20dated%20November%2025,%202026.pdf?VersionId=Ik9MGYmX5l0BLboKj4IM3G88GVkVEI8x',
-};
-const QUANTUM = 'https://www.quantumamc.com/FileCDN/ImportantDocuments/Scheme-Information-Document/SID_QGF-2026.pdf';
-const AMFI_FEES = 'https://www.amfiindia.com/ter-of-mf-schemes';
-const TARGET_DOC = 'https://portal.amfiindia.com/spages/13246.pdf';
 const LAW = { period: 'https://wm.incometaxindia.gov.in/w/section-2-1', debt: 'https://wm.incometaxindia.gov.in/w/section-76-106', rate: 'https://wm.incometaxindia.gov.in/w/section-197-78' };
 
 const gstOnLakh = `₹${(100000 * GOLD_GST / 100).toLocaleString('en-IN')}`;
@@ -120,8 +111,8 @@ const long = `${LONG_RATE}%`;
   <Section id="bonds" title={hi ? 'बॉन्ड ईटीएफ़' : 'Bond ETFs'}>
     <Notice tone="warn" title={hi ? 'ध्यान दें:' : 'Heads up:'}>
       {hi
-        ? <>बॉन्ड ईटीएफ़ का भाव गिर सकता है। तय साल वाला (टार्गेट मैच्योरिटी) ईटीएफ़ भी गारंटी वाला रिटर्न नहीं देता; ऐसे ही एक फ़ंड का <a href={TARGET_DOC} lang="en">अपना दस्तावेज़</a> यही कहता है।</>
-        : <>The price of a bond ETF can fall. A target-maturity ETF, which ends in a set year, is not a guaranteed return either; <a href={TARGET_DOC}>the document of one such fund</a> says so itself.</>}
+        ? <>बॉन्ड ईटीएफ़ का भाव गिर सकता है। तय साल वाला (टार्गेट मैच्योरिटी) ईटीएफ़ भी गारंटी वाला रिटर्न नहीं देता।</>
+        : <>The price of a bond ETF can fall. A target-maturity ETF, which ends in a set year, is not a guaranteed return either.</>}
     </Notice>
     <ul class="et-slips three" role="list">
       {slips[1].items.map((s) => (
@@ -185,15 +176,15 @@ const long = `${LONG_RATE}%`;
   <Section id="check" title={hi ? 'ख़रीदने से पहले चार बातें देखें' : 'Four things to check before you buy'}>
     <ol class="et-checks" role="list">
       {hi ? (<>
-        <li><h3>सालाना फ़ीस</h3><p>इसे एक्सपेंस रेशियो कहते हैं। सेबी ने ईटीएफ़ की मूल फ़ीस पर {BASE_FEE_CAP}% की सीमा रखी है; GST और सौदों का ख़र्च अलग। सितंबर से दिसंबर 2026 के बीच हमने तीन गोल्ड ईटीएफ़ देखे, जिनकी GST समेत सालाना फ़ीस <a href={FEE_PAGES.dsp}>0.45%</a>, <a href={FEE_PAGES.kotak}>0.52%</a> और <a href={FEE_PAGES.hdfc}>0.59%</a> थी। ये सिर्फ़ उदाहरण हैं, सिफ़ारिश नहीं। किसी भी फ़ंड की फ़ीस <a href={AMFI_FEES}>AMFI</a> पर देखें।</p></li>
+        <li><h3>सालाना फ़ीस</h3><p>इसे एक्सपेंस रेशियो कहते हैं। सेबी ने ईटीएफ़ की मूल फ़ीस पर {BASE_FEE_CAP}% की सीमा रखी है; GST और सौदों का ख़र्च अलग। किसी फ़ंड की आज की फ़ीस उसके अपने पेज या मासिक फ़ैक्टशीट पर मिलती है।</p></li>
         <li><h3>बाज़ार भाव और असली क़ीमत का फ़र्क़</h3><p>NAV एक यूनिट के सोने या बॉन्ड की असली क़ीमत है। iNAV उसी का दिन भर चलने वाला अंदाज़ा है, जो एक्सचेंज और फ़ंड की साइट पर मिलता है। iNAV ₹100 हो और आप ₹102 दें, तो 2% वहीं गया। लिमिट ऑर्डर लगाएँ, ताकि आपके तय भाव से ऊपर सौदा न हो।</p></li>
         <li><h3>रोज़ कितना बिकता है</h3><p>ब्रोकर के ऐप में दिन की ख़रीद-बिक्री (वॉल्यूम) और ख़रीद-बेच के भाव का फ़र्क़ देखें। कम सौदे और बड़ा फ़र्क़ हो, तो बेचते समय कम मिल सकता है।</p></li>
-        <li><h3>सोने या इंडेक्स से कितना पीछे रहा</h3><p>इसे ट्रैकिंग डिफ़रेंस कहते हैं। यह फ़ीस से ज़्यादा भी हो सकता है। <a href={QUANTUM}>एक गोल्ड ईटीएफ़ का दस्तावेज़</a> दिखाता है कि सितंबर 2026 तक के एक साल में वह सोने के भाव से 0.99% पीछे रहा।</p></li>
+        <li><h3>सोने या इंडेक्स से कितना पीछे रहा</h3><p>इसे ट्रैकिंग डिफ़रेंस कहते हैं। यह फ़ीस से ज़्यादा भी हो सकता है। फ़ंड की मासिक फ़ैक्टशीट में देखें।</p></li>
       </>) : (<>
-        <li><h3>The yearly fee</h3><p>Also called the expense ratio. SEBI caps an ETF's base fee at {BASE_FEE_CAP}% a year, with GST and trading costs on top. Three gold ETFs we looked at between September and December 2026 charged <a href={FEE_PAGES.dsp}>0.45%</a>, <a href={FEE_PAGES.kotak}>0.52%</a> and <a href={FEE_PAGES.hdfc}>0.59%</a> a year, GST included. They are examples, not recommendations. Look up any fund's fee at <a href={AMFI_FEES}>AMFI</a>.</p></li>
+        <li><h3>The yearly fee</h3><p>Also called the expense ratio. SEBI caps an ETF's base fee at {BASE_FEE_CAP}% a year, with GST and trading costs on top. You’ll find a fund’s current fee on its own page or in its monthly factsheet.</p></li>
         <li><h3>The gap between price and value</h3><p>NAV is what the gold or bonds behind one unit are worth. iNAV is a running estimate of it through the day, shown by the exchange and the fund. If iNAV is ₹100 and you pay ₹102, 2% is gone at once. Use a limit order, so you never pay more than the price you set.</p></li>
         <li><h3>How much it trades</h3><p>In your broker's app, look at the day's volume and the gap between the buying and selling prices. Few trades and a wide gap mean you may get less when you sell.</p></li>
-        <li><h3>How far it trails gold or its index</h3><p>This is the tracking difference, and it can be larger than the fee. <a href={QUANTUM}>One gold ETF's document</a> shows it trailed the gold price by 0.99% in the year to September 2026.</p></li>
+        <li><h3>How far it trails gold or its index</h3><p>This is the tracking difference, and it can be larger than the fee. Look for it in the fund’s monthly factsheet.</p></li>
       </>)}
     </ol>
   </Section>

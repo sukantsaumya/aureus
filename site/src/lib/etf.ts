@@ -41,7 +41,7 @@ export const GOLD_GST_SOURCE = 'https://gstcouncil.gov.in/sites/default/files/20
 export const BASE_FEE_CAP = 0.9;
 
 /* Starting values the visitor can change. Assumptions, not quotes. */
-export const FEE = 0.5; // % a year; the gold ETF fees we saw on fund houses' pages ran from 0.45% to 0.59% (Sep to Dec 2026)
+export const FEE = 0.5; // % a year; our example, below SEBI's cap
 export const TRADE_COST = 0.25; // % each time: brokerage, charges (0.015% stamp duty when buying, per NSE) and the price gap
 
 export interface GainTax {
