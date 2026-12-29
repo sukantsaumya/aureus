@@ -1,6 +1,7 @@
 ---
 // What the site really does with visitor data. Keep it in step with worker/index.ts and aws/server.ts (the question
 // helper), the visit counter in layouts/Base.astro and anything that writes to the browser's storage or the page address.
+import { ALERTS_ON } from '../lib/features';
 import Legal from '../components/Legal.astro';
 import { CONTACT_URL, SOURCE_URL, type Lang } from '../lib/i18n';
 
@@ -63,9 +64,9 @@ const HOST = 'https://aws.amazon.com/privacy/';
           <li>आपका ईमेल पता, और पासवर्ड ऐसे रूप में जिसे पढ़ा नहीं जा सकता</li>
           <li>हर साइन-इन का समय, आईपी एड्रेस और ब्राउज़र</li>
           <li>आपकी होल्डिंग: नाम, यूनिट, औसत कीमत और आपकी भरी मैच्योरिटी तारीख़</li>
-          <li>आप जो बॉन्ड फ़ॉलो करते हैं और जो अलर्ट लगाते हैं</li>
+          <li>{ALERTS_ON ? 'आप जो बॉन्ड फ़ॉलो करते हैं और जो अलर्ट लगाते हैं' : 'आप जो बॉन्ड फ़ॉलो करते हैं'}</li>
         </ul>
-        <p>इनका इस्तेमाल सिर्फ़ आपको आपकी सूची दिखाने और माँगे गए ईमेल भेजने के लिए होता है। हम इन्हें न बेचते हैं, न विज्ञापन में इस्तेमाल करते हैं, न AI को भेजते हैं। दूसरे खाते इन्हें नहीं देख सकते; साइट चलाने वाला देख सकता है।</p>
+        <p>इनका इस्तेमाल सिर्फ़ आपको आपकी सूची दिखाने और {ALERTS_ON ? 'माँगे गए' : 'साइन-अप या पासवर्ड के'} ईमेल भेजने के लिए होता है। हम इन्हें न बेचते हैं, न विज्ञापन में इस्तेमाल करते हैं, न AI को भेजते हैं। दूसरे खाते इन्हें नहीं देख सकते; साइट चलाने वाला देख सकता है।</p>
         <p>पोर्टफ़ोलियो पेज पर “मेरा खाता मिटाएँ” चुनने से खाता और उसमें सेव सब कुछ मिट जाता है।</p>
       </section>
       <section aria-labelledby="saved">
@@ -124,9 +125,9 @@ const HOST = 'https://aws.amazon.com/privacy/';
           <li>your email address, and your password in a form that can't be read back</li>
           <li>the time, IP address and browser of each sign-in</li>
           <li>your holdings: names, units, average prices and any maturity dates you enter</li>
-          <li>the bonds you follow and the alerts you set</li>
+          <li>{ALERTS_ON ? 'the bonds you follow and the alerts you set' : 'the bonds you follow'}</li>
         </ul>
-        <p>We use them only to show you your list and send the emails you ask for. We don't sell them, use them for ads or send them to the AI. Other accounts can't see them; the person who runs the site can.</p>
+        <p>We use them only to show you your list and send {ALERTS_ON ? 'the emails you ask for' : 'sign-up and password emails'}. We don't sell them, use them for ads or send them to the AI. Other accounts can't see them; the person who runs the site can.</p>
         <p>To delete your account and everything saved in it, choose “Delete my account” on the portfolio page.</p>
       </section>
       <section aria-labelledby="saved">

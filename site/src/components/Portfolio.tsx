@@ -5,6 +5,7 @@ import { date, fracPct, rupees } from '../lib/format';
 import { href, type Lang } from '../lib/i18n';
 import { ImportProblem, readHoldings, type ImportError, type Imported } from '../lib/importHoldings';
 import { finder, summarise, type Group, type Holding, type Known, type PortfolioData } from '../lib/portfolio';
+import { ALERTS_ON } from '../lib/features';
 import AccountForm from './AccountForm';
 import PortfolioAlerts from './PortfolioAlerts';
 import { BigNumber, Button, Certificate, Field, Notice, Segmented } from './ui';
@@ -277,7 +278,7 @@ export default function Portfolio({ lang }: { lang: Lang }) {
             </>
           ) : (
             <>
-              <p>{say('Right now your list is kept only in this browser. With a free account you can open it anywhere, follow bonds and get an email when a rate or price reaches a level you choose.', 'अभी आपकी सूची सिर्फ़ इसी ब्राउज़र में है। मुफ़्त खाते से आप इसे कहीं भी खोल सकते हैं, बॉन्ड फ़ॉलो कर सकते हैं और तय दर या कीमत आने पर ईमेल पा सकते हैं।')}</p>
+              <p>{ALERTS_ON ? say('Right now your list is kept only in this browser. With a free account you can open it anywhere, follow bonds and get an email when a rate or price reaches a level you choose.', 'अभी आपकी सूची सिर्फ़ इसी ब्राउज़र में है। मुफ़्त खाते से आप इसे कहीं भी खोल सकते हैं, बॉन्ड फ़ॉलो कर सकते हैं और तय दर या कीमत आने पर ईमेल पा सकते हैं।') : say('Right now your list is kept only in this browser. With a free account you can open it anywhere and follow bonds you don’t own.', 'अभी आपकी सूची सिर्फ़ इसी ब्राउज़र में है। मुफ़्त खाते से आप इसे कहीं भी खोल सकते हैं और बिना ख़रीदे बॉन्ड फ़ॉलो कर सकते हैं।')}</p>
               <AccountForm lang={lang} onIn={enter} />
             </>
           )}
@@ -342,7 +343,7 @@ function AccountEnd({ lang, email, onOut }: { lang: Lang; email: string; onOut: 
       {sure && (
         <div className="callout warn" role="group">
           <strong>{say('Delete your account?', 'खाता मिटा दें?')} </strong>
-          {say('Your holdings, followed bonds and alerts go with it. This can’t be undone.', 'होल्डिंग, फ़ॉलो किए बॉन्ड और अलर्ट भी मिट जाएँगे। यह वापस नहीं हो सकता।')}
+          {say('Your holdings and everything else you saved go with it. This can’t be undone.', 'आपकी होल्डिंग और सेव की गई बाकी चीज़ें भी मिट जाएँगी। यह वापस नहीं हो सकता।')}
           <div className="btn-row">
             <Button disabled={state === 'busy'} onClick={async () => { setState('busy'); if (await deleteAccount().catch(() => false)) onOut(); else setState('failed'); }}>{say('Delete account', 'खाता मिटाएँ')}</Button>
             <Button variant="ghost" onClick={() => { setSure(false); setState(''); }}>{say('Keep my account', 'खाता रखें')}</Button>

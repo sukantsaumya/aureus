@@ -3,6 +3,7 @@ import { addAlert, loadAlerts, removeAlert } from '../lib/account';
 import { priceText } from '../lib/bondRows';
 import { rupees } from '../lib/format';
 import { href, type Lang } from '../lib/i18n';
+import { ALERTS_ON } from '../lib/features';
 import { finder, reached, reading, type Alert, type Holding, type Known, type PortfolioData } from '../lib/portfolio';
 import { Field, Segmented } from './ui';
 
@@ -16,7 +17,7 @@ export default function PortfolioAlerts({ lang, data, list, saved, onUnfollow, a
   const [problem, setProblem] = useState('');
   const refresh = () => loadAlerts().then(setAlerts);
   const oops = () => setProblem(say('That wasn’t saved. Check your connection and try again.', 'यह सेव नहीं हुआ। कनेक्शन देखकर फिर कोशिश करें।'));
-  useEffect(() => { refresh().catch(() => setProblem(say('Your alerts couldn’t be loaded. Reload the page to try again.', 'आपके अलर्ट नहीं खुले। पेज दोबारा लोड करें।'))); }, []);
+  useEffect(() => { if (ALERTS_ON) refresh().catch(() => setProblem(say('Your alerts couldn’t be loaded. Reload the page to try again.', 'आपके अलर्ट नहीं खुले। पेज दोबारा लोड करें।'))); }, []);
 
   const find = finder(data.bonds);
   const bonds = [...new Map([asked, ...list.map((h) => find(h.code)), ...saved.map(find)].filter((b): b is Known => !!b).map((b) => [b.isin, b])).values()];
@@ -35,8 +36,8 @@ export default function PortfolioAlerts({ lang, data, list, saved, onUnfollow, a
   };
 
   return (
-    <div className="pf-two">
-      <div>
+    <div className={ALERTS_ON ? 'pf-two' : undefined}>
+      {ALERTS_ON && <div>
         <h3>{say('Email me when…', 'मुझे ईमेल करें जब…')}</h3>
         <form className="pf-form" noValidate onSubmit={(e) => { e.preventDefault(); add(); }}>
           <Field label={say('Watch', 'किस पर नज़र')}>
@@ -53,10 +54,10 @@ export default function PortfolioAlerts({ lang, data, list, saved, onUnfollow, a
           <button type="submit" className="btn btn-ghost">{say('Add alert', 'अलर्ट जोड़ें')}</button>
         </form>
         <p className="small muted">{say('Checked once a day, after the closing prices. Each alert is sent once.', 'दिन में एक बार, बंद कीमतें आने के बाद जाँच होती है। हर अलर्ट एक ही बार जाता है।')}</p>
-      </div>
+      </div>}
       <div>
-        <h3>{say('Your alerts', 'आपके अलर्ट')}</h3>
-        {alerts.length ? (
+        {ALERTS_ON && <h3>{say('Your alerts', 'आपके अलर्ट')}</h3>}
+        {!ALERTS_ON ? null : alerts.length ? (
           <ul className="pf-rows">{alerts.map((a) => (
             <li key={a.id}>
               <span>{subject(a)}<small>{a.direction === 'above' ? say('rises to', 'बढ़कर') : say('falls to', 'गिरकर')} {show(a, a.level)}{a.sent_at ? say(', sent', ', भेजा गया') : ''}</small></span>
