@@ -55,23 +55,23 @@ on public data, with no accounts, cookies or ads. Cloudflare Web Analytics count
     <td width="50%"><a href="https://aureus.amplify.app/india/"><img src="docs/screenshots/todays-rates.webp" alt="Today's rates in dark mode: the 10-year rate, a table of T-bill and bond yields, and the fitted yield curve"></a></td>
   </tr>
   <tr>
-    <td><b>Where to park?</b> Savings account, FD, T-bills, liquid and arbitrage funds ranked by what you keep after tax.</td>
-    <td><b>Rates today.</b> CCIL yields, a fitted Nelson-Siegel curve and what the numbers mean (dark mode).</td>
+    <td><b>Park money.</b> Savings account, FD, T-bills, liquid and arbitrage funds ranked by what you keep after tax.</td>
+    <td><b>Today's rates.</b> CCIL yields, a fitted Nelson-Siegel curve and what the numbers mean (dark mode).</td>
   </tr>
   <tr>
     <td><a href="https://aureus.amplify.app/india/check-quote/"><img src="docs/screenshots/check-quote.webp" alt="Check a bond price: enter a bond app's quote and get a verdict on whether it's fair"></a></td>
     <td><a href="https://aureus.amplify.app/india/gold-bond/"><img src="docs/screenshots/gold-bond.webp" alt="Gold bond calculator: Sovereign Gold Bond value after tax"></a></td>
   </tr>
   <tr>
-    <td><b>Is it fair?</b> Is a bond app's quote fair? Yield to maturity compared with the market, with any markup in rupees.</td>
-    <td><b>Gold bonds.</b> What a Sovereign Gold Bond pays back after tax under Budget 2026, for every exit date.</td>
+    <td><b>Check a price.</b> Is a bond app's quote fair? Yield to maturity compared with the market, with any markup in rupees.</td>
+    <td><b>Gold bond.</b> What a Sovereign Gold Bond pays back after tax under Budget 2026, for every exit date.</td>
   </tr>
   <tr>
     <td><a href="https://aureus.amplify.app/india/bond-types/"><img src="docs/screenshots/bond-types.webp" alt="Which kind of bond fits: pick a goal and compare types side by side"></a></td>
     <td><a href="https://aureus.amplify.app/india/news/"><img src="docs/screenshots/news.webp" alt="Bond news, explained: headlines checked against closing yields"></a></td>
   </tr>
   <tr>
-    <td><b>Compare bonds.</b> Twelve kinds of bonds, deposits and funds described the same way, filtered by goal and compared side by side.</td>
+    <td><b>Compare types.</b> Twelve kinds of bonds, deposits and funds described the same way, filtered by goal and compared side by side.</td>
     <td><b>News.</b> The week's headlines in plain language, checked against the day's closing yields.</td>
   </tr>
 </table>
@@ -86,13 +86,15 @@ on public data, with no accounts, cookies or ads. Cloudflare Web Analytics count
 
 | Page | What it does |
 | --- | --- |
-| **New here?** | What a bond is, in five minutes. |
-| **Rates today** | Government bond yields from CCIL, gold in rupees from IBJA, India vs US rates, and "if I lend ₹X to the government for Y years, what do I get?" |
-| **Compare bonds** | FDs, T-bills, G-secs, state bonds, Floating Rate Savings Bonds, gold bonds, 54EC, tax-free, PSU and corporate bonds, AT1s and debt funds. Pick a goal ("beat my FD", "I pay 30% tax"), compare any of them side by side, and see what ₹1 lakh grows to after tax at your slab. |
-| **Every bond** | All ~1,100 bonds that trade on NSE (central and state government bonds, T-bills, every Sovereign Gold Bond tranche, tax-free and company bonds), searchable by name, issuer, state, ISIN or symbol. Each has its own page with its price history, yield to maturity, how much its price moves if rates change, how often it trades, and how it's taxed and bought. |
-| **Where to park?** | Savings account, FD, T-bills, a government bond held to maturity, liquid and arbitrage funds, ranked by what you keep after tax for your amount, period and slab. Tax is modelled by when it's paid (yearly on interest, at sale for funds, as equity for arbitrage funds), because the timing is what changes the ranking. |
-| **Is it fair?** | Yield to maturity by Indian market conventions (30/360, clean price plus accrued interest), compared with CCIL yields of the nearest government bonds, with any markup in rupees. |
-| **Gold bonds** | What a Sovereign Gold Bond is worth after tax under Budget 2026, for every RBI exit date. |
+| **Learn** | What a bond is, in five short steps. |
+| **Home** | "If I lend ₹X to the government for Y years, what do I get?" at today's yields. |
+| **Today's rates** | Government bond yields from CCIL, gold in rupees from IBJA, and India vs US rates. |
+| **Compare types** | FDs, T-bills, G-secs, state bonds, Floating Rate Savings Bonds, gold bonds, 54EC, tax-free, PSU and corporate bonds, AT1s and debt funds. Pick a goal ("beat my FD", "I pay 30% tax"), compare any of them side by side, and see what ₹1 lakh grows to after tax at your slab. |
+| **Find a bond** | All ~1,100 bonds that trade on NSE (central and state government bonds, T-bills, every Sovereign Gold Bond tranche, tax-free and company bonds), searchable by name, issuer, state, ISIN or symbol. Each has its own page with its price history, yield to maturity, how much its price moves if rates change, how often it trades, and how it's taxed and bought. |
+| **ETFs** | What a gold or bond ETF leaves you after its fee, trading costs and tax; how the types compare, with sources; and a list of funds that links to their official pages. |
+| **Park money** | Savings account, FD, T-bills, a government bond held to maturity, liquid and arbitrage funds, ranked by what you keep after tax for your amount, period and slab. Tax is modelled by when it's paid (yearly on interest, at sale for funds, as equity for arbitrage funds), because the timing is what changes the ranking. |
+| **Check a price** | Yield to maturity by Indian market conventions (30/360, clean price plus accrued interest), compared with CCIL yields of the nearest government bonds, with any markup in rupees. |
+| **Gold bond** | What a Sovereign Gold Bond is worth after tax under Budget 2026, for every RBI exit date. |
 | **News** | The week's RBI announcements and bond headlines. Code checks each headline's claim against CCIL closing yields, then Gemini writes a plain-language explanation. That explanation is dropped if it contains any number not found in the source or the site's data, or anything that reads like advice. |
 | **Question helper** | Answers common questions from its own FAQ, and sends the rest to Gemini, grounded in the site's content and today's data. |
 
@@ -163,7 +165,7 @@ Surcharge is ignored. The model is written in Python (`src/sgb.py`) and ported t
 the site. A parity test checks the TypeScript port against test cases generated by the Python
 model (`pipeline/sgb_vectors.py`).
 
-**Every bond.** NSE publishes each trading day's closing prices as a public file (the bhavcopy). Bonds sit beside shares in their own series: GS, SG, TB and GB for central government, state, T-bill and gold bonds, and N, Y and Z series for company and PSU bonds. The pipeline keeps every day it sees in `history/nse_bonds.csv`. From a bond's short NSE name it reads the coupon, the maturity (exact for T-bills and some company bonds, otherwise the year) and the kind of bond. The issuer comes from the ISIN, which carries the issuer's code, looked up in NSE's list of listed companies. Yield to maturity is solved from the last price, with half-yearly coupons for government bonds and yearly ones for the rest. Where only the maturity year is known, the yield is marked approximate. Bonds that haven't traded in the last three months drop out of the list.
+**Every bond.** NSE publishes each trading day's closing prices as a public file (the bhavcopy). Bonds sit beside shares in their own series: GS, SG, TB and GB for central government, state, T-bill and gold bonds, and N, Y and Z series for company and PSU bonds. The pipeline keeps every day it sees in `history/nse_bonds.csv`. From a bond's short NSE name it reads the coupon, the maturity (exact for T-bills and some company bonds, otherwise the year) and the kind of bond. The issuer comes from the ISIN, which carries the issuer's code, looked up in NSE's list of listed companies. Yield to maturity is solved from the last price, with half-yearly coupons for government bonds and yearly ones for the rest. NSE's prices include the interest built up since the last payment, so that is taken out first; the payment day comes from the maturity date, or from the day the price drops by one payment. Where neither is known, the page shows the yield as an estimate or a range, or leaves it out if it could be too far off. A bond close to maturity gets no yield either: under two years when only the year is known, under six months when the date is. Bonds that haven't traded in the last three months drop out of the list.
 
 **Where to park money.** Liquid funds are estimated as the 3-month T-bill yield minus a 0.2% fee,
 and arbitrage funds as 0.5% below that. The page labels these as estimates, and visitors can edit
