@@ -90,6 +90,6 @@ describe('old Cloudflare address', async () => {
   it('sends every URL to the same page on the AWS site', () => {
     const r = redirect(new Request('https://bondsexplained.14saumya2004.workers.dev/india/park-money/?lang=hi'));
     expect(r.status).toBe(301);
-    expect(r.headers.get('location')).toBe('https://aureus.amplify.app/india/park-money/?lang=hi');
+    expect(r.headers.get('location')).toBe('https://aureus.sukantsaumya.tech/india/park-money/?lang=hi');
   });
 });

@@ -8,9 +8,9 @@
 
 English and हिन्दी · light and dark · rates refreshed every evening, news every 3 hours
 
-[**Open the live site →**](https://aureus.amplify.app/)
+[**Open the live site →**](https://aureus.sukantsaumya.tech/)
 
-[![Live site](https://img.shields.io/badge/live-aureus.amplify.app-0f5c4a?style=flat-square)](https://aureus.amplify.app/)
+[![Live site](https://img.shields.io/badge/live-aureus.sukantsaumya.tech-0f5c4a?style=flat-square)](https://aureus.sukantsaumya.tech/)
 [![Daily data](https://img.shields.io/github/actions/workflow/status/sukantsaumya/aureus/daily-data.yml?label=daily%20data&style=flat-square)](https://github.com/sukantsaumya/aureus/actions/workflows/daily-data.yml)
 [![Astro](https://img.shields.io/badge/Astro-7-bc52ee?style=flat-square&logo=astro&logoColor=white)](https://astro.build/)
 [![AWS Amplify](https://img.shields.io/badge/AWS-Amplify-ff9900?style=flat-square&logo=awsamplify&logoColor=white)](https://aws.amazon.com/amplify/)
@@ -33,7 +33,7 @@ selling them.
 
 Aureus shows today's numbers, explains what they mean, and checks the prices you're quoted. It runs
 on public data, with no cookies or ads, and an account only for people who want to save a portfolio. Cloudflare Web Analytics counts page visits; the
-[privacy page](https://aureus.amplify.app/privacy/) says what that records.
+[privacy page](https://aureus.sukantsaumya.tech/privacy/) says what that records.
 
 ## Contents
 
@@ -51,24 +51,24 @@ on public data, with no cookies or ads, and an account only for people who want 
 
 <table>
   <tr>
-    <td width="50%"><a href="https://aureus.amplify.app/india/park-money/"><img src="docs/screenshots/park-money.webp" alt="Where to park money: five options ranked by what you keep after tax"></a></td>
-    <td width="50%"><a href="https://aureus.amplify.app/india/"><img src="docs/screenshots/todays-rates.webp" alt="Today's rates in dark mode: the 10-year rate, a table of T-bill and bond yields, and the fitted yield curve"></a></td>
+    <td width="50%"><a href="https://aureus.sukantsaumya.tech/india/park-money/"><img src="docs/screenshots/park-money.webp" alt="Where to park money: five options ranked by what you keep after tax"></a></td>
+    <td width="50%"><a href="https://aureus.sukantsaumya.tech/india/"><img src="docs/screenshots/todays-rates.webp" alt="Today's rates in dark mode: the 10-year rate, a table of T-bill and bond yields, and the fitted yield curve"></a></td>
   </tr>
   <tr>
     <td><b>Park money.</b> Savings account, FD, T-bills, liquid and arbitrage funds ranked by what you keep after tax.</td>
     <td><b>Today's rates.</b> CCIL yields, a fitted Nelson-Siegel curve and what the numbers mean (dark mode).</td>
   </tr>
   <tr>
-    <td><a href="https://aureus.amplify.app/india/check-quote/"><img src="docs/screenshots/check-quote.webp" alt="Check a bond price: enter a bond app's quote and get a verdict on whether it's fair"></a></td>
-    <td><a href="https://aureus.amplify.app/india/gold-bond/"><img src="docs/screenshots/gold-bond.webp" alt="Gold bond calculator: Sovereign Gold Bond value after tax"></a></td>
+    <td><a href="https://aureus.sukantsaumya.tech/india/check-quote/"><img src="docs/screenshots/check-quote.webp" alt="Check a bond price: enter a bond app's quote and get a verdict on whether it's fair"></a></td>
+    <td><a href="https://aureus.sukantsaumya.tech/india/gold-bond/"><img src="docs/screenshots/gold-bond.webp" alt="Gold bond calculator: Sovereign Gold Bond value after tax"></a></td>
   </tr>
   <tr>
     <td><b>Check a price.</b> Is a bond app's quote fair? Yield to maturity compared with the market, with any markup in rupees.</td>
     <td><b>Gold bond.</b> What a Sovereign Gold Bond pays back after tax under Budget 2026, for every exit date.</td>
   </tr>
   <tr>
-    <td><a href="https://aureus.amplify.app/india/bond-types/"><img src="docs/screenshots/bond-types.webp" alt="Which kind of bond fits: pick a goal and compare types side by side"></a></td>
-    <td><a href="https://aureus.amplify.app/india/news/"><img src="docs/screenshots/news.webp" alt="Bond news, explained: headlines checked against closing yields"></a></td>
+    <td><a href="https://aureus.sukantsaumya.tech/india/bond-types/"><img src="docs/screenshots/bond-types.webp" alt="Which kind of bond fits: pick a goal and compare types side by side"></a></td>
+    <td><a href="https://aureus.sukantsaumya.tech/india/news/"><img src="docs/screenshots/news.webp" alt="Bond news, explained: headlines checked against closing yields"></a></td>
   </tr>
   <tr>
     <td><b>Compare types.</b> Twelve kinds of bonds, deposits and funds described the same way, filtered by goal and compared side by side.</td>

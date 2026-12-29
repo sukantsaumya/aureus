@@ -4,7 +4,7 @@ import lockdown from './scripts/lockdown.mjs';
 
 export default defineConfig({
   // The one public address: canonical links, link previews, the sitemap and robots.txt are all built from it.
-  site: 'https://aureus.amplify.app',
+  site: 'https://aureus.sukantsaumya.tech',
   integrations: [react(), lockdown()],
   trailingSlash: 'ignore',
   // Where accounts live. Both values are public: each table's own rules decide who can read what. Without them

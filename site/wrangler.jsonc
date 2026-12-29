@@ -3,6 +3,6 @@
   "name": "bondsexplained",
   "compatibility_date": "2026-12-11",
   // The site moved to AWS Amplify (amplify.jsonc). Workers Builds still deploys this on every push,
-  // so the old address keeps redirecting every URL to https://aureus.amplify.app (worker/redirect.ts).
+  // so the old address keeps redirecting every URL to https://aureus.sukantsaumya.tech (worker/redirect.ts).
   "main": "worker/redirect.ts"
 }

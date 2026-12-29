@@ -3,7 +3,7 @@ import { date, rupees } from './format';
 import { href } from './i18n';
 import { reading, type Alert, type PortfolioData } from './portfolio';
 
-const SITE = 'https://aureus.amplify.app';
+const SITE = 'https://aureus.sukantsaumya.tech';
 
 const escape = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 

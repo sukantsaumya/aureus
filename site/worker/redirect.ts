@@ -1,9 +1,9 @@
 /**
  * The old Cloudflare address (bondsexplained.14saumya2004.workers.dev) now only redirects: the site
- * moved to AWS Amplify. Every path and query string goes to the same place on the new site, so old
+ * moved to AWS Amplify, at its own address. Every path and query string goes to the same place on the new site, so old
  * links and shares keep working.
  */
-export const NEW_SITE = 'https://aureus.amplify.app';
+export const NEW_SITE = 'https://aureus.sukantsaumya.tech';
 
 export function redirect(request: Request): Response {
   const url = new URL(request.url);

@@ -27,7 +27,7 @@ h1{font:700 ${lang === 'hi' ? '78px/1.35' : '88px/1.08'} Playfair,Deva;letter-sp
 p{font:600 28px/1.4 Raleway,Deva;color:#2c4d3e}
 </style><div class="body">
 <div class="logo">${outline(logo.full)}${outline(logo.word)}</div>
-<h1 lang="${lang}">${text}</h1><p>aureus.amplify.app${lang === 'hi' ? '/hi' : ''}</p></div>`;
+<h1 lang="${lang}">${text}</h1><p>aureus.sukantsaumya.tech${lang === 'hi' ? '/hi' : ''}</p></div>`;
 
 mkdirSync('public/social', { recursive: true });
 const tmp = mkdtempSync(join(tmpdir(), 'social-'));

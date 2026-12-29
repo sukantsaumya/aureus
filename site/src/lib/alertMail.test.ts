@@ -57,7 +57,7 @@ describe('the email itself', () => {
     expect(text).toContain('13,000');
     expect(html).toContain(`<html lang="${lang}">`);
     expect(html).toContain(MAIL_HEAD);
-    expect(html).toMatch(/<a href="(https:\/\/aureus\.amplify\.app\/[^"]*)"[^>]*>\1<\/a>/);
+    expect(html).toMatch(/<a href="(https:\/\/aureus\.sukantsaumya\.tech\/[^"]*)"[^>]*>\1<\/a>/);
   });
 
   it('escapes what it inserts', () => {

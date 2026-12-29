@@ -88,6 +88,10 @@ const BAR = { light: '#ffffff', dark: '#0e0f10' };
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // The site's first address. Amplify can't forward it, so the page does.
+      if (location.hostname === 'aureus.amplify.app') location.replace('https://aureus.sukantsaumya.tech' + location.pathname + location.search + location.hash);
+    </script>
     <Seo title={isHome && title === t.home ? `${site}: ${hi ? 'भारत के सरकारी बॉन्ड और सोना, आसान भाषा में' : 'Indian government bonds and gold, explained'}` : `${title} · ${site}`} {description} {lang} path={here} {noindex} {type} {image} />
     <meta name="theme-color" content={BAR.light} media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content={BAR.dark} media="(prefers-color-scheme: dark)" />
@@ -102,7 +106,7 @@ const BAR = { light: '#ffffff', dark: '#0e0f10' };
     {import.meta.env.PROD && (
       /* Cloudflare Web Analytics. The token is public. Only the live site is counted, never local builds or previews. */
       <script is:inline>
-        if (location.hostname === 'aureus.amplify.app') {
+        if (location.hostname === 'aureus.sukantsaumya.tech') {
           const s = document.createElement('script');
           s.defer = true;
           s.src = 'https://static.cloudflareinsights.com/beacon.min.js';

@@ -18,6 +18,7 @@ import { createClient } from '@aws-amplifygen3/backend-client-js';
 import { fromNodeProviderChain } from '@aws-sdk/credential-providers';
 import { ask, type Env } from '../worker/index';
 
+/** Amplify's own address for the live site: it keeps working whatever happens to the public domain's DNS. */
 export const SITE_ORIGIN = 'https://aureus.amplify.app';
 
 /** Static files from `origin`, cached so each question isn't two downloads. Only the path asked for is used. */
