@@ -167,6 +167,7 @@ const more = hi
   .lc-key .is-int b::before { background: var(--lc-int); }
   .lc-foot { font-size: 0.85rem; line-height: 1.5; color: var(--text-2); margin: 0; max-width: none; }
   @media (forced-colors: active) {
+    .lc-result .label { position: relative; z-index: 1; } /* the browser paints a block behind the big figure */
     .lc-bar, .lc-key b::before { forced-color-adjust: none; }
     .lc-own, .lc-key b::before { background: CanvasText; }
     .lc-int, .lc-key .is-int b::before { background: Highlight; }
