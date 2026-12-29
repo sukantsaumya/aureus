@@ -27,7 +27,7 @@ export interface NavPage {
 export interface NavSection {
   id: 'learn' | 'rates' | 'bonds' | 'tools';
   label: Record<Lang, string>;
-  /** Where the menu item goes. Tools has no page of its own: it opens a menu of its pages. */
+  /** The section's own page. Tools has none, so its menu item goes to its first page (see startOf). */
   path?: string;
   pages: NavPage[];
 }
@@ -68,6 +68,9 @@ export const NAV: NavSection[] = [
     ],
   },
 ];
+
+/** Where a section's menu item goes. Its other pages are in the row below the menu. */
+export const startOf = (s: NavSection) => s.path ?? s.pages[0].path;
 
 /** Which menu item a page sits under, from its English path. A single bond's page sits under Bonds. */
 export const sectionOf = (path: string): NavSection | undefined =>
