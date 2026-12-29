@@ -130,13 +130,13 @@ const more = hi
   .hm-index li:hover { background: var(--accent-soft); }
   .hm-index span { color: var(--text-2); font-size: 1rem; }
   @media (min-width: 900px) {
-    .hm-intro { display: grid; grid-template-columns: auto minmax(0, 40ch); justify-content: space-between; align-items: end; gap: var(--s8); margin: var(--s8) 0 var(--s6); }
+    .hm-intro { margin: var(--s4) 0 var(--s3); }
     .hm-intro h1 { font-size: var(--size-h1); line-height: 1.1; }
-    .hm-intro p { display: block; }
-    .hm-block { margin-top: var(--s12); }
+    .hm-intro p { display: block; margin-top: var(--s2); max-width: none; }
+    .hm-block { margin-top: var(--s6); }
+    .hm-block + .hm-block { margin-top: var(--s12); }
     .hm-end { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s16); margin-top: var(--section); }
   }
-  @media (min-width: 1080px) { .hm-intro { grid-template-columns: max-content minmax(0, 1fr); } }
 </style>
 
 <style is:global>
@@ -168,9 +168,10 @@ const more = hi
     .lc-int, .lc-key .is-int b::before { background: Highlight; }
   }
   @media (min-width: 900px) {
-    .lc { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr); grid-template-rows: auto 1fr; gap: var(--s6) var(--s16); padding: var(--s6) var(--s2); }
-    .lc-form { gap: var(--s6); }
-    .lc-result { --face-max: 6.2rem; grid-area: 1 / 2 / span 2; }
+    .lc { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr); grid-template-rows: auto 1fr; gap: var(--s4) var(--s16); padding: var(--s3) var(--s2) var(--s2); }
+    .lc-form { gap: var(--s4); }
+    .lc-sum { margin-top: var(--s4); }
+    .lc-result { --face-max: 5.6rem; grid-area: 1 / 2 / span 2; }
     .lc-foot { align-self: end; }
   }
 </style>
