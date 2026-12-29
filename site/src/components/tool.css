@@ -26,6 +26,24 @@
 .tl-answer .bignum-value { font-size: clamp(3rem, 13vw, 5.2rem); }
 .tl-answer .bignum-label { min-height: 2lh; display: grid; align-content: end; text-wrap: balance; }
 
+/* questions first, then the answer, in the order they're read */
+.tl-ask { border: 0; padding: 0; }
+@media (min-width: 900px) {
+  .tl-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .tl-answer { border-left: 1px solid var(--line); padding-left: var(--s8); }
+}
+/* on phones the figure waits at the foot of the screen until the page reaches its place, so every change shows */
+@media (max-width: 899.98px) {
+  .tl-split { display: block; }
+  .tl-answer { display: contents; }
+  .tl-answer .bignum { margin-top: var(--s6); padding-block: var(--s3); background: var(--surface); border-top: 1px solid var(--rule); }
+  .tl-more { margin-top: var(--s4); }
+}
+@media (max-width: 899.98px) and (min-height: 540px) {
+  .tl-answer .bignum { position: sticky; bottom: var(--tabbar-h); z-index: 2; }
+  .tl-ask :is(button, input, select, summary) { scroll-margin-bottom: 170px; } /* keyboard focus stays clear of it */
+}
+
 .tl-steady { display: grid; }
 .tl-steady > * { grid-area: 1 / 1; min-width: 0; }
 .tl-steady > :not([data-on]) { visibility: hidden; }

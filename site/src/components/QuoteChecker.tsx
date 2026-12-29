@@ -531,7 +531,7 @@ export default function QuoteChecker({ points, curveDate, lang = 'en' }: Props) 
   return (
     <div className="pc" ref={top}>
       <div className="pc-main" key="main">
-        <Certificate title={step === 'verdict' ? t.band : t.count(at + 1, questions.length)} foot={t.foot(d(curveDate))}>
+        <Certificate label={t.band} title={step === 'verdict' ? undefined : t.count(at + 1, questions.length)} foot={t.foot(d(curveDate))}>
           {result ? (
             <>
               <VerdictFace r={result} a={a} t={t} d={d} curveDate={curveDate} heading={heading} />
