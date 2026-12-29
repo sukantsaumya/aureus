@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src import data, india
+from src import checks, data, india
 from src.yield_curve_model import calibrate_ns, calibrate_nss
 
 log = logging.getLogger("pipeline")
@@ -193,7 +193,13 @@ def rates_section(
 # ---------------------------------------------------------------- main
 
 
-def build(out_dir: Path, history_dir: Path, get=india._get, fetch_us=data.fetch_treasury) -> dict:
+def build(
+    out_dir: Path,
+    history_dir: Path,
+    get=india._get,
+    fetch_us=data.fetch_treasury,
+    today: dt.date | None = None,
+) -> dict:
     out_path = out_dir / "india.json"
     previous = json.loads(out_path.read_text()) if out_path.exists() else {}
     stale: list[str] = []
@@ -208,20 +214,26 @@ def build(out_dir: Path, history_dir: Path, get=india._get, fetch_us=data.fetch_
             if name in previous:
                 result[name] = previous[name]
 
+    today = today or checks.today_ist()
+
+    def stored(path: Path) -> pd.DataFrame:
+        return pd.read_csv(path, dtype=str) if path.exists() else pd.DataFrame()
+
     # CCIL: append today's curve to the history, then build from the history.
+    ccil_path = history_dir / "ccil.csv"
     try:
         ccil_new = india.parse_ccil(get(india.CCIL_URL)).assign(
             date=lambda df: df["date"].map(dt.date.isoformat)
         )
+        ccil_new = checks.ccil(ccil_new, stored(ccil_path), today)
     except Exception as exc:
         log.warning("ccil fetch failed: %s", exc)
         stale.append(f"ccil: {exc}")
         ccil_new = pd.DataFrame()
-    ccil_path = history_dir / "ccil.csv"
     if not ccil_new.empty:
         ccil_hist = merge_history(ccil_path, ccil_new, ["date", "security"])
     else:
-        ccil_hist = pd.read_csv(ccil_path, dtype=str) if ccil_path.exists() else pd.DataFrame()
+        ccil_hist = stored(ccil_path)
     if not ccil_hist.empty:
         attempt("curve", lambda: curve_section(ccil_hist))
     elif "curve" in previous:
@@ -233,11 +245,12 @@ def build(out_dir: Path, history_dir: Path, get=india._get, fetch_us=data.fetch_
         ibja_new = india.parse_ibja(get(india.IBJA_URL)).assign(
             date=lambda df: df["date"].map(dt.date.isoformat)
         )
+        ibja_new = checks.ibja(ibja_new, stored(ibja_path), today)
         ibja_hist = merge_history(ibja_path, ibja_new, ["date"])
     except Exception as exc:
         log.warning("ibja fetch failed: %s", exc)
         stale.append(f"ibja: {exc}")
-        ibja_hist = pd.read_csv(ibja_path, dtype=str) if ibja_path.exists() else pd.DataFrame()
+        ibja_hist = stored(ibja_path)
     ibja = (
         pd.Series(
             ibja_hist["gold_999"].astype(float).values, index=pd.to_datetime(ibja_hist["date"])

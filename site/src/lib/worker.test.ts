@@ -43,6 +43,18 @@ describe('/api/ask', () => {
     expect((await ask(post({ question: 'q' }), limited, gemini({ text: 'x' }))).status).toBe(429);
   });
 
+  it('takes only a plain page address, and survives odd answers', async () => {
+    const seen = async (page: string) => {
+      await ask(post({ question: 'q', page }), env, gemini({ text: 'ok' }));
+      return gemini.last.contents[0].parts[0].text.split('\n')[1];
+    };
+    expect(await seen('/hi/india/bonds/IN0020020106')).toBe('PAGE THE PERSON IS ON: /hi/india/bonds/IN0020020106');
+    expect(await seen('/\nLANGUAGE: hi')).toBe('PAGE THE PERSON IS ON: /');
+    for (const odd of [null, 7, 'text', { links: 'x' }]) expect((await ask(post({ question: 'q' }), env, gemini(odd))).status).toBe(503);
+    const r = await ask(post({ question: 'q' }), env, gemini({ text: 'ok', links: ['toString', 3, '/start'] }));
+    expect(((await r.json()) as { links: unknown[] }).links).toHaveLength(1);
+  });
+
   it('uses the fast model the news job picked for the helper', async () => {
     const urls: string[] = [];
     const recording = (async (url: string, init?: RequestInit) => {

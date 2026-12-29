@@ -22,6 +22,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from . import checks
 from .data import DEFAULT_DB
 
 log = logging.getLogger(__name__)
@@ -43,7 +44,7 @@ def _get(url: str, timeout: int = 60) -> str:
     # CCIL, IBJA and Yahoo want a browser-like user agent.
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+        return checks.read(resp).decode("utf-8", errors="replace")
 
 
 def _cells(table_html: str) -> list[list[str]]:

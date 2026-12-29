@@ -70,6 +70,10 @@ FEEDS = [
     ("gnews", "Google News", google_news("G-sec OR T-bill auction India")),
 ]
 
+# Where each feed's links lead. Google's go through news.google.com, whichever paper wrote the story.
+LINK_HOSTS = {"rbi": "rbi.org.in", "brecorder": "brecorder.com", "gnews": "news.google.com"}
+MAX_TITLE = 300  # characters; a longer headline is a broken or hostile feed
+
 MAX_ITEMS = 30  # newest stories taken from the feeds
 MAX_PAGE = MAX_ITEMS + 10  # stories kept in news.json, including ones the feeds no longer list
 KEEP_DAYS = 7
@@ -145,6 +149,17 @@ def parse_feed(xml_text: str, kind: str, source_name: str) -> list[dict]:
     return out
 
 
+def usable(item: dict) -> bool:
+    """A normal headline with an https link to where that feed's links go."""
+    link, home = urllib.parse.urlsplit(item["url"]), LINK_HOSTS[item["feed"]]
+    host = link.hostname or ""
+    return (
+        link.scheme == "https"
+        and (host == home or host.endswith("." + home))
+        and len(item["title"]) <= MAX_TITLE
+    )
+
+
 def relevant(item: dict) -> bool:
     t = item["title"]
     if item["feed"] == "gnews" and not TRUSTED.search(item["publisher"]):
@@ -164,7 +179,7 @@ def collect(get, now: dt.datetime) -> tuple[list[dict], list[str]]:
     items, errors = [], []
     for kind, name, url in FEEDS:
         try:
-            items += [i for i in parse_feed(get(url), kind, name) if relevant(i)]
+            items += [i for i in parse_feed(get(url), kind, name) if usable(i) and relevant(i)]
         except Exception as exc:  # one feed failing shouldn't stop the others
             errors.append(f"{name}: {exc}")
             log.warning("feed failed: %s: %s", name, exc)
@@ -421,7 +436,9 @@ def _http_json(url: str, key: str, body: dict | None = None, quick: bool = False
             if exc.code in (429, 500, 503) and attempt < tries - 1:
                 time.sleep(20)
                 continue
-            raise RuntimeError(f"Gemini HTTP {exc.code}: {exc.read()[:300]!r}") from None
+            # The message ends up in the public news.json; what Google wrote goes to the log only.
+            log.warning("Gemini HTTP %s: %r", exc.code, exc.read()[:300])
+            raise RuntimeError(f"Gemini HTTP {exc.code}") from None
     raise RuntimeError("unreachable")
 
 
@@ -499,6 +516,11 @@ ADVICE = re.compile(
     r"\bwill (rise|fall|go up|go down|increase|decrease)\b|\bexpected to (rise|fall)\b",
     re.I,
 )
+# The explanations never need a link, an email address or a phone number.
+CONTACT = re.compile(
+    r"https?:|www\.|\w@\w|\b[\w-]+\.(?:com|in|org|net|io|co|info|xyz)\b|\d{10}", re.I
+)
+MAX_FIELD = 1000  # characters
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 FREE_NUMBERS = {
     "0",
@@ -541,6 +563,10 @@ def vet(row: dict, item: dict, context: str) -> tuple[dict | None, str | None]:
         return None, "empty"
     if ADVICE.search(text):
         return None, "advice or prediction"
+    if CONTACT.search(text):
+        return None, "link or contact details"
+    if any(len(str(row.get(f, ""))) > MAX_FIELD for f in fields):
+        return None, "too long"
     allowed = _numbers(item["title"] + " " + item["summary"] + " " + context) | FREE_NUMBERS
     stray = sorted(n for n in _numbers(text) if n not in allowed)
     if stray:
