@@ -355,14 +355,15 @@ const near = { rootMargin: '400px' };
 
   /* the jump bar: three figures, three places on the page */
   .jump { position: sticky; top: 0; z-index: 10; margin-top: var(--s4); background: var(--page); }
-  .jump > .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--rule); background: var(--surface); }
-  .jump a { display: grid; align-content: center; justify-items: center; min-height: calc(var(--jump-h) - 2px); padding: 6px 4px; color: var(--text); text-decoration: none; text-align: center; }
-  .jump a + a { border-left: 1px dashed var(--rule); }
+  .jump > .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--box); border-radius: var(--r); background: var(--surface); }
+  .jump a { display: grid; border-radius: var(--r-ctl); align-content: center; justify-items: center; min-height: calc(var(--jump-h) - 2px); padding: 6px 4px; color: var(--text); text-decoration: none; text-align: center; }
+  .jump a + a { border-left: 1px var(--dash) var(--rule); }
   .jump-name { font-weight: 600; font-size: 0.82rem; line-height: 1.35; color: var(--text-2); }
   .jump-value { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1.25; }
   .jump a:hover { background: var(--accent-soft); }
-  .jump a[aria-current] { background: var(--accent); }
-  .jump a[aria-current] > span { color: var(--accent-ink); }
+  .jump a[aria-current] { background: light-dark(var(--accent), var(--band-bg)); box-shadow: inset 0 -3px var(--mark); }
+  .jump a[aria-current] > span { color: light-dark(var(--accent-ink), var(--text)); }
+  .jump a[aria-current] > .goldfig { color: light-dark(var(--accent-ink), var(--gold)); }
   .goldfig { color: var(--gold); }
 
   .split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s8); }
@@ -373,13 +374,13 @@ const near = { rootMargin: '400px' };
   .rates :global(details.more[open]) { padding-bottom: var(--s4); }
 
   /* the rate board */
-  .board { background: var(--surface); border: 1px solid var(--rule); font-family: var(--font); align-self: start; }
+  .board { background: var(--sheet); border: 1px solid var(--box); font-family: var(--font); align-self: start; }
   .board caption, .held caption { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.35rem, 2.2vw, 1.65rem); line-height: 1.25; padding-bottom: var(--s3); }
   .board :is(th, td) { padding: 7px 12px; }
-  .board tbody :is(th, td) { border-bottom: 1px dashed var(--line); }
+  .board tbody :is(th, td) { border-bottom: 1px var(--dash) var(--line); }
   .board thead th { line-height: 1.3; }
   .board thead th:first-child { width: 38%; }
-  .board tbody .group th { padding-block: 5px; background: var(--band-bg); border-block: 1px solid var(--rule); font-size: var(--size-small); color: var(--text-2); }
+  .board tbody .group th { padding-block: 5px; background: light-dark(var(--band-bg), transparent); border-block: 1px solid light-dark(var(--rule), var(--line)); font-size: var(--size-small); color: light-dark(var(--text-2), var(--accent)); }
   .board tbody th { font-size: 1.1rem; line-height: 1.3; }
   .board .sec { display: none; font-weight: 500; font-size: 0.82rem; color: var(--text-2); }
   .board .moved { font-family: var(--font-figures); font-size: var(--size-small); color: var(--text-2); white-space: nowrap; }
@@ -420,7 +421,7 @@ const near = { rootMargin: '400px' };
     .ask { margin: 0; font-size: 1.35rem; max-width: none; }
     .per { font-size: 1.35rem; }
     .answer, .per { display: inline; }
-    .why { border-left: 1px dashed var(--rule); padding-left: var(--s12); }
+    .why { border-left: 1px var(--dash) var(--rule); padding-left: var(--s12); }
     .why p { margin-inline: 0; text-wrap: pretty; font-size: 1.1rem; }
     .why p:first-child { margin-top: 0; }
     .board .sec { display: block; }

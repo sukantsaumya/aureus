@@ -154,26 +154,26 @@ const more = hi
   .lc-pay strong { color: var(--text); font-weight: 700; }
   /* your money and the interest on it, year by year (GrowthChart.tsx) */
   .lc-chart { margin-top: var(--s4); }
-  .lc-cols { display: flex; align-items: stretch; gap: 4px; height: 112px; border-bottom: 1px solid var(--rule); }
+  .lc-cols { display: flex; align-items: stretch; gap: 4px; height: 112px; border-bottom: 1px solid var(--edge); }
   .lc-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; }
   .lc-int { min-height: 2px; background: var(--accent); }
-  .lc-own { border: 1px solid var(--axis); border-bottom: 0; background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 5px); }
+  .lc-own { border: 1px solid var(--axis); border-bottom: 0; background: light-dark(transparent, #34383b) repeating-linear-gradient(to bottom, light-dark(var(--line), transparent) 0 1px, transparent 1px 5px); }
   .lc-chart p { display: flex; margin: 6px 0 0; max-width: none; font-size: 0.85rem; line-height: 1.4; color: var(--text-2); }
   .lc-ends { justify-content: space-between; }
   .lc-key { flex-wrap: wrap; gap: 2px var(--s4); }
   .lc-key span::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--axis); }
   .lc-key .is-int::before { background: var(--accent); border-color: var(--accent); }
-  .lc-key .is-own::before { background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 4px); }
-  .lc-stubs { display: flex; margin: var(--s4) calc(-1 * var(--bleed)) 0; background: var(--band-bg); border-block: 1px solid var(--rule); font-family: var(--font-label); font-weight: 600; font-size: var(--size-label); line-height: 1; }
+  .lc-key .is-own::before { background: light-dark(transparent, #34383b) repeating-linear-gradient(to bottom, light-dark(var(--line), transparent) 0 1px, transparent 1px 4px); }
+  .lc-stubs { display: flex; margin: var(--s4) calc(-1 * var(--bleed)) 0; background: var(--band-bg); border-block: 1px solid var(--box); font-family: var(--font-label); font-weight: 600; font-size: var(--size-label); line-height: 1; }
   .lc-stubs span { flex: 1 1 0; min-width: 0; display: grid; place-items: center; min-height: 34px; }
-  .lc-stubs span + span { border-left: 1px dashed var(--rule); }
+  .lc-stubs span + span { border-left: 1px var(--dash) var(--rule); }
   .lc-stubs .lc-last { flex: 0 0 auto; padding: 0 var(--s2); background: var(--accent); color: var(--accent-ink); white-space: nowrap; }
   .lc-foot { font-size: 0.8rem; line-height: 1.5; color: var(--text-2); margin: var(--s3) 0 0; max-width: none; }
   :lang(hi) .lc-stubs { font-family: var(--font); }
   @media (max-width: 899.98px) { .lc-stubs span:not(.lc-last) { font-size: 0; } }
   @media (min-width: 900px) {
     .lc { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1.12fr) minmax(0, 0.86fr); column-gap: var(--s6); align-items: center; }
-    .lc-form { gap: var(--s6); align-self: stretch; align-content: center; padding-right: var(--s6); border-right: 1px dashed var(--rule); }
+    .lc-form { gap: var(--s6); align-self: stretch; align-content: center; padding-right: var(--s6); border-right: 1px var(--dash) var(--rule); }
     .lc-form .segmented label { padding-inline: 4px; }
     .lc-result { text-align: left; margin: 0; --face-h: 6.4rem; }
     .lc-note { font-size: 1.1rem; }

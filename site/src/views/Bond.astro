@@ -366,7 +366,7 @@ const facts: [string, string][] = [
   .one-stale { margin-top: var(--s4); }
   .one-sum { margin: var(--s4) 0 0; font-size: 1.1rem; }
   .one-risks { margin: 0 0 var(--s4); display: grid; }
-  .one-risks > div { display: grid; gap: var(--s1); padding-block: var(--s4); border-top: 1px dashed var(--axis); }
+  .one-risks > div { display: grid; gap: var(--s1); padding-block: var(--s4); border-top: 1px var(--dash) light-dark(var(--axis), var(--rule)); }
   .one-risks > div:first-child { border-top: 0; padding-top: 0; }
   .one-risks dt { font-weight: 600; }
   .one-risks dd { margin: 0; }
@@ -377,7 +377,7 @@ const facts: [string, string][] = [
   .one-source p { margin: 0; }
   @media (min-width: 900px) {
     .one-face { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s12); align-items: center; padding-block: var(--s4); }
-    .one-number { --size-face: 4.8rem; border-left: 1px dashed var(--rule); padding-left: var(--s12); }
+    .one-number { --size-face: 4.8rem; border-left: 1px var(--dash) var(--rule); padding-left: var(--s12); }
     .one-lines { display: flex; border-top: 1px solid var(--rule); }
     .one-lines > div { flex: 1 1 0; display: block; border-top: 0; padding: var(--s3); }
     .one-lines > div + div { border-left: 1px solid var(--rule); }

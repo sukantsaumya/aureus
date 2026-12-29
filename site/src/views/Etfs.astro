@@ -220,15 +220,15 @@ const long = `${LONG_RATE}%`;
 
   /* your money, your units, the fund's gold or bonds: three boxes joined by a line */
   .et-chain { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s6); }
-  .et-chain > li { max-width: none; position: relative; border: 1px solid var(--rule); background: var(--surface); padding: var(--s4); }
+  .et-chain > li { max-width: none; position: relative; border: 1px solid var(--box); border-radius: var(--r); background: var(--surface); padding: var(--s4); }
   .et-chain > li + li::before { content: ''; position: absolute; left: 50%; top: calc(-1 * var(--s6) - 1px); height: var(--s6); border-left: 2px solid var(--rule); }
   .et-chain strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; line-height: 1.35; margin-bottom: var(--s1); }
   .et-plain { margin: var(--s6) 0 0; max-width: 72ch; }
 
   /* one slip per choice; on wide screens the same fact lines up across the row */
-  .et-slips { list-style: none; margin: 0; padding: 0; display: grid; border: 1px solid var(--rule); background: var(--surface); }
+  .et-slips { list-style: none; margin: 0; padding: 0; display: grid; border: 1px solid var(--box); background: var(--sheet); }
   .et-slips > li { max-width: none; padding: var(--s4); }
-  .et-slips > li + li { border-top: 1px dashed var(--rule); }
+  .et-slips > li + li { border-top: 1px var(--dash) var(--rule); }
   .et-slips :is(h3, h4) { margin: 0 0 var(--s2); font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; line-height: 1.3; }
   .et-slips dl { margin: 0; display: grid; gap: var(--s3); }
   .et-slips dt { font-weight: 600; font-size: var(--size-small); color: var(--text-2); }
@@ -264,7 +264,7 @@ const long = `${LONG_RATE}%`;
     .et-slips > li, .et-slips dl { display: grid; grid-template-rows: subgrid; }
     .et-slips > li { grid-row: span 5; row-gap: var(--s3); }
     .et-slips dl { grid-row: span 4; }
-    .et-slips > li + li { border-top: 0; border-left: 1px dashed var(--rule); }
+    .et-slips > li + li { border-top: 0; border-left: 1px var(--dash) var(--rule); }
     .et-slips :is(h3, h4) { margin: 0; }
     .et-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
