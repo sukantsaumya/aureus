@@ -1,19 +1,18 @@
 # The look
 
-White paper, deep green ink, and one main panel per page: rounded, with a thin gold edge in Light and a step of colour in the
-dark themes. The rest is plain text, hairlines and quiet fills. Everything here works in all three themes, English and Hindi,
-on a 320px phone and up.
+White paper, deep green ink, and one main panel per page: rounded, with a thin gold edge in Light and a step of grey
+in Dark. The rest is plain text, hairlines and quiet fills. Everything here works in both themes, English and Hindi, on a
+320px phone and up.
 
 See every piece with real data: run `npm run dev` in `site/`, then open `/preview` (English) or `/hi/preview` (Hindi).
 The page does not exist in a production build.
 
 ## Themes
 
-Light, Dark (green) and Graphite. `light-dark()` holds the first two. Graphite is one block of colours in `global.css`
-under `:root[data-theme='graphite']`, plus the home calculator's bar in `Home.astro`. Shapes, sizes and spacing are the same in
-all three. In a component, use a named colour
-such as `--box`, `--open` or `--hover-bg`; a bare `light-dark()` there would show the green in Graphite. With nothing saved,
-the page follows the system: Light or Dark. All three print like Light.
+Light and Dark. Both sides of every colour sit together in the `light-dark()` tokens in `global.css`; shapes, sizes and
+spacing are shared. In a component, use a named colour such as `--box`, `--open` or `--hover-bg` rather than a new
+`light-dark()`. With nothing saved, the page follows the system. The sun or moon button in the header switches and saves the
+choice as `theme` in the browser. Both themes print like Light.
 
 ## Rules
 

@@ -96,7 +96,7 @@ const live: ParkLive = {
   .pk-presets { margin-top: var(--s2); flex-wrap: nowrap; }
   .pk-presets button { flex: 1; padding-inline: 4px; font-family: var(--font-figures); }
 
-  @media (max-width: 359.98px) { .pk-presets { gap: 4px; } .pk-presets button { padding-inline: 0; } }
+  @media (max-width: 359.98px) { .pk-presets { flex-wrap: wrap; } .pk-presets button { flex: 1 0 auto; padding-inline: 12px; } }
 
   /* the ranking. Every row is as tall as the tallest, so a change of order never moves the page. */
   .pk-list { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 1fr; }

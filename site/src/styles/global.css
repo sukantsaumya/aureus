@@ -17,62 +17,61 @@
   color-scheme: light dark;
 
   /* paper */
-  --page: light-dark(#ffffff, #0e1a14);
-  --surface: light-dark(#ffffff, #14241c); /* cards that float on the page */
-  --surface-2: light-dark(#e0e8e3, #2c4a3b); /* empty part of a bar, switched-off button */
-  --band-bg: light-dark(#f1f5f3, #20362b); /* a quiet fill */
+  --page: light-dark(#ffffff, #0e0f10);
+  --surface: light-dark(#ffffff, #18191b); /* cards that float on the page */
+  --surface-2: light-dark(#e0e8e3, #2d3033); /* empty part of a bar, switched-off button */
+  --band-bg: light-dark(#f1f5f3, #26292b); /* a quiet fill */
   /* bright gold on white, light theme only: the main panel's edge and the lines at the top of the page.
      Decoration, never the only sign of a state */
-  --gold-line: light-dark(#f0b90f, var(--line)); /* under the header */
+  --gold-line: light-dark(#f0b90f, #303336); /* under the header */
   --gold-top: light-dark(#f0b90f, transparent); /* across the top of the page */
   --shade: light-dark(rgb(24 32 28 / 0.1), transparent); /* the soft shadow under a panel or card */
   /* ink */
-  --text: light-dark(#143628, #e6ecdf);
-  --text-2: light-dark(#2c4d3e, #b4c8bc);
-  --accent: light-dark(#143628, #d3e6d9);
-  --accent-ink: light-dark(#ffffff, #10231a);
-  --accent-soft: light-dark(#e5efe8, #2a4638);
-  --live: light-dark(#12734d, #d3e6d9); /* bars, arrows, the line on the current item */
-  --footer: #143628; /* the same in Light and Dark */
+  --text: light-dark(#143628, #ececea);
+  --text-2: light-dark(#2c4d3e, #abaeaf);
+  --accent: light-dark(#143628, #4fd1a5);
+  --accent-ink: light-dark(#ffffff, #04211a);
+  --accent-soft: light-dark(#e5efe8, #18352c);
+  --live: light-dark(#12734d, #4fd1a5); /* bars, arrows, the line on the current item */
+  --footer: light-dark(#143628, #131415);
   /* lines */
-  --rule: light-dark(#cfdad4, #45685a); /* the firmer line: totals, table heads */
-  --line: light-dark(#e1e8e4, #33503f); /* hairlines between rows */
-  --axis: light-dark(#5c7e6d, #7f9f8e); /* lines that must be seen */
-  --focus: light-dark(#2c4d3e, #f6f1e4);
+  --rule: light-dark(#cfdad4, #303336); /* the firmer line: totals, table heads */
+  --line: light-dark(#e1e8e4, #2a2d2f); /* hairlines between rows */
+  --axis: light-dark(#5c7e6d, #7c8184); /* lines that must be seen */
+  --focus: light-dark(#2c4d3e, #ffffff);
   /* gold: the logo and gold prices only */
   --logo: light-dark(#966500, #e0b457);
   --logo-hi: light-dark(#f0b90f, #f0d48c);
   --logo-mid: light-dark(#cf9600, #e0b457);
   --logo-lo: light-dark(#a87200, #c9983f);
-  --gold: light-dark(#966500, #e0b457);
+  --gold: light-dark(#966500, #f0bc4e);
   /* meaning */
-  --good: light-dark(#17692c, #7fd08a);
-  --bad: light-dark(#ba1a1a, #ffb4ab);
-  --info-bg: var(--accent-soft);
-  --warn-bg: light-dark(#ffdad6, #4a1a17);
+  --good: light-dark(#17692c, #63cd7f);
+  --bad: light-dark(#ba1a1a, #ff8f85);
+  --info-bg: light-dark(#e5efe8, #26292b);
+  --warn-bg: light-dark(#ffdad6, #352511);
   /* charts */
   --series-1: light-dark(#257de0, #4a9af2);
   --series-2: light-dark(#cf5515, #e76624);
-  --series-alt: light-dark(#3a78b5, #4a90d6); /* the second line where the first is ink */
+  --series-alt: light-dark(#3a78b5, #4fd1a5); /* the second line where the first is ink */
 
-  /* What each colour is for. Graphite, further down, gives some of them its own. A rule that would need a colour per
-     theme takes one of these. */
+  /* What each colour is for. A rule that would need a colour per theme takes one of these. */
   --box: transparent; /* the outline of a card. No theme draws one; high contrast does */
   --edge: var(--axis); /* the outline of a box you type in, meters, chart axes */
   --frame-line: light-dark(#f0b90f, transparent); /* the main panel's edge */
-  --open: light-dark(#ffffff, #1a2e24); /* the main panel */
+  --open: light-dark(#ffffff, #1f2123); /* the main panel */
   --sheet: transparent; /* lists and tables on the page */
-  --field: light-dark(#ffffff, #0e1a14); /* where you type */
-  --track: light-dark(#f1f5f3, #20362b); /* the strip that short choices sit in */
-  --tile: var(--band-bg); --chip: var(--band-bg); /* large and small choices */
-  --pick: light-dark(#ffffff, #14241c); --pick-ink: var(--text); --pick-line: var(--accent); /* the chosen one, everywhere */
-  --act: var(--accent); /* words on menus and controls */
-  --hover-bg: var(--accent-soft); --hover-ink: var(--text); /* a whole row or box under the pointer */
-  --pop: var(--accent); --pop-ink: var(--accent-ink); /* what floats above the page */
+  --field: light-dark(#ffffff, #121314); /* where you type */
+  --track: light-dark(#f1f5f3, #121314); /* the strip that short choices sit in */
+  --tile: var(--band-bg); --chip: light-dark(#f1f5f3, #33373a); /* large and small choices */
+  --pick: light-dark(#ffffff, #4fd1a5); --pick-ink: light-dark(#143628, #04211a); --pick-line: var(--accent); /* the chosen one, everywhere */
+  --act: var(--text); /* words on menus and controls */
+  --hover-bg: light-dark(#e5efe8, #26292b); --hover-ink: var(--text); /* a whole row or box under the pointer */
+  --pop: light-dark(#143628, #33373a); --pop-ink: light-dark(#ffffff, #ececea); /* what floats above the page */
   --group-ink: var(--live); /* a heading row inside a table */
   --sign: var(--accent-soft); --sign-ink: var(--live); /* the plus and minus signs */
-  --ask: var(--surface); --ask-line: light-dark(#f0b90f, #7f9f8e); /* the question button */
-  --footer-ink: #f6f1e4; --footer-ink-2: #d9e6dc; --footer-head: #b8d3c3; --footer-line: #45685a; --footer-top: transparent;
+  --ask: light-dark(#ffffff, #26292b); --ask-line: light-dark(#f0b90f, transparent); /* the question button */
+  --footer-ink: light-dark(#f6f1e4, #ececea); --footer-ink-2: light-dark(#d9e6dc, #abaeaf); --footer-head: light-dark(#b8d3c3, #abaeaf); --footer-line: light-dark(#45685a, #303336); --footer-top: light-dark(transparent, #2a2d2f);
 
   /* type */
   --font: 'Raleway Variable', 'Noto Sans Devanagari Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -106,23 +105,6 @@
 :root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; }
 
-/* Graphite, a second dark theme: neutral charcoal, white figures, mint for what is chosen, panels told apart by a step
-   of grey and not by an outline. Colours only; shapes are shared. On paper it steps aside, so it prints like Light. */
-:root[data-theme='graphite'] { color-scheme: dark; }
-@media screen {
-  :root[data-theme='graphite'] {
-    --page: #0e0f10; --surface: #18191b; --surface-2: #2d3033; --band-bg: #26292b;
-    --text: #ececea; --text-2: #abaeaf; --accent: #4fd1a5; --accent-ink: #04211a; --accent-soft: #18352c;
-    --rule: #303336; --line: #2a2d2f; --axis: #7c8184; --focus: #ffffff;
-    --gold: #f0bc4e; --good: #63cd7f; --bad: #ff8f85; --warn-bg: #352511; --info-bg: var(--band-bg);
-    --series-alt: #4fd1a5;
-    --live: var(--accent); --frame-line: transparent; --gold-line: var(--rule);
-    --open: #1f2123; --field: #121314; --track: #121314; --chip: #33373a;
-    --pick: var(--accent); --pick-ink: var(--accent-ink); --act: var(--text);
-    --hover-bg: var(--band-bg); --pop: #33373a; --pop-ink: var(--text); --ask: var(--band-bg); --ask-line: transparent;
-    --footer: #131415; --footer-ink: #ececea; --footer-ink-2: #abaeaf; --footer-head: #abaeaf; --footer-line: #303336; --footer-top: #2a2d2f;
-  }
-}
 @media screen and (prefers-contrast: more) { :root:root { --rule: var(--axis); --line: var(--axis); --box: var(--axis); --ask-line: var(--axis); } }
 @media (min-width: 600px) { :root { --pad: 24px; --gutter: 24px; --section: 72px; } }
 @media (min-width: 900px) { :root { --pad: 32px; --gutter: 32px; --top: 48px; --size-num: 2.2rem; } }
@@ -214,18 +196,11 @@ td p { max-width: none; }
 .header-tools :is(.lang-switch, .theme-toggle):hover { background: var(--accent-soft); }
 .header-tools .ask-launcher { margin-left: 8px; padding: 0 10px; border: 1px solid var(--ask-line); border-radius: var(--r-ctl); background: var(--ask); }
 .header-tools .ask-launcher:is(:hover, [aria-expanded='true']) { background: var(--accent-soft); }
-.theme { position: relative; display: flex; }
-/* the button shows the theme in use, from the first paint */
+/* the switch shows the look a tap would give: a moon in Light, a sun in Dark. Right from the first paint */
 .theme-toggle svg { display: none; }
-:root[data-theme='light'] .theme-toggle .icon-light, :root[data-theme='dark'] .theme-toggle .icon-dark, :root[data-theme='graphite'] .theme-toggle .icon-graphite { display: block; }
-@media (prefers-color-scheme: light) { :root:not([data-theme]) .theme-toggle .icon-light { display: block; } }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) .theme-toggle .icon-dark { display: block; } }
-.theme-menu { position: absolute; z-index: 40; top: calc(50% + 26px); right: 0; min-width: 176px; padding: 4px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-ctl); box-shadow: var(--lift); }
-.theme-menu button { display: grid; grid-template-columns: 20px 1fr 16px; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 12px; border: 0; background: none; color: var(--text); font: inherit; font-size: 1rem; font-weight: 600; text-align: left; cursor: pointer; }
-.theme-menu button:hover { background: var(--accent-soft); }
-.theme-menu button:focus-visible { outline-offset: -3px; }
-.theme-menu .tick { visibility: hidden; }
-.theme-menu [aria-checked='true'] .tick { visibility: visible; }
+:root[data-theme='light'] .icon-dark, :root[data-theme='dark'] .icon-light { display: block; }
+@media (prefers-color-scheme: light) { :root:not([data-theme]) .icon-dark { display: block; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .icon-light { display: block; } }
 @media (min-width: 900px) {
   .site-header { position: sticky; top: 0; z-index: 30; }
   .site-header > .wrap { min-height: 70px; align-items: stretch; }
@@ -265,7 +240,7 @@ td p { max-width: none; }
 @media (min-width: 900px) { .tabbar { display: none; } }
 
 /* ---------- footer: the inverse of the paper ---------- */
-.site-footer { color-scheme: dark; margin-top: var(--section); background: var(--footer); color: var(--footer-ink-2); box-shadow: 0 -1px var(--footer-top); font-size: 1rem; padding-bottom: var(--tabbar-h); --focus: var(--footer-ink); }
+.site-footer { margin-top: var(--section); background: var(--footer); color: var(--footer-ink-2); box-shadow: 0 -1px var(--footer-top); font-size: 1rem; padding-bottom: var(--tabbar-h); --focus: var(--footer-ink); }
 .site-footer .wrap { padding: var(--s12) 0; display: grid; gap: var(--s8) var(--s12); }
 .site-footer a { color: var(--footer-ink); }
 .site-footer p { margin: 0 0 var(--s3); }
@@ -304,6 +279,7 @@ p.lede { font-size: var(--size-lead); line-height: 1.5; max-width: 44ch; }
 .bignum-label { display: block; margin-bottom: 4px; }
 .bignum-value { display: block; font-family: var(--font-display); font-weight: 600; font-size: var(--size-face); line-height: 1.1; letter-spacing: -0.015em; color: var(--text); overflow-wrap: anywhere; }
 .bignum-value small { font-family: var(--font); font-weight: 600; font-size: var(--size-h3); letter-spacing: 0; margin-left: 0.4em; white-space: nowrap; }
+@media (max-width: 359.98px) { .bignum-short + small { display: block; margin: 0; line-height: 1.3; } }
 .bignum-short { white-space: nowrap; } /* a range such as 4.4–6.9% stays on one line */
 .bignum.section-size .bignum-value { font-size: max(var(--size-num), var(--size-h1)); }
 .bignum-note { display: block; margin-top: var(--s2); max-width: 52ch; }
@@ -416,7 +392,7 @@ details.more[open] > summary::before { content: '−'; }
 .segmented label { position: relative; }
 .segmented input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 :is(.chips-row button, .segmented button, .segmented label):hover { background: var(--accent-soft); }
-:root:root :is(.chips-row, .segmented, .finder-chips, .gb-dates) button[aria-pressed='true'], :root:root :is(.segmented, .choice, .kt-goals, .decode-name) label:has(:checked), :root:root .path a[aria-current] {
+:root:root:root :is(.chips-row, .segmented, .finder-chips, .gb-dates) button[aria-pressed='true'], :root:root:root :is(.segmented, .choice, .kt-goals, .decode-name) label:has(:checked), :root:root:root .path a[aria-current] {
   background: var(--pick); color: var(--pick-ink); box-shadow: inset 0 0 0 2px var(--pick-line);
 }
 @media (max-width: 359.98px) { .segmented:has(label:nth-child(5)) { flex-wrap: wrap; } .segmented:has(label:nth-child(5)) label { flex-basis: 30%; } }
@@ -510,13 +486,12 @@ html:lang(hi) { line-height: 1.7; }
     & { background: Highlight !important; }
   }
 }
-/* every theme prints as Light, dark ink on white, with the shading that bars and choices need */
+/* both themes print as Light, dark ink on white, with the shading that bars and choices need */
 @media print {
   .tabbar, .ask-launcher, .header-tools, .nav, .subnav { display: none !important; }
   :root:root {
     color-scheme: light; print-color-adjust: exact; -webkit-print-color-adjust: exact;
     --footer: #ffffff; --footer-ink: #143628; --footer-ink-2: #2c4d3e; --footer-head: #2c4d3e; --footer-top: #143628;
   }
-  .site-footer { color-scheme: light; }
   .site-footer .logo { --logo: #966500; --logo-hi: #a87200; --logo-mid: #966500; --logo-lo: #7d5500; }
 }

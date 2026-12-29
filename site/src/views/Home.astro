@@ -141,8 +141,7 @@ const more = hi
 
 <style is:global>
   /* the panel a visitor fills in (LendCalc.tsx): what you put in, then what comes back */
-  .lc { --lc-int: light-dark(#f0b90f, #e0b457); --lc-cut: light-dark(#143628, var(--surface)); --lc-own: light-dark(#143628, #a9c9b8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); padding-top: var(--s2); }
-  @media screen { :root[data-theme='graphite'] .lc { --lc-own: #676c6f; --lc-int: #f0bc4e; } }
+  .lc { --lc-int: light-dark(#f0b90f, #f0bc4e); --lc-cut: light-dark(#143628, var(--surface)); --lc-own: light-dark(#143628, #676c6f); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); padding-top: var(--s2); }
   .lc-form { display: grid; gap: var(--s4); align-content: start; }
   .lc-result { container-type: inline-size; }
   .lc-result p { margin: 0; max-width: none; }
@@ -172,7 +171,6 @@ const more = hi
     .lc { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr); grid-template-rows: auto 1fr; gap: var(--s6) var(--s16); padding: var(--s6) var(--s2); }
     .lc-form { gap: var(--s6); }
     .lc-result { --face-max: 6.2rem; grid-area: 1 / 2 / span 2; }
-    .lc-pay { font-size: var(--size-h3); }
     .lc-foot { align-self: end; }
   }
 </style>
