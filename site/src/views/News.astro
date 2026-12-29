@@ -103,11 +103,11 @@ const model = news.model ?? 'Gemini';
   .nw-similar { list-style: none; margin: 0; padding: 0 0 0 var(--s4); border-left: 1px solid var(--rule); display: grid; gap: var(--s3); }
   .nw-rule p { margin-bottom: var(--s2); }
 
-  .nw-groups { border: 1px solid var(--rule); background: var(--surface); }
+  .nw-groups { border: 1px solid var(--box); background: var(--surface); }
   .nw-groups > details + details { border-top: 1px dashed var(--rule); }
   .nw-groups > details > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto 24px; gap: 0 var(--s4); align-items: center; padding: var(--s2) var(--s4); min-height: 64px; list-style: none; }
   .nw-groups > details > summary::-webkit-details-marker { display: none; }
-  .nw-groups > details > summary::after { content: '+'; grid-column: 3; grid-row: 1 / span 2; display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid currentColor; font-weight: 600; line-height: 1; }
+  .nw-groups > details > summary::after { content: '+'; grid-column: 3; grid-row: 1 / span 2; display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--sign-line); background: var(--sign); color: var(--sign-ink); font-weight: 600; line-height: 1; }
   .nw-groups > details[open] > summary::after { content: '−'; }
   .nw-groups > details > summary:hover { background: var(--accent-soft); }
   .nw-groups > details[open] > summary { border-bottom: 1px solid var(--rule); }

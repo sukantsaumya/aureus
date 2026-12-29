@@ -384,9 +384,9 @@ const stepLabel = (n: number) => (hi ? `5 में से चरण ${n}` : `St
 
   /* ---------- the five steps, always in reach ---------- */
   .path { position: sticky; top: 0; z-index: 5; background: var(--page); padding-block: var(--s1); margin-inline: -4px; }
-  .path ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--rule); background: var(--surface); }
+  .path ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--box); background: var(--surface); }
   .path li + li { border-left: 1px dashed var(--rule); }
-  .path a { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 48px; color: var(--accent); font-size: 0.82rem; font-weight: 600; line-height: 1.2; text-decoration: none; }
+  .path a { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 48px; color: var(--act); font-size: 0.82rem; font-weight: 600; line-height: 1.2; text-decoration: none; }
   .path b { font-family: var(--font-label); font-weight: 600; }
   .path-long { display: none; }
   .path a:hover { background: var(--accent-soft); }
@@ -424,7 +424,7 @@ const stepLabel = (n: number) => (hi ? `5 में से चरण ${n}` : `St
   @media (scripting: none) { .ticket-control { display: none; } .stub { cursor: auto; } }
 
   /* ---------- 3: who you lend to ---------- */
-  .who-panels { display: grid; margin-top: var(--s3); border: 1px solid var(--rule); background: var(--surface); }
+  .who-panels { display: grid; margin-top: var(--s3); border: 1px solid var(--box); background: var(--sheet); }
   .who-panel { padding: var(--s4); }
   .who-panel + .who-panel { border-top: 1px dashed var(--rule); }
   .who-panel dl { margin: 0; }

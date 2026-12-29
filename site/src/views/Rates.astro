@@ -355,14 +355,15 @@ const near = { rootMargin: '400px' };
 
   /* the jump bar: three figures, three places on the page */
   .jump { position: sticky; top: 0; z-index: 10; margin-top: var(--s4); background: var(--page); }
-  .jump > .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--rule); background: var(--surface); }
+  .jump > .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--box); background: var(--surface); }
   .jump a { display: grid; align-content: center; justify-items: center; min-height: calc(var(--jump-h) - 2px); padding: 6px 4px; color: var(--text); text-decoration: none; text-align: center; }
   .jump a + a { border-left: 1px dashed var(--rule); }
   .jump-name { font-weight: 600; font-size: 0.82rem; line-height: 1.35; color: var(--text-2); }
   .jump-value { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1.25; }
   .jump a:hover { background: var(--accent-soft); }
-  .jump a[aria-current] { background: var(--accent); }
-  .jump a[aria-current] > span { color: var(--accent-ink); }
+  .jump a[aria-current] { background: var(--tab); box-shadow: inset 0 -3px var(--mark); }
+  .jump a[aria-current] > span { color: var(--tab-ink); }
+  .jump a[aria-current] > .goldfig { color: var(--on-gold); }
   .goldfig { color: var(--gold); }
 
   .split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s8); }
@@ -373,13 +374,13 @@ const near = { rootMargin: '400px' };
   .rates :global(details.more[open]) { padding-bottom: var(--s4); }
 
   /* the rate board */
-  .board { background: var(--surface); border: 1px solid var(--rule); font-family: var(--font); align-self: start; }
+  .board { background: var(--sheet); border: 1px solid var(--box); font-family: var(--font); align-self: start; }
   .board caption, .held caption { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.35rem, 2.2vw, 1.65rem); line-height: 1.25; padding-bottom: var(--s3); }
   .board :is(th, td) { padding: 7px 12px; }
   .board tbody :is(th, td) { border-bottom: 1px dashed var(--line); }
   .board thead th { line-height: 1.3; }
   .board thead th:first-child { width: 38%; }
-  .board tbody .group th { padding-block: 5px; background: var(--band-bg); border-block: 1px solid var(--rule); font-size: var(--size-small); color: var(--text-2); }
+  .board tbody .group th { padding-block: 5px; background: var(--group); border-block: 1px solid var(--group-line); font-size: var(--size-small); color: var(--group-ink); }
   .board tbody th { font-size: 1.1rem; line-height: 1.3; }
   .board .sec { display: none; font-weight: 500; font-size: 0.82rem; color: var(--text-2); }
   .board .moved { font-family: var(--font-figures); font-size: var(--size-small); color: var(--text-2); white-space: nowrap; }

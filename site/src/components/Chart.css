@@ -2,7 +2,7 @@
    --chart-bg is the paper behind the chart; set it where a chart sits on something other than a sheet. */
 .ch {
   --ch-ink: var(--text);
-  --ch-ink-2: light-dark(#3a78b5, #4a90d6);
+  --ch-ink-2: var(--series-alt);
   --ch-bg: var(--chart-bg, var(--surface));
   /* older callers still name their colours this way */
   --series-1: var(--ch-ink);
@@ -25,7 +25,7 @@
 .ch-plot svg:focus:not(:focus-visible) { outline: none; } /* browsers ring a tapped SVG by default */
 .ch-plot text { font-family: var(--font-figures); font-size: 13px; fill: var(--text-2); }
 .ch-grid { stroke: var(--line); stroke-width: 1; }
-.ch-axis { stroke: var(--rule); stroke-width: 1.5; }
+.ch-axis { stroke: var(--edge); stroke-width: 1.5; }
 .ch-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .ch-line.dashed { stroke-dasharray: 6 4; stroke-linecap: butt; }
 .ch-hatch line { stroke: var(--text-2); stroke-width: 1; opacity: 0.32; }

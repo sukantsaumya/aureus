@@ -7,6 +7,13 @@ light and dark, English and Hindi, on a 375px phone and up.
 See every piece with real data: run `npm run dev` in `site/`, then open `/preview` (English) or `/hi/preview` (Hindi).
 The page does not exist in a production build.
 
+## Themes
+
+Light, Dark (green) and Graphite. `light-dark()` holds the first two. Graphite is one block of colours in `global.css`
+under `:root[data-theme='graphite']`, plus the home calculator's bar in `Home.astro`. In a component, use a named colour
+such as `--box`, `--open` or `--hover-bg`; a bare `light-dark()` there would show the green in Graphite. With nothing saved,
+the page follows the system: Light or Dark. All three print like Light.
+
 ## Rules
 
 - A page opens with one `Certificate` holding its answer or its calculator. One certificate per page.

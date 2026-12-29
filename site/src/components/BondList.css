@@ -1,4 +1,4 @@
-.bond-list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--rule); }
+.bond-list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--box); }
 .bond-list > li { max-width: none; }
 .bond-list > li + li { border-top: 1px dashed var(--rule); }
 .bond-list a {
@@ -22,10 +22,11 @@
 .trade path:first-child, .trade-some path:nth-child(2), .trade-high path { fill: currentColor; }
 .trade svg { overflow: visible; flex: none; transform: scale(0.85); }
 
-.bond-list a:is(:hover, :active) { background: var(--accent); color: var(--accent-ink); }
+.bond-list a:is(:hover, :active) { background: var(--hover-bg); color: var(--hover-ink); }
 .bond-list a:is(:hover, :active) :is(.bond-meta, small, .bond-fig b) { color: inherit; }
+.bond-list a:is(:hover, :active) .bond-fig.gold b { color: var(--on-gold); }
 .bond-list a:focus-visible { outline-offset: -3px; }
-.bond-list a:focus-visible:is(:hover, :active) { outline-color: light-dark(var(--accent-ink), var(--focus)); }
+.bond-list a:focus-visible:is(:hover, :active) { outline-color: var(--hover-ink); }
 
 @media (min-width: 900px) {
   .bond-list a { padding: var(--s4) var(--s6); }
