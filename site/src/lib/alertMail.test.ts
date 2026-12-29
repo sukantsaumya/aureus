@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { deliver, type Post } from './alertMail';
+import { deliver, letter, MAIL_HEAD, type Post } from './alertMail';
+import type { PortfolioData } from './portfolio';
 
 const due = [1, 2, 3, 4].map((id) => ({ id }));
 function box(over: Partial<Post<{ id: number }>> = {}) {
@@ -39,5 +41,33 @@ describe('sending alerts', () => {
     const { log, post } = box({ address: async (a) => (a.id === 1 ? null : 'a@x'), claim: async (a) => a.id !== 2 });
     expect(await deliver(due.slice(0, 2), 10, post, quiet)).toEqual({ sent: 0, failed: 0, waiting: 0 });
     expect(log).toEqual([]);
+  });
+});
+
+describe('the email itself', () => {
+  const name = `GS <b>7%</b> & "Co's" 2035`;
+  const data = { asof: '2026-12-29', bonds: [{ isin: 'IN1', en: name, hi: name, price: 101.5 }], yield10y: 6.61, gold: 13000 } as unknown as PortfolioData;
+  const gold = { what: 'gold', isin: null, direction: 'above', level: 12900 } as const;
+  const unescape = (s: string) => s.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n));
+
+  it.each(['en', 'hi'] as const)('says the same in HTML as in plain text (%s)', (lang) => {
+    const { text, html } = letter({ ...gold, lang }, data);
+    const words = [...html.matchAll(/<p [^>]*>(.*?)<\/p>/g)].map((m) => unescape(m[1].replace(/<[^>]+>/g, '')));
+    expect(words.join('\n\n') + '\n').toBe(text);
+    expect(text).toContain('13,000');
+    expect(html).toContain(`<html lang="${lang}">`);
+    expect(html).toContain(MAIL_HEAD);
+    expect(html).toMatch(/<a href="(https:\/\/aureus\.amplify\.app\/[^"]*)"[^>]*>\1<\/a>/);
+  });
+
+  it('escapes what it inserts', () => {
+    const { text, html } = letter({ what: 'bond', isin: 'IN1', direction: 'below', level: 102, lang: 'en' }, data);
+    expect(text).toContain(name);
+    expect(html).not.toContain('<b>');
+    expect(html).toContain('GS &#60;b&#62;7%&#60;/b&#62; &#38; &#34;Co&#39;s&#34; 2035');
+  });
+
+  it.each(['verification.html', 'verification.hi.html'])('has the same top as %s', (file) => {
+    expect(readFileSync(`email-templates/${file}`, 'utf8')).toContain(MAIL_HEAD);
   });
 });
