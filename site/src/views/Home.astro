@@ -140,7 +140,7 @@ const more = hi
 
 <style is:global>
   /* the panel a visitor fills in (LendCalc.tsx): what you put in, then what comes back */
-  .lc { --lc-int: light-dark(#f0b90f, var(--accent)); --lc-cut: light-dark(#143628, var(--open)); --lc-own: light-dark(#143628, #34383b); --lc-own-edge: light-dark(transparent, var(--axis)); --lc-quiet: light-dark(#f1f5f3, var(--field)); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); padding-top: var(--s2); }
+  .lc { --lc-int: light-dark(#f0b90f, #e0b457); --lc-cut: light-dark(#143628, var(--surface)); --lc-own: light-dark(#143628, #a9c9b8); --lc-quiet: light-dark(#f1f5f3, var(--surface-2)); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); padding-top: var(--s2); }
   .lc :is(.label, .field > label, .field > legend, .field .field-label) { font-family: var(--font); font-size: 0.95rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text-2); }
   .lc-form { display: grid; gap: var(--s4); align-content: start; }
   .lc .input-affix { border-color: var(--axis); border-radius: 8px; font-family: var(--font-figures); }
@@ -148,7 +148,11 @@ const more = hi
   .lc .segmented { border: 0; padding: 4px; gap: 4px; border-radius: 8px; background: var(--lc-quiet); }
   .lc .segmented label { flex: 1 1 0; border: 0; border-radius: 6px; padding: 8px 2px; font-family: var(--font); font-size: 0.95rem; color: var(--text-2); }
   .lc .segmented small { display: block; font-family: var(--font-figures); font-size: 0.9rem; font-weight: 500; }
-  .lc .segmented label:has(:checked) { background: light-dark(var(--surface), var(--accent)); color: light-dark(var(--text), var(--accent-ink)); box-shadow: inset 0 0 0 2px var(--accent); }
+  .lc .segmented label:has(:checked) { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 2px var(--accent); }
+  @media screen {
+    :root[data-theme='graphite'] .lc { --lc-own: #686d70; --lc-int: #4fd1a5; --lc-quiet: #121314; }
+    :root[data-theme='graphite'] .lc .segmented label:has(:checked) { background: var(--accent); color: var(--accent-ink); }
+  }
   .lc-result { container-type: inline-size; }
   .lc-result p { margin: 0; max-width: none; }
   /* as large as fits on one line, whatever the amount */
@@ -158,15 +162,16 @@ const more = hi
   .lc-sum { margin-top: var(--s6); }
   .lc-sum[hidden] { display: block; visibility: hidden; } /* keeps its place, so nothing jumps while you type */
   .lc-bar { display: flex; height: 36px; border-radius: 6px; overflow: hidden; }
-  .lc-own { flex: 1 1 0; background: var(--lc-own); border-radius: var(--r) 0 0 var(--r); box-shadow: inset 0 0 0 1px var(--lc-own-edge); }
+  .lc-own { flex: 1 1 0; background: var(--lc-own); }
   .lc-int { flex: none; width: var(--share); min-width: 5px; background: repeating-linear-gradient(to right, var(--lc-cut) 0 1.5px, transparent 0 calc(100% / var(--n))), var(--lc-int); }
   .lc-key { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s4); padding-top: var(--s2); font-size: 0.95rem; line-height: 1.4; color: var(--text-2); }
   .lc-key b { display: block; font-size: 1.15rem; font-weight: 700; color: var(--text); }
-  .lc-key b::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; background: var(--lc-own); box-shadow: inset 0 0 0 1px var(--lc-own-edge); }
+  .lc-key b::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; background: var(--lc-own); }
   .lc-key .is-int { text-align: right; }
-  .lc-key .is-int b::before { background: var(--lc-int); box-shadow: none; }
+  .lc-key .is-int b::before { background: var(--lc-int); }
   .lc-foot { font-size: 0.85rem; line-height: 1.5; color: var(--text-2); margin: 0; max-width: none; }
   @media (forced-colors: active) {
+    .lc-result .label { position: relative; z-index: 1; } /* the browser paints a block behind the big figure */
     .lc-bar, .lc-key b::before { forced-color-adjust: none; }
     .lc-own, .lc-key b::before { background: CanvasText; }
     .lc-int, .lc-key .is-int b::before { background: Highlight; }

@@ -73,7 +73,7 @@ export default function EtfList({ lang }: { lang: Lang }) {
       {!shown && (
         <div className="etl-none">
           <p><b>{t.none}</b> {t.noneWhy}</p>
-          <button type="button" className="btn ghost" onClick={clear}>{t.clear}</button>
+          <button type="button" className="btn btn-ghost" onClick={clear}>{t.clear}</button>
         </div>
       )}
     </div>

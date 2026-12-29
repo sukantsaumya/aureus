@@ -1,6 +1,6 @@
-.bond-list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--box); border-radius: var(--r); overflow: var(--clip); }
+.bond-list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--box); }
 .bond-list > li { max-width: none; }
-.bond-list > li + li { border-top: 1px var(--dash) var(--rule); }
+.bond-list > li + li { border-top: 1px dashed var(--rule); }
 .bond-list a {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--s4); padding: var(--s3) var(--s4);
   color: var(--text); text-decoration: none; transition: background-color 0.1s ease-out, color 0.1s ease-out;
@@ -24,9 +24,9 @@
 
 .bond-list a:is(:hover, :active) { background: var(--hover-bg); color: var(--hover-ink); }
 .bond-list a:is(:hover, :active) :is(.bond-meta, small, .bond-fig b) { color: inherit; }
-.bond-list a:is(:hover, :active) .bond-fig.gold b { color: light-dark(var(--accent-ink), var(--gold)); }
+.bond-list a:is(:hover, :active) .bond-fig.gold b { color: var(--on-gold); }
 .bond-list a:focus-visible { outline-offset: -3px; }
-.bond-list a:focus-visible:is(:hover, :active) { outline-color: light-dark(var(--accent-ink), var(--focus)); }
+.bond-list a:focus-visible:is(:hover, :active) { outline-color: var(--hover-ink); }
 
 @media (min-width: 900px) {
   .bond-list a { padding: var(--s4) var(--s6); }

@@ -88,7 +88,7 @@ const to = (p: string) => href(lang, p);
   .pc-progress .on { background: var(--accent); }
   .pc-question { font-size: clamp(1.5rem, 3.4vw, 2.1rem); margin-bottom: var(--s4); }
   .pc-choice { grid-template-columns: minmax(0, 1fr); }
-  .pc-choice label { min-height: 52px; padding-block: var(--s2); align-items: center; background: light-dark(var(--surface), var(--band-bg)); }
+  .pc-choice label { min-height: 52px; padding-block: var(--s2); align-items: center; background: var(--tile); }
   .pc-choice label:hover { background: var(--accent-soft); }
   .pc-choice input { margin: 0; }
   .pc-choice small { font-size: var(--size-small); font-weight: 500; line-height: 1.4; }
@@ -99,7 +99,7 @@ const to = (p: string) => href(lang, p);
   .pc .callout { margin-top: var(--s6); }
 
   /* the verdict: a mark, words and a place on the scale, so colour is never the only sign */
-  .pc-verdict { display: flex; align-items: center; justify-content: center; gap: var(--s3); padding: var(--s3) var(--s4); border: 2px solid currentColor; border-radius: var(--r-ctl); }
+  .pc-verdict { display: flex; align-items: center; justify-content: center; gap: var(--s3); padding: var(--s3) var(--s4); border: 2px solid currentColor; }
   .pc-verdict svg { flex: none; }
   .pc-verdict h2 { margin: 0; font-size: clamp(1.4rem, 4vw, 2rem); color: inherit; }
   .pc-verdict.ok { color: var(--good); }
@@ -121,9 +121,9 @@ const to = (p: string) => href(lang, p);
 
   .pc-answers ul, .pc-limits ul { list-style: none; margin: 0; padding: 0; }
   .pc-answers h2 { margin: 0 0 var(--s2); }
-  .pc-answers ul { border: 1px solid var(--box); border-radius: var(--r); background: var(--surface); }
+  .pc-answers ul { border: 1px solid var(--box); background: var(--surface); }
   .pc-answers li { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) auto; gap: var(--s3); align-items: center; max-width: none; padding: var(--s1) var(--s4); }
-  .pc-answers li + li { border-top: 1px var(--dash) var(--rule); }
+  .pc-answers li + li { border-top: 1px dashed var(--rule); }
   .pc-name { color: var(--text-2); font-size: var(--size-small); }
   .pc-value { font-weight: 600; }
   .pc-value small { display: block; font-weight: 500; font-size: var(--size-small); color: var(--text-2); }

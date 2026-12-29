@@ -6,7 +6,7 @@
 
 /* the answer, a tear line, then the questions. Side by side on wide screens. */
 .tl-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
-.tl-ask { display: grid; gap: var(--s4); align-content: start; border-top: 1px var(--dash) var(--rule); padding-top: var(--s6); }
+.tl-ask { display: grid; gap: var(--s4); align-content: start; border-top: 1px dashed var(--rule); padding-top: var(--s6); }
 .tl-ask .field + .field { margin: 0; }
 .tl-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4) var(--s3); align-items: start; }
 .tl-pair > .field > :is(.hint, .error) { min-height: 2lh; } /* an error takes the hint's place without moving the form */
@@ -20,7 +20,7 @@
 .tl-more details.more { margin-top: 0; }
 @media (min-width: 900px) {
   .tl-split { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s8); padding-block: var(--s2); }
-  .tl-ask { border-top: 0; border-left: 1px var(--dash) var(--rule); padding: 0 0 0 var(--s8); }
+  .tl-ask { border-top: 0; border-left: 1px dashed var(--rule); padding: 0 0 0 var(--s8); }
 }
 .tl-answer .bignum { container-type: inline-size; }
 .tl-answer .bignum-value { font-size: clamp(3rem, 13vw, 5.2rem); }

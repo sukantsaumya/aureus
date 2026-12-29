@@ -384,8 +384,8 @@ const stepLabel = (n: number) => (hi ? `5 में से चरण ${n}` : `St
 
   /* ---------- the five steps, always in reach ---------- */
   .path { position: sticky; top: 0; z-index: 5; background: var(--page); padding-block: var(--s1); margin-inline: -4px; }
-  .path ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--box); border-radius: var(--r); overflow: var(--clip); background: var(--surface); }
-  .path li + li { border-left: 1px var(--dash) var(--rule); }
+  .path ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--box); background: var(--surface); }
+  .path li + li { border-left: 1px dashed var(--rule); }
   .path a { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 48px; color: var(--act); font-size: 0.82rem; font-weight: 600; line-height: 1.2; text-decoration: none; }
   .path b { font-family: var(--font-label); font-weight: 600; }
   .path-long { display: none; }
@@ -397,7 +397,7 @@ const stepLabel = (n: number) => (hi ? `5 में से चरण ${n}` : `St
 
   /* ---------- a step ---------- */
   .step { position: relative; padding: var(--s6) 0 var(--s4); scroll-margin-top: 0; }
-  .step + .step { border-top: 1px var(--dash) var(--rule); }
+  .step + .step { border-top: 1px dashed var(--rule); }
   /* punched holes at both ends of the tear line */
   .step + .step::before, .step + .step::after { content: ''; position: absolute; top: -7px; left: -7px; width: 13px; height: 13px; border: 1px solid var(--rule); border-radius: 50%; background: var(--page); }
   .step + .step::after { left: auto; right: -7px; }
@@ -413,20 +413,20 @@ const stepLabel = (n: number) => (hi ? `5 में से चरण ${n}` : `St
   .ticket { display: grid; grid-template-columns: 1fr 1fr; margin: var(--s6) 14px var(--s6) 0; }
   .ticket-half { position: relative; margin: 0; padding: var(--s4) var(--s2); text-align: center; background: var(--surface); border: 2px solid var(--rule); border-right-width: 0; }
   .ticket .label { display: block; }
-  .stub { border-left: 1px var(--dash) var(--rule); border-right-width: 2px; cursor: pointer; transform-origin: 0 100%; transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1); }
+  .stub { border-left: 1px dashed var(--rule); border-right-width: 2px; cursor: pointer; transform-origin: 0 100%; transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1); }
   .ticket-sum { display: block; font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 9.4vw, 4.2rem); line-height: 1.2; letter-spacing: -0.015em; }
   .ticket-when { display: block; font-weight: 600; line-height: 1.3; }
   .stamp { position: absolute; right: 10px; top: -14px; padding: 0 8px; border: 2px solid var(--good); color: var(--good); background: var(--surface); font-weight: 600; font-size: 0.85rem; rotate: -8deg; visibility: hidden; }
   .torn .stub { transform: translate(8px, 6px) rotate(3deg); }
   .torn .stamp { visibility: visible; }
-  .torn .ticket-half:first-child { border-right: 1px var(--dash) var(--rule); }
+  .torn .ticket-half:first-child { border-right: 1px dashed var(--rule); }
   .ticket-control .btn { width: 100%; }
   @media (scripting: none) { .ticket-control { display: none; } .stub { cursor: auto; } }
 
   /* ---------- 3: who you lend to ---------- */
   .who-panels { display: grid; margin-top: var(--s3); border: 1px solid var(--box); background: var(--sheet); }
   .who-panel { padding: var(--s4); }
-  .who-panel + .who-panel { border-top: 1px var(--dash) var(--rule); }
+  .who-panel + .who-panel { border-top: 1px dashed var(--rule); }
   .who-panel dl { margin: 0; }
   .who-panel dl > div { padding: var(--s2) 0; border-top: 1px solid var(--line); }
   .who-panel dt { font-size: var(--size-small); color: var(--text-2); }
@@ -480,7 +480,7 @@ const stepLabel = (n: number) => (hi ? `5 में से चरण ${n}` : `St
     .lesson { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--s16); align-items: start; border-top: 2px solid var(--rule); }
     .path { top: calc(var(--header-h) + 16px); padding: 0; margin: var(--s8) 0 0; }
     .path ol { grid-template-columns: 1fr; }
-    .path li + li { border-left: 0; border-top: 1px var(--dash) var(--rule); }
+    .path li + li { border-left: 0; border-top: 1px dashed var(--rule); }
     .path a { justify-content: flex-start; align-items: baseline; gap: var(--s3); padding: var(--s3) var(--s4); font-size: 0.95rem; line-height: 1.35; }
     .path-short { display: none; }
     .path-long { display: inline; }
@@ -496,7 +496,7 @@ const stepLabel = (n: number) => (hi ? `5 में से चरण ${n}` : `St
     .who-panels { grid-template-columns: 1.25fr 1fr 1fr; grid-template-rows: auto auto auto auto auto; margin-top: 0; }
     .who-panel { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; align-content: start; padding: var(--s6); }
     .who-panel dl { display: contents; }
-    .who-panel + .who-panel { border-top: 0; border-left: 1px var(--dash) var(--rule); }
+    .who-panel + .who-panel { border-top: 0; border-left: 1px dashed var(--rule); }
     .rule-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); grid-template-rows: auto 1fr; gap: 0 var(--s12); }
     .rule-grid > :global(.tilt) { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
     .pick { max-width: 560px; }

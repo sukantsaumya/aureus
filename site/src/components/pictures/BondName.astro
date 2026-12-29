@@ -55,9 +55,9 @@ const t = hi
 <style>
   .decode { display: grid; gap: var(--s4); margin-bottom: var(--s8); }
   .decode h3, .decode p { margin-bottom: 4px; }
-  .decode-name { display: grid; grid-template-columns: 1.5fr 1fr 1.3fr; border: 1px solid var(--box); border-radius: var(--r); background: var(--surface); }
+  .decode-name { display: grid; grid-template-columns: 1.5fr 1fr 1.3fr; border: 1px solid var(--box); background: var(--surface); }
   .decode-name label { position: relative; display: grid; justify-items: center; padding: var(--s3) 4px; cursor: pointer; transition: background-color 0.1s ease-out, color 0.1s ease-out; }
-  .decode-name label + label { border-left: 1px var(--dash) var(--rule); }
+  .decode-name label + label { border-left: 1px dashed var(--rule); }
   .decode-name input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
   .decode-name span { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem, 7vw, 2.8rem); line-height: 1.15; }
   .decode-name small { font-size: 0.85rem; font-weight: 600; }

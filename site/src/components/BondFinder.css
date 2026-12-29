@@ -2,12 +2,12 @@
 .finder .cert-body { display: flex; flex-direction: column; gap: var(--s6); }
 .finder-chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .finder-chips button {
-  font-family: var(--font); font-size: 0.95rem; font-weight: 600; line-height: 1.2; min-height: 44px; padding: 6px 12px; border-radius: var(--r-ctl);
+  font-family: var(--font); font-size: 0.95rem; font-weight: 600; line-height: 1.2; min-height: 44px; padding: 6px 12px; border-radius: 0;
   display: inline-flex; align-items: center; gap: 6px; cursor: pointer; border: 1px solid var(--box); background: var(--chip); color: var(--act);
 }
 .finder :is(button, input, select, summary) { scroll-margin-bottom: 76px; } /* keyboard focus stays clear of the sticky button on phones */
 .finder-chips small { font-family: var(--font-label); font-size: 0.75rem; font-weight: 500; color: var(--text-2); }
-.finder-chips button[data-empty] { border-style: dashed; border-color: var(--edge); background: light-dark(var(--surface), transparent); color: var(--text-2); }
+.finder-chips button[data-empty] { border-style: dashed; border-color: var(--edge); color: var(--text-2); }
 .finder-chips button:hover { background: var(--accent-soft); }
 .finder-chips button[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); border-style: solid; }
 .finder-chips button[aria-pressed='true'] small { color: inherit; }
