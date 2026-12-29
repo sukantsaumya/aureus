@@ -34,7 +34,7 @@ from pathlib import Path
 import pandas as pd
 
 from pipeline.build import merge_history
-from src import nse
+from src import checks, nse
 
 log = logging.getLogger("pipeline.bonds")
 
@@ -52,7 +52,7 @@ CATCH_UP_DAYS = 20  # most days fetched in one run once history exists
 def fetch(url: str, timeout: int = 40) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+        return checks.read(resp)
 
 
 def days_to_fetch(have: set[str], today: dt.date, backfill: int) -> list[dt.date]:
@@ -84,7 +84,10 @@ def update_history(
     new = []
     for day in days_to_fetch(set(old["date"].astype(str)), today, backfill):
         try:
-            new.append(nse.parse_bhavcopy(get(nse.bhav_url(day))))
+            rows = nse.parse_bhavcopy(get(nse.bhav_url(day)))
+            if (rows["date"] != day.isoformat()).any():  # a wrong date would stay in the history
+                raise ValueError(f"the file has prices for {rows['date'].iloc[0]}")
+            new.append(rows)
             log.info("bhavcopy %s: %d bonds", day, len(new[-1]))
         except urllib.error.HTTPError as e:  # holidays and days not yet published
             log.info("bhavcopy %s: %s", day, e.code)

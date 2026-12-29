@@ -101,20 +101,20 @@ def test_vet_rejects(bad):
 
 
 RSS = """<?xml version="1.0"?><rss><channel>
-<item><title>India bonds slip as oil surges - The Economic Times</title><link>https://n.example/1</link>
+<item><title>India bonds slip as oil surges - The Economic Times</title><link>https://news.google.com/1</link>
 <pubDate>Wed, 16 Dec 2026 05:00:00 GMT</pubDate><source url="https://et.example">The Economic Times</source></item>
-<item><title>Treasury Rates Today: December 16, 2026 - Forbes</title><link>https://n.example/2</link>
+<item><title>Treasury Rates Today: December 16, 2026 - Forbes</title><link>https://news.google.com/2</link>
 <pubDate>Wed, 16 Dec 2026 05:00:00 GMT</pubDate><source url="https://f.example">Forbes</source></item>
-<item><title>Bond yields spike, says random blog - Howl.Link</title><link>https://n.example/4</link>
+<item><title>Bond yields spike, says random blog - Howl.Link</title><link>https://news.google.com/4</link>
 <pubDate>Wed, 16 Dec 2026 05:00:00 GMT</pubDate><source url="https://h.example">Howl.Link</source></item>
-<item><title>Some cricket score</title><link>https://n.example/3</link><pubDate>Wed, 16 Dec 2026 05:00:00 GMT</pubDate></item>
+<item><title>Some cricket score</title><link>https://news.google.com/3</link><pubDate>Wed, 16 Dec 2026 05:00:00 GMT</pubDate></item>
 </channel></rss>"""
 
 RBI = """﻿<?xml version="1.0" encoding="utf-8"?><rss><channel>
 <item><title><![CDATA[Underwriting Auction for sale of Government Securities for &#8377;33,000 crore]]></title>
-<link>https://rbi.example/1</link><pubDate>Thu, 17 Dec 2026 11:45:00</pubDate><description><![CDATA[<p>Details.</p>]]></description></item>
+<link>https://www.rbi.org.in/1</link><pubDate>Thu, 17 Dec 2026 11:45:00</pubDate><description><![CDATA[<p>Details.</p>]]></description></item>
 <item><title><![CDATA[Money Market Operations as on December 16, 2026]]></title>
-<link>https://rbi.example/2</link><pubDate>Thu, 17 Dec 2026 09:00:00</pubDate></item>
+<link>https://www.rbi.org.in/2</link><pubDate>Thu, 17 Dec 2026 09:00:00</pubDate></item>
 </channel></rss>"""
 
 
@@ -214,7 +214,7 @@ def gnews(*stories):
     return (
         "<rss><channel>"
         + "".join(
-            f"<item><title>{t} - {p}</title><link>https://n.example/{p[:3]}/{n}</link>"
+            f"<item><title>{t} - {p}</title><link>https://news.google.com/{p[:3]}/{n}</link>"
             f"<pubDate>{day} Dec 2026 05:00:00 GMT</pubDate><source>{p}</source></item>"
             for n, (t, p, day) in enumerate(stories)
         )

@@ -202,6 +202,9 @@ pytest && ruff check . --exclude site
 cd site && npm test
 ```
 
+The daily GitHub jobs install the exact versions in `requirements.lock`, checked by hash. After changing
+`requirements.txt`, or to take newer versions, run the command at the top of that file with `--upgrade`.
+
 The Python tests cover the CCIL and IBJA parsers (on saved pages), curve calibration, the SGB tax
 cases, the news claim checks and the data cache. The site tests cover bond maths (prices, yield to
 maturity, duration), quote checking, the after-tax comparison, the SGB port's parity with Python,

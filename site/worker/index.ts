@@ -124,10 +124,11 @@ export async function ask(request: Request, env: Env, fetcher: typeof fetch = fe
   } catch {
     return json({ error: 'bad-json' }, 400);
   }
+  if (!body || typeof body !== 'object') return json({ error: 'bad-json' }, 400);
   const question = typeof body.question === 'string' ? body.question.trim().slice(0, 500) : '';
   if (!question) return json({ error: 'empty' }, 400);
   const lang = body.lang === 'hi' ? 'hi' : 'en';
-  const page = typeof body.page === 'string' && body.page.length < 60 ? body.page : '/';
+  const page = typeof body.page === 'string' && /^\/[\w/-]{0,60}$/.test(body.page) ? body.page : '/';
   const history: Turn[] = (Array.isArray(body.history) ? body.history : [])
     .slice(-4)
     .filter((h): h is Turn => !!h && (h.role === 'user' || h.role === 'model') && typeof h.text === 'string')
@@ -157,7 +158,7 @@ export async function ask(request: Request, env: Env, fetcher: typeof fetch = fe
     generationConfig: { temperature: 0.3, maxOutputTokens: 900, responseMimeType: 'application/json', responseSchema: SCHEMA },
   };
 
-  let out: { text?: string; links?: string[] };
+  let out: { text?: unknown; links?: unknown } | null;
   try {
     const r = await fetcher(`${GEMINI}/models/${model}:generateContent`, {
       method: 'POST',
@@ -174,9 +175,9 @@ export async function ask(request: Request, env: Env, fetcher: typeof fetch = fe
     return json({ error: 'upstream' }, 503);
   }
 
-  const text = tidy(String(out.text ?? ''));
+  const text = tidy(String(out?.text ?? ''));
   if (!text) return json({ error: 'empty-answer' }, 503);
-  const links = [...new Set((out.links ?? []).filter((p) => p in PAGES))].slice(0, 2).map((href) => ({ href, label: PAGES[href][lang] }));
+  const links = [...new Set((Array.isArray(out?.links) ? out.links : []).filter((p): p is string => typeof p === 'string' && Object.hasOwn(PAGES, p)))].slice(0, 2).map((href) => ({ href, label: PAGES[href][lang] }));
   return json({ text, links });
 }
 
