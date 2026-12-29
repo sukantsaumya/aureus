@@ -27,6 +27,8 @@ from itertools import pairwise
 
 import pandas as pd
 
+from . import checks
+
 BHAV_URL = (
     "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_{d:%Y%m%d}_F_0000.csv.zip"
 )
@@ -53,6 +55,8 @@ NOT_BONDS = {
     "RL",
     "T0",
 }
+
+_ISIN = re.compile(r"IN[A-Z0-9]{9}[0-9]")  # becomes a page address, so nothing else will do
 
 COLUMNS = [
     "date",
@@ -148,11 +152,13 @@ def bhav_url(day: dt.date) -> str:
 
 def parse_bhavcopy(raw: bytes) -> pd.DataFrame:
     """The bond rows of one day's zipped bhavcopy, in COLUMNS order."""
-    with zipfile.ZipFile(io.BytesIO(raw)) as z:
-        text = z.read(z.namelist()[0]).decode("utf-8", errors="replace")
+    with zipfile.ZipFile(io.BytesIO(raw)) as z, z.open(z.namelist()[0]) as f:
+        text = checks.read(f).decode("utf-8", errors="replace")
     rows = []
     for r in csv.DictReader(io.StringIO(text)):
-        if r.get("SctySrs", "").strip() in NOT_BONDS or not r.get("ISIN", "").startswith("IN"):
+        if r.get("SctySrs", "").strip() in NOT_BONDS or not _ISIN.fullmatch(
+            r.get("ISIN", "").strip()
+        ):
             continue
         rows.append(
             {
