@@ -326,7 +326,7 @@ const facts: [string, string][] = [
       </div>
       <div><dt>{hi ? 'टैक्स' : 'Tax'}</dt><dd>{type.tax[lang]}</dd></div>
     </dl>
-    <p><a href={to(`/india/bond-types#${type.id}`)}>{hi ? `${type.name.hi}: और जानें, दूसरों से तुलना करें` : `More on ${type.name.en.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}, compared with the others`}</a></p>
+    <p><a href={to(`/india/bond-types#${type.id}`)}>{hi ? `${type.name.hi}: और जानें, दूसरों से तुलना करें` : `More on ${type.name.en.replace(/^(?!Sovereign)[A-Z](?=[a-z])/, (c) => c.toLowerCase())}, compared with the others`}</a></p>
     <details class="more">
       <summary>{hi ? 'सभी ब्योरे' : 'All the details'}</summary>
       <dl class="one-facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
