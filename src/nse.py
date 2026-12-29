@@ -21,7 +21,9 @@ import datetime as dt
 import io
 import math
 import re
+import statistics
 import zipfile
+from itertools import pairwise
 
 import pandas as pd
 
@@ -309,6 +311,94 @@ def ytm(
         mid = (lo + hi) / 2
         lo, hi = (mid, hi) if pv(mid) > price else (lo, mid)
     return round((lo + hi) / 2 * 100, 3)
+
+
+def ytm_traded(
+    price: float, coupon_: float, to_next: float, payments: int, freq: int = 2
+) -> float | None:
+    """
+    Yield to maturity in % a year for a price per 100 as NSE prints it, with the interest built up
+    since the last payment still in it. `to_next` is the years to the next payment and `payments`
+    how many are left, the last one with the 100 back.
+    """
+    if not price or price <= 0 or payments < 1 or coupon_ is None:
+        return None
+    c = coupon_ / freq
+
+    def pv(y: float) -> float:
+        v = 1 / (1 + y / freq)
+        first = max(to_next, 0.0) * freq
+        coupons = sum(c * v ** (first + k) for k in range(payments))
+        return coupons + 100 * v ** (first + payments - 1)
+
+    lo, hi = -0.05, 0.6
+    if not (pv(hi) <= price <= pv(lo)):
+        return None
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if pv(mid) > price else (lo, mid)
+    return (lo + hi) / 2 * 100
+
+
+def payment_day(days: list[dt.date], prices: list[float], payment: float) -> dt.date | None:
+    """
+    The day a bond's price dropped by one interest payment, which is when it stops including that
+    payment (a day or a few before the money arrives). `prices` are per 100, oldest first. None
+    unless the drop is about the size of `payment` and stands clear of the usual daily moves.
+    """
+    best: tuple[float, dt.date] | None = None
+    for i in range(2, len(prices) - 1):
+        if (days[i] - days[i - 1]).days > 5:
+            continue  # too long a gap to say which day it happened
+        before, after = prices[max(0, i - 3) : i], prices[i : i + 3]
+        drop = (statistics.median(before) - statistics.median(after)) / payment
+        in_a_day = (prices[i - 1] - prices[i]) / payment
+        moves = [b - a for a, b in pairwise(prices[max(0, i - 8) : i])]
+        moves += [b - a for a, b in pairwise(prices[i : i + 8])]
+        if len(moves) < 5:
+            continue
+        noise = statistics.pstdev(moves) / payment
+        if abs(drop - 1) < 0.25 and in_a_day > 0.55 and noise < 0.2:
+            score = abs(drop - 1) + noise
+            if best is None or score < best[0]:
+                best = (score, days[i])
+    return best[1] if best else None
+
+
+def yield_range(
+    price: float,
+    coupon_: float,
+    settle: dt.date,
+    maturity_: dt.date,
+    exact: bool,
+    paid: dt.date | None,
+    freq: int = 2,
+) -> tuple[float, float] | None:
+    """
+    (yield, how far off it could be) for a coupon bond's traded price per 100, both in % points.
+    With an exact maturity date the payment dates follow from it. Otherwise `paid`, a day the price
+    dropped by one payment, gives them, and the bond ends on one of those dates in its last year.
+    With neither, the interest inside the price could be anything from nothing to a full payment.
+    """
+    step = 365.25 / freq
+
+    def at(end: dt.date) -> float | None:
+        left = (end - settle).days
+        n = max(1, math.ceil(left / step - 0.01))
+        return ytm_traded(price, coupon_, (left - (n - 1) * step) / 365.25, n, freq)
+
+    if exact or paid:
+        ends = [maturity_]
+        if not exact:
+            around = [paid + dt.timedelta(days=round(step * k)) for k in range(-1, freq * 60)]
+            ends = [d for d in around if d.year == maturity_.year]
+        found = [at(e) for e in ends]
+    else:
+        n = max(1, round((maturity_ - settle).days / step))
+        found = [ytm_traded(price, coupon_, t / freq, n, freq) for t in (0.0, 1.0)]
+    if not found or None in found:
+        return None
+    return (min(found) + max(found)) / 2, (max(found) - min(found)) / 2
 
 
 def tbill_yield(price: float, maturity_: dt.date, asof: dt.date) -> float | None:

@@ -1,4 +1,4 @@
-import { TRADE_LABEL, dueText, priceText, timeLeft, type Row, type Trade } from '../lib/bondRows';
+import { TRADE_LABEL, dueText, priceText, timeLeft, yieldText, type Row, type Trade } from '../lib/bondRows';
 import { href, type Lang } from '../lib/i18n';
 import './BondList.css';
 
@@ -30,7 +30,7 @@ function Figure({ r, lang }: { r: Row; lang: Lang }) {
   if (r.kind === 'sgb') return <span className="bond-fig gold"><b>{priceText(Math.round(r.price))}</b><small>{t.gram}</small></span>;
   if (r.odd) return <span className="bond-fig quiet"><b>{t.odd}</b><small>{t.oddWhy}</small></span>;
   if (r.ytm === null) return <span className="bond-fig quiet"><b>{t.none}</b><small>{t.noneWhy}</small></span>;
-  return <span className="bond-fig"><b>{r.ytm.toFixed(2)}%</b><small>{t.year}</small></span>;
+  return <span className="bond-fig"><b>{yieldText(r.ytm, r.pm)}</b><small>{t.year}</small></span>;
 }
 
 /** Bonds as tear-off strips, one link each. The same markup on a phone and a wide screen; no table to scroll sideways. */

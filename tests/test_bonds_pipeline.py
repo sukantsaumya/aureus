@@ -56,7 +56,8 @@ def test_bond_entry_for_a_government_bond():
     e = bonds.bond_entry(rows, dt.date(2026, 12, 17), {}, {}, None)
     assert e["kind"] == "gsec" and e["title"] == "6.2% Government of India 2029"
     assert e["issuer"] == "Government of India" and not e["maturity_exact"]
-    assert 5.9 < e["ytm"] < 6.3 and 2 < e["duration"] < 3
+    # near par, but the price holds up to half a year of interest and nothing says how much
+    assert abs(e["ytm"] - 6.2) <= e["ytm_pm"] + 0.05 < 1 and 2 < e["duration"] < 3
     assert e["change_1m_pct"] == round((100.08 / 99.5 - 1) * 100, 2)
     assert e["history"] == [["2026-11-10", 99.5], ["2026-12-17", 100.08]]
 
@@ -66,6 +67,7 @@ def test_bond_entry_uses_reference_maturity_and_drops_matured_bonds():
     ref = {"IN0020190362": dt.date(2029, 3, 15)}
     e = bonds.bond_entry(rows, dt.date(2026, 12, 17), {}, ref, None)
     assert e["maturity"] == "2029-03-15" and e["maturity_exact"]
+    assert e["ytm_pm"] == 0 and 6.8 < e["ytm"] < 7.1  # 1.57 of the 100 is interest built up
     old = _rows("INE148I07RR7", "SCL310524A", "N1", "SEC RE NCD SR VI", [("2026-12-17", 900.0)])
     assert bonds.bond_entry(old, dt.date(2026, 12, 17), {}, {}, None) is None
 
@@ -79,7 +81,7 @@ def test_bond_entry_sgb_premium_and_company_issuer():
     ncd = _rows("INE134E07588", "760PFCL35", "N2", "7.60% TAX FREE NCD", [("2026-12-17", 1000.0)])
     e = bonds.bond_entry(ncd, dt.date(2026, 12, 17), {}, {}, None)
     assert e["kind"] == "taxfree" and e["issuer"].startswith("Power Finance")
-    assert e["face"] == 1000.0 and abs(e["ytm"] - 7.6) < 0.05
+    assert e["face"] == 1000.0 and abs(e["ytm"] - 7.6) <= e["ytm_pm"] + 0.05
     unknown = _rows(
         "INE04HY07011", "116VCCL28A", "N0", "VCCL 11.6% 2028 SR A", [("2026-12-17", 1000.0)]
     )

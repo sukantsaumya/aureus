@@ -12,6 +12,11 @@ price that Sovereign Gold Bonds are compared with.
 Exact maturity dates: names give only a year for most bonds. If data/reference/maturities.csv
 exists (columns isin, maturity as YYYY-MM-DD, e.g. from RBI's list of outstanding government
 securities), its dates are used instead, and yields become exact.
+
+NSE's closing prices include the interest built up since the last payment, so a yield needs the
+payment dates. They come from the exact maturity date, or from the day the price dropped by one
+payment. Without either the yield is a middle estimate, `ytm_pm` says how far off it could be, and
+it is left out when that is more than MAX_PM. More bonds get their dates as the history grows.
 """
 
 from __future__ import annotations
@@ -40,6 +45,7 @@ UA = (
 REFERENCE = Path("data/reference/maturities.csv")
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 HISTORY_POINTS = 260  # about a year of trading days per bond
+MAX_PM = 1.5  # % points: a yield that could be further off than this says too little to show
 CATCH_UP_DAYS = 20  # most days fetched in one run once history exists
 
 
@@ -185,21 +191,34 @@ def bond_entry(
         issuer = nse.KNOWN_ISSUERS.get(last["isin"][:7]) or names.get(last["isin"][:7])
         code = None if issuer else nse.issuer_code(last["name"], last["symbol"])
 
-    y = dur = None
+    y = dur = pm = None
     if k == "tbill":
         # Counted from the day of that price: with today's date, an old price overstates the yield.
         traded = dt.date.fromisoformat(str(last["date"]))
         if exact and (maturity - asof).days >= 30:  # nearer, a tick swings it wildly
-            y = nse.tbill_yield(price, maturity, traded)
+            y, pm = nse.tbill_yield(price, maturity, traded), 0.0
     elif k != "sgb" and coupon is not None and face and years >= (0.5 if exact else 2):
         freq = 2 if k in ("gsec", "sdl") else 1  # government bonds pay half-yearly, most yearly
-        y = nse.ytm(price / face * 100, coupon, years, freq=freq)
+        paid = None
+        if coupon > 0:
+            days = [dt.date.fromisoformat(str(d)) for d in rows["date"]]
+            per_100 = [float(c) / face * 100 for c in rows["close"]]
+            paid = nse.payment_day(days, per_100, coupon / freq)
+        settle = dt.date.fromisoformat(str(last["date"]))
+        # company bonds may pay monthly, yearly or at the end, so their maturity date isn't enough
+        dated = exact and k != "corporate"
+        found = nse.yield_range(price / face * 100, coupon, settle, maturity, dated, paid, freq)
+        y, pm = found or (None, None)
     if y is not None and not 1 <= y <= 25:
         y = None  # a stale or odd-lot price, not a real yield
     if y is not None and k != "tbill" and coupon is not None:
         dur = nse.mod_duration(coupon, years, y, freq=2 if k in ("gsec", "sdl") else 1)
     elif k == "tbill":
         dur = round(years, 2)
+    if y is None:
+        pm = None
+    elif pm > MAX_PM:
+        y = None
 
     hist = rows.tail(HISTORY_POINTS)
     window = rows[pd.to_datetime(rows["date"]).dt.date >= asof - dt.timedelta(days=92)]
@@ -221,6 +240,7 @@ def bond_entry(
         "price": _num(price),
         "last_traded": last["date"],
         "ytm": _num(y, 2),
+        "ytm_pm": _num(pm, 2),
         "duration": _num(dur, 2),
         "change_1m_pct": _num((price / float(month_ago.iloc[-1]["close"]) - 1) * 100)
         if len(month_ago)

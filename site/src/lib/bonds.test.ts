@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { price } from './bond';
-import { NO_FILTERS, PAGE, WHEN, matches, packRows, readFilters, search, unpackRows, writeFilters, type Filters } from './bondRows';
+import { NO_FILTERS, PAGE, WHEN, matches, packRows, readFilters, search, unpackRows, writeFilters, yieldText, type Filters } from './bondRows';
 import { bondsData, oddYield, payout, toRow, yieldOf, type Bond } from './bonds';
 
 const bonds = bondsData.bonds;
 const rows = bonds.map((b) => toRow(b, 'en'));
 const gsec: Bond = {
   isin: 'IN0020000000', symbol: 'X', kind: 'gsec', title: '7% Government of India 2031', nse_name: '', issuer: 'Government of India', issuer_code: null,
-  state: null, coupon: 7, maturity: '2031-06-30', maturity_exact: false, years: 4.5, face: 100, price: 98, last_traded: '2026-12-24', ytm: 7.5,
+  state: null, coupon: 7, maturity: '2031-06-30', maturity_exact: false, years: 4.5, face: 100, price: 98, last_traded: '2026-12-24', ytm: 7.5, ytm_pm: 0,
   duration: 3.8, change_1m_pct: 0, days_traded_3m: 60, value_3m: 1, history: [['2026-12-24', 98]],
 };
 const ok = (b: Bond) => {
@@ -72,14 +72,23 @@ describe('what ₹10,000 would pay', () => {
     expect(payout({ ...gsec, maturity: bondsData.asof })).toBe('due');
     expect(ok({ ...gsec, years: 1.5 }).interest).toBeNull();
   });
-  it('agrees with the published yields: discounting the same payments gives back the price', () => {
+  it('agrees with the published yields: discounting the same payments gives the price, less the interest built up in it', () => {
     const sample = bonds.filter((b) => (b.kind === 'gsec' || b.kind === 'sdl') && b.ytm != null && !oddYield(b));
     expect(sample.length).toBeGreaterThan(100);
     for (const b of sample) {
-      const n = Math.round(b.years * 2); // the pipeline's count of payments
-      const again = price({ coupon: b.coupon!, years: n / 2 }, b.ytm!);
-      expect(Math.abs(again / b.price - 1), b.title).toBeLessThan(0.002);
+      const again = price({ coupon: b.coupon!, years: Math.round(b.years * 2) / 2 }, b.ytm!);
+      const builtUp = b.price - again; // from nothing to one half-yearly payment, give or take the rounding of the term
+      expect(builtUp, b.title).toBeGreaterThan(-1);
+      expect(builtUp, b.title).toBeLessThan(b.coupon! / 2 + 1);
       expect(ok(b).yearly / ok(b).back).toBeCloseTo(b.coupon! / 100, 10);
     }
+  });
+});
+
+describe('yieldText', () => {
+  it('shows no more than we know', () => {
+    expect(yieldText(7.24, 0.01)).toBe('7.24%');
+    expect(yieldText(7.41, 0.27)).toBe('~7.4%');
+    expect(yieldText(5.9, 0.76)).toBe('5.1–6.7%');
   });
 });
