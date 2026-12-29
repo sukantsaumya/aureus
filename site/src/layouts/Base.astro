@@ -61,7 +61,8 @@ const section = sectionOf(here);
 const current = (p?: string, id?: string) => (p === here ? 'page' : id && id === section?.id ? 'true' : undefined);
 const subnav = section && section.pages.length > 1 ? section.pages : [];
 const other = otherLang(lang);
-const otherHref = href(other, enPath(path));
+/** The error page is one file for both languages, so its switch goes to the other language's home page. */
+const otherHref = href(other, here === '/404' ? '/' : here);
 const updated = india.generated_at.slice(0, 10);
 const policy = (newsRaw as { policy: { repo_rate: number; repo_rate_since: string } }).policy;
 // Today's numbers for the question helper, from the same data every page uses.
