@@ -3,7 +3,8 @@
  * site has rebuilt with the closing prices: `npm run alerts` (add `-- --dry-run` to only count them).
  *
  * Environment: AMPLIFY_BACKEND_URL; AWS credentials for the account that owns the app, and AWS_REGION (neither is needed
- * for the local stack); SMTP_URL (smtps://user:password@host) and MAIL_FROM; DATA_URL for another copy of the prices.
+ * for the local stack); MAIL_FROM; SMTP_LOGIN and SMTP_KEY from Brevo, or SMTP_URL for another mail server; DATA_URL for another
+ * copy of the prices.
  * It reads every account's alerts, so run it only from a trusted place. It prints counts, never addresses.
  */
 import { createServerAdmin } from '@aws-amplifygen3/auth-js/server';
@@ -21,7 +22,7 @@ const PAGE = 1000;
 const data = (await (await fetch(process.env.DATA_URL ?? 'https://aureus.amplify.app/data/portfolio.json')).json()) as PortfolioData;
 const db = createClient<any>(url, { awsCredentialsProvider: fromNodeProviderChain() });
 const admin = createServerAdmin({ baseUrl: `${url}/auth` });
-const post = dry ? null : nodemailer.createTransport(need('SMTP_URL'));
+const post = dry ? null : nodemailer.createTransport(process.env.SMTP_URL ?? { host: 'smtp-relay.brevo.com', port: 587, requireTLS: true, auth: { user: need('SMTP_LOGIN'), pass: need('SMTP_KEY') } });
 const from = dry ? '' : need('MAIL_FROM');
 
 const due: (Alert & { owner_id: string })[] = [];
