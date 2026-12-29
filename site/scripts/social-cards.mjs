@@ -19,9 +19,10 @@ ${font('Playfair', 'playfair-display', 'playfair-display-latin')}
 ${font('Raleway', 'raleway', 'raleway-latin')}
 ${font('Deva', 'noto-sans-devanagari', 'noto-sans-devanagari-devanagari')}
 *{box-sizing:border-box;margin:0}
-body{width:1200px;height:630px;background:radial-gradient(1000px 620px at 50% 46%,#fbf4df,transparent),#fdfbf4;color:#143628;overflow:hidden}
-.body{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:76px 96px 68px}
-.logo{display:flex;align-items:center;gap:20px}.logo svg{height:34px;fill:#8a640a}.logo svg:first-child{height:64px}
+body{width:1200px;height:630px;padding:34px;background:#fff;color:#143628;overflow:hidden}
+.body{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:54px 66px 46px;border:5px solid transparent;border-radius:30px;box-shadow:0 10px 40px rgb(240 190 50 / .3);
+background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#d39a00,#ffdc73 30%,#d39a00 60%,#ffdc73 80%,#d39a00) border-box}
+.logo{display:flex;align-items:center;gap:20px}.logo svg{height:34px;fill:#b87f00}.logo svg:first-child{height:64px}
 h1{font:700 ${lang === 'hi' ? '78px/1.35' : '88px/1.08'} Playfair,Deva;letter-spacing:${lang === 'hi' ? 0 : '-.01em'};max-width:1000px;text-wrap:balance}
 p{font:600 28px/1.4 Raleway,Deva;color:#2c4d3e}
 </style><div class="body">
@@ -37,6 +38,6 @@ for (const card of CARDS)
     const shot = join(tmp, 'card.png');
     execFileSync(process.env.CHROMIUM ?? '/usr/bin/chromium', ['--headless', '--hide-scrollbars', '--allow-file-access-from-files', `--user-data-dir=${tmp}/profile`,
       '--virtual-time-budget=3000', '--window-size=1200,630', `--screenshot=${shot}`, `file://${html}`], { stdio: 'ignore' });
-    await sharp(shot).png({ palette: true, colours: 128, effort: 10 }).toFile(`public/social/${card.file}-${lang}.png`); // few inks: a small palette holds them and the soft light
+    await sharp(shot).png({ palette: true, colours: 128, effort: 10 }).toFile(`public/social/${card.file}-${lang}.png`); // few inks: a small palette holds them and the soft gold
   }
 rmSync(tmp, { recursive: true, force: true });

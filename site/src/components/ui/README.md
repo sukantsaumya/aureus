@@ -1,6 +1,6 @@
 # The certificate look
 
-Aureus is drawn like a printed bond certificate: cream paper, deep green ink, a double-ruled frame with plain
+Aureus is drawn like a printed bond certificate: white paper, deep green ink, a frame with a gold edge (a plain grey panel with no outline in dark mode), plain
 title bands, and perforated coupons with punched holes. The look follows the owner's Stitch design. Everything here works in
 light and dark, English and Hindi, on a 375px phone and up.
 
@@ -141,7 +141,7 @@ Tap, click or press Enter on the word; Esc closes it. Keep `meaning` to one or t
 |---|---|
 | Paper | `--page` (canvas), `--surface` (sheets), `--surface-2` (quiet fills), `--band-bg` (bands, ledger lines) |
 | Ink | `--text`, `--text-2` (secondary), `--accent` (ink fill: buttons, selected, links), `--accent-ink` (text on it), `--accent-soft` |
-| Lines | `--rule` (frames, boxes, inputs), `--line` (hairlines), `--axis` (chart axes) |
+| Lines | `--box` (panel outlines, none at night), `--edge` (inputs, meters, chart axes), `--rule` (dividers), `--line` (hairlines), `--axis` (chart axes) |
 | Meaning | `--good`, `--bad`, `--info-bg`, `--info-line`, `--warn-bg`, `--warn-line`, `--focus` |
 | Gold | `--gold`, `--logo*` |
 | Charts | `--series-1`, `--series-2` |
