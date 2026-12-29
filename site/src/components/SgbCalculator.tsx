@@ -46,7 +46,6 @@ const T = {
     slabTax: (x: number) => `(${x}% tax)`,
     errNoExit: 'Pick a valid issue date to see the exit dates.',
     formLabel: 'Your gold bond',
-    foot: 'Every cash-out date below',
     example: 'We start with an example. Put in the figures from your own statement.',
     how: 'How did you get it?',
     fromRbi: 'From the RBI at issue',
@@ -131,7 +130,6 @@ const T = {
     slabTax: (x: number) => `(${x}% टैक्स)`,
     errNoExit: 'निकलने की तारीख़ें देखने के लिए सही इश्यू तारीख़ चुनें।',
     formLabel: 'आपका गोल्ड बॉन्ड',
-    foot: 'नीचे निकलने की हर तारीख़',
     example: 'शुरुआत एक उदाहरण से है। अपने स्टेटमेंट के आँकड़े डालें।',
     how: 'आपने इसे कैसे लिया?',
     fromRbi: 'इश्यू के समय आरबीआई से',
@@ -369,17 +367,17 @@ export default function SgbCalculator({ today, goldToday, daily, weekly, past, l
 
   return (
     <>
-      <Certificate label={t.formLabel} foot={t.foot}>
+      <Certificate label={t.formLabel}>
         <div className="tl-split">
           <form className="tl-ask" onSubmit={(e) => e.preventDefault()}>
             <p className="small muted" style={{ margin: 0 }}>{t.example}</p>
             <div>
               <Segmented label={t.how} options={[{ value: 'issue', label: t.fromRbi }, { value: 'exchange', label: t.onExchange }]} value={s.mode} onChange={(v) => set('mode', v as State['mode'])} />
-              <div className="small muted" style={{ marginTop: 6 }}>
+              <div className="small muted" style={{ marginTop: 8 }}>
                 <Steady show={s.mode === 'issue' ? 0 : 1} options={[t.fromRbiHint, t.onExchangeHint]} />
               </div>
             </div>
-            <Field label={t.issueDate} hint={t.issueDateHint} error={validDate ? undefined : t.errDate}>
+            <Field label={t.issueDate} hint={validDate ? `${d(s.issueDate)}. ${t.issueDateHint}` : t.issueDateHint} error={validDate ? undefined : t.errDate}>
               <input type="date" value={s.issueDate} onChange={(e) => set('issueDate', e.target.value)} />
             </Field>
             <div className="tl-pair">
@@ -391,7 +389,7 @@ export default function SgbCalculator({ today, goldToday, daily, weekly, past, l
               </Field>
               {s.mode === 'exchange' && (
                 <div className="gb-bought">
-                  <Field label={t.buyDate} hint={t.buyDateHint} error={!validDate || (s.buyDate >= s.issueDate && s.buyDate < end) ? undefined : s.buyDate && s.buyDate < s.issueDate ? t.errBuyEarly : t.errBuyDate}>
+                  <Field label={t.buyDate} hint={/^\d{4}-\d{2}-\d{2}$/.test(s.buyDate) ? `${d(s.buyDate)}. ${t.buyDateHint}` : t.buyDateHint} error={!validDate || (s.buyDate >= s.issueDate && s.buyDate < end) ? undefined : s.buyDate && s.buyDate < s.issueDate ? t.errBuyEarly : t.errBuyDate}>
                     <input type="date" value={s.buyDate} onChange={(e) => set('buyDate', e.target.value)} />
                   </Field>
                   <Field label={t.buyPrice} prefix="₹" hint={t.perGram} error={s.buyPrice > 0 ? undefined : t.errPrice}>
@@ -461,7 +459,7 @@ export default function SgbCalculator({ today, goldToday, daily, weekly, past, l
                   <tr className="total"><th scope="row">{t.total}</th><td>{result ? rs(result.netReceived) : '–'}</td></tr>
                 </tbody>
               </table>
-              <p className="muted small" style={{ marginTop: 10 }}>
+              <p className="muted small" style={{ marginTop: 12 }}>
                 {t.tds}
                 {exit && exit < RULE_CHANGE && t.oldRule}
               </p>

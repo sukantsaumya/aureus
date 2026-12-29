@@ -359,19 +359,19 @@ const facts: [string, string][] = [
   .one-back { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; font-weight: 600; text-decoration: none; }
   .one-back:hover { text-decoration: underline; }
   .one-face { display: grid; gap: var(--s6); }
-  .one-who h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.15; overflow-wrap: anywhere; }
+  .one-who h1 { font-size: var(--size-h2); line-height: 1.15; overflow-wrap: anywhere; }
   :lang(hi) .one-who h1 { line-height: 1.35; }
   .one-who p { margin: 0; }
-  .one-lines { margin: var(--s6) 0 0; border-bottom: 1px solid var(--rule); }
-  .one-lines > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); padding: var(--s2); border-top: 1px solid var(--rule); background: var(--band-bg); }
+  .one-lines { margin: var(--s6) 0 0; }
+  .one-lines > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); padding: var(--s2) 0; border-top: 1px solid var(--line); }
   .one-lines dt { font-size: var(--size-small); color: var(--text-2); }
   .one-lines dd { margin: 0; font-weight: 600; text-align: right; }
-  .one-lines small { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text-2); }
+  .one-lines small { display: block; font-size: var(--size-small); font-weight: 500; color: var(--text-2); }
   .one-drop { margin: var(--s3) 0 0; }
   .one-stale { margin-top: var(--s4); }
-  .one-sum { margin: var(--s4) 0 0; font-size: 1.1rem; }
+  .one-sum { margin: var(--s4) 0 0; font-size: var(--size-lead); }
   .one-risks { margin: 0 0 var(--s4); display: grid; }
-  .one-risks > div { display: grid; gap: var(--s1); padding-block: var(--s4); border-top: 1px dashed var(--tear); }
+  .one-risks > div { display: grid; gap: var(--s1); padding-block: var(--s4); border-top: 1px solid var(--line); }
   .one-risks > div:first-child { border-top: 0; padding-top: 0; }
   .one-risks dt { font-weight: 600; }
   .one-risks dd { margin: 0; }
@@ -382,10 +382,11 @@ const facts: [string, string][] = [
   .one-source p { margin: 0; }
   @media (min-width: 900px) {
     .one-face { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s12); align-items: center; padding-block: var(--s4); }
-    .one-number { --size-face: 4.8rem; border-left: 1px dashed var(--rule); padding-left: var(--s12); }
-    .one-lines { display: flex; border-top: 1px solid var(--rule); }
-    .one-lines > div { flex: 1 1 0; display: block; border-top: 0; padding: var(--s3); }
-    .one-lines > div + div { border-left: 1px solid var(--rule); }
+    .one-number { border-left: 1px solid var(--line); padding-left: var(--s12); }
+    .one-lines { display: flex; padding-block: var(--s4) var(--s2); border-top: 1px solid var(--line); }
+    .one-lines > div { flex: 1 1 0; display: block; border-top: 0; padding: 0 var(--s4); }
+    .one-lines > div:first-child { padding-left: 0; }
+    .one-lines > div + div { border-left: 1px solid var(--line); }
     .one-lines dd { text-align: left; }
     .one-risks > div { grid-template-columns: 260px minmax(0, 1fr); gap: var(--s6); }
   }

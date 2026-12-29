@@ -19,7 +19,6 @@ const T = {
     slab: 'Your tax slab',
     slabHint: 'Your highest income tax rate. Most bond interest is taxed at it.',
     pickFirst: 'Pick a goal to see which types fit it, and why.',
-    foot: 'Your matches below',
     matches: (n: number) => (n === 1 ? 'One type fits' : n === 2 ? 'Two types fit' : 'Three types that fit'),
     filter: 'This only filters the facts on this page by your answers. It doesn’t know your situation, and it isn’t advice.',
     why: 'Why it matched',
@@ -78,7 +77,6 @@ const T = {
     slab: 'आपका टैक्स स्लैब',
     slabHint: 'आपकी सबसे ऊँची आयकर दर। ज़्यादातर बॉन्ड के ब्याज पर इसी दर से टैक्स लगता है।',
     pickFirst: 'ऊपर से चुनें, फिर देखें कि कौन से प्रकार मेल खाते हैं और क्यों।',
-    foot: 'नतीजे नीचे देखें',
     matches: (n: number) => (n === 1 ? 'एक प्रकार मेल खाता है' : n === 2 ? 'दो प्रकार मेल खाते हैं' : 'तीन प्रकार जो मेल खाते हैं'),
     filter: 'यह सिर्फ़ आपके जवाबों के हिसाब से इस पेज की जानकारी छाँटता है। इसे आपकी स्थिति नहीं पता, और यह निवेश की सलाह नहीं है।',
     why: 'क्यों मेल खाता है',
@@ -231,7 +229,7 @@ export default function BondTypes({ live, lang = 'en' }: { live: Live; lang?: La
 
   return (
     <div className="kt">
-      <Certificate label={t.band} foot={m ? t.foot : undefined}>
+      <Certificate label={t.band}>
         <div className="kt-ask">
           <fieldset className="field">
             <legend className="kt-q">{t.goal}</legend>

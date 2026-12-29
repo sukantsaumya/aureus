@@ -74,7 +74,6 @@ const T = {
     savings: 'Savings account rate',
     fdHint: 'A typical big-bank rate for 1–2 years. Shorter FDs usually pay less: type your bank’s rate for this period.',
     cert: 'Park your money',
-    foot: 'All places, ranked, below',
     inr: 'INR',
     amountHint: '₹1,000 or more',
     min: 'Enter ₹1,000 or more.',
@@ -121,7 +120,6 @@ const T = {
     savings: 'बचत खाते की दर',
     fdHint: 'बड़े बैंकों की 1–2 साल की आम दर। छोटी अवधि की एफडी पर अक्सर कम मिलता है: इस अवधि के लिए अपने बैंक की दर डालें।',
     cert: 'पैसा कहाँ रखें',
-    foot: 'नीचे सभी जगहें, क्रम से',
     inr: 'रुपये',
     amountHint: '₹1,000 या ज़्यादा',
     min: '₹1,000 या ज़्यादा डालें।',
@@ -215,7 +213,7 @@ export default function ParkMoney({ live, lang = 'en' }: { live: ParkLive; lang?
 
   return (
     <>
-      <Certificate label={t.cert} foot={t.foot}>
+      <Certificate label={t.cert}>
         <div className="tl-split">
           <form className="tl-ask" onSubmit={(e) => e.preventDefault()}>
             <div>

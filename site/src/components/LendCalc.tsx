@@ -58,9 +58,9 @@ export default function LendCalc({ terms, asOf, lang = 'en' }: { terms: Term[]; 
           </Field>
           <Segmented label={t.howLong} options={terms.map((x, k) => ({ value: k, label: x.label, note: `${x.ytm.toFixed(2)}%` }))} value={i} onChange={setI} />
         </div>
-        <div className="lc-result" aria-live="polite" aria-atomic="true">
+        <div className="lc-result" aria-live="polite" aria-atomic="true" style={{ '--chars': Math.max(face.length, 9) } as CSSProperties}>
           <p className="label lc-label">{t.back}</p>
-          <p className="lc-face" style={{ '--chars': Math.max(face.length, 9) } as CSSProperties}>{face}</p>
+          <p className="lc-face">{face}</p>
           <p className="lc-pay">{ok ? (term.bill ? t.once(term.label) : t.every(rs(perHalf), term.label, rs(amount))) : '\u00a0'}</p>
           {/* the whole sum, to scale: your money, then the interest with a cut for each payment */}
           <div className="lc-sum" hidden={!ok}>

@@ -14,7 +14,6 @@ const HOLD = [6, 24, 60, 120]; // months. None sits on the 12-month line where t
 const T = {
   en: {
     cert: 'What an ETF leaves you',
-    foot: 'What an ETF is, below',
     what: 'What does the fund hold?',
     kinds: { goldEtf: 'Gold', bondEtf: 'Bonds' },
     amount: 'Amount you put in',
@@ -51,7 +50,6 @@ const T = {
   },
   hi: {
     cert: 'ईटीएफ़ से हाथ में क्या बचेगा',
-    foot: 'नीचे: ईटीएफ़ क्या है',
     what: 'फ़ंड के पास क्या है?',
     kinds: { goldEtf: 'सोना', bondEtf: 'बॉन्ड' },
     amount: 'आप कितना लगाएँगे',
@@ -113,7 +111,7 @@ export default function EtfCalc({ lang = 'en' }: { lang?: Lang }) {
   const rule = r.gain <= 0 ? 'loss' : what === 'bondEtf' ? 'bond' : r.rule.longTerm ? 'long' : 'short';
 
   return (
-    <Certificate label={t.cert} foot={t.foot}>
+    <Certificate label={t.cert}>
       <div className="tl-split">
         <form className="tl-ask" onSubmit={(e) => e.preventDefault()}>
           <Segmented label={t.what} options={[{ value: 'goldEtf', label: t.kinds.goldEtf }, { value: 'bondEtf', label: t.kinds.bondEtf }]} value={what} onChange={(v) => setWhat(v as Inputs['what'])} />

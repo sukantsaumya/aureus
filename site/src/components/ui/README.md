@@ -1,8 +1,8 @@
-# The certificate look
+# The look
 
-Aureus is drawn like a printed bond certificate: white paper, deep green ink, a frame with a gold edge (a double rule in dark mode), plain
-title bands, and perforated coupons with punched holes. The look follows the owner's Stitch design. Everything here works in
-light and dark, English and Hindi, on a 375px phone and up.
+White paper, deep green ink, and one main panel per page: rounded, with a thin gold edge in Light and a step of colour in the
+dark themes. The rest is plain text, hairlines and quiet fills. Everything here works in all three themes, English and Hindi,
+on a 320px phone and up.
 
 See every piece with real data: run `npm run dev` in `site/`, then open `/preview` (English) or `/hi/preview` (Hindi).
 The page does not exist in a production build.
@@ -10,7 +10,8 @@ The page does not exist in a production build.
 ## Themes
 
 Light, Dark (green) and Graphite. `light-dark()` holds the first two. Graphite is one block of colours in `global.css`
-under `:root[data-theme='graphite']`, plus the home calculator's bar in `Home.astro`. In a component, use a named colour
+under `:root[data-theme='graphite']`, plus the home calculator's bar in `Home.astro`. Shapes, sizes and spacing are the same in
+all three. In a component, use a named colour
 such as `--box`, `--open` or `--hover-bg`; a bare `light-dark()` there would show the green in Graphite. With nothing saved,
 the page follows the system: Light or Dark. All three print like Light.
 
@@ -20,14 +21,16 @@ the page follows the system: Light or Dark. All three print like Light.
 - Rates and results go on coupons. "Where next" links go in `Routes`. Longer text goes on the page itself or in a `.card`.
 - Don't put a card inside a card, or a coupon inside a coupon.
 - Gold (`--gold`) is for the logo and gold prices only. Everything else is ink. Warnings are red (`warn`), never gold.
-- Corners are square (2px at most, on buttons and inputs). Flat: no shadows, gradients, blur or glow.
-- Selected means filled with ink. So does hover, on routes and buttons.
-- Three faces: Playfair Display for headings and big figures, Raleway for text, Source Code Pro for small labels.
-- Capitals are for the short typewriter labels only (`.label` and the labels built into the pieces), and the CSS does it:
-  write them in normal case. Never a sentence. Hindi labels drop the capitals and the letter-spacing by themselves.
+- `#f0b90f` is for thin solid lines in Light (`--gold-line`, `--gold-top`, `--frame-line`). If one looks heavy, make it thinner, not
+  paler. It is too light for text, and never the only sign of a state. No cream, beige or mustard fills.
+- Corners: `--r-panel` on panels and cards, `--r-ctl` on controls, `--r-in` on a choice inside its strip. One soft shadow,
+  `--lift`. No glows, gradients, dashed lines or dark outlines round boxes. Only things you type in have an outline.
+- A chosen option looks the same everywhere: one rule in `global.css`, using `--pick`, `--pick-ink` and `--pick-line`. Add a new
+  kind of control to that rule instead of styling it on the page.
+- Two faces: Playfair Display for headings and big figures, Raleway for text and labels. No capitals or letter-spacing on labels.
 - Digits: put `.num` on figures that must line up in a column. Tables and inputs already do it.
 - Don't use the `font:` shorthand with a family: it resets the full-height digits and Playfair falls back to old-style ones.
-- Use tokens for every colour. Page-only styles go in that page's scoped `<style>`, not in `global.css`.
+- Use tokens for every colour, and the size scale and 4px spacing steps for everything else. Page-only styles go in that page's scoped `<style>`, not in `global.css`.
 - One breakpoint: `900px`. Below it the tab bar shows, and coupon rows stack.
 - Hidden text for screen readers: `class="visually-hidden"`.
 
@@ -45,15 +48,15 @@ import Section from '../components/ui/Section.astro'; // .astro files only
 
 ```astro
 <div class="wrap" style="margin-top: var(--s8)">
-  <Certificate title="Lend to the government" foot="Today's rates below">
+  <Certificate title="Today's rates" foot="CCIL, 24 Dec 2026">
     <BigNumber center label="Today's rate" value={pct(bill.ytm)} unit="a year" note="Before tax." />
   </Certificate>
 </div>
 ```
 
-`title` and `foot` are the title bands; leave either out. Leave `title` out when it would only repeat the page heading, and
-pass `label` instead so screen readers still hear the panel's name. A calculator puts its inputs first and its answer second,
-in the HTML and on screen. Keep bands to a few words so they fit a phone. `BigNumber`:
+`title` and `foot` are plain lines at the top and bottom; leave either out. A `foot` is for a date or an ID, not for saying what
+comes next. Leave `title` out when it would only repeat the page heading, and pass `label` instead so screen readers still hear the panel's name. A calculator puts its inputs first and its answer second,
+in the HTML and on screen. Keep both to a few words so they fit a phone. `BigNumber`:
 `center`, `size="section"` for a smaller answer further down the page, `gold` for a gold price. A ruled line inside a
 certificate: `<p class="ledger-line"><span>Today's rate</span><span>7.13% a year</span></p>`.
 `demo/Estimator.tsx` shows a whole calculator on a certificate.
@@ -67,8 +70,7 @@ certificate: `<p class="ledger-line"><span>Today's rate</span><span>7.13% a year
 ]} />
 ```
 
-`row` (the default) holds two to four coupons side by side and stacks on phones; `layout="stack"` always stacks. On a
-surface other than the page, set `--notch-bg` to that surface's colour.
+`row` (the default) holds two to four coupons side by side and stacks on phones; `layout="stack"` always stacks.
 
 ### Routes
 
@@ -86,7 +88,7 @@ One boxed link per destination. `layout="row"` puts them side by side on wide sc
 <Section id="gold" title="Gold in rupees" aside="IBJA, 24 Dec 2026">…</Section>
 ```
 
-Gives the ruled heading, the page width and the space above. `aside` is for the source and date. `compact` swaps the large heading for a small label.
+Gives the heading, the page width and the space above. `aside` is for the source and date. `compact` swaps the large heading for a small label.
 
 ### Button
 
@@ -148,17 +150,18 @@ Tap, click or press Enter on the word; Esc closes it. Keep `meaning` to one or t
 
 | Group | Names |
 |---|---|
-| Paper | `--page` (canvas), `--surface` (sheets), `--surface-2` (quiet fills), `--band-bg` (bands, ledger lines) |
+| Paper | `--page` (canvas), `--surface` (sheets), `--surface-2` (empty part of a bar), `--band-bg` (quiet fills), `--open` (main panel), `--field` (inputs), `--track`, `--tile`, `--chip` (choices) |
 | Ink | `--text`, `--text-2` (secondary), `--accent` (ink fill: buttons, selected, links), `--accent-ink` (text on it), `--accent-soft` |
-| Lines | `--rule` (frames, boxes, inputs), `--line` (hairlines), `--axis` (chart axes) |
-| Meaning | `--good`, `--bad`, `--info-bg`, `--info-line`, `--warn-bg`, `--warn-line`, `--focus` |
+| Lines | `--line` (hairlines), `--rule` (totals, table heads), `--axis` (inputs, chart axes), `--gold-line`, `--gold-top`, `--frame-line` |
+| Meaning | `--good`, `--bad`, `--info-bg`, `--warn-bg`, `--focus`, `--live` (bars, arrows, current item), `--pick*` (chosen) |
 | Gold | `--gold`, `--logo*` |
 | Charts | `--series-1`, `--series-2` |
-| Type | `--font`, `--font-display`, `--font-label`, `--font-figures`; `--size-face`, `--size-h1`, `--size-h2`, `--size-h3`, `--size-figure`, `--size-small`, `--size-label` |
-| Space | `--s1` 4px, `--s2` 8, `--s3` 12, `--s4` 16, `--s6` 24, `--s8` 32, `--s12` 48, `--s16` 64, `--s24` 96; `--section` between sections; `--gutter`; `--max` |
+| Type | `--font`, `--font-display`, `--font-figures`; `--size-face`, `--size-h1`, `--size-h2`, `--size-num`, `--size-figure`, `--size-h3`, `--size-lead`, `--size-small` |
+| Space | `--s1` 4px, `--s2` 8, `--s3` 12, `--s4` 16, `--s6` 24, `--s8` 32, `--s12` 48, `--s16` 64, `--s24` 96; `--section` between sections; `--pad` inside a panel; `--top` above a page heading; `--gutter`; `--max` |
+| Shape | `--r-panel`, `--r-ctl`, `--r-in`, `--lift` |
 | Fixed bars | `--header-h` (sticky header, wide screens), `--tabbar-h` (phone tab bar, 0 on wide screens) |
 
-Weights are 500 (text), 600 (labels, names) and 700 (headings, figures). Body text is 17px; nothing goes below 12px.
+Weights are 500 (text) and 600 (labels, names, headings, figures). Body text is 17px; nothing goes below 12px.
 
 ## Header, tab bar and question helper
 
@@ -166,7 +169,7 @@ Weights are 500 (text), 600 (labels, names) and 700 (headings, figures). Body te
 - Tools has no page of its own. Its menu item opens a panel with the three tools.
 - The helper's button is at the right end of the header on every screen, so it never covers the page. Keep the class
   names `ask-launcher` and `ask-panel`, or move the positioning rules with them.
-- The tab bar has four items. The footer leaves room for it and for the phone's safe area.
+- The tab bar has five items. The footer leaves room for it and for the phone's safe area.
 - Anything sticky needs `top: calc(var(--header-h) + 16px)`. Anything fixed to the bottom needs `bottom: calc(var(--tabbar-h) + 12px)`.
 - The footer's contact link is `CONTACT_URL` in `src/lib/i18n.ts`; the source code link is `SOURCE_URL`, just below it.
 

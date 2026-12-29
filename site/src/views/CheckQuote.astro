@@ -69,8 +69,7 @@ const to = (p: string) => href(lang, p);
 </Base>
 
 <style is:global>
-  .pc-top { padding-top: clamp(20px, 4vw, 48px); margin-bottom: var(--s6); }
-  .pc-top h1 { font-size: clamp(1.9rem, 5vw, 3.2rem); }
+  .pc-top { padding-top: var(--top); margin-bottom: var(--s6); }
   .pc-top p { margin: 0; max-width: 58ch; }
 
   .pc { display: grid; gap: var(--s8) var(--s12); grid-template-columns: minmax(0, 1fr); align-items: start; scroll-margin-top: calc(var(--header-h) + 16px); }
@@ -84,54 +83,52 @@ const to = (p: string) => href(lang, p);
   .pc :is(h2, h2:focus) { outline: none; }
 
   .pc-progress { display: flex; gap: var(--s1); margin-bottom: var(--s4); }
-  .pc-progress span { flex: 1; height: 6px; border: 1px solid var(--edge); }
-  .pc-progress .on { background: var(--accent); }
-  .pc-question { font-size: clamp(1.5rem, 3.4vw, 2.1rem); margin-bottom: var(--s4); }
+  .pc-progress span { flex: 1; height: 8px; border: 1px solid var(--edge); border-radius: 4px; }
+  .pc-progress .on { background: var(--live); border-color: var(--live); }
+  .pc-question { font-size: var(--size-h2); margin-bottom: var(--s4); }
   .pc-choice { grid-template-columns: minmax(0, 1fr); }
-  .pc-choice label { min-height: 52px; padding-block: var(--s2); align-items: center; background: var(--tile); }
-  .pc-choice label:hover { background: var(--accent-soft); }
+  .pc-choice label { min-height: 52px; padding-block: var(--s2); align-items: center; }
   .pc-choice input { margin: 0; }
   .pc-choice small { font-size: var(--size-small); font-weight: 500; line-height: 1.4; }
   .pc-aside { margin: var(--s2) 0 0; }
   .pc-aside a { display: inline-flex; align-items: center; min-height: 44px; }
   .pc-more { margin-top: 0; }
-  .pc-check { display: flex; gap: 10px; align-items: center; min-height: 44px; cursor: pointer; }
+  .pc-check { display: flex; gap: 12px; align-items: center; min-height: 44px; cursor: pointer; }
   .pc .callout { margin-top: var(--s6); }
 
   /* the verdict: a mark, words and a place on the scale, so colour is never the only sign */
-  .pc-verdict { display: flex; align-items: center; justify-content: center; gap: var(--s3); padding: var(--s3) var(--s4); border: 2px solid currentColor; }
+  .pc-verdict { display: flex; align-items: center; justify-content: center; gap: var(--s3); padding: var(--s3) var(--s4); border: 1px solid var(--box); border-radius: var(--r-ctl); background: var(--band-bg); }
   .pc-verdict svg { flex: none; }
-  .pc-verdict h2 { margin: 0; font-size: clamp(1.4rem, 4vw, 2rem); color: inherit; }
-  .pc-verdict.ok { color: var(--good); }
+  .pc-verdict h2 { margin: 0; font-size: var(--size-h2); color: inherit; }
+  .pc-verdict.ok { color: var(--good); background: var(--info-bg); }
   .pc-verdict.bad { color: var(--bad); background: var(--warn-bg); }
-  .pc-verdict.careful { background: var(--surface-2); }
-  .pc-meter { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s1); margin: var(--s3) 0 var(--s6); }
-  .pc-meter span { height: 10px; border: 1px solid var(--edge); }
+    .pc-meter { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s1); margin: var(--s3) 0 var(--s6); }
+  .pc-meter span { height: 12px; border: 1px solid var(--edge); border-radius: 4px; }
   .pc-meter .on { background: var(--text); }
   .pc-meter small { grid-column: 1 / span 2; font-size: var(--size-small); color: var(--text-2); }
   .pc-meter small + small { grid-column: 4 / span 2; text-align: right; }
   .pc-verdict.none + .bignum { margin-top: var(--s6); }
   .pc-text { margin: var(--s4) auto 0; }
-  .pc-ledger { margin: var(--s6) 0 0; border-top: 1px solid var(--rule); }
-  .pc-ledger div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); padding: var(--s2); background: var(--band-bg); border-bottom: 1px solid var(--rule); }
-  .pc-ledger dd { margin: 0; font-weight: 700; white-space: nowrap; }
+  .pc-ledger { margin: var(--s6) 0 0; }
+  .pc-ledger div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); padding: var(--s2) 0; border-bottom: 1px solid var(--line); }
+  .pc-ledger dd { margin: 0; font-weight: 600; white-space: nowrap; }
   .pc-numbers th { font-weight: 500; }
   .pc-numbers td { font-weight: 600; white-space: nowrap; }
   .pc-numbers + p { margin: var(--s3) 0 0; }
 
   .pc-answers ul, .pc-limits ul { list-style: none; margin: 0; padding: 0; }
   .pc-answers h2 { margin: 0 0 var(--s2); }
-  .pc-answers ul { border: 1px solid var(--box); background: var(--surface); }
-  .pc-answers li { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) auto; gap: var(--s3); align-items: center; max-width: none; padding: var(--s1) var(--s4); }
-  .pc-answers li + li { border-top: 1px dashed var(--rule); }
+  .pc-answers li { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) auto; gap: var(--s3); align-items: center; max-width: none; padding: var(--s1) 0; }
+  .pc-answers li + li { border-top: 1px solid var(--line); }
   .pc-name { color: var(--text-2); font-size: var(--size-small); }
   .pc-value { font-weight: 600; }
   .pc-value small { display: block; font-weight: 500; font-size: var(--size-small); color: var(--text-2); }
   .pc-answers button { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; font-size: var(--size-small); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
-  .pc-limits { border-top: 2px solid var(--rule); padding-top: var(--s4); }
-  .pc-limits h2 { font-size: 1.35rem; }
-  .pc-limits li { padding: var(--s3) 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
+  .pc-limits { padding-top: var(--s4); }
+  .pc-limits h2 { font-size: var(--size-h3); }
+  .pc-limits li { padding: var(--s3) 0; }
+  .pc-limits li + li { border-top: 1px solid var(--line); }
   .pc-limits li strong { display: block; }
   .pc-limits p { margin: var(--s2) 0 0; color: var(--text-2); }
 

@@ -7,14 +7,14 @@
 /* one fact per row: its name, then an answer for each type */
 .ec-fact { padding-block: var(--s6); border-top: 1px solid var(--line); }
 .ec-fact:last-child { padding-bottom: 0; }
-.ec-fact h2 { margin: 0; font-size: 1.15rem; line-height: 1.35; }
+.ec-fact h2 { margin: 0; font-size: var(--size-h3); line-height: 1.35; }
 .ec-fact dl { margin: var(--s3) 0 0; display: grid; gap: var(--s4); }
 .ec-fact dt { font-weight: 600; font-size: var(--size-small); color: var(--text-2); }
 .ec-fact dd { margin: 0; min-width: 0; overflow-wrap: break-word; }
 
 /* a source number: small to look at, with a larger area to tap */
 .ec-cite { line-height: 0; font-size: 0.75em; white-space: nowrap; }
-.ec-cite a { position: relative; padding: 0 2px; margin-left: 1px; }
+.ec-cite a { position: relative; padding: 0 4px; margin-left: 1px; }
 .ec-cite a::after { content: ''; position: absolute; inset: -14px -6px; }
 
 @media (min-width: 900px) {

@@ -31,7 +31,6 @@ const T = {
     } as Record<string, string>,
     verdict: { matches: 'Closing data agrees', small: 'Small move by the close', differs: 'Close went the other way' } as Record<string, string>,
     certTitle: "This week's effect",
-    certFoot: "This week's stories below",
     bigLabel: 'What the week did to a bond like this',
     on: (amt: S) => `on ${amt}`,
     weekNote: (y0: S, y1: S, d0: S, d1: S, dir: 'up' | 'down' | 'flat') =>
@@ -85,7 +84,6 @@ const T = {
     } as Record<string, string>,
     verdict: { matches: 'क्लोज़िंग डेटा सहमत है', small: 'क्लोज़िंग तक छोटी चाल', differs: 'क्लोज़िंग उल्टी दिशा में गई' } as Record<string, string>,
     certTitle: 'इस हफ़्ते का असर',
-    certFoot: 'इस हफ़्ते की ख़बरें नीचे',
     bigLabel: 'इस हफ़्ते ऐसे बॉन्ड की कीमत में बदलाव',
     on: (amt: S) => `${amt} पर`,
     weekNote: (y0: S, y1: S, d0: S, d1: S, dir: 'up' | 'down' | 'flat') =>
@@ -220,7 +218,7 @@ export default function NewsFeed({ items, bonds, history, policy, lang = 'en' }:
   return (
     <>
       <div className="wrap">
-        <Certificate title={t.certTitle} foot={leads.length ? t.certFoot : undefined}>
+        <Certificate title={t.certTitle}>
           <div className="nw-face">
             <div className="nw-form">
               <Field label={t.bond}>

@@ -1,7 +1,7 @@
 /* The ETF directory and its checks. Space separates the groups; one hairline separates the funds. */
 .etl-ask { display: grid; gap: var(--s6); }
 .etl-ask .field { margin: 0; }
-.etl-kinds > p { margin: 0 0 2px; }
+.etl-kinds > p { margin: 0 0 4px; }
 .etl-kinds small { font-size: var(--size-small); color: var(--text-2); }
 .etl-kinds [aria-pressed='true'] small { color: inherit; }
 .etl-count { margin: var(--s8) 0 0; font-size: var(--size-small); color: var(--text-2); }
