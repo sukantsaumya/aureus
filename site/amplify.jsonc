@@ -4,6 +4,8 @@
 // Accounts and saved lists: "backend" below, with the tables in migrations/.
 // Deploy from the repository root: `aws amplifygen3 deploy --app aureus --filter site`. The cloud app itself is set to read
 // site/migrations (UpdateApp, Backend.MigrationsDirectory); without that, new migrations are skipped silently.
+// The sign-in settings below are also stored on each environment (`env edit --auth-config`), because builds from a git push
+// ran with the defaults, which don't ask for a confirmed email. After changing them here, store them again and check `env get`.
 {
   "name": "aureus",
   "env": {
