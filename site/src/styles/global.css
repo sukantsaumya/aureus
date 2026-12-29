@@ -19,10 +19,15 @@
   color-scheme: light dark;
 
   /* paper */
-  --page: light-dark(#f6f1e4, #0e0f10);
-  --surface: light-dark(#faf7ee, #18191b);
-  --surface-2: light-dark(#ebe3cf, #2d3033);
-  --band-bg: light-dark(#f1ebda, #26292b); /* title strips and ledger lines */
+  --page: light-dark(#fdfbf4, #0e0f10);
+  --surface: light-dark(#fffefa, #18191b);
+  --surface-2: light-dark(#f7eed6, #2d3033);
+  --band-bg: light-dark(#fbf4e1, #26292b); /* title strips and ledger lines */
+  /* a faint gold light, light theme only: behind the first panel, fainter again down long pages, and around certificates */
+  --glow: light-dark(rgb(230 184 72 / 0.055), transparent);
+  --glow-soft: light-dark(rgb(230 184 72 / 0.055), transparent);
+  --glow-panel: light-dark(rgb(214 166 50 / 0.16), transparent);
+  --page-lit: light-dark(#fcf8ec, var(--page)); /* the page where the light falls on it: notches and sticky strips */
   /* ink */
   --text: light-dark(#143628, #ececea);
   --text-2: light-dark(#2c4d3e, #abaeaf);
@@ -40,7 +45,7 @@
   --logo-hi: light-dark(#a97d17, #f0d48c);
   --logo-mid: light-dark(#96700f, #e0b457);
   --logo-lo: light-dark(#7a570a, #c9983f);
-  --gold: light-dark(#8a640a, #f0bc4e);
+  --gold: light-dark(#7d5a08, #f0bc4e);
   /* meaning */
   --good: light-dark(#17692c, #63cd7f);
   --bad: light-dark(#ba1a1a, #ff8f85);
@@ -97,7 +102,7 @@
   --max: 1160px;
   --gutter: clamp(16px, 4vw, 40px);
   --notch: 12px; /* the punched holes at a coupon's edge */
-  --notch-bg: var(--page); /* what shows through them */
+  --notch-bg: var(--page-lit); /* what shows through them */
   --header-h: 72px; /* sticky header, wide screens only */
   --tabbar-h: 0px; /* phone tab bar; 0 on wide screens */
 
@@ -115,6 +120,8 @@
   --frame: 0px; --hair: 0px; --frame-gap: 0px; --band-out: 18px; --r: 6px; --r-ctl: 4px; --r-in: 4px; --dash: solid; --clip: clip; --lead: 0px;
   --footer: #131415; --footer-ink: #ececea; --footer-ink-2: #abaeaf; --footer-head: #abaeaf; --footer-line: #303336; --footer-top: #2a2d2f;
 } }
+/* a phone shows less page around the panels, so the same light would look yellow */
+@media (max-width: 599.98px) { :root { --glow: light-dark(rgb(230 184 72 / 0.035), transparent); --glow-soft: light-dark(rgb(230 184 72 / 0.045), transparent); --glow-panel: light-dark(rgb(214 166 50 / 0.12), transparent); } }
 @media (max-width: 899.98px) { :root { --tabbar-h: calc(60px + env(safe-area-inset-bottom, 0px)); } }
 
 /* ---------- base ---------- */
@@ -123,7 +130,10 @@
 *::after { box-sizing: border-box; }
 
 html {
-  background: var(--page);
+  background:
+    radial-gradient(max(75vw, 620px) 760px at 50% 420px, var(--glow), color-mix(in srgb, var(--glow) 55%, transparent) 45%, transparent) 0 0 / 100% 1200px no-repeat,
+    radial-gradient(max(75vw, 620px) 880px at 50% 900px, var(--glow-soft), color-mix(in srgb, var(--glow-soft) 55%, transparent) 45%, transparent) 0 -480px / 100% 1800px repeat-y,
+    var(--page);
   color: var(--text);
   font-family: var(--font);
   font-size: 17px;
@@ -263,7 +273,7 @@ td p { max-width: none; }
 }
 
 /* ---------- certificate: a double rule, with a title strip across the top ---------- */
-.certificate { position: relative; isolation: isolate; background: var(--open); border: var(--frame) solid var(--box); border-radius: var(--r); padding: var(--frame-gap); }
+.certificate { position: relative; isolation: isolate; background: var(--open); border: var(--frame) solid var(--box); border-radius: var(--r); padding: var(--frame-gap); box-shadow: 0 0 48px var(--glow-panel); }
 .cert-sheet { border: var(--hair) solid var(--box); height: 100%; display: flex; flex-direction: column; }
 .cert-body { padding: var(--s4) clamp(14px, 3vw, 32px); flex: 1; }
 .cert-band { display: flex; align-items: center; justify-content: center; gap: var(--s3); min-height: 32px; padding: 4px var(--s3); background: light-dark(var(--band-bg), transparent); }
@@ -492,6 +502,8 @@ html:lang(hi) { line-height: 1.7; --size-h1: clamp(1.75rem, 5.4vw, 3.4rem); --si
 :lang(hi) p.lede { line-height: 1.65; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+/* paper and high contrast get a plain page */
+@media print, (forced-colors: active), (prefers-contrast: more) { :root { --glow: transparent; --glow-soft: transparent; --glow-panel: transparent; --page-lit: var(--page); } html { background-image: none; } }
 @media print { .tabbar, .ask-launcher, .header-tools, .nav, .subnav { display: none !important; } }
 /* printed from the dark theme: the light colours, dark ink on white. Twice, for a saved choice and for the system setting. */
 @media print {

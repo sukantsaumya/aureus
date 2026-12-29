@@ -1,0 +1,48 @@
+/* The ETF directory and its checks. Space separates the groups; one hairline separates the funds. */
+.etl-ask { display: grid; gap: var(--s6); }
+.etl-ask .field { margin: 0; }
+.etl-kinds > p { margin: 0 0 2px; }
+.etl-kinds small { font-size: var(--size-small); color: var(--text-2); }
+.etl-kinds [aria-pressed='true'] small { color: inherit; }
+.etl-count { margin: var(--s8) 0 0; font-size: var(--size-small); color: var(--text-2); }
+
+.etl-group { margin-top: var(--s6); }
+.etl-group + .etl-group { margin-top: var(--s12); }
+.etl-about h3 { margin: 0; }
+.etl-about p { margin: var(--s1) 0 0; color: var(--text-2); }
+.etl-group ul { list-style: none; margin: var(--s3) 0 0; padding: 0; }
+.etl-group li { max-width: none; }
+.etl-group li + li { border-top: 1px solid var(--line); }
+.etl-group a { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 44px; padding: var(--s3) 0; color: var(--text); text-decoration: none; }
+.etl-group a b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.etl-group a small { display: block; font-size: var(--size-small); color: var(--text-2); }
+.etl-group a svg { flex: none; color: var(--accent); }
+.etl-group a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.etl-none { margin-top: var(--s6); }
+.etl-none p { margin: 0 0 var(--s4); }
+
+.etl-notes { display: grid; gap: var(--s6); margin-top: var(--s12); }
+.etl-notes h3 { margin: 0 0 var(--s1); }
+.etl-notes p { margin: 0; }
+
+.etl-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s8) var(--s16); }
+.etl-checks > li { max-width: none; }
+.etl-checks h3 { margin: 0 0 var(--s1); }
+.etl-checks p { margin: 0; }
+.etl-checks p + p { margin-top: var(--s2); color: var(--text-2); }
+
+.etl-after { margin: var(--s4) 0 0; }
+
+.etl-gap { display: grid; gap: var(--s4) var(--s6); max-width: 760px; }
+.etl-gap .field { margin: 0; }
+.etl-gap > p { margin: 0; font-weight: 600; min-height: 2lh; }
+.etl-gap > p.wait { font-weight: 500; color: var(--text-2); }
+
+@media (min-width: 900px) {
+  .etl-ask { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; }
+  .etl-kinds { grid-column: 1 / -1; }
+  .etl-group { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--s12); align-items: start; }
+  .etl-group ul { margin: calc(-1 * var(--s3)) 0 0; }
+  .etl-notes, .etl-checks, .etl-gap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .etl-gap > p { grid-column: 1 / -1; min-height: 1lh; }
+}

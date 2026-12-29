@@ -26,6 +26,7 @@
 .bond-list a:is(:hover, :active) :is(.bond-meta, small, .bond-fig b) { color: inherit; }
 .bond-list a:is(:hover, :active) .bond-fig.gold b { color: light-dark(var(--accent-ink), var(--gold)); }
 .bond-list a:focus-visible { outline-offset: -3px; }
+.bond-list a:focus-visible:is(:hover, :active) { outline-color: light-dark(var(--accent-ink), var(--focus)); }
 
 @media (min-width: 900px) {
   .bond-list a { padding: var(--s4) var(--s6); }

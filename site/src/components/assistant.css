@@ -28,6 +28,7 @@
 .helper-list button { font-weight: 500; }
 .helper-list :is(a, button):hover { background: var(--hover-bg); color: var(--hover-ink); }
 .helper-list :focus-visible { outline-offset: -3px; }
+.helper-list :focus-visible:hover { outline-color: light-dark(var(--accent-ink), var(--focus)); }
 
 .helper-wait { padding: var(--s3) var(--s4); border: 1px var(--dash) var(--rule); background: var(--surface); animation: helper-in 0.1s 0.1s both; }
 .helper-wait p { margin: 0 0 var(--s3); }

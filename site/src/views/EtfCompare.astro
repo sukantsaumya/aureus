@@ -154,6 +154,7 @@ const forecasts = FORECASTS.map((f) => [
 
   <Section id="next" title={hi ? 'आगे कहाँ जाएँ' : 'Where next'} compact>
     <Routes layout="row" items={[
+      { title: hi ? 'ईटीएफ़ की सूची' : 'Find an ETF', note: hi ? 'नाम, आधिकारिक लिंक और छह जाँच' : 'Names, official links and six checks', href: to('/india/etfs/list') },
       { title: hi ? 'हाथ में क्या बचेगा' : 'What you would keep', note: hi ? 'फ़ीस, ख़र्च और टैक्स के बाद' : 'After the fee, costs and tax', href: to('/india/etfs') },
       { title: hi ? 'पैसा कहाँ रखें' : 'Park the money', note: hi ? 'एफडी, टी-बिल और फ़ंड, टैक्स के बाद' : 'FDs, T-bills and funds after tax', href: to('/india/park-money') },
       { title: hi ? 'आज की दरें' : 'Today’s rates', note: hi ? 'बॉन्ड की दरें और सोने का भाव' : 'Bond rates and the gold price', href: to('/india') },
