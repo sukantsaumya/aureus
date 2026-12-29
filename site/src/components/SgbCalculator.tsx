@@ -369,29 +369,9 @@ export default function SgbCalculator({ today, goldToday, daily, weekly, past, l
 
   return (
     <>
-      <Certificate title={t.formLabel} foot={t.foot}>
+      <Certificate label={t.formLabel} foot={t.foot}>
         <div className="tl-split">
-          <section className="tl-answer" aria-label={t.result}>
-            <p className="visually-hidden" aria-live="polite">
-              {result && t.sentence(rs(result.invested), d(exit), result.netProfit >= 0, rs(Math.abs(result.netProfit)), yearly(result))}
-            </p>
-            <BigNumber center label={t.getBack(exit ? d(exit) : '–')} value={<Fit>{result ? rs(result.netReceived) : '–'}</Fit>} />
-            <div className="gb-basis small">
-              <Steady show={1} options={[t.basis('₹00,000', 10), basis]} />
-            </div>
-            <div className="tl-lines">
-              <p className="ledger-line"><span>{t.putIn}</span><span>{result ? rs(result.invested) : '–'}</span></p>
-              <p className="ledger-line">
-                <span>{result && result.netProfit < 0 ? t.lose : t.gain}</span>
-                <span className={!result ? undefined : result.netProfit < 0 ? 'neg' : 'pos'}>{result ? rs(Math.abs(result.netProfit)) : '–'}</span>
-              </p>
-              <p className="ledger-line"><span>{t.taxLine}</span><span>{result ? taxCell(result) : '–'}</span></p>
-              <p className="ledger-line"><span>{t.like}</span><span>{result ? t.aYear(yearly(result)) : '–'}</span></p>
-            </div>
-            <Steady show={1} options={[spare, taxNote]} />
-          </section>
-
-          <form className="tl-ask" onSubmit={(e) => e.preventDefault()} aria-label={t.formLabel}>
+          <form className="tl-ask" onSubmit={(e) => e.preventDefault()}>
             <p className="small muted" style={{ margin: 0 }}>{t.example}</p>
             <div>
               <Segmented label={t.how} options={[{ value: 'issue', label: t.fromRbi }, { value: 'exchange', label: t.onExchange }]} value={s.mode} onChange={(v) => set('mode', v as State['mode'])} />
@@ -447,6 +427,26 @@ export default function SgbCalculator({ today, goldToday, daily, weekly, past, l
               </Field>
             </details>
           </form>
+
+          <section className="tl-answer" aria-label={t.result}>
+            <p className="visually-hidden" aria-live="polite">
+              {result && t.sentence(rs(result.invested), d(exit), result.netProfit >= 0, rs(Math.abs(result.netProfit)), yearly(result))}
+            </p>
+            <BigNumber center label={t.getBack(exit ? d(exit) : '–')} value={<Fit>{result ? rs(result.netReceived) : '–'}</Fit>} />
+            <div className="gb-basis small">
+              <Steady show={1} options={[t.basis('₹00,000', 10), basis]} />
+            </div>
+            <div className="tl-lines">
+              <p className="ledger-line"><span>{t.putIn}</span><span>{result ? rs(result.invested) : '–'}</span></p>
+              <p className="ledger-line">
+                <span>{result && result.netProfit < 0 ? t.lose : t.gain}</span>
+                <span className={!result ? undefined : result.netProfit < 0 ? 'neg' : 'pos'}>{result ? rs(Math.abs(result.netProfit)) : '–'}</span>
+              </p>
+              <p className="ledger-line"><span>{t.taxLine}</span><span>{result ? taxCell(result) : '–'}</span></p>
+              <p className="ledger-line"><span>{t.like}</span><span>{result ? t.aYear(yearly(result)) : '–'}</span></p>
+            </div>
+            <Steady show={1} options={[spare, taxNote]} />
+          </section>
 
           <div className="tl-more">
             <details className="more">

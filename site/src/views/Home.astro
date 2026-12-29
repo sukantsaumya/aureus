@@ -25,10 +25,10 @@ const terms: Term[] = [
   { label: hi ? '10 साल' : '10 years', years: 10, ytm: y('9Y'), bill: false },
 ];
 const coupons = [
-  { serial: hi ? 'कूपन 01' : 'CPN 01', name: hi ? '3 महीने का टी-बिल' : '3-month T-bill', note: hi ? 'कम में ख़रीदें, पूरा वापस पाएँ' : 'Pay less now, get the full amount', value: pct(y('91D')), unit: perYear },
-  { serial: hi ? 'कूपन 02' : 'CPN 02', name: hi ? '10 साल का बॉन्ड' : '10-year bond', note: hi ? 'हर छह महीने ब्याज' : 'Interest every six months', value: pct(y('9Y')), unit: perYear },
+  { name: hi ? '3 महीने का टी-बिल' : '3-month T-bill', note: hi ? 'कम में ख़रीदें, पूरा वापस पाएँ' : 'Pay less now, get the full amount', value: pct(y('91D')), unit: perYear },
+  { name: hi ? '10 साल का बॉन्ड' : '10-year bond', note: hi ? 'हर छह महीने ब्याज' : 'Interest every six months', value: pct(y('9Y')), unit: perYear },
   {
-    serial: hi ? 'कूपन 03' : 'CPN 03', name: hi ? 'सोना' : 'Gold', value: rupees(gold.latest.per_gram), unit: hi ? 'प्रति ग्राम' : 'per gram', gold: true,
+    name: hi ? 'सोना' : 'Gold', value: rupees(gold.latest.per_gram), unit: hi ? 'प्रति ग्राम' : 'per gram', gold: true,
     note: hi
       ? `एक साल में ${fracPct(Math.abs(yearChange))} ${yearChange >= 0 ? 'ऊपर' : 'नीचे'}`
       : `${yearChange >= 0 ? 'Up' : 'Down'} ${fracPct(Math.abs(yearChange))} in a year`,

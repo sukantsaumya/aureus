@@ -215,21 +215,9 @@ export default function ParkMoney({ live, lang = 'en' }: { live: ParkLive; lang?
 
   return (
     <>
-      <Certificate title={t.cert} foot={t.foot}>
+      <Certificate label={t.cert} foot={t.foot}>
         <div className="tl-split">
-          <section className="tl-answer pk-answer" aria-live="polite">
-            <BigNumber center label={t.after(horizon.label[lang])} value={<Fit>{fig(rs(top.end))}</Fit>} />
-            <div className="pk-winner"><Steady show={ids.indexOf(top.id)} options={ids.map((id) => t.winner[id])} /></div>
-            <div className="pk-risk"><Steady show={ids.indexOf(top.id)} options={ids.map(riskLine)} /></div>
-            <div className="tl-lines">
-              <p className="ledger-line"><span>{t.youGain}</span><span>{fig(rs(top.end - put))}</span></p>
-              <p className="ledger-line"><span>{t.perYear}</span><span>{ok ? t.aYear(pct(top.net)) : '–'}</span></p>
-              <p className="ledger-line wraps"><span>{t.bestGovt(govt.id)}</span><span>{fig(rs(govt.end))}</span></p>
-            </div>
-            <p className="small muted pk-estimate">{t.estimate}</p>
-          </section>
-
-          <form className="tl-ask" onSubmit={(e) => e.preventDefault()} aria-label={t.cert}>
+          <form className="tl-ask" onSubmit={(e) => e.preventDefault()}>
             <div>
               <Field label={t.amount} aside={t.inr} prefix="₹" hint={t.amountHint} error={amountErr}>
                 <MoneyInput value={amount} onChange={setAmount} />
@@ -259,6 +247,18 @@ export default function ParkMoney({ live, lang = 'en' }: { live: ParkLive; lang?
               <p className="small muted" style={{ margin: '8px 0 0' }}>{t.fdHint}</p>
             </details>
           </form>
+          <section className="tl-answer pk-answer" aria-live="polite">
+            <BigNumber center label={t.after(horizon.label[lang])} value={<Fit>{fig(rs(top.end))}</Fit>} />
+            <div className="pk-winner"><Steady show={ids.indexOf(top.id)} options={ids.map((id) => t.winner[id])} /></div>
+            <div className="pk-risk"><Steady show={ids.indexOf(top.id)} options={ids.map(riskLine)} /></div>
+            <div className="tl-lines">
+              <p className="ledger-line"><span>{t.youGain}</span><span>{fig(rs(top.end - put))}</span></p>
+              <p className="ledger-line"><span>{t.perYear}</span><span>{ok ? t.aYear(pct(top.net)) : '–'}</span></p>
+              <p className="ledger-line wraps"><span>{t.bestGovt(govt.id)}</span><span>{fig(rs(govt.end))}</span></p>
+            </div>
+            <p className="small muted pk-estimate">{t.estimate}</p>
+          </section>
+
         </div>
       </Certificate>
 
