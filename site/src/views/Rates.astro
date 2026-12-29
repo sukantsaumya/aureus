@@ -81,7 +81,7 @@ const near = { rootMargin: '400px' };
       </div>
     </Certificate>
     {india.stale.length > 0 && (
-      <div class="stale"><Notice tone="warn">{hi
+      <div class="stale"><Notice tone="warn" title={hi ? 'पुराने आँकड़े:' : 'Older figures:'}>{hi
         ? 'पिछले अपडेट में कुछ स्रोतों से जवाब नहीं आया, इसलिए कुछ आँकड़े पहले के दिन के हैं। हर आँकड़े के साथ उसकी तारीख़ दी गई है।'
         : "Some sources didn't respond at the last update, so a few numbers are from an earlier day. Dates are shown on each."}</Notice></div>
     )}

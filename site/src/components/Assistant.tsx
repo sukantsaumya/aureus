@@ -48,6 +48,7 @@ const T = {
     startGuide: 'Start here guide',
     left: (n: number) => `${n} letters left`,
     aiNote: "If our guides can't answer, your question goes to Google's Gemini AI with this page's address and up to 4 recent messages from this chat. Leave out personal details.",
+    failed: 'No answer yet:',
     fail: {
       slow: 'That was more than 10 questions in a minute, which is the limit. Wait a minute, then try again.',
       off: "AI answers are switched off right now. Our guides still work, or you can try again later.",
@@ -81,6 +82,7 @@ const T = {
     startGuide: 'शुरुआती गाइड',
     left: (n: number) => `${n} अक्षर बाकी`,
     aiNote: 'अगर जवाब हमारी गाइड में न हो, तो आपका सवाल Google के Gemini AI को जाता है; साथ में इस पेज का पता और इस बातचीत के पिछले 4 तक संदेश। निजी जानकारी न लिखें।',
+    failed: 'जवाब नहीं मिला:',
     fail: {
       slow: 'एक मिनट में 10 से ज़्यादा सवाल हो गए, जो कि सीमा है। एक मिनट रुककर फिर कोशिश करें।',
       off: 'AI के जवाब अभी बंद हैं। हमारी गाइड के जवाब मिलते रहेंगे, या बाद में फिर कोशिश करें।',
@@ -259,7 +261,7 @@ export default function Assistant({ facts, lang = 'en', path = '/', aiEndpoint }
                 )}
                 {(x.fail || x.none === 'stopped') && (
                   <div className={x.fail ? 'helper-fail' : 'helper-wait'}>
-                    <p>{x.fail ? t.fail[x.fail] : t.stopped}</p>
+                    <p>{x.fail ? <><strong>{t.failed}</strong> {t.fail[x.fail]}</> : t.stopped}</p>
                     <button type="button" className="helper-btn" onClick={() => retry(x)} disabled={waiting !== null}>{t.retry}</button>
                   </div>
                 )}

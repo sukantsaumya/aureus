@@ -202,7 +202,7 @@ const T = {
       ['It can’t judge a company.', 'We show how much more a company bond pays than the government. We can’t say if that’s enough for the risk.'],
     ],
     notAdvice: 'A learning tool, not investment advice.',
-    noScript: 'This check needs JavaScript. Without it, compare the yield your app shows with today’s rates on the Rates page.',
+    noScript: <><strong>This check needs JavaScript.</strong> Without it, compare the yield your app shows with today’s rates on the Rates page.</>,
   },
   hi: {
     band: 'दाम की जाँच',
@@ -311,7 +311,7 @@ const T = {
       ['कंपनी को नहीं परख सकती।', 'हम दिखाते हैं कि कंपनी का बॉन्ड सरकार से कितना ज़्यादा देता है। वह जोखिम के हिसाब से काफ़ी है या नहीं, यह नहीं बता सकते।'],
     ],
     notAdvice: 'यह सीखने का साधन है, निवेश की सलाह नहीं।',
-    noScript: 'इस जाँच के लिए JavaScript चाहिए। उसके बिना, ऐप की यील्ड को “दरें” पेज की आज की दरों से मिलाकर देखें।',
+    noScript: <><strong>इस जाँच के लिए JavaScript चाहिए।</strong> उसके बिना, ऐप की यील्ड को “दरें” पेज की आज की दरों से मिलाकर देखें।</>,
   },
 };
 

@@ -49,7 +49,7 @@
   --good: light-dark(#17692c, #63cd7f);
   --bad: light-dark(#ba1a1a, #ff8f85);
   --info-bg: light-dark(#e5efe8, #26292b);
-  --warn-bg: light-dark(#ffdad6, #26292b);
+  --warn-bg: var(--info-bg);
   /* charts */
   --series-1: light-dark(#257de0, #4a9af2);
   --series-2: light-dark(#cf5515, #e76624);
@@ -57,7 +57,7 @@
 
   /* What each colour is for. A rule that would need a colour per theme takes one of these. */
   --box: transparent; /* the outline of a card. No theme draws one; high contrast does */
-  --warn-line: light-dark(var(--box), var(--bad)); --warn-ink: light-dark(var(--text), var(--bad)); /* a warning's outline and heading: Dark's box is plain grey, so these carry the red */
+  --warn-line: var(--bad); --warn-ink: var(--bad); /* a warning's outline and heading: its box is as plain as any other note, so these carry the red */
   --edge: var(--axis); /* the outline of a box you type in, meters, chart axes */
   --frame-line: light-dark(#f0b90f, transparent); /* the main panel's edge */
   --open: light-dark(#ffffff, #1f2123); /* the main panel */
