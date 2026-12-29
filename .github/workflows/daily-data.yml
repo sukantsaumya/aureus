@@ -30,7 +30,7 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements.lock
-      - run: pip install --require-hashes --only-binary :all: -r requirements.lock # exact versions; see README.md
+      - run: "pip install --require-hashes --only-binary :all: -r requirements.lock" # exact versions; see README.md
       - name: Market data
         run: python -m pipeline.build
       - name: Bond directory (every bond traded on NSE)
