@@ -126,6 +126,32 @@ describe('Amplify Node.js server for /api/ask', () => {
     expect(options.every((o) => o?.redirect === 'error')).toBe(true);
   });
 
+  it('answers odd requests plainly, without asking the AI', async () => {
+    let asked = 0;
+    const counting = (async (url: string) => (String(url).includes('generativelanguage') && asked++, fake(url))) as unknown as typeof fetch;
+    server = createServer(app({ ASSETS: siteAssets(fake), GEMINI_API_KEY: 'k', GEMINI_MODEL: 'm' }, counting));
+    await new Promise<void>((r) => server!.listen(0, '127.0.0.1', r));
+    const url = `http://127.0.0.1:${(server!.address() as AddressInfo).port}/api/ask`;
+    const q = JSON.stringify({ question: 'hi' });
+    const send = async (body: string, headers: Record<string, string> = {}) => {
+      const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body });
+      return [r.status, ((await r.json()) as { error?: string }).error];
+    };
+    expect(await send('null')).toEqual([400, 'bad-json']);
+    expect(await send('7')).toEqual([400, 'bad-json']);
+    expect(await send('[]')).toEqual([400, 'empty']);
+    expect(await send('{')).toEqual([400, 'bad-json']);
+    expect(await send('{"question":{"a":1}}')).toEqual([400, 'empty']);
+    expect(await send(JSON.stringify({ question: 'x'.repeat(200_000) }))).toEqual([413, 'too-big']);
+    expect(await send(q, { 'content-type': 'text/plain' })).toEqual([415, 'not-json']);
+    expect(await send(q, { 'sec-fetch-site': 'cross-site' })).toEqual([403, 'other-site']);
+    expect((await fetch(url, { method: 'OPTIONS' })).status).toBe(405);
+    expect((await fetch(url)).status).toBe(405);
+    expect(asked).toBe(0);
+    expect(await send(q, { 'sec-fetch-site': 'same-origin', 'content-type': 'application/json; charset=utf-8' })).toEqual([200, undefined]);
+    expect(asked).toBe(1);
+  });
+
   it('can read site data from a local copy', async () => {
     const seen: string[] = [];
     const counting = (async (url: string) => (seen.push(url), fake(url))) as unknown as typeof fetch;

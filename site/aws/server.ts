@@ -85,6 +85,23 @@ export function visitor(req: Pick<IncomingMessage, 'headers' | 'socket'>): strin
   return groups.slice(0, 4).map((g) => parseInt(g, 16).toString(16)).join(':');
 }
 
+const MAX_BODY = 64_000;
+class TooBig extends Error {}
+
+const refuse = (status: number, error: string) =>
+  new Response(JSON.stringify({ error }), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+
+/**
+ * Questions come from this site's own pages, as JSON. Browsers say where a request starts
+ * (Sec-Fetch-Site), and won't send JSON from another site without asking first, which nothing here allows.
+ */
+function notFromHere(req: IncomingMessage): Response | null {
+  const from = req.headers['sec-fetch-site'];
+  if (from !== undefined && from !== 'same-origin') return refuse(403, 'other-site');
+  if (req.method === 'POST' && !/^application\/json\s*(;|$)/i.test(req.headers['content-type'] ?? '')) return refuse(415, 'not-json');
+  return null;
+}
+
 /** Turn a Node request into a standard Request, so `ask()` runs unchanged. */
 export async function toRequest(req: IncomingMessage): Promise<Request> {
   const headers = new Headers();
@@ -96,9 +113,9 @@ export async function toRequest(req: IncomingMessage): Promise<Request> {
   if (method !== 'GET' && method !== 'HEAD') {
     const chunks: Buffer[] = [];
     let size = 0;
-    for await (const c of req) {
+    for await (const c of req.iterator({ destroyOnReturn: false })) {
       size += (c as Buffer).length;
-      if (size > 64_000) break; // questions are short; don't buffer anything big
+      if (size > MAX_BODY) throw new TooBig(); // questions are short; don't buffer anything big
       chunks.push(c as Buffer);
     }
     body = Buffer.concat(chunks).toString('utf8');
@@ -109,17 +126,16 @@ export async function toRequest(req: IncomingMessage): Promise<Request> {
 export function app(env: Env, fetcher: typeof fetch = fetch) {
   return async (req: IncomingMessage, res: ServerResponse) => {
     try {
-      const request = await toRequest(req);
-      const path = new URL(request.url).pathname;
+      const path = (req.url ?? '/').split('?')[0];
       const response =
-        path === '/api/ask'
-          ? await ask(request, env, fetcher)
-          : new Response(JSON.stringify({ error: 'not-found' }), { status: 404, headers: { 'content-type': 'application/json' } });
+        path === '/api/ask' ? (notFromHere(req) ?? (await ask(await toRequest(req), env, fetcher))) : refuse(404, 'not-found');
       res.writeHead(response.status, Object.fromEntries(response.headers));
       res.end(await response.text());
-    } catch {
-      res.writeHead(500, { 'content-type': 'application/json' });
-      res.end(JSON.stringify({ error: 'server' }));
+    } catch (e) {
+      const big = e instanceof TooBig;
+      // The rest of a body that is too big is never read, so the connection can't be used again.
+      res.writeHead(big ? 413 : 500, { 'content-type': 'application/json', ...(big ? { connection: 'close' } : {}) });
+      res.end(JSON.stringify({ error: big ? 'too-big' : 'server' }));
     }
   };
 }
