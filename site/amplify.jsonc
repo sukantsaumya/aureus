@@ -2,12 +2,13 @@
 // Amplify serves the static Astro build in dist/ and sends /api requests to aws/server.ts,
 // bundled to .server/ and packaged by the Node.js adapter. Secrets are set with `aws amplifygen3 var set`, never here.
 // Accounts and saved lists: "backend" below, with the tables in migrations/.
+// Deploy from the repository root: `aws amplifygen3 deploy --app aureus --filter site`. The cloud app itself is set to read
+// site/migrations (UpdateApp, Backend.MigrationsDirectory); without that, new migrations are skipped silently.
 {
   "name": "aureus",
   "env": {
     "production": {
       "backend": {
-        "migrationsDir": "site/migrations", // from the repository root, where every deploy starts
         // This block replaces the one at the bottom (used by the local stack) whole: keep the two in step.
         "auth": {
           "appName": "Aureus",
@@ -33,7 +34,6 @@
     },
     "preview": {
       "backend": {
-        "migrationsDir": "site/migrations", // from the repository root, where every deploy starts
         // This block replaces the one at the bottom (used by the local stack) whole: keep the two in step.
         "auth": {
           "appName": "Aureus",
