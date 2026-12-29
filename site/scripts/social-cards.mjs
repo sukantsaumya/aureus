@@ -19,18 +19,14 @@ ${font('Playfair', 'playfair-display', 'playfair-display-latin')}
 ${font('Raleway', 'raleway', 'raleway-latin')}
 ${font('Deva', 'noto-sans-devanagari', 'noto-sans-devanagari-devanagari')}
 *{box-sizing:border-box;margin:0}
-body{width:1200px;height:630px;padding:36px;background:radial-gradient(900px 620px at 50% 50%,#faf1d8,transparent),#fdfbf4;color:#143628;overflow:hidden}
-.out{height:100%;border:4px solid #143628;padding:7px;background:#fffefa;box-shadow:0 0 36px rgb(214 166 50 / .2)}
-.in{height:100%;border:2px solid #143628;position:relative;overflow:hidden}
-.band{height:52px;background:#fbf4e1;border-bottom:2px solid #143628;padding:14px 24px}
-.rose{position:absolute;right:-150px;top:60px;width:600px;height:600px;background:#143628;opacity:.24;-webkit-mask:url('${file('public/motifs/rosette.svg')}') center/contain no-repeat}
-.body{position:absolute;inset:52px 64px 0;display:flex;flex-direction:column;justify-content:space-between;padding:44px 0 40px}
+body{width:1200px;height:630px;background:radial-gradient(1000px 620px at 50% 46%,#fbf4df,transparent),#fdfbf4;color:#143628;overflow:hidden}
+.body{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:76px 96px 68px}
 .logo{display:flex;align-items:center;gap:20px}.logo svg{height:34px;fill:#8a640a}.logo svg:first-child{height:64px}
-h1{font:700 ${lang === 'hi' ? '78px/1.35' : '88px/1.08'} Playfair,Deva;letter-spacing:${lang === 'hi' ? 0 : '-.01em'};max-width:860px;text-wrap:balance}
+h1{font:700 ${lang === 'hi' ? '78px/1.35' : '88px/1.08'} Playfair,Deva;letter-spacing:${lang === 'hi' ? 0 : '-.01em'};max-width:1000px;text-wrap:balance}
 p{font:600 28px/1.4 Raleway,Deva;color:#2c4d3e}
-</style><div class="out"><div class="in"><div class="band"></div><div class="rose"></div><div class="body">
+</style><div class="body">
 <div class="logo">${outline(logo.full)}${outline(logo.word)}</div>
-<h1 lang="${lang}">${text}</h1><p>aureus.amplify.app${lang === 'hi' ? '/hi' : ''}</p></div></div></div>`;
+<h1 lang="${lang}">${text}</h1><p>aureus.amplify.app${lang === 'hi' ? '/hi' : ''}</p></div>`;
 
 mkdirSync('public/social', { recursive: true });
 const tmp = mkdtempSync(join(tmpdir(), 'social-'));
@@ -41,6 +37,6 @@ for (const card of CARDS)
     const shot = join(tmp, 'card.png');
     execFileSync(process.env.CHROMIUM ?? '/usr/bin/chromium', ['--headless', '--hide-scrollbars', '--allow-file-access-from-files', `--user-data-dir=${tmp}/profile`,
       '--virtual-time-budget=3000', '--window-size=1200,630', `--screenshot=${shot}`, `file://${html}`], { stdio: 'ignore' });
-    await sharp(shot).png({ palette: true, colours: 48, effort: 10 }).toFile(`public/social/${card.file}-${lang}.png`); // a few flat inks: a small palette is enough
+    await sharp(shot).png({ palette: true, colours: 128, effort: 10 }).toFile(`public/social/${card.file}-${lang}.png`); // few inks: a small palette holds them and the soft light
   }
 rmSync(tmp, { recursive: true, force: true });

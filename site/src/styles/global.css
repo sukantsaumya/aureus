@@ -36,7 +36,6 @@
   --accent-soft: light-dark(#e5efe8, #213a2e);
   --footer: #143628; /* the same in both themes */
   /* lines */
-  --engrave: light-dark(#143628, #8fb3a0);
   --rule: light-dark(#143628, #7f9f8e); /* frames, coupons, boxes */
   --line: light-dark(#b8c7be, #33503f); /* hairlines inside them */
   --axis: light-dark(#5c7e6d, #7f9f8e);
@@ -81,9 +80,6 @@
   --notch-bg: var(--page-lit); /* what shows through them */
   --header-h: 72px; /* sticky header, wide screens only */
   --tabbar-h: 0px; /* phone tab bar; 0 on wide screens */
-
-  /* line patterns (scripts/guilloche.py) */
-  --rosette: url('/motifs/rosette.svg');
 }
 :root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; }
@@ -470,4 +466,8 @@ html:lang(hi) { line-height: 1.7; --size-h1: clamp(1.75rem, 5.4vw, 3.4rem); --si
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 /* paper and high contrast get a plain page */
 @media print, (forced-colors: active), (prefers-contrast: more) { :root { --glow: transparent; --glow-soft: transparent; --glow-panel: transparent; --page-lit: var(--page); } html { background-image: none; } }
+/* Windows high contrast removes our fills, so a choice made by colour alone would not show */
+@media (forced-colors: active) {
+  :is(.chips-row, .segmented) button[aria-pressed='true'], .segmented label:has(:checked), .tabbar a[aria-current] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}
 @media print { .tabbar, .ask-launcher, .header-tools, .nav, .subnav { display: none !important; } }
