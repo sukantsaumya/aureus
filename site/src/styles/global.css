@@ -254,6 +254,8 @@ td p { max-width: none; }
 .site-footer .logo { --logo: #e2b04a; --logo-hi: #f0d48c; --logo-mid: #e0b457; --logo-lo: #c9983f; }
 .site-footer .logo-sub { color: var(--footer-ink-2); }
 .footer-brand p { font-family: var(--font-display); font-size: var(--size-figure); line-height: 1.15; margin-top: var(--s4); color: var(--footer-ink); }
+.site-footer .footer-coffee { min-height: 44px; padding: 8px 18px; font-size: 1rem; background: #e2b04a; color: #143628; }
+.site-footer .footer-coffee:hover { background: #f0d48c; }
 .footer-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--s6) var(--s4); }
 .footer-links h2 { font-size: var(--size-h3); margin: 0 0 var(--s1); color: var(--footer-head); }
 .footer-links ul, .footer-legal { list-style: none; margin: 0; padding: 0; }

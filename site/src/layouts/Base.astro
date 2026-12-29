@@ -9,6 +9,7 @@ import Seo from '../components/Seo.astro';
 import ThemeIcon from '../components/ui/ThemeIcon.astro';
 import Icon from '../components/ui/Icon.astro';
 import type { Facts } from '../lib/faq';
+import { SUPPORT } from '../lib/support';
 import newsRaw from '../../public/data/news.json';
 
 interface Props {
@@ -153,7 +154,14 @@ const BAR = { light: '#ffffff', dark: '#0e0f10' };
     </main>
     <footer class="site-footer">
       <div class="wrap">
-        <div class="footer-brand"><Logo id="logo-foot" size={30} /><p>{tagline}</p></div>
+        <div class="footer-brand"><Logo id="logo-foot" size={30} /><p>{tagline}</p>
+          {SUPPORT.coffee && (
+            <a class="btn footer-coffee" href={SUPPORT.coffee}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9.5h12v6a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4zM16.5 11h1.5a2.5 2.5 0 0 1 0 5h-1.5M8.5 3.5v2.5M12.5 3.5v2.5" /></svg>
+              {hi ? 'मुझे कॉफ़ी पिलाएँ' : 'Buy me a coffee'}
+            </a>
+          )}
+        </div>
         <nav class="footer-links" aria-label={hi ? 'सभी पेज' : 'All pages'}>
           {NAV.map((n) => (
             <div>
