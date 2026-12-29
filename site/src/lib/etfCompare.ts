@@ -99,7 +99,7 @@ export const KINDS: Kind[] = [
     facts: {
       what: { en: 'Gold bars in a vault.', hi: 'तिजोरी में रखा सोना।' },
       moves: { en: 'The world gold price, the rupee against the dollar, and import duty.', hi: 'दुनिया में सोने का भाव, डॉलर के मुक़ाबले रुपया, और आयात शुल्क।' },
-      fall: { en: 'In December 2026 gold was nearly 35% below its January high. [[fpj]]', hi: 'दिसंबर 2026 में सोना जनवरी के अपने सबसे ऊँचे भाव से क़रीब 35% नीचे था। [[fpj]]' },
+      fall: { en: 'In December 2026 gold in rupees was about 30% below its January high, by our own price records.', hi: 'हमारे अपने भाव के रिकॉर्ड के अनुसार, दिसंबर 2026 में रुपये में सोना जनवरी के अपने सबसे ऊँचे भाव से लगभग 30% नीचे था।' },
       back: {
         en: `Not back yet. [[fpj]] The time before, its yearly average took ${metalWait('gold')} years to pass the old high. [[rbigold]]`,
         hi: `अभी तक नहीं लौटा। [[fpj]] इससे पहले वाली बार सालाना औसत को पुराना स्तर पार करने में ${metalWait('gold')} साल लगे। [[rbigold]]`,
@@ -133,7 +133,7 @@ export const KINDS: Kind[] = [
     facts: {
       what: { en: 'Silver bars in a vault.', hi: 'तिजोरी में रखी चाँदी।' },
       moves: { en: 'The world silver price, factory demand, the rupee, and import duty.', hi: 'दुनिया में चाँदी का भाव, कारख़ानों की माँग, रुपया, और आयात शुल्क।' },
-      fall: { en: 'In December 2026 silver was around 64% below its January high. [[fpj]]', hi: 'दिसंबर 2026 में चाँदी जनवरी के अपने सबसे ऊँचे भाव से क़रीब 64% नीचे थी। [[fpj]]' },
+      fall: { en: 'In December 2026 silver was around 64% below its January high, by one newspaper’s count. [[fpj]]', hi: 'एक अख़बार के अनुसार, दिसंबर 2026 में चाँदी जनवरी के अपने सबसे ऊँचे भाव से क़रीब 64% नीचे थी। [[fpj]]' },
       back: {
         en: `Not back yet. [[fpj]] The time before, its yearly average took ${metalWait('silver')} years to pass the old high. [[rbigold]]`,
         hi: `अभी तक नहीं लौटी। [[fpj]] इससे पहले वाली बार सालाना औसत को पुराना स्तर पार करने में ${metalWait('silver')} साल लगे। [[rbigold]]`,
