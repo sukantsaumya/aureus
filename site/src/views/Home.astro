@@ -116,72 +116,61 @@ const more = hi
 
 <style>
   .hm-intro { margin: var(--s3) 0 var(--s2); }
-  .hm-intro h1 { font-size: 1.22rem; line-height: 1.3; margin: 0; }
+  .hm-intro h1 { font-size: var(--size-h3); line-height: 1.3; margin: 0; }
   .hm-intro p { display: none; margin: 0; } /* on a phone the calculator says the same thing */
   .hm-block { margin-top: var(--s6); }
   .hm-all { margin: var(--s1) 0 0; }
   .hm-all a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
   .hm-end { display: grid; gap: var(--s12); margin-top: var(--s12); }
   .hm-end p { max-width: 60ch; }
-  .hm-index { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-  .hm-index li { position: relative; max-width: none; display: grid; gap: 2px; padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
-  .hm-index a { font-weight: 600; font-size: 1.1rem; }
+  .hm-index { list-style: none; margin: 0; padding: 0; }
+  .hm-index li { position: relative; max-width: none; display: grid; gap: 4px; padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
+  .hm-index a { font-weight: 600; font-size: var(--size-lead); }
   .hm-index a::after { content: ''; position: absolute; inset: 0; } /* the whole row is the link */
   .hm-index li:hover { background: var(--accent-soft); }
-  .hm-index span { color: var(--text-2); font-size: 0.95rem; }
+  .hm-index span { color: var(--text-2); font-size: 1rem; }
   @media (min-width: 900px) {
     .hm-intro { display: grid; grid-template-columns: auto minmax(0, 40ch); justify-content: space-between; align-items: end; gap: var(--s8); margin: var(--s8) 0 var(--s6); }
-    .hm-intro h1 { font-size: clamp(2.1rem, 3.7vw, 2.9rem); line-height: 1.1; }
+    .hm-intro h1 { font-size: var(--size-h1); line-height: 1.1; }
     .hm-intro p { display: block; }
     .hm-block { margin-top: var(--s12); }
     .hm-end { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s16); margin-top: var(--section); }
   }
+  @media (min-width: 1080px) { .hm-intro { grid-template-columns: max-content minmax(0, 1fr); } }
 </style>
 
 <style is:global>
   /* the panel a visitor fills in (LendCalc.tsx): what you put in, then what comes back */
-  .lc { --lc-int: light-dark(#f0b90f, #e0b457); --lc-cut: light-dark(#143628, var(--surface)); --lc-own: light-dark(#143628, #a9c9b8); --lc-quiet: light-dark(#f1f5f3, var(--surface-2)); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); padding-top: var(--s2); }
-  .lc :is(.label, .field > label, .field > legend, .field .field-label) { font-family: var(--font); font-size: 0.95rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text-2); }
+  .lc { --lc-int: light-dark(#f0b90f, #f0bc4e); --lc-cut: light-dark(#143628, var(--surface)); --lc-own: light-dark(#143628, #676c6f); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); padding-top: var(--s2); }
   .lc-form { display: grid; gap: var(--s4); align-content: start; }
-  .lc .input-affix { border-color: var(--axis); border-radius: 8px; font-family: var(--font-figures); }
-  /* periods: each with the rate it pays */
-  .lc .segmented { border: 0; padding: 4px; gap: 4px; border-radius: 8px; background: var(--lc-quiet); }
-  .lc .segmented label { flex: 1 1 0; border: 0; border-radius: 6px; padding: 8px 2px; font-family: var(--font); font-size: 0.95rem; color: var(--text-2); }
-  .lc .segmented small { display: block; font-family: var(--font-figures); font-size: 0.9rem; font-weight: 500; }
-  .lc .segmented label:has(:checked) { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 2px var(--accent); }
-  @media screen {
-    :root[data-theme='graphite'] .lc { --lc-own: #676c6f; --lc-int: #f0bc4e; --lc-quiet: #121314; }
-    :root[data-theme='graphite'] .lc .segmented label:has(:checked) { background: var(--accent); color: var(--accent-ink); }
-  }
   .lc-result { container-type: inline-size; }
   .lc-result p { margin: 0; max-width: none; }
   /* as large as fits on one line, whatever the amount */
-  .lc-face { font-family: var(--font-display); font-weight: 700; font-size: min(var(--face-max, 4.4rem), 100cqi / (var(--chars) * 0.56)); line-height: 1.15; letter-spacing: -0.015em; white-space: nowrap; display: grid; align-items: center; min-height: calc(var(--face-max, 4.4rem) * 1.15); }
-  .lc-pay { font-size: 1.05rem; }
-  .lc-pay strong { font-weight: 700; }
+  .lc-face { font-family: var(--font-display); font-weight: 600; font-size: min(var(--face-max, 4.4rem), 100cqi / (var(--chars) * 0.56)); line-height: 1.15; letter-spacing: -0.015em; white-space: nowrap; display: grid; align-items: center; min-height: calc(var(--face-max, 4.4rem) * 1.15); }
+  .lc-pay { font-size: var(--size-lead); }
+  .lc-pay strong { font-weight: 600; }
   .lc-sum { margin-top: var(--s6); }
   .lc-sum[hidden] { display: block; visibility: hidden; } /* keeps its place, so nothing jumps while you type */
   .lc-bar { display: flex; height: 36px; border-radius: 6px; overflow: hidden; }
   .lc-own { flex: 1 1 0; background: var(--lc-own); }
   .lc-int { flex: none; width: var(--share); min-width: 5px; background: repeating-linear-gradient(to right, var(--lc-cut) 0 1.5px, transparent 0 calc(100% / var(--n))), var(--lc-int); }
-  .lc-key { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s4); padding-top: var(--s2); font-size: 0.95rem; line-height: 1.4; color: var(--text-2); }
-  .lc-key b { display: block; font-size: 1.15rem; font-weight: 700; color: var(--text); }
+  .lc-key { display: flex; justify-content: space-between; gap: var(--s2); padding-top: var(--s2); font-size: 1rem; line-height: 1.4; color: var(--text-2); }
+  /* both amounts share a line, however long they are */
+  .lc-key b { display: block; white-space: nowrap; font-size: clamp(12px, (50cqi - 28px) / (var(--chars) * 0.6), var(--size-h3)); font-weight: 600; color: var(--text); }
   .lc-key b::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; background: var(--lc-own); }
   .lc-key .is-int { text-align: right; }
   .lc-key .is-int b::before { background: var(--lc-int); }
-  .lc-foot { font-size: 0.85rem; line-height: 1.5; color: var(--text-2); margin: 0; max-width: none; }
+  .lc-foot { font-size: var(--size-small); line-height: 1.5; color: var(--text-2); margin: 0; max-width: none; }
   @media (forced-colors: active) {
     .lc-result .label { position: relative; z-index: 1; } /* the browser paints a block behind the big figure */
     .lc-bar, .lc-key b::before { forced-color-adjust: none; }
     .lc-own, .lc-key b::before { background: CanvasText; }
     .lc-int, .lc-key .is-int b::before { background: Highlight; }
-    .lc .segmented label:has(:checked) { outline: 2px solid Highlight; outline-offset: -2px; }
   }
   @media (min-width: 900px) {
     .lc { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr); grid-template-rows: auto 1fr; gap: var(--s6) var(--s16); padding: var(--s6) var(--s2); }
     .lc-form { gap: var(--s6); }
     .lc-result { --face-max: 6.2rem; grid-area: 1 / 2 / span 2; }
-    .lc-pay { font-size: 1.2rem; }
     .lc-foot { align-self: end; }
   }
 </style>

@@ -55,14 +55,12 @@ const t = hi
 <style>
   .decode { display: grid; gap: var(--s4); margin-bottom: var(--s8); }
   .decode h3, .decode p { margin-bottom: 4px; }
-  .decode-name { display: grid; grid-template-columns: 1.5fr 1fr 1.3fr; border: 1px solid var(--box); background: var(--surface); }
-  .decode-name label { position: relative; display: grid; justify-items: center; padding: var(--s3) 4px; cursor: pointer; transition: background-color 0.1s ease-out, color 0.1s ease-out; }
-  .decode-name label + label { border-left: 1px dashed var(--rule); }
+  .decode-name { display: grid; grid-template-columns: 1.5fr 1fr 1.3fr; gap: 4px; padding: 4px; border-radius: var(--r-ctl); background: var(--track); }
+  .decode-name label { position: relative; display: grid; justify-items: center; padding: var(--s3) 4px; border-radius: var(--r-in); cursor: pointer; transition: background-color 0.1s ease-out, color 0.1s ease-out; }
   .decode-name input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  .decode-name span { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem, 7vw, 2.8rem); line-height: 1.15; }
-  .decode-name small { font-size: 0.85rem; font-weight: 600; }
+  .decode-name span { font-family: var(--font-display); font-weight: 600; font-size: var(--size-h2); line-height: 1.15; }
+  .decode-name small { font-size: var(--size-small); font-weight: 600; }
   .decode-name label:hover { background: var(--accent-soft); }
-  .decode-name label:has(:checked) { background: var(--accent); color: var(--accent-ink); }
   .decode-name label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; z-index: 1; }
   .decode-keys { margin-top: var(--s3); }
   @supports selector(:has(a)) {

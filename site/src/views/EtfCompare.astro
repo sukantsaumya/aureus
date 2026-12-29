@@ -184,12 +184,12 @@ const forecasts = FORECASTS.map((f) => [
   .ep-lead { max-width: 72ch; }
 
   .ep-plain { margin: 0; display: grid; gap: var(--s6); }
-  .ep-plain dt { font-weight: 700; font-size: 1.15rem; line-height: 1.35; }
+  .ep-plain dt { font-weight: 600; font-size: var(--size-h3); line-height: 1.35; }
   .ep-plain dd { margin: var(--s1) 0 0; max-width: 72ch; }
 
   .ep-asks { display: grid; gap: var(--s8) var(--s12); }
   .ep-asks > article { min-width: 0; }
-  .ep-asks h3 { margin: 0 0 var(--s2); font-size: 1.25rem; line-height: 1.35; text-wrap: balance; }
+  .ep-asks h3 { margin: 0 0 var(--s2); font-size: var(--size-h3); line-height: 1.35; text-wrap: balance; }
   .ep-asks p { margin: 0; }
   .ep-asks details.more { border-top: 0; margin-top: var(--s1); }
   .ep-asks summary { min-height: 44px; }
@@ -199,7 +199,7 @@ const forecasts = FORECASTS.map((f) => [
   .ep-dated { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s6); }
   .ep-dated > li { max-width: none; margin: 0; }
   .ep-dated :is(h3, p) { margin: 0; }
-  .ep-dated h3 { font-size: 1.15rem; line-height: 1.35; }
+  .ep-dated h3 { font-size: var(--size-h3); line-height: 1.35; }
   .ep-dated div p { margin-top: var(--s1); max-width: 72ch; }
   .ep-when { font-weight: 600; font-size: var(--size-small); color: var(--text-2); }
 

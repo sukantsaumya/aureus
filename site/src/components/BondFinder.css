@@ -2,19 +2,18 @@
 .finder .cert-body { display: flex; flex-direction: column; gap: var(--s6); }
 .finder-chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .finder-chips button {
-  font-family: var(--font); font-size: 0.95rem; font-weight: 600; line-height: 1.2; min-height: 44px; padding: 6px 12px; border-radius: 0;
-  display: inline-flex; align-items: center; gap: 6px; cursor: pointer; border: 1px solid var(--box); background: var(--chip); color: var(--act);
+  font-family: var(--font); font-size: 1rem; font-weight: 600; line-height: 1.2; min-height: 44px; padding: 8px 12px; border-radius: var(--r-ctl);
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer; border: 1px solid var(--box); background: var(--chip); color: var(--act);
 }
 .finder :is(button, input, select, summary) { scroll-margin-bottom: 76px; } /* keyboard focus stays clear of the sticky button on phones */
-.finder-chips small { font-family: var(--font-label); font-size: 0.75rem; font-weight: 500; color: var(--text-2); }
-.finder-chips button[data-empty] { border-style: dashed; border-color: var(--edge); color: var(--text-2); }
+.finder-chips small { font-family: var(--font-figures); font-size: var(--size-small); font-weight: 500; color: var(--text-2); }
+.finder-chips button[data-empty] { background: none; color: var(--text-2); }
 .finder-chips button:hover { background: var(--accent-soft); }
-.finder-chips button[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); border-style: solid; }
 .finder-chips button[aria-pressed='true'] small { color: inherit; }
 .finder-more { margin-top: 0; }
 .finder-more[open] { padding-bottom: var(--s2); }
 .finder-check { display: flex; gap: var(--s3); align-items: flex-start; min-height: 44px; margin-top: var(--s4); cursor: pointer; font-weight: 600; }
-.finder-check input { margin-top: 5px; }
+.finder-check input { margin-top: 4px; }
 .finder-check small { display: block; font-size: var(--size-small); font-weight: 500; color: var(--text-2); }
 .finder-go .btn { width: 100%; justify-content: center; }
 
@@ -24,7 +23,7 @@
 .finder-head p { margin: 0; }
 .finder-head p button { min-height: 44px; margin-left: var(--s2); }
 .finder-results .callout { margin-bottom: var(--s4); }
-.finder-none { border: 1px dashed var(--rule); padding: var(--s6) var(--s4); }
+.finder-none { background: var(--band-bg); border-radius: var(--r-panel); padding: var(--s6) var(--s4); }
 .finder-none p { margin: 0; }
 
 @media (max-width: 899.98px) {
@@ -36,7 +35,7 @@
 @media (min-width: 900px) {
   .finder { grid-template-columns: 372px minmax(0, 1fr); align-items: start; gap: var(--s12); }
   .finder-form { position: sticky; top: calc(var(--header-h) + 16px); max-height: calc(100dvh - var(--header-h) - 32px); overflow-y: auto; overscroll-behavior: contain; }
-  .finder .cert-body { gap: var(--s4); }
-  .finder-chips button { padding: 4px 10px; font-size: 0.9rem; min-height: 40px; }
+  .finder .cert-body { gap: var(--s4); padding: var(--s4) var(--s6); }
+  .finder-chips button { padding: 4px 8px; font-size: var(--size-small); min-height: 40px; }
   .finder-go { display: none; }
 }

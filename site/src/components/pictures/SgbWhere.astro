@@ -86,32 +86,32 @@ const mark: Record<number, number> = { 1: 1, 2: 2, 3: 3 };
 <style>
   .where-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--s6) var(--s8); margin-top: var(--s2); }
   .where-grid figure { margin: 0; display: grid; gap: var(--s3); align-content: start; }
-  .pin { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-family: var(--font-figures); font-size: 0.75rem; font-weight: 700; line-height: 1; margin-left: var(--s2); flex: none; }
-  .tag-example { position: absolute; top: 12px; right: 12px; font-size: 0.75rem; line-height: 1.4; font-weight: 600; color: var(--text-2); border: 1px solid var(--line); padding: 1px 7px; background: var(--surface); }
+  .pin { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-family: var(--font-figures); font-size: var(--size-small); font-weight: 600; line-height: 1; margin-left: var(--s2); flex: none; }
+  .tag-example { position: absolute; top: 12px; right: 12px; font-size: var(--size-small); line-height: 1.4; font-weight: 600; color: var(--text-2); border: 1px solid var(--line); padding: 1px 8px; background: var(--surface); }
 
   /* the paper statement */
-  .paper { position: relative; background: var(--surface); border: 1px solid var(--box); padding: var(--s4); }
-  .paper-head { font-weight: 700; font-size: 0.9rem; padding: 0 84px var(--s3) 0; margin-bottom: var(--s2); border-bottom: 1px solid var(--rule); }
+  .paper { position: relative; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-ctl); padding: var(--s4); }
+  .paper-head { font-weight: 600; font-size: var(--size-small); padding: 0 84px var(--s3) 0; margin-bottom: var(--s2); border-bottom: 1px solid var(--rule); }
   .paper dl { margin: 0; }
-  .paper dl div { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); padding: 6px var(--s2); font-size: 0.9rem; }
+  .paper dl div { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); padding: 8px var(--s2); font-size: var(--size-small); }
   .paper dt { color: var(--text-2); }
   .paper dd { margin: 0; font-weight: 600; display: flex; align-items: center; font-family: var(--font-figures); }
-  .paper .hl { background: var(--accent-soft); margin: 2px 0; }
+  .paper .hl { background: var(--accent-soft); margin: 4px 0; }
 
   /* the broker app */
-  .phone { position: relative; width: min(100%, 300px); background: var(--surface); border: 1px solid var(--box); padding: var(--s3); }
-  .phone-head { font-weight: 700; margin: 0 0 var(--s3); }
-  .holding { border: 1px solid var(--line); padding: 10px 12px; margin-bottom: var(--s2); }
+  .phone { position: relative; width: min(100%, 300px); background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-panel); padding: var(--s3); }
+  .phone-head { font-weight: 600; margin: 0 0 var(--s3); }
+  .holding { border: 1px solid var(--line); border-radius: var(--r-ctl); padding: 12px 12px; margin-bottom: var(--s2); }
   .h-name { display: flex; justify-content: space-between; align-items: baseline; }
-  .h-cols { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 6px; margin-top: var(--s2); color: var(--text-2); }
-  .h-cols span { display: grid; gap: 2px; }
+  .h-cols { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 8px; margin-top: var(--s2); color: var(--text-2); }
+  .h-cols span { display: grid; gap: 4px; }
   .h-cols b { color: var(--text); font-family: var(--font-figures); display: flex; align-items: center; }
   .hl-inline { background: var(--accent-soft); padding: 1px 4px; margin-left: -4px; }
-  .hl-inline .pin { margin-left: 5px; }
+  .hl-inline .pin { margin-left: 4px; }
   .ghost .bar { height: 9px; background: var(--surface-2); width: 55%; }
   .ghost .bar.short { width: 80%; margin-top: var(--s2); }
 
   .where-keys { list-style: none; padding: 0; margin: var(--s4) 0 0; display: flex; flex-wrap: wrap; gap: var(--s2) 20px; }
-  .where-keys li { display: flex; align-items: center; gap: 6px; }
+  .where-keys li { display: flex; align-items: center; gap: 8px; }
   .where-keys .pin { margin: 0; }
 </style>

@@ -38,8 +38,7 @@ const t = hi
       navLabel: 'मुख्य',
       switchTo: 'English',
       switchLabel: 'Read this page in English',
-      theme: 'थीम',
-      themes: { light: 'लाइट', dark: 'डार्क', graphite: 'ग्रेफ़ाइट' },
+      themes: { light: 'लाइट थीम पर जाएँ', dark: 'डार्क थीम पर जाएँ' },
     }
   : {
       home: 'Home',
@@ -54,8 +53,7 @@ const t = hi
       navLabel: 'Main',
       switchTo: 'हिन्दी',
       switchLabel: 'यह पेज हिन्दी में पढ़ें',
-      theme: 'Theme',
-      themes: { light: 'Light', dark: 'Dark', graphite: 'Graphite' },
+      themes: { light: 'Switch to light theme', dark: 'Switch to dark theme' },
     };
 const here = enPath(path);
 const section = sectionOf(here);
@@ -80,8 +78,8 @@ const facts: Facts = {
 const site = 'Aureus';
 const tagline = hi ? 'बॉन्ड और सोना, आसान भाषा में' : 'Bonds & gold, explained';
 const isHome = here === '/';
-/** Each theme and its page colour, which the browser's own bar takes too. */
-const THEMES = [['light', '#ffffff'], ['dark', '#0e1a14'], ['graphite', '#0e0f10']] as const;
+/** The page colour of each theme, which the browser's own bar takes too. */
+const BAR = { light: '#ffffff', dark: '#0e0f10' };
 ---
 
 <!doctype html>
@@ -90,14 +88,15 @@ const THEMES = [['light', '#ffffff'], ['dark', '#0e1a14'], ['graphite', '#0e0f10
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <Seo title={isHome && title === t.home ? `${site} · ${tagline}` : `${title} · ${site}`} {description} {lang} path={here} {noindex} {type} {image} />
-    <meta name="theme-color" content={THEMES[0][1]} media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content={THEMES[1][1]} media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content={BAR.light} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={BAR.dark} media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline>
       // Apply a saved theme before first paint, so the page never flashes the other theme.
-      try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark' || t === 'graphite') document.documentElement.dataset.theme = t; } catch {}
+      // Anything saved other than 'light' came from one of the older dark themes, and means Dark.
+      try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark'; } catch {}
     </script>
     {import.meta.env.PROD && (
       /* Cloudflare Web Analytics. The token is public. Only the live site is counted, never local builds or previews. */
@@ -122,19 +121,9 @@ const THEMES = [['light', '#ffffff'], ['dark', '#0e1a14'], ['graphite', '#0e0f10
         </nav>
         <div class="header-tools">
           <a class="lang-switch" href={otherHref} lang={other} hreflang={other === 'hi' ? 'hi-IN' : 'en-IN'} aria-label={t.switchLabel} title={t.switchLabel}>{t.switchTo}</a>
-          <div class="theme">
-            <button class="theme-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu" aria-label={t.theme} title={t.theme}>
-              {THEMES.map(([id]) => <ThemeIcon id={id} />)}
-            </button>
-            <div class="theme-menu" id="theme-menu" role="menu" aria-label={t.theme} hidden>
-              {THEMES.map(([id, bar]) => (
-                <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-set={id} data-bar={bar}>
-                  <ThemeIcon id={id} /><span>{t.themes[id]}</span>
-                  <svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5" /></svg>
-                </button>
-              ))}
-            </div>
-          </div>
+          <button class="theme-toggle" type="button" data-light={t.themes.light} data-dark={t.themes.dark} aria-label={t.themes.dark} title={t.themes.dark}>
+            <ThemeIcon id="light" /><ThemeIcon id="dark" />
+          </button>
           <Assistant client:idle facts={facts} lang={lang} path={here} aiEndpoint="/api/ask" />
         </div>
       </div>
@@ -205,40 +194,25 @@ const THEMES = [['light', '#ffffff'], ['dark', '#0e1a14'], ['graphite', '#0e0f10
       {NAV.map((n) => <a href={href(lang, startOf(n))} aria-current={current(startOf(n), n.id)}><Icon name={n.id} />{n.label[lang]}</a>)}
     </nav>
     <script>
-      // Theme menu. With nothing saved the page follows the system: Light by day, Dark by night.
+      // Theme switch. With nothing saved the page follows the system.
       const root = document.documentElement;
       const night = matchMedia('(prefers-color-scheme: dark)');
       const btn = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
-      const menu = document.querySelector<HTMLElement>('.theme-menu')!;
-      const items = [...menu.querySelectorAll<HTMLButtonElement>('[data-set]')];
-      const inUse = () => items.find((i) => i.dataset.set === (root.dataset.theme ?? (night.matches ? 'dark' : 'light')))!;
+      const bars = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')];
+      const colours = bars.map((m) => m.content); // Light, then Dark
+      const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : night.matches);
       const show = () => {
-        const on = inUse();
-        for (const i of items) i.setAttribute('aria-checked', String(i === on));
-        btn.setAttribute('aria-label', `${btn.title}: ${on.textContent!.trim()}`);
+        btn.title = btn.dataset[isDark() ? 'light' : 'dark']!;
+        btn.setAttribute('aria-label', btn.title);
         // The browser's own bar follows a saved choice too, not just the system setting.
-        if (root.dataset.theme) document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => (m.content = on.dataset.bar!));
+        if (root.dataset.theme) for (const m of bars) m.content = colours[isDark() ? 1 : 0];
       };
-      const open = (yes: boolean) => { menu.hidden = !yes; btn.setAttribute('aria-expanded', String(yes)); };
-      const enter = () => { open(true); inUse().focus(); };
-      btn.addEventListener('click', () => (menu.hidden ? enter() : open(false)));
-      btn.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); enter(); } });
-      menu.addEventListener('keydown', (e) => {
-        const at = items.indexOf(document.activeElement as HTMLButtonElement);
-        const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: -1 }[e.key];
-        if (to !== undefined) { e.preventDefault(); items.at(to % items.length)!.focus(); }
-        else if (e.key === 'Escape' || e.key === 'Tab') { btn.focus(); open(false); } // Tab then moves on from the button
-      });
-      menu.addEventListener('click', (e) => {
-        const pick = (e.target as Element).closest<HTMLButtonElement>('[data-set]')?.dataset.set;
-        if (!pick) return;
+      btn.addEventListener('click', () => {
+        const pick = isDark() ? 'light' : 'dark';
         root.dataset.theme = pick;
         try { localStorage.setItem('theme', pick); } catch {}
         show();
-        btn.focus();
-        open(false);
       });
-      document.addEventListener('pointerdown', (e) => { if (!menu.hidden && !(e.target as Element).closest('.theme')) open(false); });
       night.addEventListener('change', show);
       show();
 

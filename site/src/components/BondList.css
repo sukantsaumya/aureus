@@ -1,36 +1,34 @@
-.bond-list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--box); }
+.bond-list { list-style: none; margin: 0; padding: 0; }
 .bond-list > li { max-width: none; }
-.bond-list > li + li { border-top: 1px dashed var(--rule); }
+.bond-list > li + li { border-top: 1px solid var(--line); }
 .bond-list a {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--s4); padding: var(--s3) var(--s4);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--s4); padding: var(--s3) var(--s2);
   color: var(--text); text-decoration: none; transition: background-color 0.1s ease-out, color 0.1s ease-out;
 }
-.bond-name { font-weight: 600; font-size: 1.05rem; line-height: 1.35; overflow-wrap: anywhere; text-wrap: pretty; }
+.bond-name { font-weight: 600; font-size: var(--size-lead); line-height: 1.35; overflow-wrap: anywhere; text-wrap: pretty; }
 .bond-due { grid-column: 1; font-size: var(--size-small); }
 .bond-due b { font-weight: 600; }
-.bond-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px var(--s4); margin-top: var(--s1); font-size: 0.85rem; color: var(--text-2); }
-.bond-symbol { font-family: var(--font-label); overflow-wrap: anywhere; }
+.bond-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px var(--s4); margin-top: var(--s1); font-size: var(--size-small); color: var(--text-2); }
+.bond-symbol { overflow-wrap: anywhere; }
 .bond-fig { grid-column: 2; grid-row: 1 / span 2; text-align: right; }
-.bond-fig b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; line-height: 1.15; }
-.bond-fig small { display: block; font-size: 0.85rem; color: var(--text-2); }
+.bond-fig b { display: block; font-family: var(--font-display); font-weight: 600; font-size: var(--size-figure); line-height: 1.15; }
+.bond-fig small { display: block; font-size: var(--size-small); color: var(--text-2); }
 .bond-fig.gold b { color: var(--gold); }
 .bond-fig.quiet { max-width: 7.5rem; }
 .bond-fig.quiet b { font-family: var(--font); font-weight: 600; font-size: var(--size-small); line-height: 1.55; }
 
-.trade { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.trade { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 .trade path { fill: none; stroke: currentColor; stroke-width: 1.5; }
 .trade path:first-child, .trade-some path:nth-child(2), .trade-high path { fill: currentColor; }
 .trade svg { overflow: visible; flex: none; transform: scale(0.85); }
 
-.bond-list a:is(:hover, :active) { background: var(--hover-bg); color: var(--hover-ink); }
+.bond-list a:is(:hover, :active) { background: var(--hover-bg); color: var(--hover-ink); border-radius: var(--r-ctl); }
 .bond-list a:is(:hover, :active) :is(.bond-meta, small, .bond-fig b) { color: inherit; }
-.bond-list a:is(:hover, :active) .bond-fig.gold b { color: var(--on-gold); }
 .bond-list a:focus-visible { outline-offset: -3px; }
 .bond-list a:focus-visible:is(:hover, :active) { outline-color: var(--hover-ink); }
 
 @media (min-width: 900px) {
-  .bond-list a { padding: var(--s4) var(--s6); }
-  .bond-fig b { font-size: 1.9rem; }
+  .bond-list a { padding: var(--s4); }
 }
 /* On a phone the symbol earns its line only where several bonds share a name */
 @media (max-width: 899.98px) { .bond-symbol:is([data-kind='gsec'], [data-kind='tbill'], [data-kind='sgb']) { display: none; } }

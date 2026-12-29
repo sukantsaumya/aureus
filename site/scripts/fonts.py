@@ -1,6 +1,6 @@
 """Cuts the small font files the site needs from the @fontsource-variable packages.
 
-  rupee-*.woff2       only the rupee sign, for each of the three Latin faces. In the packages it sits in a
+  rupee-*.woff2       only the rupee sign, for each of the two Latin faces. In the packages it sits in a
                       20 to 32 KB file of letters this site never shows.
   hindi-switch.woff2  only the word on the language button, so an English page doesn't fetch the whole Hindi font.
                       If that word changes in Base.astro, change it here and run this again.
@@ -16,7 +16,6 @@ OUT = SITE / "src/components/ui/fonts"
 CUTS = {
     "rupee-playfair": ("playfair-display", "latin-ext", "₹"),
     "rupee-raleway": ("raleway", "latin-ext", "₹"),
-    "rupee-source-code": ("source-code-pro", "latin-ext", "₹"),
     "hindi-switch": ("noto-sans-devanagari", "devanagari", "हिन्दी"),
 }
 

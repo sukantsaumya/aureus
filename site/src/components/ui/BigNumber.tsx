@@ -20,7 +20,7 @@ export default function BigNumber({ label, value, unit, note, size = 'page', cen
   return (
     <p className={`bignum${size === 'section' ? ' section-size' : ''}${center ? ' center' : ''}${gold ? ' gold' : ''}`}>
       <span className="bignum-label">{label}</span>
-      <span className="bignum-value">{value}{unit && <small>{unit}</small>}</span>
+      <span className="bignum-value">{typeof value === 'string' && value.length <= 10 ? <span className="bignum-short">{value}</span> : value}{unit && <small>{unit}</small>}</span>
       {note && <span className="bignum-note">{note}</span>}
     </p>
   );

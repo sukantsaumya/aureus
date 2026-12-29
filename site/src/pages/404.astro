@@ -38,10 +38,10 @@ const go = (lang: Lang) =>
 </Base>
 
 <style>
-  .lost { margin-top: clamp(16px, 3vw, 32px); }
+  .lost { margin-top: var(--top); }
   .halves { display: grid; gap: var(--s12); margin-top: var(--s8); }
-  .halves h2 { font-size: 1.6rem; }
-  .halves .half-hi h2 { font-size: 1.45rem; }
+  .halves h2 { font-size: var(--size-figure); }
+  .halves .half-hi h2 { font-size: var(--size-figure); }
   .home { margin: var(--s6) 0 0; }
   .hi-first .half-hi { order: -1; }
   @media (min-width: 900px) { .halves { grid-template-columns: 1fr 1fr; } }
