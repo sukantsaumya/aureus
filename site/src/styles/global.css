@@ -183,7 +183,8 @@ td p { max-width: none; }
 .logo-word { display: block; width: auto; color: var(--logo); }
 .logo-sub { font-weight: 600; font-size: 0.8rem; line-height: 1; color: var(--text-2); white-space: nowrap; }
 :lang(hi) .logo-sub { line-height: 0.9; } /* the same height as the English line, so the name doesn't move */
-@media (max-width: 379.98px) { .site-header .logo { gap: 6px; } .site-header .logo-sub { font-size: 0.72rem; } }
+@media (max-width: 479.98px) { .site-header .logo-sub { font-size: 0.72rem; } }
+@media (max-width: 379.98px) { .site-header .logo { gap: 6px; } .site-header .logo-sub { font-size: 0.68rem; } }
 @media (max-width: 359.98px) { .site-header .logo-sub { display: none; } .site-header .logo svg { height: auto; min-width: 0; flex-shrink: 1; } .site-header .logo-mark { max-width: 34px; } .site-header .logo-word { max-width: 78px; } }
 
 .nav a, .header-tools :is(.lang-switch, .theme-toggle, .ask-launcher), .subnav a, .tabbar a {
