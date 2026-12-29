@@ -90,6 +90,21 @@ const BAR = { light: '#ffffff', dark: '#0e0f10' };
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>
+      // Inside another site's frame, stop and show only a link: a hidden frame could trick people into clicking things here.
+      // Amplify can't send the header for this. With scripts blocked in the frame, sign-in and account buttons don't work either.
+      if (window.top !== window.self) {
+        window.stop();
+        const css = document.createElement('style');
+        css.textContent = 'body { display: none !important }';
+        const a = document.createElement('a');
+        a.href = location.href;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = 'Open Aureus';
+        document.documentElement.replaceChildren(css, a);
+      }
+    </script>
+    <script is:inline>
       // The site's first address. Amplify can't forward it, so the page does.
       if (location.hostname === 'aureus.amplify.app') location.replace('https://aureus.sukantsaumya.tech' + location.pathname + location.search + location.hash);
     </script>
