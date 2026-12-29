@@ -1,7 +1,7 @@
 # The certificate look
 
-Aureus is drawn like a printed bond certificate: cream paper, deep green ink, a double-ruled frame with engraved wave
-bands, and perforated coupons with punched holes. The look follows the owner's Stitch design. Everything here works in
+Aureus is drawn like a printed bond certificate: cream paper, deep green ink, a double-ruled frame with plain
+title bands, and perforated coupons with punched holes. The look follows the owner's Stitch design. Everything here works in
 light and dark, English and Hindi, on a 375px phone and up.
 
 See every piece with real data: run `npm run dev` in `site/`, then open `/preview` (English) or `/hi/preview` (Hindi).
@@ -44,7 +44,7 @@ import Section from '../components/ui/Section.astro'; // .astro files only
 </div>
 ```
 
-`title` and `foot` are the engraved bands; leave either out. Keep them to a few words so they fit a phone. `BigNumber`:
+`title` and `foot` are the title bands; leave either out. Keep them to a few words so they fit a phone. `BigNumber`:
 `center`, `size="section"` for a smaller answer further down the page, `gold` for a gold price. A ruled line inside a
 certificate: `<p class="ledger-line"><span>Today's rate</span><span>7.13% a year</span></p>`.
 `demo/Estimator.tsx` shows a whole calculator on a certificate.
@@ -141,14 +141,13 @@ Tap, click or press Enter on the word; Esc closes it. Keep `meaning` to one or t
 |---|---|
 | Paper | `--page` (canvas), `--surface` (sheets), `--surface-2` (quiet fills), `--band-bg` (bands, ledger lines) |
 | Ink | `--text`, `--text-2` (secondary), `--accent` (ink fill: buttons, selected, links), `--accent-ink` (text on it), `--accent-soft` |
-| Lines | `--rule` (frames, boxes, inputs), `--line` (hairlines), `--axis` (chart axes), `--engrave` (patterns) |
+| Lines | `--rule` (frames, boxes, inputs), `--line` (hairlines), `--axis` (chart axes) |
 | Meaning | `--good`, `--bad`, `--info-bg`, `--info-line`, `--warn-bg`, `--warn-line`, `--focus` |
 | Gold | `--gold`, `--logo*` |
 | Charts | `--series-1`, `--series-2` |
 | Type | `--font`, `--font-display`, `--font-label`, `--font-figures`; `--size-face`, `--size-h1`, `--size-h2`, `--size-h3`, `--size-figure`, `--size-small`, `--size-label` |
 | Space | `--s1` 4px, `--s2` 8, `--s3` 12, `--s4` 16, `--s6` 24, `--s8` 32, `--s12` 48, `--s16` 64, `--s24` 96; `--section` between sections; `--gutter`; `--max` |
 | Fixed bars | `--header-h` (sticky header, wide screens), `--tabbar-h` (phone tab bar, 0 on wide screens) |
-| Pattern | `--rosette`, a CSS mask |
 
 Weights are 500 (text), 600 (labels, names) and 700 (headings, figures). Body text is 17px; nothing goes below 12px.
 
@@ -164,5 +163,5 @@ Weights are 500 (text), 600 (labels, names) and 700 (headings, figures). Body te
 
 ## Generated files
 
-The patterns come from `python3 scripts/guilloche.py`. The small font files in `fonts/` come from `python3 scripts/fonts.py`;
+The small font files in `fonts/` come from `python3 scripts/fonts.py`;
 the font list at the top of `global.css` covers English, Hindi and ₹. Other alphabets and rare symbols fall back to a system font.

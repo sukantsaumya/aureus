@@ -171,6 +171,7 @@ const more = hi
   .lc-foot { font-size: 0.8rem; line-height: 1.5; color: var(--text-2); margin: var(--s3) 0 0; max-width: none; }
   :lang(hi) .lc-stubs { font-family: var(--font); }
   @media (max-width: 899.98px) { .lc-stubs span:not(.lc-last) { font-size: 0; } }
+  @media (forced-colors: active) { .lc-int, .lc-key .is-int::before { forced-color-adjust: none; background: CanvasText; border-color: CanvasText; } }
   @media (min-width: 900px) {
     .lc { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1.12fr) minmax(0, 0.86fr); column-gap: var(--s6); align-items: center; }
     .lc-form { gap: var(--s6); align-self: stretch; align-content: center; padding-right: var(--s6); border-right: 1px var(--dash) var(--rule); }
