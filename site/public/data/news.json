@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T21:21+05:30",
+ "generated_at": "2026-12-30T12:00+05:30",
  "model": "gemini-3.5-flash-lite",
  "ask_model": "gemini-3.1-flash-lite",
  "ai_enabled": true,
@@ -20,6 +20,51 @@
   }
  },
  "items": [
+  {
+   "kind": "news",
+   "feed": "brecorder",
+   "title": "Softer oil, US yields buoy India bonds ahead of New Year",
+   "url": "https://www.brecorder.com/news/40455989/softer-oil-us-yields-buoy-india-bonds-ahead-of-new-year",
+   "publisher": "Business Recorder (Reuters)",
+   "published": "2026-12-30T10:57+05:30",
+   "summary": "MUMBAI: Indian government bonds strengthened on Wednesday, as softer crude and declining US Treasury yields propped up sentiment in a year-end lull. Brent crude slipped 1% to a near two-week low of $88.50 per barrel in Asian trade, while the benchmark US 10-year yield retreated from a high of 5.10% to 5.0640% in the previous session, and was little changed early on Wednesday. Energy price moves have a direct impact on import-dependent India’s inflation trajectory, and softer US yields widen the premium offered by riskier Indian debt. The benchmark 6.94% 2036 bond yield was down 2.5 basis point at 7.2782% by 10:40 a.m. IST (0510 GMT), after ending Tuesday at a three-week high. Bond yields mov",
+   "id": "7a41a725f375",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "Indian government bond prices went up because global oil prices fell and US bond yields dipped.",
+    "why_it_matters": "If you hold government bonds, lower yields mean the value of your existing bonds has gone up.",
+    "bond_effect": "prices_up",
+    "affected": [
+     "long_bonds",
+     "short_bonds"
+    ],
+    "misreading": "When the text says bond yields were down, it means bond prices actually went up, which is good for you if you already own them."
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 30, 2026",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64285",
+   "publisher": "RBI press releases",
+   "published": "2026-12-30T10:20+05:30",
+   "summary": "Tenor 14-day Notified Amount (in ₹ crore) 1,50,000 Total amount of bids received (in ₹ crore) 84,625 Amount allotted (in ₹ crore) 84,625 Cut off Rate (%) 6.01 Weighted Average Rate (%) 6.01 Partial Allotment Percentage of bids received at cut off rate (%) NA Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1807",
+   "id": "cdbf0dd1dd56",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "The Reserve Bank of India lent money to banks for 14 days at an interest rate of 6.01% through a temporary auction.",
+    "why_it_matters": "This is routine banking system management by the central bank and does not directly change the returns on your fixed deposits or existing government bonds.",
+    "bond_effect": "none",
+    "affected": [],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
   {
    "kind": "news",
    "feed": "gnews",
@@ -924,40 +969,6 @@
    },
    "claim": null,
    "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "India bonds climb as oil slide sparks bargain buying",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNHNhZGV4OXQ0X3R5Y2pIWDdjR0UyVmlwalFlZ3JFeDVlTWxWWDFiZ2prMTdSbHFFMVU1SEs2bUNyUUpaSmtDMk0xc1RYN0VWcjZyVi00SFpBNUNyZDl2ZE9RUTh1cENfTFJqQ3lwUjdRLUMteTF3TzdPdGcwQ0FuSFpyQW81QmZLaXd6ME1TSWtaVkVMZk0xcWhzZTU0VUxlVmQ2VURuS051azJDX002blE4TFdzdHhfWHh5VtIBwgFBVV95cUxQOVRRbl9TLTBEX3lianNPUlItbHVnczBJcnh4emtZNVFubVpyeGdEdWxCdHpqTXRLWHNiRlpfNUtsQlE4aUhZZ1lUT3lpaGstTlNJcHJJWUZlRG5wQy1zOVowVGpXU2J3ZndDbWVoRlYySGxEdXZvZGxnT2ZDVWVzLVZERm5vSnk3ZTdRSDJxSFcwaklUUEI2YUY4Vm9UU1pBcUc4ZDU1YlQzNmdyMHZhTm11czJ1cTVlV1kzV0kxTUVTUQ?oc=5",
-   "publisher": "The Economic Times",
-   "published": "2026-12-23T19:00+05:30",
-   "summary": "",
-   "id": "4f0d9e8fc2f9",
-   "ai": {
-    "category": "market_moves",
-    "what_happened": "Bond prices climbed as a drop in oil prices encouraged investors to buy.",
-    "why_it_matters": "When bond prices climb, existing holders see the value of their current holdings increase.",
-    "bond_effect": "prices_up",
-    "affected": [
-     "long_bonds",
-     "short_bonds"
-    ],
-    "misreading": "Bond prices climbing means the actual market value of existing bonds went up."
-   },
-   "claim": {
-    "subject": "prices",
-    "yields": "down",
-    "forecast": false
-   },
-   "check": {
-    "date": "2026-12-23",
-    "prev_date": "2026-12-22",
-    "change_bp": -1.3,
-    "verdict": "small",
-    "text": "At the close on 2026-12-23, the 10-year yield was almost unchanged (-1 bp, CCIL)."
-   },
    "flag": null
   }
  ]
