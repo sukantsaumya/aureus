@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T12:00+05:30",
+ "generated_at": "2026-12-31T01:46+05:30",
  "model": "gemini-3.5-flash-lite",
  "ask_model": "gemini-3.1-flash-lite",
  "ai_enabled": true,
@@ -12,14 +12,140 @@
   "date": "2026-12-29",
   "ytm": 7.2929
  },
- "errors": [],
+ "errors": [
+  "Google News: HTTP Error 429: Too Many Requests"
+ ],
  "asked": {
   "d955613204b3": {
    "published": "2026-12-26T14:14+05:30",
    "result": "irrelevant"
+  },
+  "d83661fe9a6a": {
+   "published": "2026-12-30T16:00+05:30",
+   "result": "irrelevant"
+  },
+  "fdc024745e31": {
+   "published": "2026-12-29T09:21+05:30",
+   "result": "irrelevant"
   }
  },
  "items": [
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "India's 10-year bond posts best day in a week as oil retreats",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNaVJHVnZ6TUROQWFtY2tMQVVvTGc3XzBDU0hzZVZURlF3VVhkUjA1dU1MN3RPQVJYQUk3Q3o1eXV1Yms5akJVdDExVHlVM1E1THg4NXRHYXdfTUdfUEo3Vmd1Wks0eUNFT2ZDRkJDYVRIXzJMNXQ4QWxmMVkwNG1nbE1JUDczQk1fZEkxekt5YnRlUFlUN3JRUFZZa2k3clFBWC15akpLLWNTSnVMM0xmcm5UcGx3cGwzcXVPbGk0ZzJjbjFET18w0gHMAUFVX3lxTE1UZHR1R0dMZFlvUEx1WkR1UUI0SmZIT3F0dkdxcGVtYTB1dkdkczU2TmdOSjZONHJnQ0tBRDZkQXBmaWo5Z09zSjhNRkJ2LUtyMGpZQnJJTHNidFF5dEd4clhrQ2E2Vm44MVRtTHhLZW5hbkx5b3ZlcVJYSjJwUlZ0YjBJM2hlbTFyMnI5ZmVVM3Y3aWZHLTB0NHRLRWg3R2pScnlwSDlKd0R5dmNSaXhNTFR3Vl9CcEZaeVY5c1FPV0lTaWdYTW1oOXlkVA?oc=5",
+   "publisher": "The Economic Times",
+   "published": "2026-12-30T17:58+05:30",
+   "summary": "",
+   "id": "bb5e92e90c53",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "India's 10-year government bond had its best day in a week because oil prices went down.",
+    "why_it_matters": "When bonds have a good day, the prices of existing long-term government bonds go up, which is helpful if you currently hold them.",
+    "bond_effect": "prices_up",
+    "affected": [
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "Government bonds: What pushed the 10-year G-sec yield close to 7.5% in 2026",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQUE9CZ2pyR1hYb3VJaUNnRlV3MzRwTjBKZFdaTHlFQmNJdGRnWXc3MllOM0hrd1dKWWpTM19fN0VwU015OXhqZmNIa2dDRnU4UkVKWjd4SThhdEFNSURUdmUtSWpYM3hqcW1jM3JvTndWaktOeDBrdU9fTkI0NDAyLVBMVGZYUWtDVTVkUkxSRXlYaFlLLU14YkRHVEZpT1lYOU9IZWZZMnhUYTRIb1Yzcl9hRndDbUplSHVNV1ZhZGlPeEp1Y3hfRG1nQ3lmRGhIenfSAdcBQVVfeXFMTV95ejFOR3V2SE1pZlFRRzExMnRBWjNTejJuRFpDY2M5MmFGV0JGUHdEQ0VySnhWVl9aaS14dlZNazRQbnNNSzNnbHoySjdhYVJMUFAxWHFnU0tjaFYzdWNnSF9xQmIyV1ZvdVcwU2tjOUhOMjFIVFJubkJJUy1oTmYtYk53NkE1MDNOQVd3UVpnQmVXQTVCcmluZ0hvLXpOZzNPSklYT1JMSWpiMlJ4a1VIblpfcVZKbWI5TjdkRi0zOWdEajJrZ2dMNG13VERVNU9BWkVsMTg?oc=5",
+   "publisher": "Moneycontrol.com",
+   "published": "2026-12-30T15:19+05:30",
+   "summary": "",
+   "id": "b2f3456604db",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "A look back at factors that pushed the yield on the 10-year government bond close to 7.5% over the year 2026.",
+    "why_it_matters": "Understanding past yield movements gives context on how bond prices fluctuated for anyone holding long-term central government bonds.",
+    "bond_effect": "mixed",
+    "affected": [
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "Treasury Bills: Full Auction Result",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64287",
+   "publisher": "RBI press releases",
+   "published": "2026-12-30T14:45+05:30",
+   "summary": "(Amount in ₹ crore) Auction Results 91-Day 182-Day 364-Day I. Notified Amount 8,000 8,000 7,000 II. Competitive Bids Received (i) Number 71 101 119 (ii) Amount 31,827.350 23,175.160 27,030.200 III. Cut-off price (₹) / Yield 98.5051 96.8049 93.7292 (YTM: 6.0870%) (YTM: 6.6192%) (YTM: 6.7087%) IV. Competitive Bids Accepted (i) Number 5 20 5 (ii) Amount 7,600.000 7,600.000 6,650.000 V. Partial Allotment Percentage of Competitive Bids 91.6000% 60.2980% 94.3234% (1 bid) (1 bid) (4 bids) VI. Weighted Average Price (₹)/Yield 98.5052 96.8096 93.7292 (WAY: 6.0866%) (WAY: 6.6092%) (WAY: 6.7087%) VII. Non-Competitive Bids Received (i) Number 7 4 4 (ii) Amount 932.621 1,227.662 1,185.161 VIII. Non-Compe",
+   "id": "fc2a837740fb",
+   "ai": {
+    "category": "auction",
+    "what_happened": "The government sold short-term debt instruments known as Treasury bills for specific amounts and cut-off yields.",
+    "why_it_matters": "This auction sets the returns for new short-term investments like Treasury bills, reflecting prevailing market rates.",
+    "bond_effect": "unclear",
+    "affected": [
+     "t_bills"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "91-Day, 182-Day and 364-Day T-Bill Auction Result: Cut-off",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64286",
+   "publisher": "RBI press releases",
+   "published": "2026-12-30T14:00+05:30",
+   "summary": "T-Bill 91-Day 182-Day 364-Day I. Total Face Value Notified ₹8,000 Crore ₹8,000 Crore ₹7,000 Crore II. Cut-off Price (₹) and Implicit Yield at Cut-Off Price 98.5051 (YTM: 6.0870%) 96.8049 (YTM: 6.6192%) 93.7292 (YTM: 6.7087%) III. Total Face Value Accepted ₹8,000 Crore ₹8,000 Crore ₹7,000 Crore Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1808",
+   "id": "972cb7a04d2f",
+   "ai": {
+    "category": "auction",
+    "what_happened": "The Reserve Bank published the cut-off prices and resulting yields for 91-day, 182-day, and 364-day Treasury bill auctions.",
+    "why_it_matters": "These results show the exact returns investors received for lending money to the government for short periods through Treasury bills.",
+    "bond_effect": "unclear",
+    "affected": [
+     "t_bills"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "INDIA BONDS-Softer oil, US yields buoy India bonds ahead of New Year",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOejYxTTE5RkQ5RlZ5bFYtRk95LVViZ2JhUDhGZThtc29Oby0yNW5YOFM0bEdwTHNrMERpcThpdmZaTjZHaW5oRWVYc0tGS0tJaDhkZU5rRktHV2ZhNWRDOHhxVHEzUHRIcTNmdWJ2bkQweEN4ZXh1ZzdMeTVHZC1aemdETDhuaGRwOU96aWUxV2JaMVAydkR0OENYUnZEang3bWZIVFJScFhRN19oc0NqRC1KSkg1LVR4TGd5VlI4SC1IeEpKWUhZ0gHMAUFVX3lxTE93NEttQ2lvTjJmdTdjRXFpTGUwamk4YnFuaUpUVUVmbk1EQzV1LUJqOWstSGt5azJFVjZBSGFFODhZVEx3MENpaEVDWUZlQXBrQnNZRE5TTkNnRmo2Yzk4STJCS2hEWXphV0NqdEZEaEhyVTM3UW1ndkJrZ1RqTXNCV2xveFpyVks4V3Z4X2V0U2tuUzB3UVY3RFNTY0EyeWoyLTN4QnI3VS1lWDhjOFA0TkZuYXJWY01URjlOMkFVTlZ0UHp5NkdWUmN6bw?oc=5",
+   "publisher": "bfsi.economictimes.indiatimes.com",
+   "published": "2026-12-30T12:11+05:30",
+   "summary": "",
+   "id": "a349d57af3bb",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "Lower oil prices and lower US bond yields helped improve Indian bond prices as the year neared its end.",
+    "why_it_matters": "When bonds are buoyed by external factors, the market value of existing government bonds increases.",
+    "bond_effect": "prices_up",
+    "affected": [
+     "long_bonds",
+     "short_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
   {
    "kind": "news",
    "feed": "brecorder",
@@ -805,167 +931,6 @@
      "short_bonds"
     ],
     "misreading": "Headlines about losses mean bond prices fell and yields rose."
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "Result of Underwriting Auction conducted on December 24, 2026",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64248",
-   "publisher": "RBI press releases",
-   "published": "2026-12-24T10:00+05:30",
-   "summary": "In the underwriting auction conducted on December 24, 2026, for Additional Competitive Underwriting (ACU) of the undernoted Government securities, the Reserve Bank of India has set the cut-off rate for underwriting commission payable to Primary Dealers as given below: Nomenclature of the Security Notified Amount (₹ crore) Minimum Underwriting Commitment (MUC) Amount (₹ crore) Additional Competitive Underwriting Amount Accepted (₹ crore) Total Amount underwritten (₹ crore) ACU Commission Cut-off rate (paise per ₹100) 6.20% GS 2029 9,000 4,515 4,485 9,000 1.00 6.57% GS 2033 12,000 6,006 5,994 12,000 0.55 7.63% GS 2056 9,000 4,515 4,485 9,000 0.66 7.50% GOI SGrB 2056 3,000 1,512 1,488 3,000 0.8",
-   "id": "c3ecf55b1d21",
-   "ai": {
-    "category": "auction",
-    "what_happened": "The Reserve Bank of India set underwriting commission rates for upcoming government security auctions.",
-    "why_it_matters": "It is a routine administrative process for ensuring government debt is successfully sold to the market.",
-    "bond_effect": "none",
-    "affected": [],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "RBI rejects 182 & 364-day T-bill bids amid a liquidity crunch",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPdzAxTWwtOHc0M05YS3pmNHRyVllCM3dELWNJU3ZJTERCZ1BXcXd1TGxwd2V6UU54R0VCSlBIMWdUVTV0cWFmQWZMai0xSUNVcDNiTl9kb1VGM0tfNF8tWmFjX1QteTdhaXRVXzFXN1VjOGtwcFNZUTV6V1RQOTA0Q0s4N3hEU3JyTXltRTRzU1gzMm02VGtFNUlfQUdzUHBDQnZNMXM3QnMzQ1pRU1FHTTVrWEFpODRLLXZOWnhPNTBoelJvaUHSAcsBQVVfeXFMTkoyUUt5SDBlV1o0VE9jRjMzSkxyTU9UZjUtLWZPNFl5Qkw3aElIaGRDN2lzSE42RUdQcmZMem4yRi1SY0oyZnp5N0I1a2hnODE2bkI2cUQ0WTRJWmtPVDZxYUtMdzlJdjYtdVRLNFJWcThWbHRpYVhCb0YxRnlWbzRjNzNNaG5LdThOVEpfbEQxRWJUVEx6RXZQaWxpNFo0YjVHb0lVYm9qOXVUU1ZpbFBLRTFyV1YtS3k4ZnpucUVsLXROTnBiQlpYQjg?oc=5",
-   "publisher": "The Economic Times",
-   "published": "2026-12-24T06:01+05:30",
-   "summary": "",
-   "id": "fd8a1671ccd1",
-   "ai": {
-    "category": "auction",
-    "what_happened": "The Reserve Bank of India rejected bids for treasury bills because investors wanted higher yields during a cash crunch.",
-    "why_it_matters": "Shows a mismatch between what the government wants to pay and what investors demand when banking cash is tight.",
-    "bond_effect": "unclear",
-    "affected": [
-     "t_bills"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "Inflation To Hit 6.5% Before Easing? Axis MF's 2027 Outlook For Rates, Bonds And Rupee",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxONjhBYzNqa3hKYU51QVM2MnFhbTVWM2dzaHBmWFdBYjFmWDlnNlNPcV9JUVVfX2dZdF9QT3hFY1BmS3VfZFpRQlp0MkhadlFUcXZacUpEc1BCOUtsUU1jWnpSUVh1TnpDaGRiUHJxcjVYNjl0Qk50UXcyNEhvTmREQWNEcS1Ld05vby1IaXBkWTdBNVZuQ2EzaXh0V0dvNFQ4Nk1udzlhdHpNOTRGLUxmelVJcjNiM0hObFoydGcwcktsTzVa0gHMAUFVX3lxTE04Z2hfcFlsRUxza2JJaTE1T25CaU5qd2U1MU5PaXpzU0YzSDZydzNEWFdoMFpUalhxLUN0cTVkOEtxbjdZVC1WM194akhVTTBWeFVhRE1pcm1DVDdtc0JUSWlvTDFxT0MtdjY2dUljUnN4TjcyN0liYXIwcVowUkMtMTlBSHlVU2E0WS10NXREakw4eTBxS3cxbk5XOWVmODM4M0VLb2pWYjBWMncwZlFja2FUTlBoazdKUTdoMmcyS3ZZQ3ZZUktrbGVEag?oc=5",
-   "publisher": "NDTV Profit",
-   "published": "2026-12-23T22:05+05:30",
-   "summary": "",
-   "id": "5b3b180d9dd5",
-   "ai": {
-    "category": "inflation",
-    "what_happened": "Axis Mutual Fund projects that inflation could rise to 6.5% before starting to cool down in 2027.",
-    "why_it_matters": "Higher inflation erodes purchasing power and makes it harder for the central bank to cut interest rates, which affects returns on fixed income investments.",
-    "bond_effect": "unclear",
-    "affected": [
-     "fd_savers",
-     "short_bonds",
-     "long_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "RBI rejects 182-day, 364-day T-bill bids as investors seek higher yields amid liquidity crunch",
-   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNQmdZQ0xnVHowX2tRaHBvRXVTaFhlZTFNN0d1Ujd0Z0x5dnEzLWlSOElHN1ZhLVpLUDBrLXZUY19OTFBVbnVkM1JtS3BSdUpzLUVqOGJja2lfZTloYTZ2RjA1dllJSXRoM3QtZjU1VVV1bjUtM3J5ZFFXMS0xYVdUMXJlUUQ4eGVsZWxnai1YWW5zTmR2R0ZtcTY2c0dCQWt3ekxqZDhrTFB6NUM5SEMxOEpXZ0hsaFlqbjM5N2JwZU9zanVSd3RBckhUZElLMG13blBNMnhZUDdSZ0xUSF85SnVraGdONW1EbnFTatIB8gFBVV95cUxPV3RrWVJKOXl5d0FYV29FRGcyVFlpT2pHckl5WE5fQnNfTVpfTUVIWVRoZFRzQk1zOTU1bVphSEQxdmN3b2lIUkdRNjQyb2k3dVV1Vjg0QVFLNEx1a2Y2bktrQjMtcFIybXMtMXVCd1NMSHlkSmNnZkhNVGpYTUY1akg0MWZOS2Q1S2IwRC15WnRXM2NIbmR4dUVNdkFPQUtUS1NuUUFOZWN6aW9qS3NxUUNWdmhMNFFCd0ZNRkZNTjAwLWljR3diSXJZWVUyX0pZdnV1d1dYdE91dERYZG1YQkR2aFB3M2VTU1FMQ21BSE9WUQ?oc=5",
-   "publisher": "Moneycontrol.com",
-   "published": "2026-12-23T21:55+05:30",
-   "summary": "",
-   "id": "96832594af1f",
-   "ai": {
-    "category": "auction",
-    "what_happened": "The Reserve Bank of India rejected certain treasury bill bids because investors demanded higher yields amid a liquidity shortage.",
-    "why_it_matters": "Highlights that short-term borrowers are facing tighter cash conditions in the banking system.",
-    "bond_effect": "unclear",
-    "affected": [
-     "t_bills"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "RBI cancels 182-day, 364-day T-bill auction amid liquidity crunch",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOMjFwNkRHaEFCY05lS3JTV2c4RnZBLUI0NmdVUkc3ZDFhdWV2WGxBbDRBcE1TOFczTFRwWlhUR0l0TEwwakFDa0h4ekVpZExKaFRkR1NKSG1VOThFYUpVYjVfdGtmTkZNZUJfdE1iWDJfOEQ4N09WWjJTbDRnYl8xYWlPVmZDSy1VY0d3M0RfNVRtTDRJWlYyNW9TTEVMRV9Od1hSUWpTUlhCWWZBZnd5T05kdkhHb1B6YUc4Q1NZcTBGMk50aDBmWlZFTUFnUDBzcDRBOEdn0gHcAUFVX3lxTE9jOTJuemJvZHNlQ21GWEkzTm01RElRc3duTDB2UGJhUk9ZRTRmZzl0eVdkVThmcE1XbmpZcUkxZGRiUGU4aUcxQ3ZhU2hwQ2NFTGdrSUVfWVhPamhtVk5ZYmJWNURhaVhXcWhRcHFLSzdnYzZlb3U3VVF3ZVlsWkNMUUhGaHIwdDZPN0VsTXYtTXUtbmEwaUdDWVRBYzFiNG1LOGxlaU5UNVVlT0l1eExQNTJybG5JNFlvQTVhajNCNTN0ZXZZd2xBc3VlbU1VVGcyTENOdUxIdlhLTFY?oc=5",
-   "publisher": "The Financial Express",
-   "published": "2026-12-23T20:49+05:30",
-   "summary": "",
-   "id": "753e56763f8f",
-   "ai": {
-    "category": "auction",
-    "what_happened": "The RBI cancelled an auction for 182-day and 364-day Treasury bills because of a cash shortage in the banking system.",
-    "why_it_matters": "When short-term government debt auctions are cancelled, investors looking for short-dated government papers have fewer new supply options.",
-    "bond_effect": "unclear",
-    "affected": [
-     "t_bills"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "RBI rejects cancels 182-day, 364-day T-bill auction amid liquidity crunch",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOMjFwNkRHaEFCY05lS3JTV2c4RnZBLUI0NmdVUkc3ZDFhdWV2WGxBbDRBcE1TOFczTFRwWlhUR0l0TEwwakFDa0h4ekVpZExKaFRkR1NKSG1VOThFYUpVYjVfdGtmTkZNZUJfdE1iWDJfOEQ4N09WWjJTbDRnYl8xYWlPVmZDSy1VY0d3M0RfNVRtTDRJWlYyNW9TTEVMRV9Od1hSUWpTUlhCWWZBZnd5T05kdkhHb1B6YUc4Q1NZcTBGMk50aDBmWlZFTUFnUDBzcDRBOEdn0gHcAUFVX3lxTE9jOTJuemJvZHNlQ21GWEkzTm01RElRc3duTDB2UGJhUk9ZRTRmZzl0eVdkVThmcE1XbmpZcUkxZGRiUGU4aUcxQ3ZhU2hwQ2NFTGdrSUVfWVhPamhtVk5ZYmJWNURhaVhXcWhRcHFLSzdnYzZlb3U3VVF3ZVlsWkNMUUhGaHIwdDZPN0VsTXYtTXUtbmEwaUdDWVRBYzFiNG1LOGxlaU5UNVVlT0l1eExQNTJybG5JNFlvQTVhajNCNTN0ZXZZd2xBc3VlbU1VVGcyTENOdUxIdlhLTFY?oc=5",
-   "publisher": "The Financial Express",
-   "published": "2026-12-23T20:49+05:30",
-   "summary": "",
-   "id": "22ed7c95beda",
-   "ai": {
-    "category": "auction",
-    "what_happened": "The Reserve Bank of India cancelled certain treasury bill auctions due to a liquidity crunch.",
-    "why_it_matters": "Directly impacts short-term savers who rely on regular treasury bill issuances to park cash.",
-    "bond_effect": "unclear",
-    "affected": [
-     "t_bills"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "Liquidity deficit: RBI rejects bids for 182-day, 364-day Treasury bills",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPR2VQSGtRWVdJeklZV2xjZHRaXzJCc1ZwYjNpM3JFbXJUYXljMlJha084cm5iaHVRQ0VObGtDOXVRVFJoSVhDOHc3MHp3SXJtTnU5Rk1OZ0R0QUtYMU5mX3ZPRTNpRjc5cTRBdDRFbTlqMVY3SlhZamh1ZzFQRHd4RzRXRnNIT3k4QzFzSGQ0ZGlOYXpOM1RWcDlfc3ZMalZzMU83M0hxMFNIbGZfVDB2amRkN3lEeGl5b2pkMVhiTTdDWDVwTnpfOExBQ1c3UkpSTW4zT2lOUdIB3AFBVV95cUxPejlEZC1sZExpbnc3TmZ5dnFYZWd6TUlFM19NMzBPRkhiTktDRlpMczlGU3otT0NlbXA4Skgxc0wtOGN0UTJSM2x2MkxCR0RUbUM5b2dRaVl2ekNNc2VtTGRLVUtDdUU2M2xuY0EzR1NIOU8tTFZieldTbGlUQXh2Z2R2aWRIbkc5MHdsLU5kcTVfRUlVakVmMUs5dks0U2JDaDh3RnZPMlk1bHZaNnRuZEJGZEEwT1AxQ2xXVFJyUzNNQU9SVHNYYzZVVDRHS0lhOFhIMTVpWF8xN3RI?oc=5",
-   "publisher": "Business Standard",
-   "published": "2026-12-23T19:16+05:30",
-   "summary": "",
-   "id": "0e78542b5e2b",
-   "ai": {
-    "category": "auction",
-    "what_happened": "The RBI rejected all bids for 182-day and 364-day Treasury bills due to a cash deficit in the financial system.",
-    "why_it_matters": "This indicates tight cash conditions among banks, leading the RBI to decline selling short-term debt at high yields.",
-    "bond_effect": "unclear",
-    "affected": [
-     "t_bills"
-    ],
-    "misreading": ""
    },
    "claim": null,
    "check": null,
