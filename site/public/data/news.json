@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T02:21+05:30",
+ "generated_at": "2026-12-31T11:53+05:30",
  "model": "gemini-3.5-flash-lite",
  "ask_model": "gemini-3.5-flash-lite",
  "ai_enabled": true,
@@ -28,6 +28,150 @@
   }
  },
  "items": [
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "Result of the Overnight Variable Rate Repo (VRR) auction held on December 31, 2026",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64293",
+   "publisher": "RBI press releases",
+   "published": "2026-12-31T11:25+05:30",
+   "summary": "Tenor 1-day Notified Amount (in ₹ crore) 50,000 Total amount of bids received (in ₹ crore) 42,060 Amount allotted (in ₹ crore) 42,060 Cut off Rate (%) 6.02 Weighted Average Rate (%) 6.11 Partial Allotment Percentage of bids received at cut off rate (%) NA Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1815",
+   "id": "186dd66c9f9d",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "The Reserve Bank of India lent money to banks for one day through an auction, asking for a rate slightly above the repo rate.",
+    "why_it_matters": "It shows how banks are managing short-term cash needs with the central bank, which can influence very short-term borrowing costs.",
+    "bond_effect": "unclear",
+    "affected": [
+     "t_bills",
+     "short_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "India bonds buckle on last day of worst year in four",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNaGp0TzZjQVB1eGd1SC1RZ21PUmE4UzNSMEdqR2lZSzVjakZnQjdHYmcyLVJFanozZmY2bVJGbGRrSVNmSnR3QWJoUjl4b1NTcW8zWUtNVmo0UkFZQnNGSXBvRUQtazdMNEVKQW11SUVwZHF5bDRNdVRuVDNDLXN1bWw3anR3YXZpNnNhTjU1ZDhCSG1vT0hkZ0RJUTlSSDNjR2NsQ1R1MDQtZ0lxR21STnBsZUl4Qi05VUlZZtIBwgFBVV95cUxPck1sMlBxR3NPYUNHS0piOHlXaWFTSFYzVS1UQkwyU0dhS3dJN29Kam1KbklMUHppdC1BQlZrYUxERXBsakg4Qm9YVVNjREtUWUViaGNyRE5ab1V3eG1DY3luOUdxNmEwLThqM1kxZHRDblpCYk52VnVvUTdadXJvNHV3X0RhNmk2a0EwLW1RMmtQQXdDc2p1aFZRMjIxWGF6SzVKMEJYaW9zRzlFVXZDeHVsQXRzdl91V1FFV0Nyc0tXUQ?oc=5",
+   "publisher": "The Economic Times",
+   "published": "2026-12-31T11:14+05:30",
+   "summary": "",
+   "id": "bce3cd1550ae",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "Government bond prices fell on the final day of the year, concluding a difficult year for bond performance.",
+    "why_it_matters": "If you hold government bonds, falling prices mean the market value of your holdings went down on that day.",
+    "bond_effect": "prices_down",
+    "affected": [
+     "short_bonds",
+     "long_bonds",
+     "state_bonds"
+    ],
+    "misreading": "People might confuse the yearly performance summary with a prediction for the next year, which this headline does not provide."
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "Underwriting Auction for sale of Government Securities for ₹36,000 crore on January 01, 2027",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64292",
+   "publisher": "RBI press releases",
+   "published": "2026-12-31T11:10+05:30",
+   "summary": "Government of India has announced the sale (re-issue) of Government Securities, as detailed below, through auction to be held on January 01, 2027 (Friday). As per the extant scheme of underwriting commitment notified on November 14, 2007, the amounts of Minimum Underwriting Commitment (MUC) and the minimum bidding commitment under Additional Competitive Underwriting (ACU) auction, applicable to each Primary Dealer (PD), are as under: (₹ crore) Security Notified Amount MUC amount per PD Minimum bidding commitment per PD under ACU auction 7.06% GS 2041 23,000 548 548 7.43% GS 2076 13,000 310 310 The underwriting auction will be conducted through multiple price-based method on January 01, 2027 ",
+   "id": "7f3c011d4950",
+   "ai": {
+    "category": "auction",
+    "what_happened": "The government announced an underwriting auction to ensure a planned sale of specific government securities goes smoothly.",
+    "why_it_matters": "It is part of the regular process the government uses to borrow money from the market by issuing new bonds.",
+    "bond_effect": "unclear",
+    "affected": [
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "From Liquidity to Leverage: How 2026 changed the risk-return equation for Indian bonds",
+   "url": "https://news.google.com/rss/articles/CBMi2gJBVV95cUxOYnYtdTdIRnFnVHpqZXFhNEVNeFlyNXg5dnF3Y3c1Z2VSV2pIQ1NMcGpSdlFJUlB3b1YtaURnRVhPUlpkS3cyXzJJR2ZwMV91M0tfemFIOE1mNHh6RkNzUDFXQVZJMkhnbWVEZDJ3Q25LSkdRT0Via2RLRkZpa3d6bFhDSURaVzA3OFN1MkVUYUV5LW5kSi1qR2VDUXQ4TW13X0g1UHBZYTN1bDlGY2FUOFo1b2g2WW1xeEZBSllmb2s1bFlQUVZEd1N5OU1jZk12aEh0SzVUcGU4TUNWUjhxaXZSSXh0MkgzRHVXZE44LUZ5eVhybHhHUlZzdTlvNlFCTkJmNzA1dlQ0QkcwbFV3eE4wbkdSem5fYWlUclVUV25TZXJxdDM3QTJxWExaSW50djJmTmNmRWZnYWpEZXljVGlsTWMtZ0RzYWdtSHJzUGtjclhaZU5NdV9R0gH2AUFVX3lxTFBTZGNLWUpab1dTMTdwVTNWc3hSdFBOSjY0STNmMUlzR1NialZDb3VST1FaQV8yQzFjR0FZSEJhOFBZMkJHSmVsOFhKRGVacTlSUmNRSnhXWllzbVNSTlBuZUtLSFNvcXRUZWU5b1kzUUVwNDdyaDhjSlltRzRyNWlQRzZjTXN1MTJ3bnhuQW5kcGNqekNNeFQ0dHNrVWJJSDlOT0lPMWNtNGgzeUpWVlR1czJPMlBOUnVPaUxweF9PMzRQUUo2VDlQdDV4QXctR2ZFcjU2OW0xYnpVN2RlQTNKYjQ4ZWZxSVY2a2QyQU51VWFXMjVlZw?oc=5",
+   "publisher": "The Economic Times",
+   "published": "2026-12-31T10:43+05:30",
+   "summary": "",
+   "id": "bae4516d8aed",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "An analysis looked back at how the risk and return dynamics shifted for Indian bonds over the course of the year.",
+    "why_it_matters": "It helps savers understand how market conditions changed the risk levels associated with holding debt instruments.",
+    "bond_effect": "unclear",
+    "affected": [
+     "short_bonds",
+     "long_bonds",
+     "fd_savers"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "RBI to conduct Overnight Variable Rate Repo (VRR) auction under LAF on December 31, 2026",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64290",
+   "publisher": "RBI press releases",
+   "published": "2026-12-31T10:20+05:30",
+   "summary": "On a review of current and evolving liquidity conditions, it has been decided to conduct a Variable Rate Repo (VRR) auction on Thursday, December 31, 2026, as under: Sl. No. Notified Amount (₹ crore) Tenor (day) Window Timing Date of Reversal 1 50,000 1 10:30 AM to 11:00 AM January 01, 2027 (Friday) 2. The operational guidelines for the auction will be same as given in Reserve Bank’s Press Release 2021-2022/1572 dated January 20, 2022 . Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1812",
+   "id": "b36174792d01",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "The Reserve Bank of India announced plans to lend short-term funds to banks through an overnight auction.",
+    "why_it_matters": "This helps manage temporary cash shortages in the banking system, keeping the financial system stable.",
+    "bond_effect": "unclear",
+    "affected": [
+     "t_bills"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "RBI flags rising inflation, external spillovers and emerging risks in FSR",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPS2ZOUkJ1YVBlcTJmZFhlTTQ2OGNtYnJvNHdHdEtxLVFKNlVySmpNN080bEdaVzc0em9XRkJ4U2gxMnp4ejZlRG1lOS01ZDNDNVFPc1JDM1N2d0RjTU80Y19FVVloNVF3ZU45M0J2djhRNllHMzhDVk5KUWVvYkNTMXM1QkpRSmJZNk9SOUt3RVV0RldqZ3JTQnNEYlNfT2JLOGJrbk5ZeVNWS1Jtb1NKUTZjMjNvRUpBT2FMMmxEV095ZEV5OGx0cnVHcHRnelB6djFvNtIB2gFBVV95cUxPZVFlT1ZsQU5fRXJ4cWpPZHhabFd0MUJiSlFEcTNndmo4MjZmMDJ2WHdXbmRjYndpYlpyUGZ2Q0x2a21zaXM2dkt6cW13VmZNS3p3VHV0VkFUMTVpS21MMlNwUS1KT3ZMbmtqTmJUNm1IenBJaUJ4THpfazZCRExOcWhvamFKMElBR3I2UjgyeWhNeVVNNjlNY0RQaXRNNlAtWFZXcXVqZWJad0pPRjM0ZkRYX0QzaTg4bm96R1JWdWVhbnpOQnp3cWcxVkhnOUpzTlNWSXRYWkNRdw?oc=5",
+   "publisher": "Business Standard",
+   "published": "2026-12-30T19:23+05:30",
+   "summary": "",
+   "id": "1413dbd1b648",
+   "ai": {
+    "category": "inflation",
+    "what_happened": "The central bank highlighted rising inflation and pressures from global economies as risks to watch.",
+    "why_it_matters": "If inflation stays high, the central bank may keep interest rates elevated, which influences the returns you get on bonds and fixed deposits.",
+    "bond_effect": "unclear",
+    "affected": [
+     "fd_savers",
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
   {
    "kind": "news",
    "feed": "gnews",
@@ -837,102 +981,6 @@
    "claim": null,
    "check": null,
    "flag": "This headline quotes a repo rate of 6.5%, but the current rate is 6.00% (since 2026-12-04). The story may be old or refer to an earlier decision."
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "Government Stock - Full Auction Results",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64250",
-   "publisher": "RBI press releases",
-   "published": "2026-12-24T15:25+05:30",
-   "summary": "(Amount in ₹ Crore) Auction Results 6.20% GS 2029* 6.57% GS 2033 7.63% GS 2056 7.50% GOI SGrB 2056 I. Notified Amount 9,000 12,000 9,000 3,000 II. Competitive Bids Received (i) Number 78 163 235 68 (ii) Amount 14,298.000 22,276.000 22,500.000 7,916.605 III. Cut-off price (₹) / Yield 98.23 96.59 98.86 97.69 (YTM: 6.9419%) (YTM: 7.2236%) (YTM: 7.7269%) (YTM: 7.6982%) IV. Competitive Bids Accepted (i) Number 17 89 106 21 (ii) Amount 2,618.000 11,993.680 8,968.193 2,999.233 V. Partial Allotment Percentage of Competitive Bids - 75.6242% 97.2911% 28.9788% - (7 bids) (10 bids) (4 bids) VI. Weighted Average Price (₹) / Yield 98.25 96.63 98.94 97.81 (WAY: 6.9334%) (WAY: 7.2158%) (WAY: 7.7199%) (WAY: ",
-   "id": "c741590fafdc",
-   "ai": {
-    "category": "auction",
-    "what_happened": "The government completed an auction selling different types of central government bonds and green bonds.",
-    "why_it_matters": "The auction results show the yields that investors accepted for lending money to the government across different timelines.",
-    "bond_effect": "unclear",
-    "affected": [
-     "long_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "Fitch Sharply Raises India's Inflation Forecast To 6.4%, Sees One More RBI Rate Hike",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPU192WHdPZlVsc2cwZDk1aTV2Z1FZa21lOTVuMVA5WlBGWmFzVXBHcnc5NV9rWURsamFTT0tNb21WOUVCN1BUYnNYNVY1TEVlWnc0b0d4Z2RQSXJGZXc3YzAzampCOHhKcGZzaUZRYW53aFp6VVRJUGZkVmNvYi1UNTY4SzJLM3MxNWt6MzYwakhSemJlUGlCUzJna1ZlcTd3WGtXa3dFV1JmSU9oelQ1UTltbXdUUjU1NTdBNkpGTFBlUkHSAcsBQVVfeXFMT0VJdjlaQnFoaldxcnEteFZFVGx3X2VaSnQ2SjA0X2JYZGxkRFFJby1ES2JyNUt1Tk5IWDVDTldvQ1Q1UjROOEhobklic1ZwTkhEc0lOWGQ1M2ZoTklROU9UVHhFeVpGRFB2clVJY2FQUG5Ud2NhdElqWFoxMVlGZWxFXzhZMFB5WlFEVFdYZVJueE82UlVCckNVRVJ3N05PY2tJWHdZZGR1M1pSS2E2T3NqTEVCZEdoTENnMGtXZE5FTU5PU3hQam1XVWM?oc=5",
-   "publisher": "NDTV Profit",
-   "published": "2026-12-24T15:02+05:30",
-   "summary": "",
-   "id": "52ff94f9e366",
-   "ai": {
-    "category": "rates_policy",
-    "what_happened": "Fitch raised its inflation forecast and expects one more rate hike from the Reserve Bank of India.",
-    "why_it_matters": "Higher expected inflation and potential rate hikes can reduce the attractiveness of existing fixed-rate bonds and FDs.",
-    "bond_effect": "prices_down",
-    "affected": [
-     "long_bonds",
-     "short_bonds",
-     "fd_savers"
-    ],
-    "misreading": "An expectation of a rate hike means yields might rise, which lowers existing bond prices."
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "Government Stock - Auction Results: Cut-off",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64249",
-   "publisher": "RBI press releases",
-   "published": "2026-12-24T14:15+05:30",
-   "summary": "6.20% GS 2029* 6.57% GS 2033 7.63% GS 2056 7.50% GOI SGrB 2056 I. Notified Amount ₹9,000 crore ₹12,000 crore ₹9,000 crore ₹3,000 crore II. Cut off Price (₹) / Implicit Yield at cut-off 98.23/6.9419% 96.59/7.2236% 98.86/7.7269% 97.69/7.6982% III. Amount accepted in the auction ₹2,619.957 crore ₹12,000 crore ₹9,000 crore ₹3,000 crore IV. Devolvement on Primary Dealers NIL NIL NIL NIL * Partial amount of ₹2,619.957 crore has been accepted Ajit Prasad Deputy General Manager (Communications) Press Release: 2026-2027/1771",
-   "id": "068d748bc547",
-   "ai": {
-    "category": "auction",
-    "what_happened": "The government sold various government securities through an auction, disclosing the accepted cut-off prices and yields.",
-    "why_it_matters": "Shows current market borrowing costs for the government across different maturity lengths.",
-    "bond_effect": "unclear",
-    "affected": [
-     "long_bonds",
-     "short_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "brecorder",
-   "title": "India bonds hemmed in by debt supply, oil-led caution",
-   "url": "https://www.brecorder.com/news/40455136/india-bonds-hemmed-in-by-debt-supply-oil-led-caution",
-   "publisher": "Business Recorder (Reuters)",
-   "published": "2026-12-24T11:03+05:30",
-   "summary": "MUMBAI: Indian government bonds held steady early on Thursday, but were headed for their first weekly loss in three, as traders braced for fresh supply and Brent crude stayed elevated, keeping risk appetite in check amid a year-end lull. New Delhi will auction bonds worth 330 billion rupees ($3.55 billion) later in the day, where demand will be closely watched as India’s banking system’s liquidity deficit hovers at its widest level in absolute terms. The cash shortfall had prompted the government to cancel the bulk of the treasury bill sale a day ago. “The auction should still sail through, with a bit of tail bidding for the longer end, as the liquid 3-year and 7-year notes may attract deman",
-   "id": "a69c8177c5d2",
-   "ai": {
-    "category": "market_moves",
-    "what_happened": "Indian government bonds held steady early on Thursday but faced weekly losses due to new debt supply and high oil prices.",
-    "why_it_matters": "General market caution and upcoming auctions can create price fluctuations for anyone holding or trading bonds.",
-    "bond_effect": "prices_down",
-    "affected": [
-     "long_bonds",
-     "short_bonds"
-    ],
-    "misreading": "Headlines about losses mean bond prices fell and yields rose."
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
   }
  ]
 }
