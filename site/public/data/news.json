@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T11:53+05:30",
+ "generated_at": "2026-12-31T22:44+05:30",
  "model": "gemini-3.5-flash-lite",
  "ask_model": "gemini-3.5-flash-lite",
  "ai_enabled": true,
@@ -25,9 +25,178 @@
   "fdc024745e31": {
    "published": "2026-12-29T09:21+05:30",
    "result": "irrelevant"
+  },
+  "782c2736bb09": {
+   "published": "2026-12-31T20:19+05:30",
+   "result": "irrelevant"
   }
  },
  "items": [
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "RBI Financial Stability Report flags inflation risks: Will interest rates rise further in 2027? Expert weighs in",
+   "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOdEp4aF84d2M3MkNhRktySmFvc1NrUHlROHpxVFA5Y2VZbnZQRW5rSm11QmN0S2RzVDFFejlVOF9SSzJhVDh5WDZqZVFVeDJobzhBTTZTWWROcDNUaXBHdzJfOEFrRVlKSXR0aEtLZW0zNWlYTTNSVVNQdzBMakdFdGtFYmxPUGVCeHNWNXlKU2ZEQ2VaTVJfRnFLNzJJTlVlSkhHYncwU3FCQ2N6RDhzekRhZnFvTGJrTzZYaXdxZS13b0tTNmNycGFNLWtFTmxxS2w2VUdtc1pSZEU1OG9nc1VyTHlyUkVPekJLYUN3enFxMHlnUDFybG5wSER2OEpwMG51TnEwdVpVUdIBjwJBVV95cUxPTWtZS1huLVQ0UmNJa1RsU0F1S3dvc2lGV0ZQMEw2ckhhUTZ3a2lnQnlTdS1Lck91VEdqQmtXQW9CRGN2ZFVMUEIyY2xySmJHaWdxaUROS1hrRnk0NW10dEx4R09VR2RRcXp1QldEOWx1RWJKVTNYU2VtTHVUUHoxOW5EbFFrS1NTRTBtaVVhZVd6eEJ1bHR5cnlwYWdZSHo1TjZyWnR1aXVxSzNJa3RrZHgzM210eGRhMC1IUzNid083VEdhV0gxa3dKSlVXRnpScUVmREJaRlF4RTY5NXlFNElIeVI3RlpLMHVYd09RdHJhRmhzS2ZFY2JYVHM1V1lvQjRDNWcySE90X3pyUEdR?oc=5",
+   "publisher": "Livemint",
+   "published": "2026-12-31T21:13+05:30",
+   "summary": "",
+   "id": "4b2522d936c4",
+   "ai": {
+    "category": "inflation",
+    "what_happened": "The Reserve Bank of India highlighted inflation risks, raising questions about whether interest rates might go up in 2027.",
+    "why_it_matters": "If interest rates rise, it can affect the returns on fixed deposits and the prices of existing bonds.",
+    "bond_effect": "unclear",
+    "affected": [
+     "short_bonds",
+     "long_bonds",
+     "fd_savers"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "Indian Bond Market Outlook 2027: Will RBI Rate Hikes Push 10-Year Yield Beyond 7.5%?",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPNWk2UU1NbGVUX29nVFBPNmVkM3g1SGZxTE9XWTg3eXFGTmFyYjRCU3pFSFlCelplTndQXzVOaWMybjUzZFNLYTFIZEJHLTllam1DbEtBM0sxVHZCWE0xbC04S0pPcXpvakZPb2tIcTF2ZFk1Nnp3Q2FnM2hZVkZuSXFsRzVXVjhZZVFGOWhYUWxfWkJLSVhLODRRLXRvRmctY2pxUVJGOUxMTmMyZDNPZFZuY3VlbFJSMmgzRlJHTnRrWUHSAcsBQVVfeXFMUEZraDBZU0hEbUpjV3MzcmF4QzdSckdSMHVBWEp1aEJ4QkcwWGVUVzJmUDlHRHJtRWVsbHZWRDdMaE1RN0ljUk5iUlA1YjRTNkZjVDY5TUl6RVd3WUs1eFkydmd1c3lkSmFtSkpYSDFDS0IzMmFlRW9WYzNrUmFQQzBObUQ3STR5b1dEb2MxUEd2cVpvckpma2Z5aS1Sd2RaNFFIU0ZULUlwSHo1dGhWaWlRSDA3WUdxNkgxQ2p0WGs3WXNub0RsYjh1ZFE?oc=5",
+   "publisher": "NDTV Profit",
+   "published": "2026-12-31T19:59+05:30",
+   "summary": "",
+   "id": "e9c4f9b6cb27",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "Market watchers are discussing whether future central bank rate hikes will push the yield on 10-year government bonds higher.",
+    "why_it_matters": "Changes in 10-year yields reflect broader borrowing costs that influence overall bond and fixed deposit trends.",
+    "bond_effect": "unclear",
+    "affected": [
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "Indian bonds suffer worst year since 2022 on oil shock, rate hikes",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNbE5CM1c4UVphZmo4UG9aQkZPeVR6aTJxd3JsVEdNNUdBM3NjdWJxTDBmb1paSFJPZFliSjQxYjk0MUVBU3g0b1prSzl6SXMtWURwbjI1ejYxZDRUb3U0QWMzdnZ3MVp5b21mTXVyNlQybXowb3FyWVFjNHUtZWpPQXJCT1hiRlpyWC1sWmhueVIxOG52OURaYk44MUpEOC1obkZIYmdVcXNWQWQ4NUpZVVFKMm5NREFUNUFvOEVlb3o1YzN2SlJGQ00wMnFWd9IB0wFBVV95cUxQc1U3NEpmRFR1YkNUNE9aZ2xOdC1aUHd0VEExNHUteVZhMDdjS0VCaTZvM0s3NC14VGVYeXhad0JTUThHTXVZSHlrdjdWdURhUk5tY29nQlhBOE8xSVRVZUoxS1FoWDdCWGJ6NGpQTU9kMG9zZ2phcEEyS1RDclJTeTdxdkd5WFJESHJuWnlfN2YwRkNabEcyNlhFVmxmcnRuN0wtckN1N1d5SWROS2R5STJmSkV3dmRzTWg4Z3JwRm9hOTZ2MHlFT3RjMWxDSFhEdGtN?oc=5",
+   "publisher": "The Economic Times",
+   "published": "2026-12-31T18:38+05:30",
+   "summary": "",
+   "id": "ed96975a4d88",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "Indian government bonds had a very poor year for returns, driven down by high oil prices and interest rate increases.",
+    "why_it_matters": "If you held government bonds during this period, their market prices took a hit due to unfavorable economic conditions.",
+    "bond_effect": "prices_down",
+    "affected": [
+     "short_bonds",
+     "long_bonds",
+     "state_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "Final redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for final redemption of SGB 2018-19 Series-IV due on January 01, 2027",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64305",
+   "publisher": "RBI press releases",
+   "published": "2026-12-31T18:15+05:30",
+   "summary": "In terms of GOI notification F.No.4(22)-B(W&M)/2018 dated October 08, 2018 (SGB 2018-19 Series-IV-Issue date January 01, 2019) on Sovereign Gold Bond Scheme, the Gold Bond shall be repayable on the expiration of eight years from the date of issue of the Gold Bonds. Accordingly, the final redemption date of the above tranche shall be January 01, 2027. 2. Further, the redemption price of SGB shall be based on simple average of closing price of gold of 999 purity of previous three business days from the date of redemption, as published by the India Bullion and Jewellers Association Ltd (IBJA). Accordingly, the redemption price for final redemption due on January 01, 2027, shall be ₹12,354/- (Ru",
+   "id": "d929c6205c15",
+   "ai": {
+    "category": "gold_bonds",
+    "what_happened": "The final redemption price for a specific Sovereign Gold Bond series maturing on January 01, 2027, was set at ₹12,354 based on recent gold market prices.",
+    "why_it_matters": "If you own this specific maturing gold bond, you will receive this set payout amount per unit.",
+    "bond_effect": "none",
+    "affected": [
+     "gold_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "Review of Ways and Means Advances to State Governments",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64302",
+   "publisher": "RBI press releases",
+   "published": "2026-12-31T17:45+05:30",
+   "summary": "The financial accommodation facilities extended by the Reserve Bank of India to State Governments/Union Territories (UTs) through Special Drawing Facility (SDF), Ways and Means Advances (WMA), and Overdraft (OD) were last reviewed and announced on January 09, 2026 . Based on the recommendations made by the Advisory Committee on Ways and Means Advances to State Governments (Chairman: Shri I S N Prasad), the financial accommodation facilities have been reviewed. The revised limits and changes would be effective from January 01, 2027. Ways and Means Advances The revised aggregate WMA limit for State Governments/UTs will be ₹67,839 crore as against the existing limit of ₹61,008 crore. Revised St",
+   "id": "18db5a9ee555",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "The Reserve Bank of India reviewed and raised the temporary borrowing limits, known as Ways and Means Advances, for state governments.",
+    "why_it_matters": "This helps state governments manage their short-term cash flow needs but does not directly change retail bond or FD returns.",
+    "bond_effect": "none",
+    "affected": [
+     "state_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "After inflation, Re defence in 2026; currency, CPI, cyber to be key focus areas for RBI in 2027",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNaUpvZFNrT0Jta21yeHhpVnRnQ3ZXSmswTTBwMGUzY0ZwV1RVeHpSOWZLM3pFN3NtRmNOMHFKQ1k1N2N5UGtRX1QtRWUyYU1mV1VMV1pocnNsRC1ETXZOeGNhR3U2eXd0X3NnQUxRUUN1M1hiVVVHTnQ0N25nNmo3T3RTYjRkWU5JTThLWUVVX0pRVGpnOHFEZGVHSy02dVhwR25qMnNvcEhoVW9EaHZjbVlnbkNQVFBUaE5sT0pQVU9uX3k1b3N0SGpiaGw3RG5HQjYxVWU2RWNwbkpqdzQzTXZhSVhHOGvSAewBQVVfeXFMTko5dWo5TzBXX0tUMEVZa2RrUUtwNElWQklYNGduOHpvZ2NnUjdiNXZTdXAtMTcxSTgtMEk5M3FuMDNhQ2xlODZ6YkFqdnNGcWhqUDFsS016R0pWQk14Xzkyd0NaNHQxUTVtb1J2a09ZSml0blBLX1lRNUdzUDJGZ0Z6Z3dGSFdzNFk0azllMlRKNnEzaVBVU3ZGYWdqdTJDOEZjRTRvS2hBYzdrTmVFOFF2SzJRMEFXNndkQVc5TjY0OXZwS1hZZ0V5ZFpFT3NDZm9ObkNTdGxRaTdBUFMzaFc1eFVucElONllMRXU?oc=5",
+   "publisher": "bfsi.economictimes.indiatimes.com",
+   "published": "2026-12-31T16:48+05:30",
+   "summary": "",
+   "id": "6b1ea4d594de",
+   "ai": {
+    "category": "inflation",
+    "what_happened": "The central bank announced that inflation, currency value, and cybersecurity will remain its primary focal points for 2027.",
+    "why_it_matters": "Keeping an eye on inflation helps ordinary savers understand if their fixed deposits or bond yields will keep pace with the cost of living.",
+    "bond_effect": "none",
+    "affected": [
+     "fd_savers"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "official",
+   "feed": "rbi",
+   "title": "Result: Conversion/Switch Auction of State Government Securities",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64296",
+   "publisher": "RBI press releases",
+   "published": "2026-12-31T16:30+05:30",
+   "summary": "A. Source Security 7.6% Andhra Pradesh SDL 2027 (maturing on Apr 26, 2027) 7.54% Andhra Pradesh SGS 2029 (maturing on Jan 11, 2029) 7.61% Assam SDL 2027 (maturing on Oct 25, 2027) 7.97% Assam SDL 2028 (maturing on Apr 11, 2028) 8.05% Bihar SDL 2028 (maturing on Feb 14, 2028) B. Notified Amount (in ₹ crore) 1,000 1,000 500 500 1,000 Destination Security 7.68% Andhra Pradesh SGS 2051 (maturing on Jul 29, 2051) 7.51% Andhra Pradesh SGS 2036 (maturing on Jul 15, 2036) 8.15% Assam SGS 2035 (maturing on Oct 28, 2035) 7.87% Assam SGS 2046 (maturing on Feb 11, 2046) 8.10% Bihar SGS 2044 (maturing on Nov 11, 2044) C. i. No. of offers received 1 7 3 1 1 ii. Total amount of Source Security offered (Fac",
+   "id": "d45f020b109e",
+   "ai": {
+    "category": "auction",
+    "what_happened": "State governments conducted an auction to swap or convert older state bonds for newer ones maturing on different dates.",
+    "why_it_matters": "This is a routine debt management operation by governments and does not directly alter retail savings rates.",
+    "bond_effect": "none",
+    "affected": [
+     "state_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
   {
    "kind": "official",
    "feed": "rbi",
@@ -188,6 +357,33 @@
     "bond_effect": "prices_up",
     "affected": [
      "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "Policy actions to steer inflation towards tolerance band: RBI Governor",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNd2FqelFCVElZbWdjSzNVcWFOZjRqYXctTXZtUHM0OVg5SUNDWThOcFh3bUt0WjhxN3hLYTdieXF2aEN0TmNrdm9xckcxNENqa0ZUbS1ZXzZFczF5ZGt0UWRSb2RCZEJEc3M0VWIzdzBTNjdfSDBheGtxSjJnX2FiaE9Wei1OVFJCeWYxMHk4dTNEdzhQZHhaR21kT21WMmZqM1c1MjBoZTUzRGdORVk1RkNUQl9uOWVMOGozYnFfVS1OMS13TVlUQUtaSXhxNUNxb0HSAdcBQVVfeXFMUHBFUGd1T3lsTFNBeVJ5TzREVkJzYmJlWTFlazhWcFR0VDVBOC13RzlrTWxZSXhibVZwLXFmLThsWDlHb1RaM0NlNW9LM1N2c1JsZURENEdYZkNDenRTN1VuUHhfTkJ0Y3NFcXB4UmVJZHliUjVmQkxfWlJTZEJ3NFA2bnVkMnJNX0ZBUi1YdmgxeWRVRTZvbFJLeXRma1l0UldfUF91anRyOENJWW91YXRuTHdrR2NXSzExOUNNeHZ5YkFIdzVJSEcybzZidDY5TFRLeTJUUkE?oc=5",
+   "publisher": "Business Standard",
+   "published": "2026-12-30T17:07+05:30",
+   "summary": "",
+   "id": "abe4079cd901",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "The Reserve Bank of India Governor stated that policy actions will be used to guide inflation back towards the target tolerance band.",
+    "why_it_matters": "When the central bank acts to control inflation, it often adjusts interest rates, which directly impacts the returns and values of your bonds and fixed deposits.",
+    "bond_effect": "unclear",
+    "affected": [
+     "t_bills",
+     "short_bonds",
+     "long_bonds",
+     "state_bonds",
+     "fd_savers"
     ],
     "misreading": ""
    },
@@ -765,222 +961,6 @@
    "claim": null,
    "check": null,
    "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "RBI flags broadening inflation pressures; sees FY27 growth at 7.5% in Dec bulletin",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQVzdzWVFvVXpqVjJVeXZvVXBFZ1BId1BqRVVGaXJxQVVIdTBlX0VxWjdybVJ6T1hXMWRfb3kzWWUzdGh3ZzlzMnFmVDFORllVaEJGc3UzUVdJS1lsV3JzdF84ZlNmVVlqNWduM0dRR1RvTVM0MGlaalQ1dlNUSDUwVWxuQUk1d0tEbDd3OEhMbG1hcS1wenJISDZiN0c5NUpzTktTZlZ4WGM5aGtmOWU5TnZVY0FGYzI4ZnhIdU9SM0xadDJTcGFycWJDUDJaZFFocVVaUHNzRdIB5AFBVV95cUxPYUJraFp3YjUwZFdRYVhDSDUwSVpFaFctX1ZjVkU2MU42b2l3aW9GMnZieWhTQ3M5cjZuZkxPM1Z0MUJCdHZnOGNWVGxNaVEwRl9uMlZmandVZHNfQ3JudUFGSzBHcHliSUlvbHJrbHdyYThELXBoaWVOMVEtaGhhTjZCLWs4aFhONXpBUVBEWjVmUW8yTmgtTWtMY25FS1JjYjVXa2hzY2dULWVTR29hQ3F2YWp6QVI2cEh0akNiRVhQYjNibmdoSGpTd3pWS21fR3VVaVV4NWZvNGRaTEF6dXVTYnY?oc=5",
-   "publisher": "Fortune India",
-   "published": "2026-12-24T19:49+05:30",
-   "summary": "",
-   "id": "98b20fa88991",
-   "ai": {
-    "category": "inflation",
-    "what_happened": "In its December bulletin, the Reserve Bank of India noted expanding inflation pressures while estimating economic growth for FY27 at 7.5%.",
-    "why_it_matters": "Rising inflation pressures can encourage the central bank to keep interest rates high to control prices.",
-    "bond_effect": "unclear",
-    "affected": [
-     "fd_savers",
-     "short_bonds",
-     "long_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "India's top pension fund shifts investment strategy as bond yields turn attractive",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNLUlnNDQweWxJOFNMVU8wT3E2cndETEtUTTFtZU1USWFJRjVSVWNMSEotZzNqUWViY2kzNjNOdmN1Z3huWE5DNDhZSjN0ajE4YXNhQzg0UHMwV0xHY2NuZkhfTnREX0VDbFl6V00xWHJ3RnlWV3lrZDVxdVZxUzctS21TLXR5N3NHX29qbEE3NTRSc3FsR0xzWGJFRTBhRWl6N3NubDZ4aXZDeWtmaEVOT2wzWWxWaXVSX2docjM3dzZWTUNzUWNsQXp2bzJVUmhrTEHSAdcBQVVfeXFMTTRIVV9Md2tfaDRlbFh4VlgzRk1QOTBNSTVMcXZpMmM5QVRWc1NvdjlzTk9Md2NGOWp2eGxPdF9WaXVSUTNFcWoteFZKS0o4VklDNmhlVEJIUk9hOGlRY2ZFQS1hNjZGQzV4VnNpS1dJQndfRlJYVDc0cWJZam14V3RoRllUVjJIZ3NnRXFUN2dWbVFKXzg5a0Q2S0VvYnMwNjlveWI4cU90Vld5TjVpVTByUlNWYVNZZzFISmFVWEJtWUN4TG8xeDA3Mzk2WEZYcTM3dmtpdHM?oc=5",
-   "publisher": "CNBC TV18",
-   "published": "2026-12-24T19:31+05:30",
-   "summary": "",
-   "id": "b8a9bac92a47",
-   "ai": {
-    "category": "market_moves",
-    "what_happened": "A major pension fund changed its investment approach as bond yields (the returns earned on bonds) became more attractive.",
-    "why_it_matters": "Large institutional investors are shifting their focus to take advantage of current bond returns.",
-    "bond_effect": "unclear",
-    "affected": [
-     "long_bonds",
-     "short_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "rbi repo rate hike fy27",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9BVnROS3V2a3JxN3N5OF9HNlBTSC1TTEpiWl9xTlhnN01qUHNNSnVsUTdJY1Nta0xyUjFjTV9Ha0dpd0p3ZktHbHFISVVaWE53cFR3ejBqbmU4YjBJRWZkbk1Oc2RmWTJFd0h0c2t0N1dtZ1hpZ2pUMw?oc=5",
-   "publisher": "bfsi.economictimes.indiatimes.com",
-   "published": "2026-12-24T19:20+05:30",
-   "summary": "",
-   "id": "c0c4bfe131fc",
-   "ai": {
-    "category": "rates_policy",
-    "what_happened": "A news report discusses a potential RBI repo rate hike in FY27. The repo rate is the interest rate at which the central bank lends money to commercial banks.",
-    "why_it_matters": "If the central bank raises rates in the future, bank fixed deposit rates may rise, but prices of existing bonds typically drop.",
-    "bond_effect": "unclear",
-    "affected": [
-     "fd_savers",
-     "short_bonds",
-     "long_bonds"
-    ],
-    "misreading": "A rate hike sounds negative, but for new cash looking to invest in fixed deposits or fresh bonds, it means higher interest earning opportunities later."
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "India's inflation may touch 6.4 pc in FY27: Report",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZExPYThaSHpBWm8yQW0xRTY5TEpVS19LVnlPTk9JeDlGdDkzbXh2OGJ5RmlLQnJuRXRCRF80YXFoN0hVRHFicmx1OXlySnFnSEpMaGhOT1c2RUNrdGJvVDdXT1RmVV8tS3E5eVpsUXppYzZsYjhucncwbVFlT3pxM1B1QmQzRHQxRkItaEdvNUdZVWZlU3BRTG9JV0J4WXFsSHhEa080YWRlM1Vad1HSAbMBQVVfeXFMTU1YSXFiWlczZFlrN2hBd2tsY1daalQwN01abGNLeWpLTHkzLW9UM0h0OVB6ZTdVMlVoR1NyMmYwc3pUZWNCSWJIejhrUHpSZGZwOXlUZXoyaTZCTVVvUzN6NktIeFJRY2pjOU9HaFlqdlcyNHhXM0FQTHhpWndWSW5XcVFVaHFNQmtQNGVNQ2ZIbXctRTN0cHZZcUtNM0ZFRUxrTGgzSDNXVVQ2OG93NW5LLTQ?oc=5",
-   "publisher": "bfsi.economictimes.indiatimes.com",
-   "published": "2026-12-24T19:00+05:30",
-   "summary": "",
-   "id": "083ca6e5aa62",
-   "ai": {
-    "category": "inflation",
-    "what_happened": "A report indicates that inflation in India might reach 6.4% in FY27.",
-    "why_it_matters": "Higher inflation reduces real returns for savers and makes it more likely that interest rates will stay high.",
-    "bond_effect": "unclear",
-    "affected": [
-     "fd_savers",
-     "short_bonds",
-     "long_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "Auction of State Government Securities",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64255",
-   "publisher": "RBI press releases",
-   "published": "2026-12-24T18:45+05:30",
-   "summary": "The following State Governments have offered to sell stock by way of auction, for an aggregate amount of ₹24,800 Crore (Face Value). Sr No State/UT Amount to be raised (₹ Crore) Additional Borrowing (Greenshoe) Option (₹ Crore) Tenor (Year) Type of Auction 1. Delhi 500 - Re-issue of 7.95% Delhi SGS 2035, issued on December 02, 2026 Price 1000 - Re-issue of 8.12% Delhi SGS 2041, issued on November 04, 2026 Price 2. Goa 100 - Re-issue of 7.63% Goa SGS 2036, issued on September 09, 2026 Price 3. Karnataka 2000 - 14 Yield 4. Madhya Pradesh 1000 - Re-issue of 7.91% Madhya Pradesh SGS 2036, issued on October 07, 2026 Price 1000 - 19 Yield 1000 - 30 Yield 5. Maharashtra 1000 - Re-issue of 7.09% Mah",
-   "id": "dfca1b67fa7d",
-   "ai": {
-    "category": "auction",
-    "what_happened": "Several state governments are offering to sell state bonds (SDLs) to raise money.",
-    "why_it_matters": "State bonds provide another option for fixed-income investors alongside central government bonds.",
-    "bond_effect": "unclear",
-    "affected": [
-     "state_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "India bonds post first weekly loss in three on oil spike",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOMUl0X3Nxakhrc09SdW50NGpucDl1Qm9ENkRFQlFLUWNZMEcyVWFmV2ljcEMxaGVEejhiLVFBaUdDTF9BRnZFUzRMREN6SzZXaEtUdzhSVERCY0FQUmp6Q1Iwb3NRc0RYeFgzcjZ0OGUyTnoxTFBQcUVVeE1PWmJXcEtvT2lJNWpuM2k2MGwzRng4aGphTzE1eXZWd2NvbGxXMkRHOEU2bW51MWhEOWhiM21WRTBzOWcyZzlvVGQzZEhXd9IBxwFBVV95cUxPVWcyRFNmaENiZ1FEOEktY3pLSXNXbFBjM3lzS3NFRDI4ZkhpdGJFMnF6OV9EWEJwa0I3bFZQTDRqeU5rWjc4U1o5YWgtbm9ZSEx4Qno2QWVlVEFFbWkweUFGQXZqVDluc1YyNmpBeFhvNW45MkFDeUlFVjFEN0pqTE81bjZRVFdHUUIwRk1FR3BUVnZUcDlOUWFpLTBORmxTODlQal9OX192M1k0QlZzdWh6Q1UzbUJkMEoxTnkwb2xUSHhuQ19n?oc=5",
-   "publisher": "The Economic Times",
-   "published": "2026-12-24T17:55+05:30",
-   "summary": "",
-   "id": "70c4dd8c8c17",
-   "ai": {
-    "category": "market_moves",
-    "what_happened": "Indian bonds suffered their first weekly loss in three weeks because oil prices spiked.",
-    "why_it_matters": "Higher oil prices can cause inflation worries, which generally weigh on existing bond prices.",
-    "bond_effect": "prices_down",
-    "affected": [
-     "long_bonds",
-     "short_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "India's sovereign green bond market tops $10 bln, steady 'greenium' underscores investor demand",
-   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPMlRMR3Jpd3BDc05RQnduV2Y2TzZWNVljN0F0UFJ6eGV4VFJkQk1CSTc0X1lhV3RYTldvejhqa0w4c0lRZUNXU2VmZ3QzcncxSVEzb3QyelRtdlVFUWFNOEd4SHRTS1MycDlHREJ5ZUNEUHctNHdIZWtRZUtFSU9HS1BCYkhyNEU5ZUM3cUljclJTeTNmbmlSVVhHTzdVMDVVU0hGMU5TM0VRN196MjJxaUZBcEFDRlpfTGlmZHpOTFhRQnVvOHduSW9aY0FEMkhNYURyX1ZKUkFPckVLY1hMZTBMU2N2a1hKU3JVM1hIb9IB9AFBVV95cUxNb0Zib2pUcG9jOVRZM3RRb1pBeWNHQ1JpdTJoZWh6dWJGa3BVb2h4MEppdzQtQUxYVWwtTEY5THFiZkFPc3ItNEFOV0EzamRuaFlyRVNGVWVlV250Z1VFdWFmaW1tTE5fOTJ3OGd2T1FsNDAxUGFkQVdmdThfeENPaHhPeHRLelNnU0lsSkpYQ2YwNmxMZXZlYUdQblVLVTUxQkdzYzBULWo1NHJ5V25SdVdmVmVIYmhHWC1oV1JKVHlQdTNYQUZBLTRoYXRGazhCU2lDallSQkUwY3JjbnlIZ0NHb3FTVUhHdTNmRjdSR1pLbEh1?oc=5",
-   "publisher": "The Economic Times",
-   "published": "2026-12-24T17:52+05:30",
-   "summary": "",
-   "id": "32112fe40a4a",
-   "ai": {
-    "category": "auction",
-    "what_happened": "India's sovereign green bond market crossed a milestone, with steady investor demand and a greenium (a slight pricing advantage for green bonds).",
-    "why_it_matters": "It shows strong institutional demand specifically for government-backed environmental bonds.",
-    "bond_effect": "unclear",
-    "affected": [
-     "long_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "Auction of 91-Day, 182-Day and 364-Day Treasury Bills",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64253",
-   "publisher": "RBI press releases",
-   "published": "2026-12-24T17:15+05:30",
-   "summary": "Reserve Bank of India announces the auction of Government of India Treasury Bills as per the following details: Sr. No. Treasury Bill Notified Amount (₹ crore) Auction Date Settlement Date 1 91-Day 8,000 December 30, 2026 (Wednesday) December 31, 2026 (Thursday) 2 182-Day 8,000 3 364-Day 7,000 Total 23,000 The sale will be subject to the terms and conditions specified in the General Notification F.No.4(2)-B(W&M)/2018 dated March 26, 2025 , issued by Government of India, as amended from time to time. State Governments, Union Territories with legislature, eligible Provident Funds in India, designated Foreign Central Banks and any person or institution specified by the Bank in this regard can p",
-   "id": "3177d0d9017b",
-   "ai": {
-    "category": "auction",
-    "what_happened": "The Reserve Bank of India announced an auction to sell Treasury bills of various durations.",
-    "why_it_matters": "Investors looking for short-term government-backed instruments can participate in this upcoming sale.",
-    "bond_effect": "unclear",
-    "affected": [
-     "t_bills"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "RBI repo rate may rise to 6.5% in 2027: Axis MF shares how mutual fund investors should position their debt portfolios",
-   "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxOV0NrNDNHREgtRFltWng3NTZSUlJxX2Z1TDV2cko1bVB0VFNFTHl2a3F1cGpNVmFKX1NtYVR2bm00MWZvZk1nX0ZHMW9ZVXZOazlxNVpjQVphQzZuN3ROZmVXcFVKV2g5SUdpYmpWU0VNUFBWUnNoUWpWV3Z2MkQyXzBjaUh5S2FGQkJieWQ4RHFWUjUzbmZWalVMbDQ5SzVXOEgyQkZ3NzREYzhqQkhwMm1sSDJaRkF0LXpaVWtHc0kxcjR2LUdkTWRHZlZKN1dFVlVWek1TdG5kTVgzUHJwNFlhXzdOQkpzMk1KcHo1OVFTa1huY21idDhqTFVKbjhILXlqVmR1VHVuZ0ZLRGN0ZtIBlgJBVV95cUxORFd3UHRLdVZDZ3pHZ3lDd0NKNE1sVUhNOFRWemRhQTN5Z3RsMkE4ZXN2SXZVeXdpYVV2Q0FZN3ZURERGOGtKc2ZuZjNWeGJScW1ueGczeXR1Qnd0Q2IxSHYwT0FqbFhOMHVpSHI5cmQ2N01Sa3dHVDRuSmttanFhMXBndllHYjI1c1VxNGdVSzJfZXBFbGZBXzdLcWRQc2p5WUxzQndHYU53LWZnMGlRZ0ZwdmF2Q2FKcS1MN0p3UnI4WlFRRVNLcUtuLUQ1b2Z3dE95UHlmMHBtVEpiaWk1bXBySG5IU0lCRWJMQzZtNFFfUTd5WV8zRlZFbWgwZW1GVFdGUWlQVWltYlE1NkhySk5CbW1FQQ?oc=5",
-   "publisher": "Livemint",
-   "published": "2026-12-24T16:06+05:30",
-   "summary": "",
-   "id": "d414829a73bb",
-   "ai": {
-    "category": "rates_policy",
-    "what_happened": "An expert commentary suggests the repo rate (the interest rate at which the central bank lends to commercial banks) may rise in the future, prompting advice for mutual fund debt portfolios.",
-    "why_it_matters": "Expectations of future interest rate changes influence how debt mutual funds and fixed-income portfolios are managed.",
-    "bond_effect": "unclear",
-    "affected": [
-     "short_bonds",
-     "long_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": "This headline quotes a repo rate of 6.5%, but the current rate is 6.00% (since 2026-12-04). The story may be old or refer to an earlier decision."
   }
  ]
 }
