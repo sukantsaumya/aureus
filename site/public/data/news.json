@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T12:26+05:30",
+ "generated_at": "2027-01-01T22:57+05:30",
  "model": "gemini-3.6-flash",
  "ask_model": "gemini-3.5-flash-lite",
  "ai_enabled": true,
@@ -13,7 +13,7 @@
   "ytm": 7.2783
  },
  "errors": [
-  "RBI press releases: HTTP Error 404: Not Found"
+  "RBI press releases: not well-formed (invalid token): line 1, column 54"
  ],
  "asked": {
   "d955613204b3": {
@@ -38,6 +38,84 @@
   }
  },
  "items": [
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "US Treasury selloff drags India bonds to 2-month low",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxONVdXNy1KUEt2Y3BQb0F1MTVEeTFYc3JQblA2SzNwbVpRT2dMWm41M2tDUzVFZmRjYnZMX2wzUjNGV3p6UTR3cEVlSzRNOHpwSWNROGVYRkdUX3N5UU8zN2drY1NtY1dYbXhibzJlZXpDUm40LUkyXzliLXowenRZbVI5cFF2SUdSZlpKTUF3bGZ2LUZMaVdZYmt0R3RPWHhuRFA4dWpacjdzTnlJelNfa0tlVkhONy1MUGlDeNIBwgFBVV95cUxPX3hWOTA3b0Fjc3lHbmRzVkg3bkNxOC00M3dXdUJlcGtQWGN2eWdCT3l4OEtQbnc4TjNHRlhGN2Fod1oxVGVLSnhaWDJjeXVqVFVHQkpiSzF3dzlfUHp3V2gwYjY5OVhuU2FCNGZYX3NYaHJocGgycnRWLXExQ21uQXZZNkxqbWQ2OTJ0ckx6bmZ0anE3WFhvMWVRbG9GLUcyWm9DNzkzclZPX3NHZW1obVgzb2hDWU5MbFBzdnptVjZEUQ?oc=5",
+   "publisher": "The Economic Times",
+   "published": "2027-01-01T17:57+05:30",
+   "summary": "",
+   "id": "92f3eca20c2a",
+   "ai": {
+    "category": "global",
+    "what_happened": "A selloff in US government bonds has dragged Indian government bond values to a 2-month low.",
+    "why_it_matters": "Global market movements can influence domestic bond markets, causing the market value of existing Indian government bonds to decline.",
+    "bond_effect": "prices_down",
+    "affected": [
+     "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": "A 2-month low in bonds refers to falling prices, which lowers the resale value of bonds you already hold."
+   },
+   "claim": {
+    "subject": "prices",
+    "yields": "up",
+    "forecast": false
+   },
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "Rupee may fall to 96 against dollar by end-2027, bond yields may hit 7.5%: Morgan Stanley, ANZ",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPR1NUT0pBZGl0bW9aUXc3RjZISHprelVnb0t3RTNldGdfQkJLWXZ5alYtV1RLZ0h2NG5fSDhkdFhyOFdOQjd2Uy00QlhNeEczNWhIb2RERDVTT3RNVm9YLVRra3hDN3Qwak5UVUp6aEFWOVV5cnd3Q3N3RWZvRndnRmdyekhYQ2ZUVlhqR0NFR0lLUGZkZlpoUW9tY0JnTy00WHAxOEJSVFpPOUVGVXRoY1EzekpfeXU5MGdWZtIBwgFBVV95cUxPbHF2V19waTR1VFRnbzBEZlF5UTRCQW5Vd3gtcUZTTlp1NC1CTFRnLTlmSFNYd0RuTHBNR0JDRjFjTnJ5UWZUTHJxbHFHTk9meDlpNjRJM25SOTRuN3c1TXNtdUNNQ09nN0lWWjRSZlJzX1lycnhGSU9XcVJyaVZwcGo2eC1Xbk9TOUxOVU9rTVNheXFJdUZseGRfSUJCenNCQS1takE0YzBIWXBQdlJ4UmluVDNWRTFET0pzSGFJaWs3UQ?oc=5",
+   "publisher": "CNBC TV18",
+   "published": "2027-01-01T14:21+05:30",
+   "summary": "",
+   "id": "eb1f35f4d942",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "Financial firms Morgan Stanley and ANZ projected that the rupee could fall to 96 against the US dollar by end-2027, with government bond yields potentially reaching 7.5%.",
+    "why_it_matters": "If yields rise toward 7.5%, newly issued bonds and fixed deposits may offer higher interest returns, while existing fixed-rate bonds could lose resale value.",
+    "bond_effect": "unclear",
+    "affected": [
+     "long_bonds",
+     "fd_savers"
+    ],
+    "misreading": "Rising bond yields sound like positive news, but higher yields mean lower market prices for bonds you already own."
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "‘There is no preset monetary policy path’: RBI governor on rate hikes, rupee and reforms",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQd1B4MnROTzJta296OFF4X2VSNFVkb09yV0FpNUo1a1p1bDNua29USWFfTmRNRXdKSUNIYUNEV2xmUS1wSlZMRWd5REpGUWdJMVF5cWJhdmZxdFVmMi1QUlNZR0d4WDY1OWdLQ29kUldQWHMwWld6YnZGdDZuUXo3R0twaWJaNFdpa0dSd0hWSHNhMUd4QUU3YllKeThWM2FLNWVQV1FEVTh0WEM0UE1OVFpDQ0xSVzU0ZFJPbVZRTGs1NlU1MU5vZ1p30gHPAUFVX3lxTE93MjZ1bVJuUkwyWlkxVjRoa0Fwd2NIX2hDRVZkY20tV1FfSTliZjZkU3FCTWpFcU1zbk11TS1DZ1hpMWR4QThEY2ZyT0Y0UVBnNUppbXVRaEpkWk1BLWZuazB3VzdSRm5RVnNTQ0YtM1RhZXNEa3k0MHgyNXl6YWE1UTYtZng5YVZ0aFVqZlZ6ekpORk9UYXFWTHBBanZWMHU0SGVyYnNzVm5Uc3dLZ1R5NVVWUmlZLXpHWXhPNXVGZXBpRThDUXR2LXFKVk9jRQ?oc=5",
+   "publisher": "CNBC TV18",
+   "published": "2027-01-01T12:13+05:30",
+   "summary": "",
+   "id": "85b7d86a99a1",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "The Reserve Bank of India Governor clarified that the central bank does not follow a predetermined path for interest rate hikes or monetary policy changes.",
+    "why_it_matters": "Interest rates on fixed deposits and government bonds will adjust based on ongoing economic conditions rather than a predictable schedule.",
+    "bond_effect": "unclear",
+    "affected": [
+     "t_bills",
+     "short_bonds",
+     "long_bonds",
+     "fd_savers"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
   {
    "kind": "news",
    "feed": "gnews",
@@ -124,6 +202,32 @@
     "bond_effect": "unclear",
     "affected": [
      "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "Growth sacrifice from rate hikes low, India cenbank chief tells Times of India",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSHlwYkJCNkkxZVVpVklMc193N3hCc2gyclhPd1A4T24yLTJQRkNYNVJVZFVLdzBhMTlWeFMwdjZJVEtHTHo0WldkV1czQ2JHeTh3Zk13Mk9LeTJEV1dnNm9rbWEyX3pRZ3JlUENDMHo1bTFVaG1nQUNYTmYyR2xrbjU3N2M5YlY2Q1poQUotTVRrWUxYUGlpWEc3aGJzMHlKRjUxMTZ0UjZYY2dWV3BRckpwMlVSSzl6?oc=5",
+   "publisher": "Reuters",
+   "published": "2027-01-01T08:33+05:30",
+   "summary": "",
+   "id": "e90d1c7f32e7",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "India's central bank chief stated that raising benchmark interest rates causes relatively little sacrifice to national economic growth.",
+    "why_it_matters": "If central bank officials view interest rate increases as having a low impact on growth, they may feel more comfortable raising rates if economic conditions demand it.",
+    "bond_effect": "unclear",
+    "affected": [
+     "t_bills",
+     "short_bonds",
+     "long_bonds",
+     "fd_savers"
     ],
     "misreading": ""
    },
@@ -890,74 +994,6 @@
      "long_bonds"
     ],
     "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "Year-end lull, oil risks curb India bond moves",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRnktTWl0LVVBeDdtRzdDcXFBSlVaVEtSemhhUjl4TXJjUzdFUDU1ZF9lWVN6cDhiVmY2WWJZQVhQYVN6Mnp4QWRGZ1Z1S1dfb1dvQzVfZkNHWHI2cldPdldFLUN3eXFGLXlTcjlEYWZHRE5zWWlrN1NlSXlvVE1iTlJ6d19FSzl6R1hSV1FvbEs0dDgwazlMQll6bEo5eDRRUkswZ21UcjJ5eHNqS2xB0gGvAUFVX3lxTE1GeS1NaXQtVUF4N21HN0NxcUFKVVpUS1J6aGFSOXhNcmNTN0VQNTVkX2VZU3pwOGJWZjZZYllBWFBhU3oyenhBZEZnVnVLV19vV29DNV9mQ0dYcjZyV092V0UtQ3d5cUYteVNyOURhZkdETnNZaWs3U2VJeW9UTWJOUnp3X0VLOXpHWFJXUW9sSzR0ODBrOUxCWXpsSjl4NFFSSzBnbVRyMnl4c2pLbEE?oc=5",
-   "publisher": "bfsi.economictimes.indiatimes.com",
-   "published": "2026-12-28T12:45+05:30",
-   "summary": "",
-   "id": "6ed2f2fd4b1d",
-   "ai": {
-    "category": "market_moves",
-    "what_happened": "Year-end low trading activity and oil price concerns are keeping Indian government bond price movements muted.",
-    "why_it_matters": "A quiet market means minimal fluctuations in the values of government bonds held by investors.",
-    "bond_effect": "unclear",
-    "affected": [],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "RBI’s 4 big moves in 2026: From repo rate hikes to faster credit reporting, what changed for you?",
-   "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPbVpHX0Y3ZmZtbUhtYXREem9MRTVnSjUxV0dYV3N2dW1OUVo1c3cxUzJiRHhwSEdjbkllZFg4bUk1TEhhR3RPVUFqcWhJTXAyNXBsRWFYdktXNzlnVGNwQnBycVByNExJTjROaC1BRFFfWktaa1dRa3NLb0dSUDBNTmh3VzFwQ3JoLXdYY3k3UWFLZTM0bWNfMDN0YTRPZ29EdkNTUVJ0VFNiYXViN0hmTW9oWEd2dGxIdDFVQWdMOVExc2ZJY3c0d2N3d1AxSlJOdkhKZWctQjU2aHhaVUhPSDEyOTdHbE9kREZ0OWljY21mMGPSAfgBQVVfeXFMTzk1RE5rSWxSQVFORlNHWE02Ump1V1JpMjloS2pEdFlXUFBFOWFYVGt2WnlpYU9sWl9FYWVQVEpCbV9DYUlCWkxpMWxaT281ZFB6dmpfemFLTU03TnAzQkVUMXhNMGdmMUR6UGs4RVVhNVh5bTlPaHZJSVljdVNMMlJNdVpJcjZabjZQa194NXpocm9NZk9PZTh6M3J2RXhtV2tIUEVIaWxVTEhGemFYbHNVTnpyU3lNV0NIc29Pd3Nud1BxTXpOSlY2c0lidjQxVWJ6Z3Q4YnVuektTMXg3REx2RU9MSlZyUW8yNXlWc3ZHbU1BcXd6WFk?oc=5",
-   "publisher": "The Economic Times",
-   "published": "2026-12-28T06:30+05:30",
-   "summary": "",
-   "id": "e2bc62a4e19f",
-   "ai": {
-    "category": "rates_policy",
-    "what_happened": "A summary highlights 4 major regulatory changes by the Reserve Bank of India in 2026, including decisions on the repo rate.",
-    "why_it_matters": "Changes to the central bank's repo rate affect interest rates paid on bank fixed deposits and loans.",
-    "bond_effect": "unclear",
-    "affected": [
-     "fd_savers"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "India rupee hits lifetime low, bond yields spike tracking oil",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQQkF3aWpBMWs2Z19KeUk4N1dqNW92S1p5ODA2dG9Pakw3WWUySm9jMzJkVWU4QmpQdGNNU1h2Tm1EX0ZyeXowTUgwUnhmbExnNG5YRTVrVHBJbjFoZFh4WVY2Vmt1NmF0WkpwaGl4eUFBaURPQnNQdHhiZ3c0OVlPeFhrVkVSeE4tT1NGQlNEbGl0VjJWeV9aT2tta0EwbGlrR3JtLTlESXVINnh6X3BVUFlEVXN0c0VZTWZhYnFjSdIBuwFBVV95cUxPeXkzZlNTdElCRzRNelo2b2Y0bUhhMzROODI0Rm52WUtjb2kyTld4dXBjS1lqZzdjLS1JV0ZSRE1kMDdCcHd4LWx6QTR3RjBvSW04MlJwN0tveGlTUU1hbnlkZDNSSjNnMlB5RlNNZHF3U21IS1gybkZjYm0tSHBXQkJfU1RrUzBNUk9HaG5BUTBKbnFhUFhtRDZ2YnJHU3RLeXNpUkh0eTFLMC1HbDZxa2lSMmJVSjF3Zll3?oc=5",
-   "publisher": "cfo.economictimes.indiatimes.com",
-   "published": "2026-12-27T21:36+05:30",
-   "summary": "",
-   "id": "54bf179c17eb",
-   "ai": {
-    "category": "market_moves",
-    "what_happened": "The Indian rupee fell to its lowest level ever, and government bond yields spiked upward because of oil price movements.",
-    "why_it_matters": "When yields spike upward, the market prices of existing bonds drop. This reduces the resale value for anyone looking to sell their bonds early.",
-    "bond_effect": "prices_down",
-    "affected": [
-     "long_bonds",
-     "short_bonds"
-    ],
-    "misreading": "When the headline says bond yields spike, it means bond prices actually went down, which is generally bad news for current bondholders."
    },
    "claim": null,
    "check": null,
