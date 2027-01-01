@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T02:29+05:30",
+ "generated_at": "2027-01-01T12:26+05:30",
  "model": "gemini-3.6-flash",
  "ask_model": "gemini-3.5-flash-lite",
  "ai_enabled": true,
@@ -31,9 +31,106 @@
   "782c2736bb09": {
    "published": "2026-12-31T20:19+05:30",
    "result": "irrelevant"
+  },
+  "2d1d29bd1be4": {
+   "published": "2027-01-01T06:00+05:30",
+   "result": "irrelevant"
   }
  },
  "items": [
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "Beyond Rate Cuts: What will shape India's fixed income markets in 2027?",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNSVJwS3FLbDF2ZlJjbE81R1lDM1c2SkZyR182Zkk5WEdvbUVmZGc1d0t1UmR0TWZEU1NSOFU3aEpNVUIyWklsa1FIT1Y1dTZZXzdkM1NmZ050Zlk2cDBXa3NibHh3bGhlX1hVVFItSFd1MjNQMG1UaTYyQ3U1REFNMnJsZ1BUWTN1bk5GNmNqUkhfMEUxX3FRTndxd0JOUE1qb1ZlX2s4djJHeVQzM2FUeTRlVWU3MGpBc1NzLWdyYm9LaVlad2xiWVNaRmxWeDcycWlMbml0MXRSd9IB3wFBVV95cUxQODBZV0xNV3ZuQ3B0NjdZSXo1amJZS0JlY05nRm5vQlR2MkJ0Tng1MmN1aVZ5dVBINHkxSDcydDdTRHpfYkV6NUlGOE5sSWxhSXhEak5VYnhRTVVRM2plT00tcVI5RGExWl9zOWljZ2I1elhCVmRDTXM5dkdXRDhmZGNzeFUxZEdBZHJ5LXZhSlRiVndaYnZuODBoYm44NHBPNmNxY0dXWDdhX2tCRmR2aW01N19PUVhabHhKM3hFWUlwSFZsdnVrLTE4NmtpZWxyMFhILWZJclZ2WUNMWUxr?oc=5",
+   "publisher": "The Economic Times",
+   "published": "2027-01-01T11:43+05:30",
+   "summary": "",
+   "id": "6c98e53245b0",
+   "ai": {
+    "category": "rates_policy",
+    "what_happened": "An analysis looks at the key factors that will drive India's fixed income markets in 2027 beyond interest rate cuts.",
+    "why_it_matters": "Factors influencing fixed income markets affect overall interest rate trends and returns on fixed deposits and government securities.",
+    "bond_effect": "unclear",
+    "affected": [
+     "long_bonds",
+     "fd_savers"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "brecorder",
+   "title": "India bonds extend losses into 2027, track US Treasury yields, debt auction",
+   "url": "https://www.brecorder.com/news/40456311/india-bonds-extend-losses-into-2027-track-us-treasury-yields-debt-auction",
+   "publisher": "Business Recorder (Reuters)",
+   "published": "2027-01-01T11:38+05:30",
+   "summary": "MUMBAI: Indian government bonds drop in early deals, and welcome 2027 with a negative bias, tracking an overnight spike in US Treasury yields, while elevated oil prices further hurt sentiment before fresh debt supply through the weekly auction. The yield on the benchmark 6.94% 2036 bond hit a four-week high of 7.3376% in opening deals, and was at 7.3270% as of 9:45 a.m. IST (0415 GMT), after ending at 7.3040% on Thursday. Bond yields move inversely to prices. New Delhi is planning to raise 360 billion rupees ($3.85 billion) through a sale of 15-year and 50-year papers later in the day. “Volumes to remain thin, but the auction would go through as levels are decent,” a trader with a private ba",
+   "id": "dda633af5ebb",
+   "ai": {
+    "category": "market_moves",
+    "what_happened": "Indian government bond prices fell as yields rose due to higher US Treasury yields, elevated oil prices, and an upcoming government debt sale of 360 billion rupees ($3.85 billion). The yield on the benchmark 6.94% 2036 bond rose to 7.3376% in opening trades.",
+    "why_it_matters": "Rising yields mean that market prices of government bonds that investors already hold have gone down.",
+    "bond_effect": "prices_down",
+    "affected": [
+     "long_bonds"
+    ],
+    "misreading": "A rise in bond yields might sound positive, but it actually means the market value of existing bonds has dropped."
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "SGB 2018-19 Series IV redemption: Investors earn up to 302% returns as RBI fixes final price",
+   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNTk5hcTEyNFhOaURyWVhDampzXzBYaXZvUDFGV0Viemhoa3RKZFhneXBVYzlZdXYzcHFSakRLMzQ0TFQ4cGRqMklJd3MyRmc0OW5OdVNRc0ViTkVQVjdFTHdpM3NnV01OQktnSmQ2Uk5nTktjM0IwQy04Z1owM3I2SVpVeUV4b3k2SndpUWszYXp4NUgyU1BmbEk5OWZRNzV5OUo2Nzg2N3VwSEVyM1pDMTJKSkJ4SlpPQTd5M0xPUkpHdFRZeXBWYzNUNXVUbEw1dk5NZW5vcm5Hc3VkR0NibVVuYVhWbmI5ZnFIXzFXc9IB9AFBVV95cUxNYzZIV1FJVXF5QzVUSzBkQTdYUkhpWlFBc2dscTFKQTFKQWNFS1BhNnpoNmVhMW9IVmdlTW9lQ1VUNVhVN3hEWUE2d01ac3kzazVnNVpwc0dWMG9VX2dUZHhvZjRNTERLMzZYeXl1czVBbEpvejV0MWRRN0ZpRGdLVERIMmllZ0VkczdkMm9lM25TNHhheGMtRFdIVVhBdkJEQnM3Y3VzVEc0bW5SU0tfaWxMVGVwS3VsU25YcWUxdTlnS0t4SjF2d1AtWjE1VnJDQUdLQVpfUlJnZ0ZDYkpUMXA4bmNwUFcyZ0pHTGpuT1FUb29f?oc=5",
+   "publisher": "Livemint",
+   "published": "2027-01-01T10:27+05:30",
+   "summary": "",
+   "id": "04ba3b7725bb",
+   "ai": {
+    "category": "gold_bonds",
+    "what_happened": "The Reserve Bank of India fixed the final redemption price for Sovereign Gold Bond (SGB) 2018-19 Series IV, allowing investors to earn up to 302% returns.",
+    "why_it_matters": "Investors holding these maturing gold bonds will receive a final payout reflecting the increase in gold prices over the holding period.",
+    "bond_effect": "unclear",
+    "affected": [
+     "gold_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
+   "title": "Oil, US yield surge to weigh on India bonds at 2027 start",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPd09yQmF3SUdXZHYybkptYXp6NlZ0M1BsMnBtdVg4Z3NKTGF3a3FUZXduakxZTS11U0xmUWNHV1hzSTE0ME1HUzc2MU16VkI2d2RWMXZHajU2a3ZPWXZGa1RFcnViTHZHSWdEb0RETnZ5cElsUll5RDVPOUhzZnJxenhKY1pTTGh5OHF1QUVLclRCcEhVb2NQU1NIMnNlR2VhejNROFUzZlNZaXpuXzROOXptcDlrRUpJa2k1VVVCbF9vZ9IBxwFBVV95cUxOZWJDeF8zbGJDTDEtY2FGYlNCVk8yN2czbWNrLXlET3B2Wlh5SzZSTGl6eTJtbHZUR21jY1djTHlYanRSQ2RBMVU3Z29VQVF4d1VwS3FuRm41U2tUanU2YzNGd1YtYUl6Q3k0eGR6NTNDU0VLb09HdWFqY09JVDN1NzJMVjdLVWhHMWNmVkxoeEVPR1Fzd3VXaW5UTldCeElJWllUSFJBaWl1T1NKRXprSXgydEVDd3NkbXBUUHQyRDdUR3lhWVdR?oc=5",
+   "publisher": "The Economic Times",
+   "published": "2027-01-01T09:01+05:30",
+   "summary": "",
+   "id": "fb4790c31f05",
+   "ai": {
+    "category": "global",
+    "what_happened": "A surge in oil prices and rising US bond yields are expected to weigh on Indian government bonds at the start of 2027.",
+    "why_it_matters": "Higher global yields and rising energy costs typically put pressure on domestic bond prices.",
+    "bond_effect": "unclear",
+    "affected": [
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
   {
    "kind": "news",
    "feed": "gnews",
@@ -861,125 +958,6 @@
      "short_bonds"
     ],
     "misreading": "When the headline says bond yields spike, it means bond prices actually went down, which is generally bad news for current bondholders."
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "Inflation, forex reserve pressures to test RBI in 2027, say experts",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNZzlIeGpHdTVEeFhkYml2d25hOEtzbU1INFJrNkR2ZktsWGJ3bWpxRmdSMDNJY1FNb1JOTzVNbkxYM2lqTnVJMklRNFNzQ1RpT2NUeFBmLXBjYzVCM2N0dXgzc0ZDb05MZ1d0X0ZJaEcyQlYxMXpvc1JBRWluTHFvdEZFU0p6ZVVkdGNHQjdabEEtTEoxaC1QZVB4M0dUcGJDR2JSTkM5MlhDV01iM3BnUGhRZ2pxUkdmRHkzQ0lBUXlQbThYX2pFQVktU00xNXpFWS0wUXBEY9IB3gFBVV95cUxNYXliREt5eGFid3dqLUM3R29HejZ4N1JYT0MzaHk3NVh4QzFrS2V2V0pDc1ZtVjBUdHU5QkxGNDYwMm1Hd0swdGxlWlRyTDZiSXluMWhkbGVlMzBtMzk4YWpWUzVIeDVMdGhRRjc5MXNIZjM2bHYweDBvbm00UUtVbnphTzhxM043WVI0MmhoeEVZM3ZQZmE3WXMwXy1VSVlkajdqRDhJV0N0LXlIVWVpRWtKZnRaVnNBS3E4Z0hhTkw2dlZwcWZRVHVrOUtqT3F4M09JdHEwejdxRUNBcFE?oc=5",
-   "publisher": "BusinessLine",
-   "published": "2026-12-27T20:23+05:30",
-   "summary": "",
-   "id": "3892f6990161",
-   "ai": {
-    "category": "inflation",
-    "what_happened": "Experts state that inflation and foreign exchange reserve pressures will test the Reserve Bank of India in 2027.",
-    "why_it_matters": "Persistent inflation pressures can lead to prolonged higher interest rates, impacting returns on fixed deposits and government securities.",
-    "bond_effect": "unclear",
-    "affected": [
-     "fd_savers",
-     "short_bonds",
-     "long_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "More rate hikes loom as RBI officials warn inflation is becoming entrenched and broad-based",
-   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQVXdPX25DM1lzYnRjTVNGVjNfYVQ3SkpLOThROW1iOWowWTBCU3Y0WnJ2YzFjYldGZDFvZjQ0TWlfNUZBMDBnOWRtNHNwQmFkTDR6SEo4S3AySEJJTW1WV1U5eUhFdlNNVmpWVkd3dS1lX1dDWmdFcXVsb0x1aU52ajJYcTJqRktCMng4LVNNUTRyU1c0dGVPa1p1UzFlMlJvaEh3dHdVVWg1dk9NRGtwWFdTRUU1UnNEQ0JnQU1OaVhrQjJScHNLb0ZWZS16RmNyUDV3ZFI0MnQtM1hFTTI3MWgzSDDSAeoBQVVfeXFMTWtISHVULWd3OVVpbTByVXJJc21EUnRXbUxfdVRGSDJleGZmLXM0cGlrSnI1NWpGLXkwRmZ6RklPWUgxNzdFd2p6andvWU8tdGkzallSeURvUmhuTUpCOHRVUk1RZTdLYUJXVm45Y2ozWDVORE1LaVY2TU0ya1ByR3pqOUN3akJsT2ZULWdpbWZDUEdIOVdvaExXRWVEVGp0RThKZFNMSGx0NzNLZXRRRWNKV0lpVl9PM2k5bFRBbl9aR2xkRTZhb0s4RWZTRGE0dkZTbVNOYWZzaVpFSmNqZGZOTjFWYk9tQjJ3?oc=5",
-   "publisher": "Business Today",
-   "published": "2026-12-25T15:07+05:30",
-   "summary": "",
-   "id": "a86f2d4ad4e7",
-   "ai": {
-    "category": "rates_policy",
-    "what_happened": "Reserve Bank of India officials warned that inflation is becoming broad-based and entrenched, indicating that further interest rate increases may occur.",
-    "why_it_matters": "If the central bank raises interest rates, future fixed deposits may offer higher returns, while existing fixed-rate bonds could become less attractive.",
-    "bond_effect": "unclear",
-    "affected": [
-     "fd_savers",
-     "short_bonds",
-     "long_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "INDIA BONDS-India bonds hemmed in by debt supply, oil-led caution",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNdXlna1Q1X1VEN1k2VGp1Ym13MG5BN2lvU2cxckx1OHpuR1JVaXVPek5tczFyNFpYWVFTNHdLUWNaMTg5enRkb0o2YWE4YnA1OWFGZGttZmo1TTV6MTExc2lOUTJpT2dBSUtIOW5haTlUZEMzMEZjYlRnajg1Q0o2ZjdDMnRWSnQ2aHlBbEFqTWhhZmVZQ0NrXzA0TXdPVFprOF9CcDZlRWI5N0dDLWMxOVhKaTdFaEZhNlNxOUloRC1ZYTDSAcgBQVVfeXFMTk5xWVRRUnlSRVBjNGVMeVVUeFVlb2ExYzh6V2tUQ1RucnhIdnp2bV9GLWxWWnAxRXRNWV85TzduNHMxZWxERXFNTUQyMkVlUnRkYUtiLVEyU2xwTTRVS1BDWDZqZ2VONFE0QUZIVGk3QXZqZWdkdk5lLUhsT3RXUGlkLWpDZk5XbGhJX0M0Rnc2aGttbjhTZXF2OW05c2taQ1NFM1Q5YXFhenR5RFdFeXNKUHF2YkZDMmtqUHpHWUhGaWpGR3pYSk4?oc=5",
-   "publisher": "bfsi.economictimes.indiatimes.com",
-   "published": "2026-12-25T13:30+05:30",
-   "summary": "",
-   "id": "a098569d01ef",
-   "ai": {
-    "category": "market_moves",
-    "what_happened": "Indian government bond yields are constrained by the supply of new government debt and rising oil prices.",
-    "why_it_matters": "Large amounts of new government bond auctions can keep bond prices from rising.",
-    "bond_effect": "unclear",
-    "affected": [
-     "long_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "RBI rejects 182 and 364-day Treasury bill bids amid liquidity deficit",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOYlZkWlVvcU9Mc1hJSzhOaHBQdEhGUC0xTnRoVk9rRy1qQXJxb2I5WEdVcFlsX05QZGV3SUVPTTlCZlZXeHgyclVTTXlHQWM5bnJGZHJ0bWx6YVhKX3hYVzhaZS1YcHYyTVkwTDI1R3gyNXlIQmcxUGNLSVNMQ05EN1hzaTV1ajlWM1p4aFhud3lEMVZyT0lZOUJmU2xMR0luUG40ZFlncW1RRlB0dlhvNkRxQkt3ZTh6aGJFRFlpeFlDV3NNeFJYaGZn0gHPAUFVX3lxTE5fRGw5TjE2M3dZOEMtY21BalFNRmNTU1RScVNJeHctTENMQ2pMcU1TQ3dUdVNDQnRVdWphUEhzYmkxS3YwcVRmRnQyYkpuZy1HbWNKTGRwdF9JZ05GT05VTVZaSTV3ZWgxalhqSzRYX1hPSE1kX3ZHZGRIa0NFWkdyMU1kVlpES01pRWFmWHJJUl9fNzhBRzR5SHNDMXVzbEVfUDRDQm5hZFR5d2tkWUJta3JkeWl5YjhtQkJ6Z243OHdOTVYxVVJkZTVsTXp2QQ?oc=5",
-   "publisher": "bfsi.economictimes.indiatimes.com",
-   "published": "2026-12-25T13:30+05:30",
-   "summary": "",
-   "id": "94766d2cb249",
-   "ai": {
-    "category": "auction",
-    "what_happened": "The Reserve Bank of India rejected bids for Treasury bills (short-term government borrowing instruments) because there is a shortage of money in the banking system.",
-    "why_it_matters": "This affects how the government borrows short-term money and shows that banks currently have limited cash to lend.",
-    "bond_effect": "unclear",
-    "affected": [
-     "t_bills"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "gnews",
-   "title": "Silver and gold prices in India under pressure as markets brace for more Fed rate hikes",
-   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNOGpHRzhVS05QRnBaeGl2cGhYRVE4UVd6dk5mTFQwNnc2SlN0N3dNUC1MZGFZemIzMmlGejJiRHlDZV92YXBSMU5LYzRLMWZTTm9uTmdwYW1kMmlxN2lib0NPdUlmT20xMlZZbVdnVjE3T1JqTDNyMkduRWVvTXR5X0VXWXZWWUZLY2tEY2FuaEZYYWUzZlZ1NFdVRFpKTng2eHhKSzg5cmZBVXBRMzZVSmgtZl9FWlE4TlBJZ1dldUZhUkI1VGNDcmh4Qk1Zc3E1SjF5bDZpWGE2azZORmVz0gHmAUFVX3lxTFBSdnZwWkhlaWdXZXJoelRsQWk1eFJydk1HTDlTWG5vbFBZYUI5Y2E3Rng2eEFNenUtaTBGaTVYamx6cE1Cd2JnS1JNZnRMcmNvRFhYUVgwSXlrTW4ydktVMjA4MVd6aERYVWZpUTFRZjFRVUJYREFHWTlVUUNQUFpGWHhpeEt6WlhGc2FCbVBHUW1KdnZNc3NuTzN1TnAwYVhFaXN1MW4yRU1KZGg5UTBra1FVcm1ETllVeXJ4TTNidjRFVUFTUWZIOWZnSnhia3hjQXZld0JQN29EcTJUWU9mLVpRR2NB?oc=5",
-   "publisher": "The Financial Express",
-   "published": "2026-12-25T13:24+05:30",
-   "summary": "",
-   "id": "24b31bbb7ca5",
-   "ai": {
-    "category": "gold_bonds",
-    "what_happened": "Gold and silver prices in India face downward pressure as global markets prepare for prospective US Federal Reserve rate increases.",
-    "why_it_matters": "Investors holding Sovereign Gold Bonds may see the market value of their holdings track the changes in gold prices.",
-    "bond_effect": "unclear",
-    "affected": [
-     "gold_bonds"
-    ],
-    "misreading": ""
    },
    "claim": null,
    "check": null,
