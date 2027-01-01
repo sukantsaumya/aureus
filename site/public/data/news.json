@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T22:57+05:30",
+ "generated_at": "2027-01-02T02:55+05:30",
  "model": "gemini-3.6-flash",
  "ask_model": "gemini-3.5-flash-lite",
  "ai_enabled": true,
@@ -9,8 +9,8 @@
   "source": "RBI Monetary Policy Statement, 4 December 2026"
  },
  "ten_year": {
-  "date": "2026-12-30",
-  "ytm": 7.2783
+  "date": "2027-01-01",
+  "ytm": 7.3302
  },
  "errors": [
   "RBI press releases: not well-formed (invalid token): line 1, column 54"
@@ -63,7 +63,13 @@
     "yields": "up",
     "forecast": false
    },
-   "check": null,
+   "check": {
+    "date": "2027-01-01",
+    "prev_date": "2026-12-30",
+    "change_bp": 5.2,
+    "verdict": "matches",
+    "text": "At the close on 2027-01-01, the 10-year yield was 5 bp higher than on 2026-12-30 (CCIL)."
+   },
    "flag": null
   },
   {
