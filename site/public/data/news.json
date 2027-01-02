@@ -1,6 +1,6 @@
 {
- "generated_at": "2027-01-02T02:55+05:30",
- "model": "gemini-3.6-flash",
+ "generated_at": "2027-01-02T11:48+05:30",
+ "model": "gemini-3.5-flash-lite",
  "ask_model": "gemini-3.5-flash-lite",
  "ai_enabled": true,
  "policy": {
@@ -34,6 +34,10 @@
   },
   "2d1d29bd1be4": {
    "published": "2027-01-01T06:00+05:30",
+   "result": "irrelevant"
+  },
+  "d40b771458e0": {
+   "published": "2026-12-30T19:13+05:30",
    "result": "irrelevant"
   }
  },
@@ -876,6 +880,30 @@
   {
    "kind": "news",
    "feed": "gnews",
+   "title": "INDIA BONDS-Higher US yields, oil drag India bonds in muted trade",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOa0dkdjI3RlN5NEpQcm04Y2NaWld5aDBCX1R6WnZyeEdMNVE4YjlKV1pGTk9LWHhwZm1ZMDV4WnJMYm5JQTNFX2VHU1Nfc01GUmprNE50OExRb1AzTVIxdXQ0TGp5dzNUOWVDc0RvMDQ1RC11MTY3Q0NRV3BEV0ZXcXJpbXNhNmxtaVdRVlZQdm5pSkpMNFJqdFJ2d1VtbjNiY2VkNnkteUxzMDFMalZremNIdmpNd0NVUG16TjNkc1BVbWPSAcgBQVVfeXFMT3JHUXNUbnBxMmNFMm95LXlmWWNrdjJnV1JDeVZNOVByRURvaDlCM2NkbFBPVDdBVk5uM0VDaTcxZXRVRFh3Ny1yanFzcXN3TWFFdzlMUGhoTmtlTzNzdnNtT29vYzBrVzNGb1kyS1cxS1F0ai02SVpzVHJkMXc1X1RhM2JDM0ZLX2VKNE93RnpwcVJpWHRrZG40ZDhZcllQZWtXMExkdlpnb2J2dnZJUkg3UGJKMG11ZWhnVkhLeEFJdkUzZFFoRXE?oc=5",
+   "publisher": "bfsi.economictimes.indiatimes.com",
+   "published": "2026-12-29T12:05+05:30",
+   "summary": "",
+   "id": "cb13cb98ec31",
+   "ai": {
+    "category": "global",
+    "what_happened": "Higher yields in the United States and rising oil prices pulled Indian bond prices down during slow trading.",
+    "why_it_matters": "If you hold government bonds, external pressures like foreign yields and oil can push down the market value of what you already own.",
+    "bond_effect": "prices_down",
+    "affected": [
+     "short_bonds",
+     "long_bonds"
+    ],
+    "misreading": ""
+   },
+   "claim": null,
+   "check": null,
+   "flag": null
+  },
+  {
+   "kind": "news",
+   "feed": "gnews",
    "title": "Higher US yields, oil drag India bonds in muted trade",
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQUFNYdEJjUFVIVDZETVBiSWUtLV9ZQ2xXclhTbGxKa0NGLXlXZE5nY1FqX0JIclRBMDUxY3FXdk1WaXJPalZlazlsY2VzTHBPMUhTZVNZQlRaMTFpMmdHU2xQbzY0NlNxblFacjFjRUpiRVRWclI1U1VPQlZpLVluSXB4NHk3Y1hOYUZsQXFuam54MmpHX1hBVEpaaGs0OFkyWTdEV29vNjN4WVBUOTdmUjR6Zk9LUUdKRzRTc9IBwgFBVV95cUxPMDFONUFZRWFTM1BHamJ5TzhZOVpkRzdobGFwd3ZKTVZZemZBSmtrY2Z3anZ2S2dGemUwLTh5OEo2QzhIN3FibXZZY0FtUlRQRGtwemNJOVBzaXh4T3hVZTdCMF9RQXh2eGR0ZWMxT21yeVlIUGZZSnNxc1BvNkxFNGF1OW9SaTdnZXNiUXhqUm9aSVZhNy0wclhMT3VFZXF5bGRycnF1UkdVVk5za3VMQ2pCT1ZDUTJ6RWRjalZjTGlnQQ?oc=5",
    "publisher": "The Economic Times",
@@ -958,43 +986,6 @@
     "category": "auction",
     "what_happened": "The government is selling a total of a specified amount of dated securities through an auction to borrow money.",
     "why_it_matters": "New government bond auctions change the supply of bonds in the market, which can influence prevailing yields and prices for existing holders.",
-    "bond_effect": "unclear",
-    "affected": [
-     "long_bonds"
-    ],
-    "misreading": ""
-   },
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "official",
-   "feed": "rbi",
-   "title": "Conversion/Switch of State Government Securities",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64270",
-   "publisher": "RBI press releases",
-   "published": "2026-12-28T17:40+05:30",
-   "summary": "The following State Governments have announced the conversion/switch of their securities through auction for an aggregate amount of ₹14,050 crore (face value). The security-wise details of the conversion/switch are given as under: Date of Auction Source Securities Amount (FV) of Source Securities (in ₹ crore) Destination Securities December 31, 2026 (Thursday) 7.6% Andhra Pradesh SDL 2027 (maturing on Apr 26, 2027) 1,000 7.68% Andhra Pradesh SGS 2051 (maturing on Jul 29, 2051) 7.54% Andhra Pradesh SGS 2029 (maturing on Jan 11, 2029) 1,000 7.51% Andhra Pradesh SGS 2036 (maturing on Jul 15, 2036) 7.61% Assam SDL 2027 (maturing on Oct 25, 2027) 500 8.15% Assam SGS 2035 (maturing on Oct 28, 2035",
-   "id": "ab6130c36d5b",
-   "ai": null,
-   "claim": null,
-   "check": null,
-   "flag": null
-  },
-  {
-   "kind": "news",
-   "feed": "brecorder",
-   "title": "India bonds to start last week of 2026 with quest for fresh directional moves",
-   "url": "https://www.brecorder.com/news/40455621/india-bonds-to-start-last-week-of-2026-with-quest-for-fresh-directional-moves",
-   "publisher": "Business Recorder (Reuters)",
-   "published": "2026-12-28T13:06+05:30",
-   "summary": "MUMBAI: Indian government bonds are likely to struggle for direction on Monday , amid thin trading volumes heading into the last week of the calendar year and with oil prices and local liquidity conditions in focus. The benchmark 6.94% 2036 bond yield is expected to move in a 7.24% to 7.29% range on Monday, after ending at 7.2706% on Thursday, according to a trader with a private bank. Indian markets were shut on Friday. Bond yields move inversely to prices. “The trading range will shrink further this week, as there is little incentive to go heavy on either side,” the trader said. Bonds came under pressure on Thursday after a liquidity deficit in the banking system hit a fresh record in abso",
-   "id": "400cf52c7399",
-   "ai": {
-    "category": "market_moves",
-    "what_happened": "Indian government bond trading is expected to remain quiet in a narrow yield range of 7.24% to 7.29% for the 6.94% 2036 bond due to low year-end trading volumes. Bond prices previously faced pressure after banking liquidity hit a deficit.",
-    "why_it_matters": "Light trading activity near the end of 2026 means bond yields and prices are expected to remain mostly steady in the short term.",
     "bond_effect": "unclear",
     "affected": [
      "long_bonds"
